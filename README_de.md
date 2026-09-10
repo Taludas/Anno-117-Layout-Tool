@@ -38,6 +38,8 @@ python main.py
   - Modul-Icons
   - Modul-Rechteckfüllung aktivieren
   - Grade-Straßen-Werkzeug aktivieren
+  - Villa/Offizium-Radius - zeigt den Radius jeder platzierten Gouverneursvilla/jedes Offiziums dauerhaft an
+  - Reichweiten-Hervorhebung - hebt Gebäude innerhalb eines Villa-/Offizium-Radius neonblau hervor
 
 ---
 
@@ -110,14 +112,27 @@ Eine einzelne Straßenkachel auswählen und **Shift+U** drücken. Ein kleines Po
 Wenn ein Gebäude mit Effektradius ausgewählt oder in der Vorschau ist:
 
 - **Goldener gestrichelter Ring** - Effektradius für Produktionsgebäude/Straßenkacheln, die innerhalb des "Entfernungsbudgets" für das öffentliche Gebäude erreichbar sind
-- **Hellblauer Ring** - Modulbauradius (Tier-Farmen & Gebäude mit freien Kacheln im Radius)
-- **Vom Effekt betroffene Gebäude werden grün hervorgehoben**: Straßen, Module/Felder und Gebäude desselben Typs sind vom Effekt ausgenommen
+- **Grüner gestrichelter Ring** - Einflussradius für Gebäude mit freien Kacheln im Radius (Forstwirtschaft & Anbau)
+- **Hellblauer Ring** - Modulbauradius (Tier-Farmen)
+- **Vom Effekt betroffene Gebäude werden grün hervorgehoben**: Straßen und Module/Felder sind vom Effekt ausgenommen
 - **Attributboni** werden pro Gebäude innerhalb der Reichweite aufgeführt (Zufriedenheit, Geld, Bevölkerung usw.), einschließlich der Boni, die durch öffentliche Gebäude (z. B. Taverne, Markt) gewährt werden.
 
+**Stapeln von Effekten** entspricht dem Spiel: Positive Boni eines Gebäudes stapeln sich nie zwischen Gebäuden desselben Typs (zwei Bäckereien addieren ihren Geld-Bonus nicht auf einem Haus, das von beiden erreicht wird), aber negative Effekte stapeln sich (dasselbe Haus erhält trotzdem den Brandschutz-Malus von beiden Bäckereien).
 
 Die Straßenreichweite berücksichtigt die Straßenqualität: Gepflasterte Straßen und Marmorstraßen kosten 1,5× weniger Wegpunkte, was die Reichweite gegenüber Feldwegen um 50 % erhöht.
 
 Aktive **Tech-Effekte**, die die Reichweite eines Gebäudes erhöhen (z. B. *Attraktive Märkte* +25 %), werden in Echtzeit in der Reichweitenanzeige und im Reichweitenzähler angezeigt.
+
+#### Villa- & Offizium-Radius-Werkzeuge
+
+Gouverneursvillen und Offizien haben eigene Overlay-Werkzeuge, da sich ihre Wirkungsbereiche im Spiel niemals überschneiden dürfen:
+
+- **Platzierung wird blockiert**, wenn der Radius einer neuen Villa/eines Offiziums den Radius einer bereits platzierten Villa/eines Offiziums überschneiden würde - in beide Richtungen geprüft.
+- Beim Platzieren einer Villa oder eines Offiziums werden die Radien **aller anderen platzierten Villen und Offizien** gleichzeitig angezeigt.
+- Die Checkbox **Villa/Offizium-Radius** zeigt den Radius jeder platzierten Villa/jedes Offiziums dauerhaft an, unabhängig von der Auswahl.
+- Die Checkbox **Reichweiten-Hervorhebung** hebt jedes Gebäude innerhalb eines Villa-/Offizium-Radius neonblau hervor; die Auswahl einer einzelnen Villa/eines Offiziums zeigt deren eigene Reichweite immer auf diese Weise an, auch wenn die Checkbox deaktiviert ist.
+
+Beim Platzieren eines Gebäudes mit freien Kacheln im Radius (Forstwirtschaft, Anbau) wird ebenso der Einflussradius aller anderen solchen Gebäude auf der Karte gleichzeitig angezeigt, unabhängig vom Gebäudetyp, um Überschneidungen zu vermeiden.
 
 ---
 
@@ -288,8 +303,8 @@ Beim Ziehen mehrerer Gebäude bewegt sich die gesamte Gruppe nur, wenn alle Geb�
 **Straßenreichweite ist in dichten 45°-Straßennetzen näherungsweise.**
 Der BFS-Graph basiert auf Polygon-Adjacency-Tests; in sehr dichten Straßennetzen kann die ermittelte Hop-Anzahl um ±1 vom Spielwert abweichen.
 
-**Performance ist bei großen, aus Spielständen importierten Inseln eingeschränkt.**
-Das Importieren einer voll ausgebauten Insel aus einem Spielstand im späten Spielverlauf kann 5.000–10.000 oder mehr platzierte Gebäude auf die Benutzeroberfläche laden. Schwenken, das Platzieren weiterer Gebäude und die Berechnung von Straßenreichweiten für öffentliche Gebäude (Märkte, Tavernen usw.) kann unter diesen Bedingungen langsamer sein als bei einem manuell erstellten kleinen Layout. Dies ist eine bekannte Einschränkung der Rendering-Pipeline bei dieser Skalierung; alle Daten bleiben erhalten und alle Funktionen sind weiterhin nutzbar.
+**Schwenken und Zoomen können sich bei sehr großen, aus Spielständen importierten Inseln langsamer anfühlen.**
+Das Importieren einer voll ausgebauten Insel aus einem Spielstand im späten Spielverlauf kann 5.000–10.000 oder mehr platzierte Gebäude auf die Benutzeroberfläche laden. Die Benutzeroberfläche zeichnet derzeit jedes platzierte Gebäude neu, unabhängig davon, was tatsächlich sichtbar ist, weshalb sich Schwenken und Zoomen bei einem sehr großen Layout weniger flüssig anfühlen kann als bei einem manuell erstellten, kleineren Layout. Das Platzieren einzelner Gebäude und Straßen ist davon nicht betroffen und bleibt unabhängig von der Stadtgröße schnell. Alle Daten bleiben erhalten und alle Funktionen sind weiterhin nutzbar.
 
 **Produktionsketten-Popups zeigen nur Basis-Spieldaten.**
 Modifizierte oder gemoddete Produktionsketten werden nicht angezeigt.

@@ -195,6 +195,15 @@ def _road_priority(bd: BuildingData) -> int:
 # Infrastructure that a road may run underneath/across without colliding (the thin arch/canal segments - not the bulky source/cistern endpoints).
 _ROAD_CROSSABLE_INFRA = frozenset({'Aqueduct', 'Drainage Channel'})
 
+# Building GUIDs for Governor Villa (Latium + Celtic) and Officium (Latium + Albion)
+# — used for the always-on radius overlay toggle and ghost-placement ring preview.
+_VILLA_OFFICIUM_GUIDS = frozenset({31032, 31050, 87350, 87351})
+
+# Well, Watchtower, Latrine (Roman + Celtic) — Amenity-category buildings that are
+# immune to incoming radius buffs from other buildings (never count as "affected"
+# or receive attribute bonuses), while still emitting their own buff normally.
+_BUFF_IMMUNE_GUIDS = frozenset({71264, 71265, 71266, 71267, 71268, 71269})
+
 def _is_road_crossable_infra(bd: BuildingData) -> bool:
     return (bd.get_category_english() == 'Infrastructure Building'
             and bd.get_name('english') in _ROAD_CROSSABLE_INFRA)
@@ -413,6 +422,19 @@ class CanvasWidget(tk.Frame):
         # Buildings
         self.placed_buildings: list[PlacedBuilding] = []
         self._collision_map: dict = {}  # (col, row) -> list of instance_ids
+        # instance_id -> PlacedBuilding, lazily rebuilt (see _get_pb_by_id) whenever
+        # placed_buildings is bulk-reassigned; kept incrementally in sync by
+        # _incremental_add_building for single-placement paths. Without this,
+        # every by-id lookup was an O(n) linear scan of placed_buildings, which
+        # is the main reason placement got slower as a city grew large.
+        self._pb_by_id_cache: Optional[dict] = None
+        # Small cached subsets of placed_buildings for the Villa/Officium and
+        # free-area radius overlay features - avoids an O(n) scan of every
+        # placed building (guid check for each) on every ghost mouse-move
+        # while placing a Villa/Officium/free-area building, and on every
+        # full redraw when the overlay toggles are on.
+        self._villa_pb_cache: Optional[list] = None
+        self._free_area_pb_cache: Optional[list] = None
 
         # Connected-road-network graph, used for StreetDistance BFS.
         # Rebuilt lazily (see _get_road_graph) whenever placed_buildings changes.
@@ -458,6 +480,7 @@ class CanvasWidget(tk.Frame):
         # Icon cache
         self._icon_cache: dict = {}
         self._photo_cache: dict = {}  # keep references
+        self._pending_photo_cache_clear = False  # see _on_mousewheel / _redraw
 
         # Delete mode
         self.delete_mode = tk.BooleanVar(value=False)
@@ -474,6 +497,10 @@ class CanvasWidget(tk.Frame):
         self.module_rect_mode = tk.BooleanVar(value=self._setting('module_rect_mode', False))  # 1x1 modules/fields: rectangle-fill drag
         self.line_mode        = tk.BooleanVar(value=self._setting('line_mode', False))  # roads/channels/aqueducts: click-click line tool
 
+        # Overlay toggles
+        self.show_villa_radius   = tk.BooleanVar(value=self._setting('show_villa_radius', False))   # always-on Villa/Officium radius rings
+        self.show_villa_in_range = tk.BooleanVar(value=self._setting('show_villa_in_range', False)) # light-blue highlight inside Villa/Officium radius
+
         # Persist these display/tool settings across app restarts.
         for _key, _var in [
             ('show_45_grid', self.show_45_grid),
@@ -483,6 +510,8 @@ class CanvasWidget(tk.Frame):
             ('module_show_icon', self.module_show_icon),
             ('module_rect_mode', self.module_rect_mode),
             ('line_mode', self.line_mode),
+            ('show_villa_radius', self.show_villa_radius),
+            ('show_villa_in_range', self.show_villa_in_range),
         ]:
             _var.trace_add('write', lambda *_a, k=_key, v=_var: self._persist_setting(k, v))
 
@@ -587,7 +616,9 @@ class CanvasWidget(tk.Frame):
         self._make_hotbar_checkbox(self._overlay_frame, "Module Icons", self.module_show_icon).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
         self._make_hotbar_checkbox(self._overlay_frame, "Road Icons", self.road_show_icon).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
         self._make_hotbar_checkbox(self._overlay_frame, "Module Box Fill", self.module_rect_mode).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
-        self._make_hotbar_checkbox(self._overlay_frame, "Road Line Tool", self.line_mode).pack(side=tk.TOP, anchor='w', padx=6, pady=(2, 4))
+        self._make_hotbar_checkbox(self._overlay_frame, "Road Line Tool", self.line_mode).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
+        self._make_hotbar_checkbox(self._overlay_frame, "Villa/Offic. Radius", self.show_villa_radius).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
+        self._make_hotbar_checkbox(self._overlay_frame, "In-Range Highlight", self.show_villa_in_range).pack(side=tk.TOP, anchor='w', padx=6, pady=(2, 4))
 
     def _make_hotbar_checkbox(self, parent, label: str, variable: tk.BooleanVar) -> tk.Frame:
         """Small Unicode-glyph checkbox for the bottom-right canvas overlay
@@ -731,6 +762,9 @@ class CanvasWidget(tk.Frame):
     #  Drawing
     # ------------------------------------------------------------------ #
     def _redraw(self, event=None):
+        if self._pending_photo_cache_clear:
+            self._pending_photo_cache_clear = False
+            self._photo_cache.clear()
         c = self.canvas
         light = self.light_mode.get()
         if self._island_tiles is not None:
@@ -756,6 +790,8 @@ class CanvasWidget(tk.Frame):
         self._draw_grid(w, h)
         in_range = self._draw_buildings()
         self._draw_radius_overlay()
+        villa_in_range = self._get_villa_in_range()
+        self._draw_villa_in_range_highlights(villa_in_range)
         self._draw_in_range_highlights(in_range)
         self._draw_ghost()
         if self._box_sel_rect is not None:
@@ -947,6 +983,43 @@ class CanvasWidget(tk.Frame):
             if not bd:
                 continue
             self._draw_reach_outline(bd, pb.grid_x, pb.grid_y, pb.rotation, '#2ecc71', 2)
+
+    def _get_villa_in_range(self) -> set:
+        """Return instance_ids inside any placed Villa/Officium radius (for shading overlay).
+        Shown persistently when the 'In-Range Highlight' toggle is on, and shown temporarily
+        for just the selected building whenever a single Villa/Officium is selected -
+        even with the toggle off, so selecting one always previews its coverage."""
+        show_all = self.show_villa_in_range.get()
+        selected_villa = None
+        if len(self.selected_ids) == 1:
+            iid = next(iter(self.selected_ids))
+            pb_sel = self._get_pb_by_id(iid)
+            if pb_sel and pb_sel.guid in _VILLA_OFFICIUM_GUIDS:
+                selected_villa = pb_sel
+        if not show_all and selected_villa is None:
+            return set()
+        in_range: set = set()
+        for pb in self._get_villa_pbs():
+            if not show_all and pb is not selected_villa:
+                continue
+            bd = self.dm.get_building(pb.guid)
+            if not bd:
+                continue
+            in_range.update(self._compute_in_range_ids(
+                bd, pb.grid_x, pb.grid_y, pb.rotation, exclude_id=pb.instance_id))
+        return in_range
+
+    def _draw_villa_in_range_highlights(self, villa_in_range: set):
+        """Draw a neon-blue tile shading for buildings inside any Villa/Officium radius."""
+        if not villa_in_range:
+            return
+        for pb in self.placed_buildings:
+            if pb.instance_id not in villa_in_range:
+                continue
+            bd = self.dm.get_building(pb.guid)
+            if not bd:
+                continue
+            self._draw_reach_fill(bd, pb.grid_x, pb.grid_y, pb.rotation, '#00e5ff')
 
     def _draw_placed_building(self, pb: PlacedBuilding, ghost=False, alpha_factor=1.0, in_range=False, parent_color_ranks: Optional[dict] = None, diag_road_pos: set = None, ortho_road_pos: set = None):
         bd = self.dm.get_building(pb.guid)
@@ -1215,7 +1288,8 @@ class CanvasWidget(tk.Frame):
         bd = self.dm.get_building(self.build_mode_guid)
         if bd:
             collision = (self._check_collision(bd, gx, gy, self.build_rotation)
-                         or self._check_module_radius(bd, gx, gy))
+                         or self._check_module_radius(bd, gx, gy)
+                         or self._check_villa_officium_overlap(bd, gx, gy, self.build_rotation))
             old_sel = set(self.selected_ids)
             self.selected_ids = set()
             self._draw_placed_building(ghost_pb, ghost=True)
@@ -1491,8 +1565,8 @@ class CanvasWidget(tk.Frame):
                 bd = self.dm.get_building(pb.guid)
                 if not bd:
                     continue
-                if bd.guid == bd_sel.guid:
-                    continue  # same building type doesn't count as "affected"
+                if bd.guid in _BUFF_IMMUNE_GUIDS:
+                    continue
                 # Roads, channels, modules/fields, and purely decorative items
                 # aren't meaningful targets for an effect radius.
                 if _is_road_like(bd) or bd.get_category_english() in _RADIUS_EXCLUDED_CATEGORIES:
@@ -1537,7 +1611,7 @@ class CanvasWidget(tk.Frame):
                 bd = self.dm.get_building(pb.guid)
                 if not bd:
                     continue
-                if bd.guid == bd_sel.guid:
+                if bd.guid in _BUFF_IMMUNE_GUIDS:
                     continue
                 if _is_road_like(bd) or bd.get_category_english() in _RADIUS_EXCLUDED_CATEGORIES:
                     continue
@@ -1615,13 +1689,13 @@ class CanvasWidget(tk.Frame):
         if len(self.selected_ids) == 1:
             iid = next(iter(self.selected_ids))
             pb = next((p for p in self.placed_buildings if p.instance_id == iid), None)
-            if not pb:
-                return
-            bd = self.dm.get_building(pb.guid)
-            if not bd:
-                return
-            self._draw_radius_rings(bd, pb.grid_x, pb.grid_y, pb.rotation,
-                                    r_val_override=self._effective_r_val(bd, iid))
+            if pb:
+                bd = self.dm.get_building(pb.guid)
+                if bd:
+                    self._draw_radius_rings(bd, pb.grid_x, pb.grid_y, pb.rotation,
+                                            r_val_override=self._effective_r_val(bd, iid))
+                    if self._is_free_area_building(bd):
+                        self._draw_all_free_area_rings(exclude_id=iid)
         elif (self.build_mode_guid is not None and self._ghost_grid_pos is not None
               and not self._house_drag_active and not self._module_rect_active
               and not self._paste_active and self._line_start is None):
@@ -1630,6 +1704,42 @@ class CanvasWidget(tk.Frame):
                 return
             gx, gy = self._ghost_grid_pos
             self._draw_radius_rings(bd, gx, gy, self.build_rotation, canvas_tag='ghost')
+            # When placing a Villa/Officium, show all existing Villa and Officium radii.
+            if self.build_mode_guid in _VILLA_OFFICIUM_GUIDS:
+                for pb in self._get_villa_pbs():
+                    pbd = self.dm.get_building(pb.guid)
+                    if pbd:
+                        self._draw_radius_rings(pbd, pb.grid_x, pb.grid_y, pb.rotation,
+                                                canvas_tag='ghost')
+            # When placing a free-area building, show all OTHER free-area buildings' radii.
+            elif self._is_free_area_building(bd):
+                self._draw_all_free_area_rings(canvas_tag='ghost')
+        # Persistent Villa/Officium radius overlay.
+        if self.show_villa_radius.get():
+            for pb in self._get_villa_pbs():
+                if pb.instance_id in self.selected_ids:
+                    continue  # already drawn in the selection block above
+                pbd = self.dm.get_building(pb.guid)
+                if pbd:
+                    self._draw_radius_rings(pbd, pb.grid_x, pb.grid_y, pb.rotation)
+
+    @staticmethod
+    def _is_free_area_building(bd: BuildingData) -> bool:
+        return bool(bd.free_area_productivity
+                    and isinstance(bd.free_area_productivity, dict)
+                    and bd.free_area_productivity.get('influenceRadius'))
+
+    def _draw_all_free_area_rings(self, exclude_id: int = None, canvas_tag: str = 'world'):
+        """Draw radius rings for every placed free-area-type building (forestry etc.),
+        regardless of GUID - used both when selecting and when placing any free-area
+        building, so all competing/overlapping free-area zones are visible at once."""
+        for pb in self._get_free_area_pbs():
+            if pb.instance_id == exclude_id:
+                continue
+            pbd = self.dm.get_building(pb.guid)
+            if pbd and self._is_free_area_building(pbd):
+                self._draw_radius_rings(pbd, pb.grid_x, pb.grid_y, pb.rotation,
+                                        canvas_tag=canvas_tag)
 
     def _draw_radius_rings(self, bd: BuildingData, gx: float, gy: float, rotation: int,
                            r_val_override: float = None, canvas_tag: str = 'world'):
@@ -1734,6 +1844,35 @@ class CanvasWidget(tk.Frame):
             c.create_polygon(pts, outline=color, fill='', width=line_w,
                              tags=('radius_overlay', canvas_tag))
 
+    def _draw_reach_fill(self, bd: BuildingData, gx: float, gy: float,
+                         rotation: int, color: str, canvas_tag: str = 'world',
+                         stipple: str = 'gray50'):
+        """Fill a building's whole footprint (rect or 45° diamond) with a stippled
+        colour wash - used for the Villa/Officium in-range highlight, a full-tile
+        shading that reads more clearly at a glance than a thin outline."""
+        c = self.canvas
+        ts = self.tile_size
+        cx0, cy0 = self.grid_to_canvas(gx, gy)
+        rot = rotation % 360
+        if rot in (0, 90, 180, 270):
+            w, h = (bd.width, bd.height) if rot in (0, 180) else (bd.height, bd.width)
+            c.create_rectangle(cx0, cy0, cx0 + w * ts, cy0 + h * ts,
+                               outline='', fill=color, stipple=stipple,
+                               tags=('radius_overlay', canvas_tag))
+        else:
+            nw, nh = _get_45_grid_counts(bd, rot)
+            half = 0.25 * ts
+            bbox_px = (nw + nh) * half
+            ccx, ccy = cx0 + bbox_px, cy0 + bbox_px
+            pts = [
+                ccx + (nh - nw) * half, ccy - (nw + nh) * half,
+                ccx + (nw + nh) * half, ccy + (nw - nh) * half,
+                ccx + (nw - nh) * half, ccy + (nw + nh) * half,
+                ccx - (nw + nh) * half, ccy + (nh - nw) * half,
+            ]
+            c.create_polygon(pts, outline='', fill=color, stipple=stipple,
+                             tags=('radius_overlay', canvas_tag))
+
     def _get_icon(self, bd: BuildingData, size: int):
         """Load and return a PhotoImage for the building icon."""
         if not PIL_AVAILABLE:
@@ -1831,8 +1970,21 @@ class CanvasWidget(tk.Frame):
         self.pan_x = mx - (mx - self.pan_x) * (new_ts / old_ts)
         self.pan_y = my - (my - self.pan_y) * (new_ts / old_ts)
         self.tile_size = new_ts
-        self._photo_cache.clear()  # icon sizes change
-        self._redraw()
+        # Icon sizes change with zoom, but don't clear _photo_cache here: the
+        # rebuild that actually needs the new sizes is deferred below, and
+        # clearing now would drop every icon's only Python reference while the
+        # OLD (still on-screen) icon items keep pointing at now-garbage-collected
+        # images - Tk renders those as blank, i.e. icons visibly vanish for the
+        # whole debounce window. Clearing is deferred to _do_deferred_redraw so
+        # it happens atomically with the rebuild that replaces them.
+        self._pending_photo_cache_clear = True
+        # A full redraw recreates a canvas item for every placed building, so on a large
+        # layout a single wheel tick can be expensive - and a scroll gesture fires many
+        # ticks in quick succession. Coalesce them into one rebuild after the gesture
+        # settles instead of rebuilding on every tick (same debounce pattern used to
+        # settle the view after incremental placement).
+        self._layout_dirty = True
+        self._schedule_deferred_redraw(60)
 
     def _on_resize(self, event):
         self._redraw()
@@ -1871,6 +2023,27 @@ class CanvasWidget(tk.Frame):
                 entries must be removed (buildings replaced by this placement).
         """
         bd = self.dm.get_building(pb.guid)
+
+        # ── Update instance_id -> PlacedBuilding index ───────────────────
+        if self._pb_by_id_cache is not None:
+            if evict:
+                for eid in evict:
+                    self._pb_by_id_cache.pop(eid, None)
+            self._pb_by_id_cache[pb.instance_id] = pb
+
+        # ── Update Villa/Officium and free-area subset caches ────────────
+        if self._villa_pb_cache is not None:
+            if evict:
+                self._villa_pb_cache = [p for p in self._villa_pb_cache
+                                        if p.instance_id not in evict]
+            if pb.guid in _VILLA_OFFICIUM_GUIDS:
+                self._villa_pb_cache.append(pb)
+        if self._free_area_pb_cache is not None:
+            if evict:
+                self._free_area_pb_cache = [p for p in self._free_area_pb_cache
+                                            if p.instance_id not in evict]
+            if bd and self._is_free_area_building(bd):
+                self._free_area_pb_cache.append(pb)
 
         # ── Update draw order cache ──────────────────────────────────────
         if self._draw_order_cache is not None:
@@ -2052,8 +2225,9 @@ class CanvasWidget(tk.Frame):
         # Block placement if it would polygon-overlap any tile placed in this drag session
         if self._road_drag_placed_ids:
             poly_new = self._get_poly_pts(bd, gx, gy, self.build_rotation)
-            for dpb in self.placed_buildings:
-                if dpb.instance_id not in self._road_drag_placed_ids:
+            for did in self._road_drag_placed_ids:
+                dpb = self._get_pb_by_id(did)
+                if dpb is None:
                     continue
                 drag_bd = self.dm.get_building(dpb.guid)
                 if not drag_bd:
@@ -2063,7 +2237,10 @@ class CanvasWidget(tk.Frame):
                                                           dpb.grid_y, dpb.rotation)):
                     return
         evict = self._get_roads_to_evict(bd, gx, gy, self.build_rotation)
+        evicted_pbs = None
         if evict:
+            evicted_pbs = [self._get_pb_by_id(eid) for eid in evict]
+            evicted_pbs = [p for p in evicted_pbs if p is not None]
             self.placed_buildings = [p for p in self.placed_buildings
                                      if p.instance_id not in evict]
             for eid in evict:
@@ -2073,8 +2250,8 @@ class CanvasWidget(tk.Frame):
         self.placed_buildings.append(pb)
         self._road_drag_placed_ids.add(pb.instance_id)
         self._road_drag_last_pos = (gx, gy)
-        self._rebuild_collision(is_road_change=False, is_module_change=False,
-                                preserve_draw_caches=True)
+        self._update_collision_incremental(is_road_change=False, is_module_change=False,
+                                           pb_add=pb, evicted_pbs=evicted_pbs)
         self._incremental_road_graph_update(pb, evict)
         if hasattr(self.app, 'mark_dirty'):
             self.app.mark_dirty()
@@ -2414,7 +2591,9 @@ class CanvasWidget(tk.Frame):
                 all_clear = True
                 for pb in moving_pbs:
                     new_x, new_y, bd, rot = candidates[pb.instance_id]
-                    if self._check_collision(bd, new_x, new_y, rot, exclude_ids=move_ids):
+                    if (self._check_collision(bd, new_x, new_y, rot, exclude_ids=move_ids)
+                            or self._check_villa_officium_overlap(
+                                bd, new_x, new_y, rot, exclude_ids=move_ids)):
                         all_clear = False
                         break
                 if all_clear:
@@ -2624,6 +2803,15 @@ class CanvasWidget(tk.Frame):
                     and len(self.selected_ids) != 1):
                 self._draw_radius_rings(bd, gx, gy, self.build_rotation,
                                         canvas_tag='ghost')
+                # Same-type radii for Villa/Officium and free-area buildings.
+                if self.build_mode_guid in _VILLA_OFFICIUM_GUIDS:
+                    for pb in self._get_villa_pbs():
+                        pbd = self.dm.get_building(pb.guid)
+                        if pbd:
+                            self._draw_radius_rings(pbd, pb.grid_x, pb.grid_y,
+                                                    pb.rotation, canvas_tag='ghost')
+                elif self._is_free_area_building(bd):
+                    self._draw_all_free_area_rings(canvas_tag='ghost')
             return
 
         self._redraw()
@@ -2638,10 +2826,15 @@ class CanvasWidget(tk.Frame):
             return
         if self._check_module_radius(bd, gx, gy):
             return
+        if self._check_villa_officium_overlap(bd, gx, gy, self.build_rotation):
+            return
 
         self._push_undo()
         evict = self._get_roads_to_evict(bd, gx, gy, self.build_rotation)
+        evicted_pbs = None
         if evict:
+            evicted_pbs = [self._get_pb_by_id(eid) for eid in evict]
+            evicted_pbs = [p for p in evicted_pbs if p is not None]
             self.placed_buildings = [p for p in self.placed_buildings
                                      if p.instance_id not in evict]
         pb = PlacedBuilding(self.build_mode_guid, gx, gy, self.build_rotation,
@@ -2656,12 +2849,12 @@ class CanvasWidget(tk.Frame):
                 self._active_item_effects[pb.instance_id] = set(eff['items'])
             if eff.get('boosts'):
                 self._active_item_boosts[pb.instance_id] = set(eff['boosts'])
-        # Tell _rebuild_collision what actually changed so it can skip
-        # re-invalidating caches that are not affected by this placement.
+        # Tell the incremental collision update what actually changed so it can
+        # skip re-invalidating caches that are not affected by this placement.
         is_road = _is_road_like(bd)
         is_module = pb.parent_id is not None or pb.nibble
-        self._rebuild_collision(is_road_change=False, is_module_change=is_module,
-                                preserve_draw_caches=True)
+        self._update_collision_incremental(is_road_change=False, is_module_change=is_module,
+                                           pb_add=pb, evicted_pbs=evicted_pbs)
         self._incremental_road_graph_update(pb if is_road else None, evict)
         # Erase canvas items for any roads that were evicted above.
         if evict:
@@ -3095,6 +3288,70 @@ class CanvasWidget(tk.Frame):
         if not preserve_draw_caches:
             self._draw_order_cache = None
             self._road_pos_cache = None
+            self._pb_by_id_cache = None
+            self._villa_pb_cache = None
+            self._free_area_pb_cache = None
+        self._layout_dirty = True   # force a full rebuild before any fast pan
+
+    def _get_pb_by_id(self, iid: int) -> Optional['PlacedBuilding']:
+        """O(1) instance_id -> PlacedBuilding lookup via a lazily-rebuilt dict
+        index, instead of a linear scan of placed_buildings. The index is kept
+        incrementally in sync by _incremental_add_building for single-placement
+        paths, and invalidated (rebuilt on next access) by _rebuild_collision
+        whenever placed_buildings is bulk-reassigned."""
+        if self._pb_by_id_cache is None:
+            self._pb_by_id_cache = {p.instance_id: p for p in self.placed_buildings}
+        return self._pb_by_id_cache.get(iid)
+
+    def _get_villa_pbs(self) -> list:
+        """Cached list of placed Villa/Officium instances (see _pb_by_id_cache docstring)."""
+        if self._villa_pb_cache is None:
+            self._villa_pb_cache = [p for p in self.placed_buildings
+                                    if p.guid in _VILLA_OFFICIUM_GUIDS]
+        return self._villa_pb_cache
+
+    def _get_free_area_pbs(self) -> list:
+        """Cached list of placed free-area-type building instances (see _pb_by_id_cache docstring)."""
+        if self._free_area_pb_cache is None:
+            self._free_area_pb_cache = []
+            for p in self.placed_buildings:
+                pbd = self.dm.get_building(p.guid)
+                if pbd and self._is_free_area_building(pbd):
+                    self._free_area_pb_cache.append(p)
+        return self._free_area_pb_cache
+
+    def _update_collision_incremental(self, *, is_road_change: bool = True,
+                                      is_module_change: bool = True,
+                                      pb_add: 'PlacedBuilding' = None,
+                                      evicted_pbs: list = None):
+        """Patch the collision tile map for one added building and/or a small
+        number of evicted buildings, instead of _rebuild_collision's O(n) full
+        rebuild over every placed building. Used by the single-building
+        placement paths (_place_building, _try_place_road_at), where the old
+        unconditional full rebuild on every placement made placing a building
+        or dragging a road scale with total city size instead of staying
+        roughly constant-time."""
+        if evicted_pbs:
+            for epb in evicted_pbs:
+                ebd = self.dm.get_building(epb.guid)
+                if not ebd or epb.nibble:
+                    continue
+                for t in _get_occupied_tiles(ebd, epb.grid_x, epb.grid_y, epb.rotation):
+                    occ = self._collision_map.get(t)
+                    if occ and epb.instance_id in occ:
+                        occ.remove(epb.instance_id)
+                        if not occ:
+                            del self._collision_map[t]
+        if pb_add is not None and not pb_add.nibble:
+            bd = self.dm.get_building(pb_add.guid)
+            if bd:
+                for t in _get_occupied_tiles(bd, pb_add.grid_x, pb_add.grid_y, pb_add.rotation):
+                    self._collision_map.setdefault(t, []).append(pb_add.instance_id)
+        if is_road_change:
+            self._road_graph_dirty = True
+        if is_module_change:
+            self._module_touch_pairs_cache = None
+            self._parent_color_ranks_cache = None
         self._layout_dirty = True   # force a full rebuild before any fast pan
 
     def _get_module_touch_pairs(self) -> list:
@@ -3395,6 +3652,27 @@ class CanvasWidget(tk.Frame):
                 return False
         return True
 
+    def _check_villa_officium_overlap(self, bd: BuildingData, gx: float, gy: float,
+                                      rotation: int, exclude_ids: set = None) -> bool:
+        """Return True if placement must be blocked: this is a Villa/Officium and its
+        radius would overlap an existing (different) placed Villa/Officium's radius -
+        their service areas may never overlap, checked symmetrically in both directions."""
+        if bd.guid not in _VILLA_OFFICIUM_GUIDS or not isinstance(bd.radius, dict):
+            return False
+        r_new = bd.radius.get('value', 0)
+        ncx, ncy = self._building_center(bd, gx, gy, rotation)
+        for pb in self._get_villa_pbs():
+            if exclude_ids and pb.instance_id in exclude_ids:
+                continue
+            pbd = self.dm.get_building(pb.guid)
+            if not pbd or not isinstance(pbd.radius, dict):
+                continue
+            r_other = pbd.radius.get('value', 0)
+            pcx, pcy = self._building_center(pbd, pb.grid_x, pb.grid_y, pb.rotation)
+            if math.hypot(ncx - pcx, ncy - pcy) < r_new + r_other:
+                return True
+        return False
+
     def _check_collision(self, bd: BuildingData, gx: float, gy: float,
                           rotation: int, exclude_ids: set = None) -> bool:
         occupied = _get_occupied_tiles(bd, gx, gy, rotation)
@@ -3443,8 +3721,7 @@ class CanvasWidget(tk.Frame):
                 for occ_id in occ_ids:
                     if exclude_ids and occ_id in exclude_ids:
                         continue
-                    occ_pb = next((p for p in self.placed_buildings
-                                   if p.instance_id == occ_id), None)
+                    occ_pb = self._get_pb_by_id(occ_id)
                     if occ_pb:
                         occ_bd = self.dm.get_building(occ_pb.guid)
                         if occ_bd and _can_coexist(bd, occ_bd):
@@ -3482,8 +3759,7 @@ class CanvasWidget(tk.Frame):
                 if not occ_ids:
                     continue
                 for occ_id in occ_ids:
-                    occ_pb = next((p for p in self.placed_buildings
-                                   if p.instance_id == occ_id), None)
+                    occ_pb = self._get_pb_by_id(occ_id)
                     if occ_pb:
                         occ_bd = self.dm.get_building(occ_pb.guid)
                         if occ_bd and 0 < _road_priority(occ_bd) < new_pri:
@@ -4711,9 +4987,14 @@ class CanvasWidget(tk.Frame):
         non_road_area = compact_area - road_area
         efficiency = (non_road_area / bbox_area * 100) if bbox_area > 0 else 0.0
 
-        # Effect bonus aggregation across all placed buildings
-        effect_attr_totals: dict = {}   # attr -> total value
-        effect_attr_icons:  dict = {}   # attr -> icon path (first seen)
+        # Effect bonus aggregation across all placed buildings.
+        # Gather per-TARGET-INSTANCE contributions from every source first, so that
+        # buildings covered by multiple overlapping sources (e.g. 3 Bakeries over 1 house)
+        # get the correct per-target stacking rule (positive: best source only; negative:
+        # all sources sum) instead of summing each source's own already-multiplied total,
+        # which would double/triple-count positive overlaps.
+        per_target: dict = {}   # instance_id -> {attr: [amounts]}
+        effect_attr_icons: dict = {}   # attr -> icon path (first seen)
         for pb in self.placed_buildings:
             bd = dm.get_building(pb.guid)
             if not bd or not bd.radius or not isinstance(bd.radius, dict):
@@ -4723,16 +5004,29 @@ class CanvasWidget(tk.Frame):
             active_boosts_s = self._active_item_boosts.get(pb.instance_id, set())
             if not bd.functional_effects and not bd.public_service_effect and not active_tech and not active_items_s:
                 continue
-            in_range = self.get_in_range_guids(
+            in_range_ids = self._compute_in_range_ids(
                 bd, pb.grid_x, pb.grid_y, pb.rotation, exclude_id=pb.instance_id,
-                active_tech_guids=active_tech)
-            if not in_range:
+                r_val_override=self._effective_r_val(bd, pb.instance_id))
+            if not in_range_ids:
                 continue
-            for bonus in dm.compute_radius_bonuses(bd.guid, in_range, active_tech,
-                                                   active_items_s, active_boosts_s):
-                attr = bonus['attr']
-                effect_attr_totals[attr] = effect_attr_totals.get(attr, 0.0) + bonus['total']
-                effect_attr_icons.setdefault(attr, bonus['icon'])
+            in_range_instances = [(p.instance_id, p.guid) for p in self.placed_buildings
+                                  if p.instance_id in in_range_ids]
+            if not in_range_instances:
+                continue
+            contributions = dm.compute_radius_effect_contributions(
+                bd.guid, in_range_instances, active_tech, active_items_s, active_boosts_s)
+            for iid, items in contributions.items():
+                for attr, amount, icon, _display in items:
+                    per_target.setdefault(iid, {}).setdefault(attr, []).append(amount)
+                    effect_attr_icons.setdefault(attr, icon)
+
+        effect_attr_totals: dict = {}   # attr -> colony-wide total value
+        for attrs in per_target.values():
+            for attr, amounts in attrs.items():
+                pos_amounts = [a for a in amounts if a > 0]
+                neg_amounts = [a for a in amounts if a < 0]
+                net = (max(pos_amounts) if pos_amounts else 0.0) + sum(neg_amounts)
+                effect_attr_totals[attr] = effect_attr_totals.get(attr, 0.0) + net
 
         # Item bonuses (direct per-building, not radius-based)
         for pb in self.placed_buildings:

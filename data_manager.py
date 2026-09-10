@@ -617,17 +617,11 @@ class DataManager:
                 result.append(effect)
         return result
 
-    def compute_radius_bonuses(self, building_guid: int, in_range_guids: list,
-                               active_tech_guids: set = None,
-                               active_item_guids: set = None,
-                               boosted_item_guids: set = None) -> list:
-        """Compute summed AdditionalAttributes bonuses from functional effects, activated tech
-        effects, and activated item effects (AdditionalFunctionalEffect items).
-        Returns list of dicts with keys: attr, total, icon."""
-        bd = self.buildings.get(building_guid)
-        if not bd:
-            return []
-
+    def _resolve_effect_guids(self, bd: BuildingData, active_tech_guids: set = None,
+                              active_item_guids: set = None,
+                              boosted_item_guids: set = None) -> list:
+        """Base functional effects plus any AdditionalFunctionalEffect unlocked by
+        active tech upgrades or active items."""
         effect_guids = list(bd.functional_effects)
 
         if active_tech_guids:
@@ -663,16 +657,143 @@ class DataManager:
                     if add_fe is not None:
                         effect_guids.append(int(add_fe))
 
-        bonuses = {}  # attr -> {total, icon, name}
+        return effect_guids
+
+    def compute_radius_bonuses(self, building_guid: int, in_range_guids: list,
+                               active_tech_guids: set = None,
+                               active_item_guids: set = None,
+                               boosted_item_guids: set = None) -> list:
+        """Compute summed AdditionalAttributes bonuses from functional effects, activated tech
+        effects, and activated item effects (AdditionalFunctionalEffect items) - this building's
+        own outgoing contribution to the buildings in its radius, for the single-building info
+        panel. (For colony-wide totals across multiple overlapping sources, see
+        compute_radius_effect_contributions, which stacks correctly per individual target.)
+        Returns list of dicts with keys: attr, total, icon."""
+        bd = self.buildings.get(building_guid)
+        if not bd:
+            return []
+
+        effect_guids = self._resolve_effect_guids(bd, active_tech_guids, active_item_guids,
+                                                   boosted_item_guids)
+
+        # Separate accumulators: positive bonuses take the best single effect (no stacking),
+        # negative bonuses accumulate from all effects (they do stack).
+        pos  = {}   # attr -> max positive contribution across all effects
+        neg  = {}   # attr -> sum of negative contributions across all effects
+        meta = {}   # attr -> {icon, display}
         in_range_set = list(in_range_guids)
+
+        def _accumulate(attr: str, contribution: float, attr_icon: str, display: str):
+            if attr not in meta:
+                meta[attr] = {'icon': attr_icon, 'display': display}
+            if contribution > 0:
+                pos[attr] = max(pos.get(attr, 0.0), contribution)
+            elif contribution < 0:
+                neg[attr] = neg.get(attr, 0.0) + contribution
 
         for effect_guid in effect_guids:
             effect = self.effects.get(str(effect_guid))
             if not effect or effect.get('effectScope') not in ('Radius', 'StreetDistance'):
                 continue
             target_set = self.resolve_targets(effect.get('targets', []))
-            matching = sum(1 for g in in_range_set if g in target_set)
-            if matching == 0:
+            # Split by whether the target shares the source's own GUID: a positive
+            # buff never applies between buildings of the same type (e.g. two
+            # Bakeries don't boost each other's money), but a negative debuff
+            # does still apply between them (three Bakeries in range of each
+            # other all still take each other's -2 fire safety).
+            matching_diff = sum(1 for g in in_range_set if g in target_set and g != building_guid)
+            matching_same = sum(1 for g in in_range_set if g in target_set and g == building_guid)
+            if matching_diff == 0 and matching_same == 0:
+                continue
+            for buff_guid in effect.get('buffs', []):
+                buff = self.buffs.get(str(buff_guid))
+                if not buff:
+                    continue
+                attrs = (buff.get('properties', {})
+                         .get('BuildingUpgrade', {})
+                         .get('AdditionalAttributes', {}))
+                icon = buff.get('icon', '') or effect.get('icon', '')
+                for attr, data in attrs.items():
+                    amount = data.get('AmountOrPercent', 0)
+                    matching = matching_diff + matching_same if amount < 0 else matching_diff
+                    _accumulate(attr, matching * amount,
+                                ATTRIBUTE_ICONS.get(attr, icon),
+                                ATTRIBUTE_DISPLAY_NAMES.get(attr, attr))
+
+        # Public service effect: grants a need to residences in range.
+        # The need's needAttributes define the per-residence attribute bonus.
+        if bd.public_service_effect:
+            pse = self.effects.get(str(bd.public_service_effect))
+            if pse and pse.get('effectScope') in ('Radius', 'StreetDistance'):
+                pse_targets = self.resolve_targets(pse.get('targets', []))
+                pse_matching_diff = sum(1 for g in in_range_set
+                                        if g in pse_targets and g != building_guid)
+                pse_matching_same = sum(1 for g in in_range_set
+                                        if g in pse_targets and g == building_guid)
+                if pse_matching_diff > 0 or pse_matching_same > 0:
+                    for buff_guid in pse.get('buffs', []):
+                        buff = self.buffs.get(str(buff_guid))
+                        if not buff:
+                            continue
+                        need_upgrades = (buff.get('properties', {})
+                                         .get('ResidenceUpgrade', {})
+                                         .get('ProvidedNeedUpgrade', []))
+                        for nu in need_upgrades:
+                            need_guid = nu.get('ProvidedNeed')
+                            if not need_guid:
+                                continue
+                            need = self.needs.get(str(need_guid))
+                            if not need:
+                                continue
+                            for attr, amount in need.get('needAttributes', {}).items():
+                                pse_matching = (pse_matching_diff + pse_matching_same
+                                               if amount < 0 else pse_matching_diff)
+                                _accumulate(attr, pse_matching * amount,
+                                            ATTRIBUTE_ICONS.get(attr, need.get('icon', '')),
+                                            ATTRIBUTE_DISPLAY_NAMES.get(attr, attr))
+
+        bonuses = {}
+        for attr in set(pos) | set(neg):
+            bonuses[attr] = {
+                'total': pos.get(attr, 0.0) + neg.get(attr, 0.0),
+                **meta[attr],
+            }
+        return [{'attr': b['display'], 'total': b['total'], 'icon': b['icon']}
+                for b in bonuses.values()]
+
+    def compute_radius_effect_contributions(self, building_guid: int,
+                                             in_range_instances: list,
+                                             active_tech_guids: set = None,
+                                             active_item_guids: set = None,
+                                             boosted_item_guids: set = None) -> dict:
+        """Like compute_radius_bonuses, but keyed per individual target instance instead of
+        pre-summed across all matching targets. Callers aggregating contributions from MULTIPLE
+        overlapping source buildings (e.g. a colony-wide total) need per-target amounts so they
+        can apply the correct stacking rule per target (positive: best single source; negative:
+        all sources sum) instead of summing each source's own already-multiplied total, which
+        double-counts positive overlaps.
+
+        in_range_instances: list of (instance_id, guid) for buildings in this source's radius.
+        Returns {instance_id: [(attr, amount, icon, display), ...]}."""
+        bd = self.buildings.get(building_guid)
+        if not bd:
+            return {}
+
+        effect_guids = self._resolve_effect_guids(bd, active_tech_guids, active_item_guids,
+                                                   boosted_item_guids)
+
+        result: dict = {}
+
+        def _emit(instance_id: int, attr: str, amount: float, icon: str, display: str):
+            result.setdefault(instance_id, []).append((attr, amount, icon, display))
+
+        for effect_guid in effect_guids:
+            effect = self.effects.get(str(effect_guid))
+            if not effect or effect.get('effectScope') not in ('Radius', 'StreetDistance'):
+                continue
+            target_set = self.resolve_targets(effect.get('targets', []))
+            matching_instances = [(iid, g) for iid, g in in_range_instances if g in target_set]
+            if not matching_instances:
                 continue
             for buff_guid in effect.get('buffs', []):
                 buff = self.buffs.get(str(buff_guid))
@@ -686,18 +807,21 @@ class DataManager:
                     amount = data.get('AmountOrPercent', 0)
                     attr_icon = ATTRIBUTE_ICONS.get(attr, icon)
                     display = ATTRIBUTE_DISPLAY_NAMES.get(attr, attr)
-                    if attr not in bonuses:
-                        bonuses[attr] = {'total': 0.0, 'icon': attr_icon, 'display': display}
-                    bonuses[attr]['total'] += matching * amount
+                    for iid, tgt_guid in matching_instances:
+                        # Positive buffs don't apply between buildings of the same type
+                        # (two Bakeries don't boost each other's money); negative
+                        # debuffs still do (they stack between same-type buildings).
+                        if amount > 0 and tgt_guid == building_guid:
+                            continue
+                        _emit(iid, attr, amount, attr_icon, display)
 
-        # Public service effect: grants a need to residences in range.
-        # The need's needAttributes define the per-residence attribute bonus.
         if bd.public_service_effect:
             pse = self.effects.get(str(bd.public_service_effect))
             if pse and pse.get('effectScope') in ('Radius', 'StreetDistance'):
                 pse_targets = self.resolve_targets(pse.get('targets', []))
-                pse_matching = sum(1 for g in in_range_set if g in pse_targets)
-                if pse_matching > 0:
+                pse_matching_instances = [(iid, g) for iid, g in in_range_instances
+                                          if g in pse_targets]
+                if pse_matching_instances:
                     for buff_guid in pse.get('buffs', []):
                         buff = self.buffs.get(str(buff_guid))
                         if not buff:
@@ -715,13 +839,12 @@ class DataManager:
                             for attr, amount in need.get('needAttributes', {}).items():
                                 attr_icon = ATTRIBUTE_ICONS.get(attr, need.get('icon', ''))
                                 display = ATTRIBUTE_DISPLAY_NAMES.get(attr, attr)
-                                if attr not in bonuses:
-                                    bonuses[attr] = {'total': 0.0, 'icon': attr_icon,
-                                                     'display': display}
-                                bonuses[attr]['total'] += pse_matching * amount
+                                for iid, tgt_guid in pse_matching_instances:
+                                    if amount > 0 and tgt_guid == building_guid:
+                                        continue
+                                    _emit(iid, attr, amount, attr_icon, display)
 
-        return [{'attr': b['display'], 'total': b['total'], 'icon': b['icon']}
-                for b in bonuses.values()]
+        return result
 
     def get_product(self, guid: int) -> Optional[ProductData]:
         return self.products.get(guid)

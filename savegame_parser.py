@@ -425,6 +425,7 @@ def _parse_session_xml(session_xml_path: Path, progress_cb):
                                         'x': px, 'z': pz,
                                         'w': sz[0], 'h': sz[1],
                                         'rot': rot, 'name': island_name,
+                                        'raw_rot': t_rot,
                                     })
                             except Exception:
                                 pass
@@ -992,13 +993,13 @@ def _convert_to_grid(buildings: list,
         # For diagonal buildings: the bounding-box extent = 2*bbox_half (not bd.width/height).
         _ext_w = 2 * _bbox_half if is_diag else w
         _ext_h = 2 * _bbox_half if is_diag else h
-        if rot90 == 1:          # 90°CCW terrain → apply 90°CW
+        if rot90 == 1:
             col, row = ih - row - _ext_h, col
             step8 = (step8 + 2) % 8
         elif rot90 == 2:        # 180°
             col, row = iw - col - _ext_w, ih - row - _ext_h
             step8 = (step8 + 4) % 8
-        elif rot90 == 3:        # 90°CCW
+        elif rot90 == 3:
             col, row = row, iw - col - _ext_w
             step8 = (step8 + 6) % 8
 
@@ -1416,13 +1417,18 @@ def parse_savegame(a8s_path: Path,
         area_road_edges:      dict[int, list] = {}
         area_polygon_objects: dict[int, list] = {}
         all_unknown_area_tags: set[str]        = set()
+        area_session:          dict[int, int]  = {}  # area_id -> session index
 
         for i, session_bin in enumerate(session_bins):
             _progress(f"Decoding session {i + 1}/{len(session_bins)} FileDB…")
             session_xml = _filedb_to_xml(fdb_exe, session_bin, timeout=600)
             _progress(f"Parsing session {i + 1}/{len(session_bins)}…")
             tmplts, area_blds, area_roads, area_polys, unk_tags = _parse_session_xml(session_xml, None)
+            for t in tmplts:
+                t['session'] = i
             island_templates.extend(tmplts)
+            for aid in area_blds:
+                area_session[aid] = i
             area_buildings.update(area_blds)
             area_road_edges.update(area_roads)
             area_polygon_objects.update(area_polys)
@@ -1444,14 +1450,23 @@ def parse_savegame(a8s_path: Path,
         _progress("Building island layout data…")
         results: list[IslandImport] = []
         diag_per_island: dict[str, list[str]] = {}
+        match_diag: list[str] = []
 
         for area_id, blist in area_buildings.items():
             if not blist:
                 continue
 
-            tmpl = _match_template(blist, island_templates)
+            sess_idx = area_session.get(area_id, -1)
+            sess_templates = [t for t in island_templates if t.get('session', -1) == sess_idx]
+            tmpl = _match_template(blist, sess_templates)
             if tmpl is None:
+                match_diag.append(f"area {area_id} (session {sess_idx}): NO MATCH "
+                                  f"({len(sess_templates)} candidate templates in this session)")
                 continue
+            match_diag.append(
+                f"area {area_id} (session {sess_idx}) matched -> {tmpl['name']}: "
+                f"x={tmpl['x']} z={tmpl['z']} w={tmpl['w']} h={tmpl['h']} rot={tmpl.get('rot', 0)} "
+                f"raw_t_rot={tmpl.get('raw_rot', '?')}")
 
             samples: list[str] = []
             bldg_imports = _convert_to_grid(blist, tmpl, data_manager, samples)
@@ -1503,7 +1518,13 @@ def parse_savegame(a8s_path: Path,
                 f"Island template details (x=worldX, z=worldY, w=colSize, h=rowSize, rot=Rotation90):",
             ]
             for t in island_templates:
-                dbg.append(f"  {t['name']}: x={t['x']} z={t['z']} w={t['w']} h={t['h']} rot={t.get('rot',0)}")
+                dbg.append(f"  {t['name']} (session {t.get('session','?')}): "
+                          f"x={t['x']} z={t['z']} w={t['w']} h={t['h']} "
+                          f"rot={t.get('rot',0)} raw_t_rot={t.get('raw_rot','?')!r}")
+            dbg.append(f"")
+            dbg.append(f"Area -> template matches:")
+            for line in match_diag:
+                dbg.append(f"  {line}")
             dbg.append(f"")
             dbg.append(f"Player area IDs with buildings: {sorted(area_buildings.keys())}")
             for area_id, blist in area_buildings.items():

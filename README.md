@@ -40,6 +40,8 @@ python main.py
   - Show/Hide Module icons
   - Activate Module rectangle-fill tool
   - Activate Road straight-line tool
+  - Villa/Officium Radius - permanently show every placed Villa/Officium's radius ring
+  - In-Range Highlight - shade buildings inside any Villa/Officium radius in neon blue
 
 ---
 
@@ -116,13 +118,27 @@ With any road type selected, **click on a non-road building** to automatically p
 When a building with an effect is selected or previewed:
 
 - **Gold dashed ring/street tile outline** - effect radius for productions/road tiles reachable within the street-distance budget for public buildings
-- **Light blue ring** - module build radius (animal farms & free area buildings)
-- **Buildings within range of the effect are highlighted green** on the canvas; roads, modules/fields, and same-type buildings are excluded from the counter
+- **Green dashed ring** - free-area influence radius (forestry & cultivation buildings)
+- **Light blue ring** - module build radius (animal farms)
+- **Buildings within range of the effect are highlighted green** on the canvas; roads and modules/fields are excluded from the counter
 - **Attribute bonuses** are listed per in-range building (happiness, money, population, etc.), including bonuses granted through public-service needs (e.g. Tavern, Market)
+
+**Buff stacking** matches the game: a building's positive bonuses never stack between buildings of the same type (two Bakeries don't add their money bonuses together on a house both cover), but negative penalties do stack (that house still takes both Bakeries' fire-safety debuff).
 
 Street-distance reach accounts for road quality: paved and marble road tiles count as 1.5× cheaper to traverse, effectively extending reach by 50% compared to dirt roads.
 
 Active **Tech Effects** that increase a building's range (e.g. *Market Forces* +25%) are reflected in the radius overlay and the in-range counter in real time.
+
+#### Villa & Officium radius tools
+
+Governor Villas and Officiums get dedicated overlay tools, since their service areas may never overlap in-game:
+
+- **Placement is blocked** if a new Villa/Officium's radius would overlap any other placed Villa/Officium's radius, in either direction.
+- While placing a Villa or Officium, the radii of **all other placed Villas and Officiums** are shown at once.
+- The **Villa/Officium Radius** overlay checkbox permanently shows every placed Villa/Officium's radius, independent of selection.
+- The **In-Range Highlight** overlay checkbox shades every building inside any Villa/Officium radius in neon blue; selecting a single Villa/Officium always previews its own coverage this way, even with the toggle off.
+
+Placing any free-area building (forestry, cultivation) similarly previews the influence radius of every other free-area building on the map at once, regardless of type, to help avoid overlapping zones.
 
 ---
 
@@ -294,8 +310,8 @@ When dragging multiple buildings, the entire group moves only if every building 
 **Street distance reach is approximate in dense 45° road networks.**
 The BFS graph is built from polygon adjacency; in very dense diamond-road layouts the reachable hop count may differ by ±1 from the in-game value.
 
-**Performance is reduced on large savegame-imported islands.**
-Importing a fully developed island from a late-game savegame can result in 5,000–10,000+ placed buildings on the canvas. Panning, placing additional buildings, and computing street-distance overlays for public buildings (markets, taverns, etc.) may feel slower under these conditions compared to a hand-built layout of smaller size. This is a known limitation of the rendering pipeline at this scale; no data is lost and all features remain functional.
+**Panning and zooming can feel slower on very large savegame-imported islands.**
+Importing a fully developed island from a late-game savegame can result in 5,000–10,000+ placed buildings on the canvas. The canvas currently redraws every placed building regardless of what's visible on screen, so panning and zooming a very large layout can feel less snappy than a hand-built layout of smaller size. Placing individual buildings and dragging roads is not affected by this and stays fast regardless of total city size. No data is lost and all features remain functional.
 
 **Production chain popups reflect base-game data only.**
 Modded or custom production chains are not shown. Although Obsidian input is shown as part of some production chains, clicking the icon does not open a placeable building in the canvas. This is because it can only be generated as an additional output in other buildings.
