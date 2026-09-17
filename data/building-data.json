@@ -72,7 +72,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 7
   },
   "110125": {
@@ -3593,9 +3593,9 @@
     ],
     "buildBlocker": {
       "x": 3.0,
-      "x0": 1.5,
+      "x0": 1.0,
       "z": 3.0,
-      "z0": 1.5
+      "z0": 1.0
     },
     "buildingCategory": {
       "brazilian": "Ornamento",
@@ -5622,7 +5622,7 @@
     "mountainBuilding": null,
     "name": {
       "brazilian": "Hipódromo: Fundação",
-      "english": "Hippodrome: Foundation",
+      "english": "Foundation",
       "french": "Hippodrome : fondations",
       "german": "Hippodrom: Fundament",
       "italian": "Ippodromo: Fondazione",
@@ -5710,7 +5710,7 @@
     "mountainBuilding": null,
     "name": {
       "brazilian": "Hipódromo: Pista",
-      "english": "Hippodrome: Track",
+      "english": "Track",
       "french": "Hippodrome : piste",
       "german": "Hippodrom: Rennbahn",
       "italian": "Ippodromo: Tracciato",
@@ -5806,7 +5806,7 @@
     "mountainBuilding": null,
     "name": {
       "brazilian": "Hipódromo: Fachada e Arcos",
-      "english": "Hippodrome: Facade and Arches",
+      "english": "Facade and Arches",
       "french": "Hippodrome : façade et arches",
       "german": "Hippodrom: Fassade und Bögen",
       "italian": "Ippodromo: Facciata e archi",
@@ -5910,7 +5910,7 @@
     "mountainBuilding": null,
     "name": {
       "brazilian": "Hipódromo: Arquibancadas e Acomodações",
-      "english": "Hippodrome: Stands and Lodges",
+      "english": "Stands and Lodges",
       "french": "Hippodrome : gradins et loges",
       "german": "Hippodrom: Tribünen und Logen",
       "italian": "Ippodromo: Tribune e logge",
@@ -6709,6 +6709,71 @@
     "waterBuilding": null,
     "width": 7
   },
+  "160617": {
+    "additionalModuleGUID": null,
+    "associatedRegions": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "buildBlocker": {
+      "x": 8.0,
+      "x0": 1.5,
+      "z": 3.0,
+      "z0": 1.5
+    },
+    "buildingCategory": {
+      "brazilian": "Ornamento",
+      "english": "Ornament",
+      "french": "Embellissement",
+      "german": "Ornament",
+      "italian": "Ornamento",
+      "japanese": "​装飾​品",
+      "korean": "​장식품",
+      "polish": "Ozdoba",
+      "russian": "Декор",
+      "simplified_chinese": "​装饰",
+      "spanish": "Adorno",
+      "traditional_chinese": "​裝飾"
+    },
+    "constructionCosts": [
+      {
+        "amount": 2000,
+        "product": 1010017
+      }
+    ],
+    "freeAreaProductivity": null,
+    "functionalEffects": null,
+    "guid": 160617,
+    "height": 3,
+    "iconPath": "data/ui/fhd/cdlc03/icon_3d_cdlc03_gorgo_latium.png",
+    "maintenanceCosts": [],
+    "moduleBuildRadius": null,
+    "moduleGUID": null,
+    "moduleLimit": null,
+    "mountainBuilding": true,
+    "name": {
+      "brazilian": "Gorgo Petrificada",
+      "english": "Petrified Gorgo",
+      "french": "Gorgone pétrifiée",
+      "german": "Versteinerte Gorgo",
+      "italian": "Gorgone pietrificata",
+      "japanese": "​ゴルゴン​の​石像",
+      "korean": "​석화된 ​고르고",
+      "polish": "Skamieniała gorgona",
+      "russian": "Каменная Горгона",
+      "simplified_chinese": "​石化​戈​耳​工",
+      "spanish": "Gorgona petrificada",
+      "traditional_chinese": "​石化​蛇​髮​女妖"
+    },
+    "publicServiceEffect": null,
+    "radius": null,
+    "riverBuilding": null,
+    "upgradeCosts": null,
+    "upgradeGUID": null,
+    "waterBuilding": null,
+    "width": 8
+  },
   "172255": {
     "additionalModuleGUID": null,
     "associatedRegions": [
@@ -6941,7 +7006,7 @@
     "functionalEffects": null,
     "guid": 174502,
     "height": 1,
-    "iconPath": "data/ui/fhd/base/icon_content/ornaments/icon_3d_towncrier.png",
+    "iconPath": "data/ui/fhd/base/icon_content/ornaments/icon_3d_obelisk_builders.png",
     "maintenanceCosts": [],
     "moduleBuildRadius": null,
     "moduleGUID": null,
@@ -6968,6 +7033,1111 @@
     "upgradeGUID": null,
     "waterBuilding": null,
     "width": 1
+  },
+  "174703": {
+    "additionalModuleGUID": null,
+    "associatedRegions": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "buildBlocker": {
+      "x": 2.0,
+      "x0": 1.0,
+      "z": 2.0,
+      "z0": 1.0
+    },
+    "buildingCategory": {
+      "brazilian": "Ornamento",
+      "english": "Ornament",
+      "french": "Embellissement",
+      "german": "Ornament",
+      "italian": "Ornamento",
+      "japanese": "​装飾​品",
+      "korean": "​장식품",
+      "polish": "Ozdoba",
+      "russian": "Декор",
+      "simplified_chinese": "​装饰",
+      "spanish": "Adorno",
+      "traditional_chinese": "​裝飾"
+    },
+    "constructionCosts": [
+      {
+        "amount": 400,
+        "product": 1010017
+      }
+    ],
+    "freeAreaProductivity": null,
+    "functionalEffects": null,
+    "guid": 174703,
+    "height": 2,
+    "iconPath": "data/ui/fhd/cdlc03/icon_3d_cdlc03_statue_apollo.png",
+    "maintenanceCosts": [],
+    "moduleBuildRadius": null,
+    "moduleGUID": null,
+    "moduleLimit": null,
+    "mountainBuilding": null,
+    "name": {
+      "brazilian": "Píton e Apolo",
+      "english": "Python and Apollo",
+      "french": "Python et Apollon",
+      "german": "Python und Apollo",
+      "italian": "Pitone e Apollo",
+      "japanese": "​ピュトン​と​アポロ​ン",
+      "korean": "​파에톤과 ​아폴로",
+      "polish": "Pyton i Apollo",
+      "russian": "Пифон и Аполлон",
+      "simplified_chinese": "​阿波罗​与​蟒蛇",
+      "spanish": "Pitón y Apolo",
+      "traditional_chinese": "​蟒蛇​與​太陽神"
+    },
+    "publicServiceEffect": null,
+    "radius": null,
+    "riverBuilding": null,
+    "upgradeCosts": null,
+    "upgradeGUID": null,
+    "waterBuilding": null,
+    "width": 2
+  },
+  "174706": {
+    "additionalModuleGUID": null,
+    "associatedRegions": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "buildBlocker": {
+      "x": 8.0,
+      "x0": 1.5,
+      "z": 3.0,
+      "z0": 1.5
+    },
+    "buildingCategory": {
+      "brazilian": "Ornamento",
+      "english": "Ornament",
+      "french": "Embellissement",
+      "german": "Ornament",
+      "italian": "Ornamento",
+      "japanese": "​装飾​品",
+      "korean": "​장식품",
+      "polish": "Ozdoba",
+      "russian": "Декор",
+      "simplified_chinese": "​装饰",
+      "spanish": "Adorno",
+      "traditional_chinese": "​裝飾"
+    },
+    "constructionCosts": [
+      {
+        "amount": 2000,
+        "product": 1010017
+      }
+    ],
+    "freeAreaProductivity": null,
+    "functionalEffects": null,
+    "guid": 174706,
+    "height": 3,
+    "iconPath": "data/ui/fhd/cdlc03/icon_3d_cdlc03_sisyphus_latium.png",
+    "maintenanceCosts": [],
+    "moduleBuildRadius": null,
+    "moduleGUID": null,
+    "moduleLimit": null,
+    "mountainBuilding": true,
+    "name": {
+      "brazilian": "Sísifo",
+      "english": "Sisyphus",
+      "french": "Sisyphe",
+      "german": "Sisyphos",
+      "italian": "Sisifo",
+      "japanese": "​シーシュポス",
+      "korean": "​시시포스",
+      "polish": "Syzyf",
+      "russian": "Сизиф",
+      "simplified_chinese": "​薛​西​弗​斯",
+      "spanish": "Sísifo",
+      "traditional_chinese": "​薛​西​弗​斯"
+    },
+    "publicServiceEffect": null,
+    "radius": null,
+    "riverBuilding": null,
+    "upgradeCosts": null,
+    "upgradeGUID": null,
+    "waterBuilding": null,
+    "width": 8
+  },
+  "174708": {
+    "additionalModuleGUID": null,
+    "associatedRegions": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "buildBlocker": {
+      "x": 2.0,
+      "x0": 1.0,
+      "z": 2.0,
+      "z0": 1.0
+    },
+    "buildingCategory": {
+      "brazilian": "Ornamento",
+      "english": "Ornament",
+      "french": "Embellissement",
+      "german": "Ornament",
+      "italian": "Ornamento",
+      "japanese": "​装飾​品",
+      "korean": "​장식품",
+      "polish": "Ozdoba",
+      "russian": "Декор",
+      "simplified_chinese": "​装饰",
+      "spanish": "Adorno",
+      "traditional_chinese": "​裝飾"
+    },
+    "constructionCosts": [
+      {
+        "amount": 400,
+        "product": 1010017
+      }
+    ],
+    "freeAreaProductivity": null,
+    "functionalEffects": null,
+    "guid": 174708,
+    "height": 2,
+    "iconPath": "data/ui/fhd/cdlc03/icon_3d_cdlc03_statue_kore.png",
+    "maintenanceCosts": [],
+    "moduleBuildRadius": null,
+    "moduleGUID": null,
+    "moduleLimit": null,
+    "mountainBuilding": null,
+    "name": {
+      "brazilian": "Estátua de Kore",
+      "english": "Statue of Kore",
+      "french": "Statue de Korè",
+      "german": "Statue der Kore",
+      "italian": "Statua di Kore",
+      "japanese": "​ペルセポネー​像",
+      "korean": "​코레 ​동상",
+      "polish": "Posąg Kore",
+      "russian": "Статуя Коры",
+      "simplified_chinese": "​柯​瑞​雕像",
+      "spanish": "Estatua de Cora",
+      "traditional_chinese": "​柯​瑞​雕像"
+    },
+    "publicServiceEffect": null,
+    "radius": null,
+    "riverBuilding": null,
+    "upgradeCosts": null,
+    "upgradeGUID": null,
+    "waterBuilding": null,
+    "width": 2
+  },
+  "174709": {
+    "additionalModuleGUID": null,
+    "associatedRegions": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "buildBlocker": {
+      "x": 2.0,
+      "x0": 1.5,
+      "z": 3.0,
+      "z0": 1.0
+    },
+    "buildingCategory": {
+      "brazilian": "Ornamento",
+      "english": "Ornament",
+      "french": "Embellissement",
+      "german": "Ornament",
+      "italian": "Ornamento",
+      "japanese": "​装飾​品",
+      "korean": "​장식품",
+      "polish": "Ozdoba",
+      "russian": "Декор",
+      "simplified_chinese": "​装饰",
+      "spanish": "Adorno",
+      "traditional_chinese": "​裝飾"
+    },
+    "constructionCosts": [
+      {
+        "amount": 600,
+        "product": 1010017
+      }
+    ],
+    "freeAreaProductivity": null,
+    "functionalEffects": null,
+    "guid": 174709,
+    "height": 3,
+    "iconPath": "data/ui/fhd/cdlc03/icon_3d_cdlc03_statue_boxer.png",
+    "maintenanceCosts": [],
+    "moduleBuildRadius": null,
+    "moduleGUID": null,
+    "moduleLimit": null,
+    "mountainBuilding": null,
+    "name": {
+      "brazilian": "Boxeador Exausto",
+      "english": "Weary Boxer",
+      "french": "Boxeur épuisé",
+      "german": "Müder Boxer",
+      "italian": "Pugilista in riposo",
+      "japanese": "​疲労​困憊​の​拳​闘士",
+      "korean": "​지친 ​권투 ​선수",
+      "polish": "Znużony pięściarz",
+      "russian": "Утомленный атлет",
+      "simplified_chinese": "​筋​疲​力尽​的​拳手",
+      "spanish": "Boxeador agotado",
+      "traditional_chinese": "​疲憊​的​拳擊手"
+    },
+    "publicServiceEffect": null,
+    "radius": null,
+    "riverBuilding": null,
+    "upgradeCosts": null,
+    "upgradeGUID": null,
+    "waterBuilding": null,
+    "width": 2
+  },
+  "174710": {
+    "additionalModuleGUID": null,
+    "associatedRegions": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "buildBlocker": {
+      "x": 2.0,
+      "x0": 1.0,
+      "z": 3.0,
+      "z0": 1.0
+    },
+    "buildingCategory": {
+      "brazilian": "Ornamento",
+      "english": "Ornament",
+      "french": "Embellissement",
+      "german": "Ornament",
+      "italian": "Ornamento",
+      "japanese": "​装飾​品",
+      "korean": "​장식품",
+      "polish": "Ozdoba",
+      "russian": "Декор",
+      "simplified_chinese": "​装饰",
+      "spanish": "Adorno",
+      "traditional_chinese": "​裝飾"
+    },
+    "constructionCosts": [
+      {
+        "amount": 600,
+        "product": 1010017
+      }
+    ],
+    "freeAreaProductivity": null,
+    "functionalEffects": null,
+    "guid": 174710,
+    "height": 3,
+    "iconPath": "data/ui/fhd/cdlc03/icon_3d_cdlc03_statue_asclepios.png",
+    "maintenanceCosts": [],
+    "moduleBuildRadius": null,
+    "moduleGUID": null,
+    "moduleLimit": null,
+    "mountainBuilding": null,
+    "name": {
+      "brazilian": "Estátua de Asclépio",
+      "english": "Statue of Asclepios",
+      "french": "Statue d'Asclépios",
+      "german": "Statue des Asklepios",
+      "italian": "Statua di Asclepio",
+      "japanese": "​アスクレーピオス​像",
+      "korean": "​아스클레피오스 ​동상",
+      "polish": "Posąg Asklepiosa",
+      "russian": "Статуя Асклепия",
+      "simplified_chinese": "​阿​斯克​勒​庇​俄​斯​雕像",
+      "spanish": "Estatua de Asclepio",
+      "traditional_chinese": "​阿​斯克​勒​庇​俄​斯​雕像"
+    },
+    "publicServiceEffect": null,
+    "radius": null,
+    "riverBuilding": null,
+    "upgradeCosts": null,
+    "upgradeGUID": null,
+    "waterBuilding": null,
+    "width": 2
+  },
+  "174711": {
+    "additionalModuleGUID": null,
+    "associatedRegions": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "buildBlocker": {
+      "x": 2.0,
+      "x0": 1.0,
+      "z": 2.0,
+      "z0": 1.0
+    },
+    "buildingCategory": {
+      "brazilian": "Ornamento",
+      "english": "Ornament",
+      "french": "Embellissement",
+      "german": "Ornament",
+      "italian": "Ornamento",
+      "japanese": "​装飾​品",
+      "korean": "​장식품",
+      "polish": "Ozdoba",
+      "russian": "Декор",
+      "simplified_chinese": "​装饰",
+      "spanish": "Adorno",
+      "traditional_chinese": "​裝飾"
+    },
+    "constructionCosts": [
+      {
+        "amount": 400,
+        "product": 1010017
+      }
+    ],
+    "freeAreaProductivity": null,
+    "functionalEffects": null,
+    "guid": 174711,
+    "height": 2,
+    "iconPath": "data/ui/fhd/cdlc03/icon_3d_cdlc03_statue_penelope.png",
+    "maintenanceCosts": [],
+    "moduleBuildRadius": null,
+    "moduleGUID": null,
+    "moduleLimit": null,
+    "mountainBuilding": null,
+    "name": {
+      "brazilian": "Estátua de Penélope",
+      "english": "Statue of Penelope",
+      "french": "Statue de Pénélope",
+      "german": "Statue der Penelope",
+      "italian": "Statua di Penelope",
+      "japanese": "​ペネロペ​像",
+      "korean": "​페넬로페 ​동상",
+      "polish": "Posąg Penelopy",
+      "russian": "Статуя Пенелопы",
+      "simplified_chinese": "​佩​涅​罗​珀​雕像",
+      "spanish": "Estatua de Penélope",
+      "traditional_chinese": "​潘​妮​洛​碧​雕像"
+    },
+    "publicServiceEffect": null,
+    "radius": null,
+    "riverBuilding": null,
+    "upgradeCosts": null,
+    "upgradeGUID": null,
+    "waterBuilding": null,
+    "width": 2
+  },
+  "174712": {
+    "additionalModuleGUID": null,
+    "associatedRegions": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "buildBlocker": {
+      "x": 2.0,
+      "x0": 1.5,
+      "z": 3.0,
+      "z0": 1.5
+    },
+    "buildingCategory": {
+      "brazilian": "Ornamento",
+      "english": "Ornament",
+      "french": "Embellissement",
+      "german": "Ornament",
+      "italian": "Ornamento",
+      "japanese": "​装飾​品",
+      "korean": "​장식품",
+      "polish": "Ozdoba",
+      "russian": "Декор",
+      "simplified_chinese": "​装饰",
+      "spanish": "Adorno",
+      "traditional_chinese": "​裝飾"
+    },
+    "constructionCosts": [
+      {
+        "amount": 600,
+        "product": 1010017
+      }
+    ],
+    "freeAreaProductivity": null,
+    "functionalEffects": null,
+    "guid": 174712,
+    "height": 3,
+    "iconPath": "data/ui/fhd/cdlc03/icon_3d_cdlc03_statue_athena.png",
+    "maintenanceCosts": [],
+    "moduleBuildRadius": null,
+    "moduleGUID": null,
+    "moduleLimit": null,
+    "mountainBuilding": null,
+    "name": {
+      "brazilian": "Palas Atena",
+      "english": "Pallas Athena",
+      "french": "Pallas Athéna",
+      "german": "Pallas Athene",
+      "italian": "Pallade Atena",
+      "japanese": "​パラス・​アテ​ナ",
+      "korean": "​팔라스 ​아테나",
+      "polish": "Pallas Atena",
+      "russian": "Афина Паллада",
+      "simplified_chinese": "​帕​拉​斯​·​雅典娜",
+      "spanish": "Palas Atenea",
+      "traditional_chinese": "​帕​拉​斯．​雅典娜"
+    },
+    "publicServiceEffect": null,
+    "radius": null,
+    "riverBuilding": null,
+    "upgradeCosts": null,
+    "upgradeGUID": null,
+    "waterBuilding": null,
+    "width": 2
+  },
+  "174713": {
+    "additionalModuleGUID": null,
+    "associatedRegions": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "buildBlocker": {
+      "x": 2.0,
+      "x0": 0.5,
+      "z": 2.0,
+      "z0": 0.5
+    },
+    "buildingCategory": {
+      "brazilian": "Ornamento",
+      "english": "Ornament",
+      "french": "Embellissement",
+      "german": "Ornament",
+      "italian": "Ornamento",
+      "japanese": "​装飾​品",
+      "korean": "​장식품",
+      "polish": "Ozdoba",
+      "russian": "Декор",
+      "simplified_chinese": "​装饰",
+      "spanish": "Adorno",
+      "traditional_chinese": "​裝飾"
+    },
+    "constructionCosts": [
+      {
+        "amount": 400,
+        "product": 1010017
+      }
+    ],
+    "freeAreaProductivity": null,
+    "functionalEffects": null,
+    "guid": 174713,
+    "height": 2,
+    "iconPath": "data/ui/fhd/cdlc03/icon_3d_cdlc03_statue_artemis.png",
+    "maintenanceCosts": [],
+    "moduleBuildRadius": null,
+    "moduleGUID": null,
+    "moduleLimit": null,
+    "mountainBuilding": null,
+    "name": {
+      "brazilian": "Estátua de Ártemis Calisto",
+      "english": "Statue of Artemis Kalliste",
+      "french": "Statue d'Artémis Kallistè",
+      "german": "Statue der Artemis Kalliste",
+      "italian": "Statua di Artemide Callisto",
+      "japanese": "​アルテミス・​カリ​ステ​像",
+      "korean": "​아르테미스 ​칼리스테 ​동상",
+      "polish": "Posąg Artemidy Kalliste",
+      "russian": "Статуя Артемиды Каллисты",
+      "simplified_chinese": "​美丽​女神​阿​尔​忒​弥​斯​雕像",
+      "spanish": "Estatua de Artemisa Kalliste",
+      "traditional_chinese": "​絕​美​阿​提​米​絲​雕像"
+    },
+    "publicServiceEffect": null,
+    "radius": null,
+    "riverBuilding": null,
+    "upgradeCosts": null,
+    "upgradeGUID": null,
+    "waterBuilding": null,
+    "width": 2
+  },
+  "174714": {
+    "additionalModuleGUID": null,
+    "associatedRegions": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "buildBlocker": {
+      "x": 3.0,
+      "x0": 1.5,
+      "z": 3.0,
+      "z0": 1.5
+    },
+    "buildingCategory": {
+      "brazilian": "Ornamento",
+      "english": "Ornament",
+      "french": "Embellissement",
+      "german": "Ornament",
+      "italian": "Ornamento",
+      "japanese": "​装飾​品",
+      "korean": "​장식품",
+      "polish": "Ozdoba",
+      "russian": "Декор",
+      "simplified_chinese": "​装饰",
+      "spanish": "Adorno",
+      "traditional_chinese": "​裝飾"
+    },
+    "constructionCosts": [
+      {
+        "amount": 900,
+        "product": 1010017
+      }
+    ],
+    "freeAreaProductivity": null,
+    "functionalEffects": null,
+    "guid": 174714,
+    "height": 3,
+    "iconPath": "data/ui/fhd/cdlc03/icon_3d_cdlc03_statue_leonidas.png",
+    "maintenanceCosts": [],
+    "moduleBuildRadius": null,
+    "moduleGUID": null,
+    "moduleLimit": null,
+    "mountainBuilding": null,
+    "name": {
+      "brazilian": "Estátua de Leônidas",
+      "english": "Statue of Leonidas",
+      "french": "Statue de Léonidas",
+      "german": "Statue des Leonidas",
+      "italian": "Statua di Leonida",
+      "japanese": "​レオニダス​の​像",
+      "korean": "​레오니다스 ​동상",
+      "polish": "Posąg Leonidasa",
+      "russian": "Статуя Леонида",
+      "simplified_chinese": "​列​奥​尼​达​斯​雕像",
+      "spanish": "Estatua de Leónidas",
+      "traditional_chinese": "​列​歐​尼​達​斯​雕像"
+    },
+    "publicServiceEffect": null,
+    "radius": null,
+    "riverBuilding": null,
+    "upgradeCosts": null,
+    "upgradeGUID": null,
+    "waterBuilding": null,
+    "width": 3
+  },
+  "174715": {
+    "additionalModuleGUID": null,
+    "associatedRegions": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "buildBlocker": {
+      "x": 2.0,
+      "x0": 1.0,
+      "z": 2.0,
+      "z0": 1.0
+    },
+    "buildingCategory": {
+      "brazilian": "Ornamento",
+      "english": "Ornament",
+      "french": "Embellissement",
+      "german": "Ornament",
+      "italian": "Ornamento",
+      "japanese": "​装飾​品",
+      "korean": "​장식품",
+      "polish": "Ozdoba",
+      "russian": "Декор",
+      "simplified_chinese": "​装饰",
+      "spanish": "Adorno",
+      "traditional_chinese": "​裝飾"
+    },
+    "constructionCosts": [
+      {
+        "amount": 1000,
+        "product": 1010017
+      }
+    ],
+    "freeAreaProductivity": null,
+    "functionalEffects": null,
+    "guid": 174715,
+    "height": 2,
+    "iconPath": "data/ui/fhd/cdlc03/icon_3d_cdlc03_column_pharos.png",
+    "maintenanceCosts": [],
+    "moduleBuildRadius": null,
+    "moduleGUID": null,
+    "moduleLimit": null,
+    "mountainBuilding": null,
+    "name": {
+      "brazilian": "Pilar de Pharos",
+      "english": "Pillar of Pharos",
+      "french": "Phare de Pharos",
+      "german": "Säulen von Pharos",
+      "italian": "Colonna di Pharos",
+      "japanese": "​ファ​ロス​の​柱",
+      "korean": "​파로스의 ​기둥",
+      "polish": "Filar Farosa",
+      "russian": "Столп Фароса",
+      "simplified_chinese": "​法​罗斯​立柱",
+      "spanish": "Pilar de Pharos",
+      "traditional_chinese": "​燈塔​之​柱"
+    },
+    "publicServiceEffect": null,
+    "radius": null,
+    "riverBuilding": null,
+    "upgradeCosts": null,
+    "upgradeGUID": null,
+    "waterBuilding": null,
+    "width": 2
+  },
+  "174716": {
+    "additionalModuleGUID": null,
+    "associatedRegions": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "buildBlocker": {
+      "x": 4.0,
+      "x0": 2.0,
+      "z": 8.0,
+      "z0": 4.0
+    },
+    "buildingCategory": {
+      "brazilian": "Ornamento",
+      "english": "Ornament",
+      "french": "Embellissement",
+      "german": "Ornament",
+      "italian": "Ornamento",
+      "japanese": "​装飾​品",
+      "korean": "​장식품",
+      "polish": "Ozdoba",
+      "russian": "Декор",
+      "simplified_chinese": "​装饰",
+      "spanish": "Adorno",
+      "traditional_chinese": "​裝飾"
+    },
+    "constructionCosts": [
+      {
+        "amount": 1000,
+        "product": 1010017
+      }
+    ],
+    "freeAreaProductivity": null,
+    "functionalEffects": null,
+    "guid": 174716,
+    "height": 8,
+    "iconPath": "data/ui/fhd/cdlc03/icon_3d_cdlc03_statue_zeus.png",
+    "maintenanceCosts": [],
+    "moduleBuildRadius": null,
+    "moduleGUID": null,
+    "moduleLimit": null,
+    "mountainBuilding": null,
+    "name": {
+      "brazilian": "Estátua de Zeus Ombrios",
+      "english": "Statue of Zeus Ombrios",
+      "french": "Statue de Zeus Ombrios",
+      "german": "Statue des Zeus Ombrios",
+      "italian": "Statua di Zeus Ombrios",
+      "japanese": "​ゼウス・​オン​ブリ​オス​像",
+      "korean": "​제우스 ​옴브리오스 ​석상",
+      "polish": "Posąg Zeusa Ombriosa",
+      "russian": "Статуя Зевса Омбрия",
+      "simplified_chinese": "​宙斯​·​奥​姆​布​利​欧​斯​雕像",
+      "spanish": "Estatua de Zeus Ombrios",
+      "traditional_chinese": "​降雨​之​宙斯​雕像"
+    },
+    "publicServiceEffect": null,
+    "radius": null,
+    "riverBuilding": null,
+    "upgradeCosts": null,
+    "upgradeGUID": null,
+    "waterBuilding": null,
+    "width": 4
+  },
+  "174718": {
+    "additionalModuleGUID": null,
+    "associatedRegions": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "buildBlocker": {
+      "x": 2.0,
+      "x0": 1.0,
+      "z": 2.0,
+      "z0": 1.0
+    },
+    "buildingCategory": {
+      "brazilian": "Ornamento",
+      "english": "Ornament",
+      "french": "Embellissement",
+      "german": "Ornament",
+      "italian": "Ornamento",
+      "japanese": "​装飾​品",
+      "korean": "​장식품",
+      "polish": "Ozdoba",
+      "russian": "Декор",
+      "simplified_chinese": "​装饰",
+      "spanish": "Adorno",
+      "traditional_chinese": "​裝飾"
+    },
+    "constructionCosts": [
+      {
+        "amount": 1000,
+        "product": 1010017
+      }
+    ],
+    "freeAreaProductivity": null,
+    "functionalEffects": null,
+    "guid": 174718,
+    "height": 2,
+    "iconPath": "data/ui/fhd/cdlc03/icon_3d_cdlc03_statue_kassandra.png",
+    "maintenanceCosts": [],
+    "moduleBuildRadius": null,
+    "moduleGUID": null,
+    "moduleLimit": null,
+    "mountainBuilding": null,
+    "name": {
+      "brazilian": "Estátua de Kassandra",
+      "english": "Statue of Kassandra",
+      "french": "Statue de Kassandra",
+      "german": "Statue der Kassandra",
+      "italian": "Statua di Kassandra",
+      "japanese": "​カサンドラ​の​像",
+      "korean": "​카산드라 ​동상",
+      "polish": "Posąg Kasandry",
+      "russian": "Статуя Кассандры",
+      "simplified_chinese": "​卡​珊​德​拉​雕像",
+      "spanish": "Estatua de Kassandra",
+      "traditional_chinese": "​卡​珊​卓​雕像"
+    },
+    "publicServiceEffect": null,
+    "radius": null,
+    "riverBuilding": null,
+    "upgradeCosts": null,
+    "upgradeGUID": null,
+    "waterBuilding": null,
+    "width": 2
+  },
+  "174719": {
+    "additionalModuleGUID": null,
+    "associatedRegions": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "buildBlocker": {
+      "x": 7.0,
+      "x0": 3.5,
+      "z": 7.0,
+      "z0": 3.5
+    },
+    "buildingCategory": {
+      "brazilian": "Ornamento",
+      "english": "Ornament",
+      "french": "Embellissement",
+      "german": "Ornament",
+      "italian": "Ornamento",
+      "japanese": "​装飾​品",
+      "korean": "​장식품",
+      "polish": "Ozdoba",
+      "russian": "Декор",
+      "simplified_chinese": "​装饰",
+      "spanish": "Adorno",
+      "traditional_chinese": "​裝飾"
+    },
+    "constructionCosts": [
+      {
+        "amount": 2000,
+        "product": 1010017
+      }
+    ],
+    "freeAreaProductivity": null,
+    "functionalEffects": null,
+    "guid": 174719,
+    "height": 7,
+    "iconPath": "data/ui/fhd/cdlc03/icon_3d_cdlc03_hall_of_echoes.png",
+    "maintenanceCosts": [],
+    "moduleBuildRadius": null,
+    "moduleGUID": null,
+    "moduleLimit": null,
+    "mountainBuilding": null,
+    "name": {
+      "brazilian": "Salão dos Ecos",
+      "english": "Hall of Echoes",
+      "french": "Halle des échos",
+      "german": "Halle der Echos",
+      "italian": "Sala degli echi",
+      "japanese": "​響き​の​広間",
+      "korean": "​메아리의 ​전당",
+      "polish": "Aula Pamięci",
+      "russian": "Зал Отголосков",
+      "simplified_chinese": "​回响​大厅",
+      "spanish": "Salón de los ecos",
+      "traditional_chinese": "​迴響​殿堂"
+    },
+    "publicServiceEffect": null,
+    "radius": null,
+    "riverBuilding": null,
+    "upgradeCosts": null,
+    "upgradeGUID": null,
+    "waterBuilding": null,
+    "width": 7
+  },
+  "180455": {
+    "additionalModuleGUID": null,
+    "associatedRegions": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "buildBlocker": {
+      "x": 8.0,
+      "x0": 1.5,
+      "z": 3.0,
+      "z0": 1.5
+    },
+    "buildingCategory": {
+      "brazilian": "Ornamento",
+      "english": "Ornament",
+      "french": "Embellissement",
+      "german": "Ornament",
+      "italian": "Ornamento",
+      "japanese": "​装飾​品",
+      "korean": "​장식품",
+      "polish": "Ozdoba",
+      "russian": "Декор",
+      "simplified_chinese": "​装饰",
+      "spanish": "Adorno",
+      "traditional_chinese": "​裝飾"
+    },
+    "constructionCosts": [
+      {
+        "amount": 2000,
+        "product": 1010017
+      }
+    ],
+    "freeAreaProductivity": null,
+    "functionalEffects": null,
+    "guid": 180455,
+    "height": 3,
+    "iconPath": "data/ui/fhd/cdlc03/icon_3d_cdlc03_gorgo_albion.png",
+    "maintenanceCosts": [],
+    "moduleBuildRadius": null,
+    "moduleGUID": null,
+    "moduleLimit": null,
+    "mountainBuilding": true,
+    "name": {
+      "brazilian": "Gorgo Petrificada",
+      "english": "Petrified Gorgo",
+      "french": "Gorgone pétrifiée",
+      "german": "Versteinerte Gorgo",
+      "italian": "Gorgone pietrificata",
+      "japanese": "​ゴルゴン​の​石像",
+      "korean": "​석화된 ​고르고",
+      "polish": "Skamieniała gorgona",
+      "russian": "Каменная Горгона",
+      "simplified_chinese": "​石化​戈​耳​工",
+      "spanish": "Gorgona petrificada",
+      "traditional_chinese": "​石化​蛇​髮​女妖"
+    },
+    "publicServiceEffect": null,
+    "radius": null,
+    "riverBuilding": null,
+    "upgradeCosts": null,
+    "upgradeGUID": null,
+    "waterBuilding": null,
+    "width": 8
+  },
+  "180457": {
+    "additionalModuleGUID": null,
+    "associatedRegions": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "buildBlocker": {
+      "x": 8.0,
+      "x0": 1.5,
+      "z": 3.0,
+      "z0": 1.5
+    },
+    "buildingCategory": {
+      "brazilian": "Ornamento",
+      "english": "Ornament",
+      "french": "Embellissement",
+      "german": "Ornament",
+      "italian": "Ornamento",
+      "japanese": "​装飾​品",
+      "korean": "​장식품",
+      "polish": "Ozdoba",
+      "russian": "Декор",
+      "simplified_chinese": "​装饰",
+      "spanish": "Adorno",
+      "traditional_chinese": "​裝飾"
+    },
+    "constructionCosts": [
+      {
+        "amount": 2000,
+        "product": 1010017
+      }
+    ],
+    "freeAreaProductivity": null,
+    "functionalEffects": null,
+    "guid": 180457,
+    "height": 3,
+    "iconPath": "data/ui/fhd/cdlc03/icon_3d_cdlc03_gorgo_egypt.png",
+    "maintenanceCosts": [],
+    "moduleBuildRadius": null,
+    "moduleGUID": null,
+    "moduleLimit": null,
+    "mountainBuilding": true,
+    "name": {
+      "brazilian": "Gorgo Petrificada",
+      "english": "Petrified Gorgo",
+      "french": "Gorgone pétrifiée",
+      "german": "Versteinerte Gorgo",
+      "italian": "Gorgone pietrificata",
+      "japanese": "​ゴルゴン​の​石像",
+      "korean": "​석화된 ​고르고",
+      "polish": "Skamieniała gorgona",
+      "russian": "Каменная Горгона",
+      "simplified_chinese": "​石化​戈​耳​工",
+      "spanish": "Gorgona petrificada",
+      "traditional_chinese": "​石化​蛇​髮​女妖"
+    },
+    "publicServiceEffect": null,
+    "radius": null,
+    "riverBuilding": null,
+    "upgradeCosts": null,
+    "upgradeGUID": null,
+    "waterBuilding": null,
+    "width": 8
+  },
+  "180459": {
+    "additionalModuleGUID": null,
+    "associatedRegions": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "buildBlocker": {
+      "x": 8.0,
+      "x0": 1.5,
+      "z": 3.0,
+      "z0": 1.5
+    },
+    "buildingCategory": {
+      "brazilian": "Ornamento",
+      "english": "Ornament",
+      "french": "Embellissement",
+      "german": "Ornament",
+      "italian": "Ornamento",
+      "japanese": "​装飾​品",
+      "korean": "​장식품",
+      "polish": "Ozdoba",
+      "russian": "Декор",
+      "simplified_chinese": "​装饰",
+      "spanish": "Adorno",
+      "traditional_chinese": "​裝飾"
+    },
+    "constructionCosts": [
+      {
+        "amount": 2000,
+        "product": 1010017
+      }
+    ],
+    "freeAreaProductivity": null,
+    "functionalEffects": null,
+    "guid": 180459,
+    "height": 3,
+    "iconPath": "data/ui/fhd/cdlc03/icon_3d_cdlc03_sisyphus_albion.png",
+    "maintenanceCosts": [],
+    "moduleBuildRadius": null,
+    "moduleGUID": null,
+    "moduleLimit": null,
+    "mountainBuilding": true,
+    "name": {
+      "brazilian": "Sísifo",
+      "english": "Sisyphus",
+      "french": "Sisyphe",
+      "german": "Sisyphos",
+      "italian": "Sisifo",
+      "japanese": "​シーシュポス",
+      "korean": "​시시포스",
+      "polish": "Syzyf",
+      "russian": "Сизиф",
+      "simplified_chinese": "​薛​西​弗​斯",
+      "spanish": "Sísifo",
+      "traditional_chinese": "​薛​西​弗​斯"
+    },
+    "publicServiceEffect": null,
+    "radius": null,
+    "riverBuilding": null,
+    "upgradeCosts": null,
+    "upgradeGUID": null,
+    "waterBuilding": null,
+    "width": 8
+  },
+  "180461": {
+    "additionalModuleGUID": null,
+    "associatedRegions": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "buildBlocker": {
+      "x": 8.0,
+      "x0": 1.5,
+      "z": 3.0,
+      "z0": 1.5
+    },
+    "buildingCategory": {
+      "brazilian": "Ornamento",
+      "english": "Ornament",
+      "french": "Embellissement",
+      "german": "Ornament",
+      "italian": "Ornamento",
+      "japanese": "​装飾​品",
+      "korean": "​장식품",
+      "polish": "Ozdoba",
+      "russian": "Декор",
+      "simplified_chinese": "​装饰",
+      "spanish": "Adorno",
+      "traditional_chinese": "​裝飾"
+    },
+    "constructionCosts": [
+      {
+        "amount": 2000,
+        "product": 1010017
+      }
+    ],
+    "freeAreaProductivity": null,
+    "functionalEffects": null,
+    "guid": 180461,
+    "height": 3,
+    "iconPath": "data/ui/fhd/cdlc03/icon_3d_cdlc03_sisyphus_egypt.png",
+    "maintenanceCosts": [],
+    "moduleBuildRadius": null,
+    "moduleGUID": null,
+    "moduleLimit": null,
+    "mountainBuilding": true,
+    "name": {
+      "brazilian": "Sísifo",
+      "english": "Sisyphus",
+      "french": "Sisyphe",
+      "german": "Sisyphos",
+      "italian": "Sisifo",
+      "japanese": "​シーシュポス",
+      "korean": "​시시포스",
+      "polish": "Syzyf",
+      "russian": "Сизиф",
+      "simplified_chinese": "​薛​西​弗​斯",
+      "spanish": "Sísifo",
+      "traditional_chinese": "​薛​西​弗​斯"
+    },
+    "publicServiceEffect": null,
+    "radius": null,
+    "riverBuilding": null,
+    "upgradeCosts": null,
+    "upgradeGUID": null,
+    "waterBuilding": null,
+    "width": 8
   },
   "19691": {
     "additionalModuleGUID": null,
@@ -9149,7 +10319,7 @@
       }
     ],
     "upgradeGUID": null,
-    "waterBuilding": "optional",
+    "waterBuilding": null,
     "width": 2
   },
   "2793": {
@@ -9337,7 +10507,7 @@
       "german": "Sammler",
       "italian": "Raccoglitore",
       "japanese": "​採集​者",
-      "korean": "​채집꾼",
+      "korean": "​채집장",
       "polish": "Zbieracz",
       "russian": "Собиратели",
       "simplified_chinese": "​采集​点",
@@ -9423,7 +10593,7 @@
       "german": "Sammler",
       "italian": "Raccoglitore",
       "japanese": "​採集​者",
-      "korean": "​채집꾼",
+      "korean": "​채집장",
       "polish": "Zbieracz",
       "russian": "Собиратели",
       "simplified_chinese": "​采集​点",
@@ -9485,7 +10655,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 8
   },
   "2799": {
@@ -10324,7 +11494,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 12
   },
   "29524": {
@@ -10974,7 +12144,7 @@
       }
     ],
     "upgradeGUID": null,
-    "waterBuilding": "optional",
+    "waterBuilding": null,
     "width": 2
   },
   "2955": {
@@ -11049,7 +12219,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 8
   },
   "2956": {
@@ -11128,7 +12298,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 9
   },
   "2957": {
@@ -11204,7 +12374,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 9
   },
   "2958": {
@@ -11280,7 +12450,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 7
   },
   "29663": {
@@ -11356,7 +12526,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 11
   },
   "2970": {
@@ -13856,7 +15026,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 6
   },
   "31611": {
@@ -13936,7 +15106,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 6
   },
   "3168": {
@@ -18507,7 +19677,7 @@
     "mountainBuilding": null,
     "name": {
       "brazilian": "Anfiteatro: Fundação",
-      "english": "Amphitheatre: Foundation",
+      "english": "Foundation",
       "french": "Amphithéâtre : fondations",
       "german": "Amphitheater: Fundament",
       "italian": "Anfiteatro: Fondamenta",
@@ -18597,7 +19767,7 @@
     "mountainBuilding": null,
     "name": {
       "brazilian": "Anfiteatro: Muralhas Externas",
-      "english": "Amphitheatre: Outer Walls",
+      "english": "Outer Walls",
       "french": "Amphithéâtre : murs d'enceinte",
       "german": "Amphitheater: Außenwände",
       "italian": "Anfiteatro: Mura esterne",
@@ -18687,7 +19857,7 @@
     "mountainBuilding": null,
     "name": {
       "brazilian": "Anfiteatro: Arena",
-      "english": "Amphitheatre: Arena",
+      "english": "Arena",
       "french": "Amphithéâtre : arène",
       "german": "Amphitheater: Arena",
       "italian": "Anfiteatro: Arena",
@@ -19075,7 +20245,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 5
   },
   "4115": {
@@ -19151,7 +20321,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 11
   },
   "41342": {
@@ -19214,7 +20384,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 1
   },
   "41581": {
@@ -19294,7 +20464,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 5
   },
   "41811": {
@@ -19569,7 +20739,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 1
   },
   "42550": {
@@ -20126,7 +21296,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": "optional",
+    "waterBuilding": null,
     "width": 2
   },
   "50974": {
@@ -20217,7 +21387,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": "optional",
+    "waterBuilding": null,
     "width": 2
   },
   "5278": {
@@ -20238,7 +21408,7 @@
       "german": "Sammler",
       "italian": "Raccoglitore",
       "japanese": "​採集​者",
-      "korean": "​채집꾼",
+      "korean": "​채집장",
       "polish": "Zbieracz",
       "russian": "Собиратели",
       "simplified_chinese": "​采集​点",
@@ -20292,7 +21462,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 9
   },
   "5290": {
@@ -21321,7 +22491,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": "optional",
+    "waterBuilding": null,
     "width": 2
   },
   "54959": {
@@ -21679,7 +22849,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": 27890,
-    "waterBuilding": "optional",
+    "waterBuilding": null,
     "width": 2
   },
   "54997": {
@@ -21979,7 +23149,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": 29546,
-    "waterBuilding": "optional",
+    "waterBuilding": null,
     "width": 2
   },
   "5570": {
@@ -23394,7 +24564,7 @@
       "german": "Sammler",
       "italian": "Raccoglitore",
       "japanese": "​採集​者",
-      "korean": "​채집꾼",
+      "korean": "​채집장",
       "polish": "Zbieracz",
       "russian": "Собиратели",
       "simplified_chinese": "​采集​点",
@@ -25476,7 +26646,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 12
   },
   "6414": {
@@ -32765,7 +33935,7 @@
       "german": "Sammler",
       "italian": "Raccoglitore",
       "japanese": "​採集​者",
-      "korean": "​채집꾼",
+      "korean": "​채집장",
       "polish": "Zbieracz",
       "russian": "Собиратели",
       "simplified_chinese": "​采集​点",
@@ -32851,7 +34021,7 @@
       "german": "Sammler",
       "italian": "Raccoglitore",
       "japanese": "​採集​者",
-      "korean": "​채집꾼",
+      "korean": "​채집장",
       "polish": "Zbieracz",
       "russian": "Собиратели",
       "simplified_chinese": "​采集​点",
@@ -32898,7 +34068,7 @@
       "german": "Kammmuschelzüchter",
       "italian": "Raccoglitore di conchiglie",
       "japanese": "​貝​拾​い",
-      "korean": "​조개 ​채집꾼",
+      "korean": "​조개 ​채집장",
       "polish": "Zbieracz muszli",
       "russian": "Собиратели ракушек",
       "simplified_chinese": "​贝壳​采集​点",
@@ -32913,7 +34083,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 9
   },
   "8541": {
@@ -32991,18 +34161,18 @@
       "z0": 2.0
     },
     "buildingCategory": {
-      "brazilian": "Acampamento na floresta",
-      "english": "Forest Camp",
-      "french": "Camp forestier",
-      "german": "Förster",
-      "italian": "Accampamento nella foresta",
-      "japanese": "​森​の​野営​地",
-      "korean": "​숲 ​야영지",
-      "polish": "Obóz leśny",
-      "russian": "Лесной лагерь",
-      "simplified_chinese": "​森林​营地",
-      "spanish": "Estación silvestre",
-      "traditional_chinese": "​森林​營地"
+      "brazilian": "Plantação",
+      "english": "Plantation",
+      "french": "Plantation",
+      "german": "Plantage",
+      "italian": "Piantagione",
+      "japanese": "​農園",
+      "korean": "​농장",
+      "polish": "Plantacja",
+      "russian": "Плантация",
+      "simplified_chinese": "​植物​园",
+      "spanish": "Plantación",
+      "traditional_chinese": "​農園"
     },
     "constructionCosts": [
       {
@@ -33139,7 +34309,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 11
   },
   "8586": {
@@ -33219,7 +34389,7 @@
     "riverBuilding": null,
     "upgradeCosts": null,
     "upgradeGUID": null,
-    "waterBuilding": true,
+    "waterBuilding": null,
     "width": 12
   },
   "87350": {
@@ -36075,7 +37245,7 @@
     "mountainBuilding": null,
     "name": {
       "brazilian": "Anfiteatro: Fundação",
-      "english": "Amphitheatre: Foundation",
+      "english": "Foundation",
       "french": "Amphithéâtre : fondations",
       "german": "Amphitheater: Fundament",
       "italian": "Anfiteatro: Fondamenta",
@@ -36165,7 +37335,7 @@
     "mountainBuilding": null,
     "name": {
       "brazilian": "Anfiteatro: Muralhas Externas",
-      "english": "Amphitheatre: Outer Walls",
+      "english": "Outer Walls",
       "french": "Amphithéâtre : murs d'enceinte",
       "german": "Amphitheater: Außenwände",
       "italian": "Anfiteatro: Mura esterne",
@@ -36255,7 +37425,7 @@
     "mountainBuilding": null,
     "name": {
       "brazilian": "Anfiteatro: Arena",
-      "english": "Amphitheatre: Arena",
+      "english": "Arena",
       "french": "Amphithéâtre : arène",
       "german": "Amphitheater: Arena",
       "italian": "Anfiteatro: Arena",
@@ -36343,7 +37513,20 @@
     "moduleGUID": null,
     "moduleLimit": null,
     "mountainBuilding": null,
-    "name": null,
+    "name": {
+      "brazilian": null,
+      "english": "Ampitheatre: Collapsed Structure",
+      "french": null,
+      "german": null,
+      "italian": null,
+      "japanese": null,
+      "korean": null,
+      "polish": null,
+      "russian": null,
+      "simplified_chinese": null,
+      "spanish": null,
+      "traditional_chinese": null
+    },
     "publicServiceEffect": null,
     "radius": null,
     "riverBuilding": null,

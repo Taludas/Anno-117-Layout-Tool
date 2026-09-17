@@ -1526,7 +1526,7 @@
             "type": "building",
             "guid": 36908,
             "name": {
-              "english": "Amphitheatre: Foundation",
+              "english": "Foundation",
               "german": "Amphitheater: Fundament",
               "spanish": "Anfiteatro: Cimientos",
               "french": "Amphithéâtre : fondations",
@@ -1544,7 +1544,7 @@
             "type": "building",
             "guid": 153790,
             "name": {
-              "english": "Hippodrome: Foundation",
+              "english": "Foundation",
               "german": "Hippodrom: Fundament",
               "spanish": "Hipódromo: Cimientos",
               "french": "Hippodrome : fondations",
@@ -2154,7 +2154,7 @@
                   "french": "Ramasseur de coquillages",
                   "italian": "Raccoglitore di conchiglie",
                   "japanese": "​貝​拾​い",
-                  "korean": "​조개 ​채집꾼",
+                  "korean": "​조개 ​채집장",
                   "polish": "Zbieracz muszli",
                   "brazilian": "Cata-conchas",
                   "russian": "Собиратели ракушек",
@@ -6255,24 +6255,6 @@
                     "simplified_chinese": "​传​令​官",
                     "traditional_chinese": "​公告​員"
                   }
-                },
-                {
-                  "type": "building",
-                  "guid": 174502,
-                  "name": {
-                    "english": "Builder's Obelisk",
-                    "german": "Baumeister-Obelisk",
-                    "spanish": "Obelisco del constructor",
-                    "french": "Obélisque de constructeur",
-                    "italian": "Obelisco del costruttore",
-                    "japanese": "​建築​者​の​オベリスク",
-                    "korean": "​건설자의 ​오벨리스크",
-                    "polish": "Obelisk budowniczego",
-                    "brazilian": "Obelisco do Construtor",
-                    "russian": "Обелиск строителя",
-                    "simplified_chinese": "​建造​者​方尖碑",
-                    "traditional_chinese": "​建築​工人​方尖碑"
-                  }
                 }
               ]
             },
@@ -6602,6 +6584,24 @@
                     "russian": "Кельтский костер",
                     "simplified_chinese": "​凯​尔​特​篝火",
                     "traditional_chinese": "​凱​爾​特​篝火"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174502,
+                  "name": {
+                    "english": "Builder's Obelisk",
+                    "german": "Baumeister-Obelisk",
+                    "spanish": "Obelisco del constructor",
+                    "french": "Obélisque de constructeur",
+                    "italian": "Obelisco del costruttore",
+                    "japanese": "​建築​者​の​オベリスク",
+                    "korean": "​건설자의 ​오벨리스크",
+                    "polish": "Obelisk budowniczego",
+                    "brazilian": "Obelisco do Construtor",
+                    "russian": "Обелиск строителя",
+                    "simplified_chinese": "​建造​者​方尖碑",
+                    "traditional_chinese": "​建築​工人​方尖碑"
                   }
                 }
               ]
@@ -7772,15 +7772,315 @@
         {
           "type": "category",
           "guid": 172238,
-          "name": null,
-          "icon": "",
+          "name": {
+            "english": "Echoes of Kassandra",
+            "german": "Echos der Kassandra",
+            "spanish": "Ecos de Kassandra",
+            "french": "Échos de Kassandra",
+            "italian": "Echi di Kassandra",
+            "japanese": "​カサンドラ​の​響き",
+            "korean": "​카산드라의 ​메아리",
+            "polish": "Echa Kasandry",
+            "brazilian": "Ecos de Kassandra",
+            "russian": "Отголоски Кассандры",
+            "simplified_chinese": "​卡​珊​德​拉​的​回响",
+            "traditional_chinese": "​卡​珊​卓​的​迴響"
+          },
+          "icon": "data/ui/fhd/base/icon_content/cdlc/icon_3d_cdlc_03.png",
           "items": [
             {
               "type": "category",
               "guid": 172239,
-              "name": null,
-              "icon": "",
-              "items": []
+              "name": {
+                "english": "Sculpture and Statuary",
+                "german": "Skulpturen und Statuen",
+                "spanish": "Esculturas y estatuas",
+                "french": "Sculptures et statues",
+                "italian": "Sculture e statue",
+                "japanese": "​彫刻​と​彫像",
+                "korean": "​조각상과 ​석상",
+                "polish": "Rzeźby i posągi",
+                "brazilian": "Escultura e estatuária",
+                "russian": "Скульптура и статуи",
+                "simplified_chinese": "​雕塑",
+                "traditional_chinese": "​雕塑​與​雕像"
+              },
+              "icon": "data/ui/fhd/cdlc03/icon_3d_cdlc03_statue_apollo.png",
+              "items": [
+                {
+                  "type": "building",
+                  "guid": 174703,
+                  "name": {
+                    "english": "Python and Apollo",
+                    "german": "Python und Apollo",
+                    "spanish": "Pitón y Apolo",
+                    "french": "Python et Apollon",
+                    "italian": "Pitone e Apollo",
+                    "japanese": "​ピュトン​と​アポロ​ン",
+                    "korean": "​파에톤과 ​아폴로",
+                    "polish": "Pyton i Apollo",
+                    "brazilian": "Píton e Apolo",
+                    "russian": "Пифон и Аполлон",
+                    "simplified_chinese": "​阿波罗​与​蟒蛇",
+                    "traditional_chinese": "​蟒蛇​與​太陽神"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174708,
+                  "name": {
+                    "english": "Statue of Kore",
+                    "german": "Statue der Kore",
+                    "spanish": "Estatua de Cora",
+                    "french": "Statue de Korè",
+                    "italian": "Statua di Kore",
+                    "japanese": "​ペルセポネー​像",
+                    "korean": "​코레 ​동상",
+                    "polish": "Posąg Kore",
+                    "brazilian": "Estátua de Kore",
+                    "russian": "Статуя Коры",
+                    "simplified_chinese": "​柯​瑞​雕像",
+                    "traditional_chinese": "​柯​瑞​雕像"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174709,
+                  "name": {
+                    "english": "Weary Boxer",
+                    "german": "Müder Boxer",
+                    "spanish": "Boxeador agotado",
+                    "french": "Boxeur épuisé",
+                    "italian": "Pugilista in riposo",
+                    "japanese": "​疲労​困憊​の​拳​闘士",
+                    "korean": "​지친 ​권투 ​선수",
+                    "polish": "Znużony pięściarz",
+                    "brazilian": "Boxeador Exausto",
+                    "russian": "Утомленный атлет",
+                    "simplified_chinese": "​筋​疲​力尽​的​拳手",
+                    "traditional_chinese": "​疲憊​的​拳擊手"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174710,
+                  "name": {
+                    "english": "Statue of Asclepios",
+                    "german": "Statue des Asklepios",
+                    "spanish": "Estatua de Asclepio",
+                    "french": "Statue d'Asclépios",
+                    "italian": "Statua di Asclepio",
+                    "japanese": "​アスクレーピオス​像",
+                    "korean": "​아스클레피오스 ​동상",
+                    "polish": "Posąg Asklepiosa",
+                    "brazilian": "Estátua de Asclépio",
+                    "russian": "Статуя Асклепия",
+                    "simplified_chinese": "​阿​斯克​勒​庇​俄​斯​雕像",
+                    "traditional_chinese": "​阿​斯克​勒​庇​俄​斯​雕像"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174711,
+                  "name": {
+                    "english": "Statue of Penelope",
+                    "german": "Statue der Penelope",
+                    "spanish": "Estatua de Penélope",
+                    "french": "Statue de Pénélope",
+                    "italian": "Statua di Penelope",
+                    "japanese": "​ペネロペ​像",
+                    "korean": "​페넬로페 ​동상",
+                    "polish": "Posąg Penelopy",
+                    "brazilian": "Estátua de Penélope",
+                    "russian": "Статуя Пенелопы",
+                    "simplified_chinese": "​佩​涅​罗​珀​雕像",
+                    "traditional_chinese": "​潘​妮​洛​碧​雕像"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174712,
+                  "name": {
+                    "english": "Pallas Athena",
+                    "german": "Pallas Athene",
+                    "spanish": "Palas Atenea",
+                    "french": "Pallas Athéna",
+                    "italian": "Pallade Atena",
+                    "japanese": "​パラス・​アテ​ナ",
+                    "korean": "​팔라스 ​아테나",
+                    "polish": "Pallas Atena",
+                    "brazilian": "Palas Atena",
+                    "russian": "Афина Паллада",
+                    "simplified_chinese": "​帕​拉​斯​·​雅典娜",
+                    "traditional_chinese": "​帕​拉​斯．​雅典娜"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174713,
+                  "name": {
+                    "english": "Statue of Artemis Kalliste",
+                    "german": "Statue der Artemis Kalliste",
+                    "spanish": "Estatua de Artemisa Kalliste",
+                    "french": "Statue d'Artémis Kallistè",
+                    "italian": "Statua di Artemide Callisto",
+                    "japanese": "​アルテミス・​カリ​ステ​像",
+                    "korean": "​아르테미스 ​칼리스테 ​동상",
+                    "polish": "Posąg Artemidy Kalliste",
+                    "brazilian": "Estátua de Ártemis Calisto",
+                    "russian": "Статуя Артемиды Каллисты",
+                    "simplified_chinese": "​美丽​女神​阿​尔​忒​弥​斯​雕像",
+                    "traditional_chinese": "​絕​美​阿​提​米​絲​雕像"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174714,
+                  "name": {
+                    "english": "Statue of Leonidas",
+                    "german": "Statue des Leonidas",
+                    "spanish": "Estatua de Leónidas",
+                    "french": "Statue de Léonidas",
+                    "italian": "Statua di Leonida",
+                    "japanese": "​レオニダス​の​像",
+                    "korean": "​레오니다스 ​동상",
+                    "polish": "Posąg Leonidasa",
+                    "brazilian": "Estátua de Leônidas",
+                    "russian": "Статуя Леонида",
+                    "simplified_chinese": "​列​奥​尼​达​斯​雕像",
+                    "traditional_chinese": "​列​歐​尼​達​斯​雕像"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174718,
+                  "name": {
+                    "english": "Statue of Kassandra",
+                    "german": "Statue der Kassandra",
+                    "spanish": "Estatua de Kassandra",
+                    "french": "Statue de Kassandra",
+                    "italian": "Statua di Kassandra",
+                    "japanese": "​カサンドラ​の​像",
+                    "korean": "​카산드라 ​동상",
+                    "polish": "Posąg Kasandry",
+                    "brazilian": "Estátua de Kassandra",
+                    "russian": "Статуя Кассандры",
+                    "simplified_chinese": "​卡​珊​德​拉​雕像",
+                    "traditional_chinese": "​卡​珊​卓​雕像"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "category",
+              "guid": 180466,
+              "name": {
+                "english": "Structures and Buildings",
+                "german": "Bauwerke und Gebäude",
+                "spanish": "Estructuras y edificios",
+                "french": "Structures et bâtiments",
+                "italian": "Strutture ed edifici",
+                "japanese": "​建造​物​と​施設",
+                "korean": "​구조물과 ​건물",
+                "polish": "Gmachy i budynki",
+                "brazilian": "Estruturas e construções",
+                "russian": "Сооружения и постройки",
+                "simplified_chinese": "​结构​与​建筑",
+                "traditional_chinese": "​結構​與​建築"
+              },
+              "icon": "data/ui/fhd/cdlc03/icon_3d_cdlc03_gorgo_latium.png",
+              "items": [
+                {
+                  "type": "building",
+                  "guid": 160617,
+                  "name": {
+                    "english": "Petrified Gorgo",
+                    "german": "Versteinerte Gorgo",
+                    "spanish": "Gorgona petrificada",
+                    "french": "Gorgone pétrifiée",
+                    "italian": "Gorgone pietrificata",
+                    "japanese": "​ゴルゴン​の​石像",
+                    "korean": "​석화된 ​고르고",
+                    "polish": "Skamieniała gorgona",
+                    "brazilian": "Gorgo Petrificada",
+                    "russian": "Каменная Горгона",
+                    "simplified_chinese": "​石化​戈​耳​工",
+                    "traditional_chinese": "​石化​蛇​髮​女妖"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174706,
+                  "name": {
+                    "english": "Sisyphus",
+                    "german": "Sisyphos",
+                    "spanish": "Sísifo",
+                    "french": "Sisyphe",
+                    "italian": "Sisifo",
+                    "japanese": "​シーシュポス",
+                    "korean": "​시시포스",
+                    "polish": "Syzyf",
+                    "brazilian": "Sísifo",
+                    "russian": "Сизиф",
+                    "simplified_chinese": "​薛​西​弗​斯",
+                    "traditional_chinese": "​薛​西​弗​斯"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174715,
+                  "name": {
+                    "english": "Pillar of Pharos",
+                    "german": "Säulen von Pharos",
+                    "spanish": "Pilar de Pharos",
+                    "french": "Phare de Pharos",
+                    "italian": "Colonna di Pharos",
+                    "japanese": "​ファ​ロス​の​柱",
+                    "korean": "​파로스의 ​기둥",
+                    "polish": "Filar Farosa",
+                    "brazilian": "Pilar de Pharos",
+                    "russian": "Столп Фароса",
+                    "simplified_chinese": "​法​罗斯​立柱",
+                    "traditional_chinese": "​燈塔​之​柱"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174716,
+                  "name": {
+                    "english": "Statue of Zeus Ombrios",
+                    "german": "Statue des Zeus Ombrios",
+                    "spanish": "Estatua de Zeus Ombrios",
+                    "french": "Statue de Zeus Ombrios",
+                    "italian": "Statua di Zeus Ombrios",
+                    "japanese": "​ゼウス・​オン​ブリ​オス​像",
+                    "korean": "​제우스 ​옴브리오스 ​석상",
+                    "polish": "Posąg Zeusa Ombriosa",
+                    "brazilian": "Estátua de Zeus Ombrios",
+                    "russian": "Статуя Зевса Омбрия",
+                    "simplified_chinese": "​宙斯​·​奥​姆​布​利​欧​斯​雕像",
+                    "traditional_chinese": "​降雨​之​宙斯​雕像"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174719,
+                  "name": {
+                    "english": "Hall of Echoes",
+                    "german": "Halle der Echos",
+                    "spanish": "Salón de los ecos",
+                    "french": "Halle des échos",
+                    "italian": "Sala degli echi",
+                    "japanese": "​響き​の​広間",
+                    "korean": "​메아리의 ​전당",
+                    "polish": "Aula Pamięci",
+                    "brazilian": "Salão dos Ecos",
+                    "russian": "Зал Отголосков",
+                    "simplified_chinese": "​回响​大厅",
+                    "traditional_chinese": "​迴響​殿堂"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -11350,7 +11650,7 @@
                   "french": "Ramasseur de coquillages",
                   "italian": "Raccoglitore di conchiglie",
                   "japanese": "​貝​拾​い",
-                  "korean": "​조개 ​채집꾼",
+                  "korean": "​조개 ​채집장",
                   "polish": "Zbieracz muszli",
                   "brazilian": "Cata-conchas",
                   "russian": "Собиратели ракушек",
@@ -15234,24 +15534,6 @@
                     "simplified_chinese": "​传​令​官",
                     "traditional_chinese": "​公告​員"
                   }
-                },
-                {
-                  "type": "building",
-                  "guid": 174502,
-                  "name": {
-                    "english": "Builder's Obelisk",
-                    "german": "Baumeister-Obelisk",
-                    "spanish": "Obelisco del constructor",
-                    "french": "Obélisque de constructeur",
-                    "italian": "Obelisco del costruttore",
-                    "japanese": "​建築​者​の​オベリスク",
-                    "korean": "​건설자의 ​오벨리스크",
-                    "polish": "Obelisk budowniczego",
-                    "brazilian": "Obelisco do Construtor",
-                    "russian": "Обелиск строителя",
-                    "simplified_chinese": "​建造​者​方尖碑",
-                    "traditional_chinese": "​建築​工人​方尖碑"
-                  }
                 }
               ]
             },
@@ -15581,6 +15863,24 @@
                     "russian": "Кельтский костер",
                     "simplified_chinese": "​凯​尔​特​篝火",
                     "traditional_chinese": "​凱​爾​特​篝火"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174502,
+                  "name": {
+                    "english": "Builder's Obelisk",
+                    "german": "Baumeister-Obelisk",
+                    "spanish": "Obelisco del constructor",
+                    "french": "Obélisque de constructeur",
+                    "italian": "Obelisco del costruttore",
+                    "japanese": "​建築​者​の​オベリスク",
+                    "korean": "​건설자의 ​오벨리스크",
+                    "polish": "Obelisk budowniczego",
+                    "brazilian": "Obelisco do Construtor",
+                    "russian": "Обелиск строителя",
+                    "simplified_chinese": "​建造​者​方尖碑",
+                    "traditional_chinese": "​建築​工人​方尖碑"
                   }
                 }
               ]
@@ -16751,15 +17051,315 @@
         {
           "type": "category",
           "guid": 172240,
-          "name": null,
-          "icon": "",
+          "name": {
+            "english": "Echoes of Kassandra",
+            "german": "Echos der Kassandra",
+            "spanish": "Ecos de Kassandra",
+            "french": "Échos de Kassandra",
+            "italian": "Echi di Kassandra",
+            "japanese": "​カサンドラ​の​響き",
+            "korean": "​카산드라의 ​메아리",
+            "polish": "Echa Kasandry",
+            "brazilian": "Ecos de Kassandra",
+            "russian": "Отголоски Кассандры",
+            "simplified_chinese": "​卡​珊​德​拉​的​回响",
+            "traditional_chinese": "​卡​珊​卓​的​迴響"
+          },
+          "icon": "data/ui/fhd/base/icon_content/cdlc/icon_3d_cdlc_03.png",
           "items": [
             {
               "type": "category",
               "guid": 172239,
-              "name": null,
-              "icon": "",
-              "items": []
+              "name": {
+                "english": "Sculpture and Statuary",
+                "german": "Skulpturen und Statuen",
+                "spanish": "Esculturas y estatuas",
+                "french": "Sculptures et statues",
+                "italian": "Sculture e statue",
+                "japanese": "​彫刻​と​彫像",
+                "korean": "​조각상과 ​석상",
+                "polish": "Rzeźby i posągi",
+                "brazilian": "Escultura e estatuária",
+                "russian": "Скульптура и статуи",
+                "simplified_chinese": "​雕塑",
+                "traditional_chinese": "​雕塑​與​雕像"
+              },
+              "icon": "data/ui/fhd/cdlc03/icon_3d_cdlc03_statue_apollo.png",
+              "items": [
+                {
+                  "type": "building",
+                  "guid": 174703,
+                  "name": {
+                    "english": "Python and Apollo",
+                    "german": "Python und Apollo",
+                    "spanish": "Pitón y Apolo",
+                    "french": "Python et Apollon",
+                    "italian": "Pitone e Apollo",
+                    "japanese": "​ピュトン​と​アポロ​ン",
+                    "korean": "​파에톤과 ​아폴로",
+                    "polish": "Pyton i Apollo",
+                    "brazilian": "Píton e Apolo",
+                    "russian": "Пифон и Аполлон",
+                    "simplified_chinese": "​阿波罗​与​蟒蛇",
+                    "traditional_chinese": "​蟒蛇​與​太陽神"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174708,
+                  "name": {
+                    "english": "Statue of Kore",
+                    "german": "Statue der Kore",
+                    "spanish": "Estatua de Cora",
+                    "french": "Statue de Korè",
+                    "italian": "Statua di Kore",
+                    "japanese": "​ペルセポネー​像",
+                    "korean": "​코레 ​동상",
+                    "polish": "Posąg Kore",
+                    "brazilian": "Estátua de Kore",
+                    "russian": "Статуя Коры",
+                    "simplified_chinese": "​柯​瑞​雕像",
+                    "traditional_chinese": "​柯​瑞​雕像"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174709,
+                  "name": {
+                    "english": "Weary Boxer",
+                    "german": "Müder Boxer",
+                    "spanish": "Boxeador agotado",
+                    "french": "Boxeur épuisé",
+                    "italian": "Pugilista in riposo",
+                    "japanese": "​疲労​困憊​の​拳​闘士",
+                    "korean": "​지친 ​권투 ​선수",
+                    "polish": "Znużony pięściarz",
+                    "brazilian": "Boxeador Exausto",
+                    "russian": "Утомленный атлет",
+                    "simplified_chinese": "​筋​疲​力尽​的​拳手",
+                    "traditional_chinese": "​疲憊​的​拳擊手"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174710,
+                  "name": {
+                    "english": "Statue of Asclepios",
+                    "german": "Statue des Asklepios",
+                    "spanish": "Estatua de Asclepio",
+                    "french": "Statue d'Asclépios",
+                    "italian": "Statua di Asclepio",
+                    "japanese": "​アスクレーピオス​像",
+                    "korean": "​아스클레피오스 ​동상",
+                    "polish": "Posąg Asklepiosa",
+                    "brazilian": "Estátua de Asclépio",
+                    "russian": "Статуя Асклепия",
+                    "simplified_chinese": "​阿​斯克​勒​庇​俄​斯​雕像",
+                    "traditional_chinese": "​阿​斯克​勒​庇​俄​斯​雕像"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174711,
+                  "name": {
+                    "english": "Statue of Penelope",
+                    "german": "Statue der Penelope",
+                    "spanish": "Estatua de Penélope",
+                    "french": "Statue de Pénélope",
+                    "italian": "Statua di Penelope",
+                    "japanese": "​ペネロペ​像",
+                    "korean": "​페넬로페 ​동상",
+                    "polish": "Posąg Penelopy",
+                    "brazilian": "Estátua de Penélope",
+                    "russian": "Статуя Пенелопы",
+                    "simplified_chinese": "​佩​涅​罗​珀​雕像",
+                    "traditional_chinese": "​潘​妮​洛​碧​雕像"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174712,
+                  "name": {
+                    "english": "Pallas Athena",
+                    "german": "Pallas Athene",
+                    "spanish": "Palas Atenea",
+                    "french": "Pallas Athéna",
+                    "italian": "Pallade Atena",
+                    "japanese": "​パラス・​アテ​ナ",
+                    "korean": "​팔라스 ​아테나",
+                    "polish": "Pallas Atena",
+                    "brazilian": "Palas Atena",
+                    "russian": "Афина Паллада",
+                    "simplified_chinese": "​帕​拉​斯​·​雅典娜",
+                    "traditional_chinese": "​帕​拉​斯．​雅典娜"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174713,
+                  "name": {
+                    "english": "Statue of Artemis Kalliste",
+                    "german": "Statue der Artemis Kalliste",
+                    "spanish": "Estatua de Artemisa Kalliste",
+                    "french": "Statue d'Artémis Kallistè",
+                    "italian": "Statua di Artemide Callisto",
+                    "japanese": "​アルテミス・​カリ​ステ​像",
+                    "korean": "​아르테미스 ​칼리스테 ​동상",
+                    "polish": "Posąg Artemidy Kalliste",
+                    "brazilian": "Estátua de Ártemis Calisto",
+                    "russian": "Статуя Артемиды Каллисты",
+                    "simplified_chinese": "​美丽​女神​阿​尔​忒​弥​斯​雕像",
+                    "traditional_chinese": "​絕​美​阿​提​米​絲​雕像"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174714,
+                  "name": {
+                    "english": "Statue of Leonidas",
+                    "german": "Statue des Leonidas",
+                    "spanish": "Estatua de Leónidas",
+                    "french": "Statue de Léonidas",
+                    "italian": "Statua di Leonida",
+                    "japanese": "​レオニダス​の​像",
+                    "korean": "​레오니다스 ​동상",
+                    "polish": "Posąg Leonidasa",
+                    "brazilian": "Estátua de Leônidas",
+                    "russian": "Статуя Леонида",
+                    "simplified_chinese": "​列​奥​尼​达​斯​雕像",
+                    "traditional_chinese": "​列​歐​尼​達​斯​雕像"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174718,
+                  "name": {
+                    "english": "Statue of Kassandra",
+                    "german": "Statue der Kassandra",
+                    "spanish": "Estatua de Kassandra",
+                    "french": "Statue de Kassandra",
+                    "italian": "Statua di Kassandra",
+                    "japanese": "​カサンドラ​の​像",
+                    "korean": "​카산드라 ​동상",
+                    "polish": "Posąg Kasandry",
+                    "brazilian": "Estátua de Kassandra",
+                    "russian": "Статуя Кассандры",
+                    "simplified_chinese": "​卡​珊​德​拉​雕像",
+                    "traditional_chinese": "​卡​珊​卓​雕像"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "category",
+              "guid": 180467,
+              "name": {
+                "english": "Structures and Buildings",
+                "german": "Bauwerke und Gebäude",
+                "spanish": "Estructuras y edificios",
+                "french": "Structures et bâtiments",
+                "italian": "Strutture ed edifici",
+                "japanese": "​建造​物​と​施設",
+                "korean": "​구조물과 ​건물",
+                "polish": "Gmachy i budynki",
+                "brazilian": "Estruturas e construções",
+                "russian": "Сооружения и постройки",
+                "simplified_chinese": "​结构​与​建筑",
+                "traditional_chinese": "​結構​與​建築"
+              },
+              "icon": "data/ui/fhd/cdlc03/icon_3d_cdlc03_gorgo_albion.png",
+              "items": [
+                {
+                  "type": "building",
+                  "guid": 180455,
+                  "name": {
+                    "english": "Petrified Gorgo",
+                    "german": "Versteinerte Gorgo",
+                    "spanish": "Gorgona petrificada",
+                    "french": "Gorgone pétrifiée",
+                    "italian": "Gorgone pietrificata",
+                    "japanese": "​ゴルゴン​の​石像",
+                    "korean": "​석화된 ​고르고",
+                    "polish": "Skamieniała gorgona",
+                    "brazilian": "Gorgo Petrificada",
+                    "russian": "Каменная Горгона",
+                    "simplified_chinese": "​石化​戈​耳​工",
+                    "traditional_chinese": "​石化​蛇​髮​女妖"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 180459,
+                  "name": {
+                    "english": "Sisyphus",
+                    "german": "Sisyphos",
+                    "spanish": "Sísifo",
+                    "french": "Sisyphe",
+                    "italian": "Sisifo",
+                    "japanese": "​シーシュポス",
+                    "korean": "​시시포스",
+                    "polish": "Syzyf",
+                    "brazilian": "Sísifo",
+                    "russian": "Сизиф",
+                    "simplified_chinese": "​薛​西​弗​斯",
+                    "traditional_chinese": "​薛​西​弗​斯"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174715,
+                  "name": {
+                    "english": "Pillar of Pharos",
+                    "german": "Säulen von Pharos",
+                    "spanish": "Pilar de Pharos",
+                    "french": "Phare de Pharos",
+                    "italian": "Colonna di Pharos",
+                    "japanese": "​ファ​ロス​の​柱",
+                    "korean": "​파로스의 ​기둥",
+                    "polish": "Filar Farosa",
+                    "brazilian": "Pilar de Pharos",
+                    "russian": "Столп Фароса",
+                    "simplified_chinese": "​法​罗斯​立柱",
+                    "traditional_chinese": "​燈塔​之​柱"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174716,
+                  "name": {
+                    "english": "Statue of Zeus Ombrios",
+                    "german": "Statue des Zeus Ombrios",
+                    "spanish": "Estatua de Zeus Ombrios",
+                    "french": "Statue de Zeus Ombrios",
+                    "italian": "Statua di Zeus Ombrios",
+                    "japanese": "​ゼウス・​オン​ブリ​オス​像",
+                    "korean": "​제우스 ​옴브리오스 ​석상",
+                    "polish": "Posąg Zeusa Ombriosa",
+                    "brazilian": "Estátua de Zeus Ombrios",
+                    "russian": "Статуя Зевса Омбрия",
+                    "simplified_chinese": "​宙斯​·​奥​姆​布​利​欧​斯​雕像",
+                    "traditional_chinese": "​降雨​之​宙斯​雕像"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 174719,
+                  "name": {
+                    "english": "Hall of Echoes",
+                    "german": "Halle der Echos",
+                    "spanish": "Salón de los ecos",
+                    "french": "Halle des échos",
+                    "italian": "Sala degli echi",
+                    "japanese": "​響き​の​広間",
+                    "korean": "​메아리의 ​전당",
+                    "polish": "Aula Pamięci",
+                    "brazilian": "Salão dos Ecos",
+                    "russian": "Зал Отголосков",
+                    "simplified_chinese": "​回响​大厅",
+                    "traditional_chinese": "​迴響​殿堂"
+                  }
+                }
+              ]
             }
           ]
         },

@@ -1082,7 +1082,20 @@
       44483
     ],
     "guid": 113815,
-    "name": null,
+    "name": {
+      "brazilian": null,
+      "english": "Caeso's Warships\n",
+      "french": null,
+      "german": null,
+      "italian": null,
+      "japanese": null,
+      "korean": null,
+      "polish": null,
+      "russian": null,
+      "simplified_chinese": null,
+      "spanish": null,
+      "traditional_chinese": null
+    },
     "template": "AssetPool"
   },
   "114477": {
@@ -4416,6 +4429,31 @@
       156688
     ],
     "guid": 174727,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "182268": {
+    "assets": [
+      174703,
+      174708,
+      174709,
+      174710,
+      174711,
+      174712,
+      174713,
+      174714,
+      174715,
+      174716,
+      174718,
+      174719,
+      160617,
+      174706,
+      180455,
+      180457,
+      180459,
+      180461
+    ],
+    "guid": 182268,
     "name": null,
     "template": "AssetPool"
   },
@@ -7770,8 +7808,7 @@
       31752,
       31761,
       2880,
-      5977,
-      8579
+      5977
     ],
     "guid": 50251,
     "name": {
@@ -8071,6 +8108,8 @@
     "assets": [
       3190,
       2994,
+      2793,
+      2957,
       2793
     ],
     "guid": 50574,
@@ -8094,7 +8133,8 @@
     "assets": [
       5608,
       5973,
-      2800
+      2800,
+      2786
     ],
     "guid": 50575,
     "name": {
@@ -8119,7 +8159,8 @@
       5975,
       5611,
       2878,
-      5976
+      5976,
+      5849
     ],
     "guid": 50576,
     "name": {
@@ -8290,8 +8331,7 @@
   "50583": {
     "assets": [
       5606,
-      5470,
-      5291
+      5290
     ],
     "guid": 50583,
     "name": {
@@ -8339,9 +8379,13 @@
   "50585": {
     "assets": [
       31769,
+      2794,
       15514,
       31766,
-      5971
+      2669,
+      5971,
+      31752,
+      31761
     ],
     "guid": 50585,
     "name": {
@@ -8391,7 +8435,8 @@
       31773,
       2800,
       5470,
-      5291
+      5291,
+      5290
     ],
     "guid": 50587,
     "name": {
@@ -8560,7 +8605,8 @@
   "50594": {
     "assets": [
       3188,
-      2786
+      2786,
+      5973
     ],
     "guid": 50594,
     "name": {
@@ -8627,7 +8673,8 @@
     "assets": [
       5959,
       5974,
-      31764
+      31764,
+      2793
     ],
     "guid": 50597,
     "name": {
@@ -8739,7 +8786,7 @@
       "german": "Sammler",
       "italian": "Raccoglitori",
       "japanese": "​採集​者",
-      "korean": "​채집꾼",
+      "korean": "​채집장",
       "polish": "Zbieracze",
       "russian": "Собиратели",
       "simplified_chinese": "​采集​点",
@@ -9350,7 +9397,8 @@
       2800,
       23723,
       2694,
-      2699
+      2699,
+      8579
     ],
     "guid": 51905,
     "name": {
@@ -11977,18 +12025,18 @@
     ],
     "guid": 77964,
     "name": {
-      "brazilian": "Pastagens de Prado de Latium",
-      "english": "Latium Meadow Pastures",
-      "french": "Pâturages du Latium",
-      "german": "Weiden Latiums",
-      "italian": "Pascoli dei prati del Latium",
-      "japanese": "​ラティウム​の​草​の​茂​っ​た​牛​の​牧草地",
-      "korean": "​라티움 ​목초지",
-      "polish": "Łąki pastewne Latium",
-      "russian": "Луговые пастбища Лация",
-      "simplified_chinese": "​拉丁​姆​草​场",
-      "spanish": "Pastos de pradera latinos",
-      "traditional_chinese": "​拉丁​姆​草地​牧場"
+      "brazilian": "Pastagens de Plantações de Latium",
+      "english": "Latium Farmland Pastures",
+      "french": "Pâturages du Latium (terres agricoles)",
+      "german": "Ackerland-Weiden Latiums",
+      "italian": "Pascoli dei terreni agricoli del Latium",
+      "japanese": "​ラティウム​の​農地​の​牧草地",
+      "korean": "​라티움 ​농지 ​목초지",
+      "polish": "Pastwiska na polach uprawnych Lacjum",
+      "russian": "Пастбища Лация в угодьях",
+      "simplified_chinese": "​拉丁​姆​农田​牧场",
+      "spanish": "Pastos en terrenos de cultivo en el Latium",
+      "traditional_chinese": "​拉丁​姆​農地​牧場"
     },
     "template": "AssetPool"
   },
@@ -12000,18 +12048,18 @@
     ],
     "guid": 77965,
     "name": {
-      "brazilian": "Pastagens de Prado de Albion",
-      "english": "Albion Meadow Pastures",
-      "french": "Pâturages d'Albion",
-      "german": "Weiden Albions",
-      "italian": "Pascoli dei prati di Albion",
-      "japanese": "​アルビオン​の​草​の​茂​っ​た​牛​の​牧草地",
-      "korean": "​알비온 ​목초지",
-      "polish": "Łąki pastewne Albionu",
-      "russian": "Луговые пастбища Альбиона",
-      "simplified_chinese": "​阿​尔​比​恩​草​场",
-      "spanish": "Pastos de pradera albioneses",
-      "traditional_chinese": "​阿​爾​比​恩​草地​牧場"
+      "brazilian": "Pastagens de Plantações de Albion",
+      "english": "Albion Farmland Pastures",
+      "french": "Pâturages d'Albion (terres agricoles)",
+      "german": "Ackerland-Weiden Albions",
+      "italian": "Pascoli dei terreni agricoli di Albion",
+      "japanese": "​アルビオン​の​農地​の​牧草地",
+      "korean": "​알비온 ​농지 ​목초지",
+      "polish": "Pastwiska na polach uprawnych Albionu",
+      "russian": "Пастбища Альбиона в угодьях",
+      "simplified_chinese": "​阿​尔​比​恩​农田​牧场",
+      "spanish": "Pastos en terrenos de cultivo en Albion",
+      "traditional_chinese": "​阿​爾​比​恩​農地​牧場"
     },
     "template": "AssetPool"
   },
@@ -14684,7 +14732,20 @@
       3406
     ],
     "guid": 97655,
-    "name": null,
+    "name": {
+      "brazilian": null,
+      "english": "Harbours\n",
+      "french": null,
+      "german": null,
+      "italian": null,
+      "japanese": null,
+      "korean": null,
+      "polish": null,
+      "russian": null,
+      "simplified_chinese": null,
+      "spanish": null,
+      "traditional_chinese": null
+    },
     "template": "AssetPool"
   },
   "99540": {

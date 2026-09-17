@@ -4010,7 +4010,7 @@
         "german": "Meerfenchelernterin",
         "italian": "Raccoglitrice di salicornia",
         "japanese": "​サム​ファイア​摘み",
-        "korean": "​함초 ​채집꾼",
+        "korean": "​함초 ​채집장",
         "polish": "Hodowczyni kopru morskiego",
         "russian": "Сборщица морского укропа",
         "simplified_chinese": "​海​蓬​子​采摘​者",
@@ -4631,7 +4631,7 @@
         "german": "Kammmuschelmeister",
         "italian": "Raccoglitore di carapaci",
         "japanese": "​貝殻​拾​い",
-        "korean": "​갑각 ​채집꾼",
+        "korean": "​갑각 ​채집장",
         "polish": "Zbieracz małży",
         "russian": "Панцирник",
         "simplified_chinese": "​拾​贝​人",
@@ -8512,13 +8512,19 @@
             {
               "AdditionalOutputCycle": 2,
               "Amount": 1,
-              "Product": 2180
+              "Product": 2124
             }
           ],
           "ProductivityUpgrade": {
             "percental": false,
             "value": 35.0
-          }
+          },
+          "ReplaceInputs": [
+            {
+              "NewInput": 2124,
+              "OldInput": 2180
+            }
+          ]
         },
         "MaintenanceUpgrade": {
           "MaintenanceFactorUpgrade": {
@@ -12020,7 +12026,20 @@
       "guid": 50901,
       "icon": "data/ui/fhd/base/icon_content/items_specialist/unique/icon_3d_specialist_hooded_01.png",
       "infoDescription": null,
-      "name": null,
+      "name": {
+        "brazilian": null,
+        "english": "Caera",
+        "french": null,
+        "german": null,
+        "italian": null,
+        "japanese": null,
+        "korean": null,
+        "polish": null,
+        "russian": null,
+        "simplified_chinese": null,
+        "spanish": null,
+        "traditional_chinese": null
+      },
       "properties": {
         "Buff": {
           "SourceCategory": "Item"
@@ -12039,7 +12058,20 @@
       "guid": 50981,
       "icon": "data/ui/fhd/base/icon_content/items_specialist/unique/icon_3d_specialist_hooded_01.png",
       "infoDescription": null,
-      "name": null,
+      "name": {
+        "brazilian": null,
+        "english": "Julia's Belief Specialist",
+        "french": null,
+        "german": null,
+        "italian": null,
+        "japanese": null,
+        "korean": null,
+        "polish": null,
+        "russian": null,
+        "simplified_chinese": null,
+        "spanish": null,
+        "traditional_chinese": null
+      },
       "properties": {
         "AreaNeedAttributeBuff": {
           "BonusAttributes": {
@@ -12059,7 +12091,20 @@
       "guid": 51013,
       "icon": "data/ui/fhd/base/icon_content/items_specialist/unique/icon_3d_specialist_hooded_01.png",
       "infoDescription": null,
-      "name": null,
+      "name": {
+        "brazilian": null,
+        "english": "Maria Bacca",
+        "french": null,
+        "german": null,
+        "italian": null,
+        "japanese": null,
+        "korean": null,
+        "polish": null,
+        "russian": null,
+        "simplified_chinese": null,
+        "spanish": null,
+        "traditional_chinese": null
+      },
       "properties": {
         "Buff": {
           "SourceCategory": "Item"
@@ -14802,7 +14847,7 @@
       "infoDescription": null,
       "name": {
         "brazilian": "Moccix, arauta da heráldica",
-        "english": "Moccix. Escutcheological Herald",
+        "english": "Moccix, Escutcheological Herald",
         "french": "Moccix, héraut héraldique",
         "german": "Moccix. Wappenschild-Herold",
         "italian": "Moccix, messaggero escatologico",
@@ -17602,7 +17647,20 @@
       "guid": 68053,
       "icon": "data/ui/fhd/base/icon_content/items_specialist/unique/icon_3d_specialist_hooded_01.png",
       "infoDescription": null,
-      "name": null,
+      "name": {
+        "brazilian": null,
+        "english": "Caera",
+        "french": null,
+        "german": null,
+        "italian": null,
+        "japanese": null,
+        "korean": null,
+        "polish": null,
+        "russian": null,
+        "simplified_chinese": null,
+        "spanish": null,
+        "traditional_chinese": null
+      },
       "properties": {
         "Buff": {
           "SourceCategory": "Item"
@@ -17621,7 +17679,20 @@
       "guid": 68054,
       "icon": "data/ui/fhd/base/icon_content/items_specialist/unique/icon_3d_specialist_hooded_01.png",
       "infoDescription": null,
-      "name": null,
+      "name": {
+        "brazilian": null,
+        "english": "Caera",
+        "french": null,
+        "german": null,
+        "italian": null,
+        "japanese": null,
+        "korean": null,
+        "polish": null,
+        "russian": null,
+        "simplified_chinese": null,
+        "spanish": null,
+        "traditional_chinese": null
+      },
       "properties": {
         "Buff": {
           "SourceCategory": "Item"
@@ -21886,7 +21957,7 @@
       "infoDescription": null,
       "name": {
         "brazilian": "Belmaglo Atrius Leo, nomeador nobre",
-        "english": "Belmaglo Atrius Leo, Noble Nominator",
+        "english": "Belmagla Atria Lea, Noble Nominator",
         "french": "Belmaglo Atrius Leo, noble dispensateur",
         "german": "Belmaglo Atrius Leo, edler Ernenner",
         "italian": "Belmaglo Atrius Leo, nobile nominatore",
@@ -26010,7 +26081,7 @@
         "german": "Meerfenchelernterin",
         "italian": "Raccoglitrice di salicornia",
         "japanese": "​サム​ファイア​摘み",
-        "korean": "​함초 ​채집꾼",
+        "korean": "​함초 ​채집장",
         "polish": "Hodowczyni kopru morskiego",
         "russian": "Сборщица морского укропа",
         "simplified_chinese": "​海​蓬​子​采摘​者",
@@ -26652,7 +26723,7 @@
         "german": "Kammmuschelmeister",
         "italian": "Raccoglitore di carapaci",
         "japanese": "​貝殻​拾​い",
-        "korean": "​갑각 ​채집꾼",
+        "korean": "​갑각 ​채집장",
         "polish": "Zbieracz małży",
         "russian": "Панцирник",
         "simplified_chinese": "​拾​贝​人",
@@ -31288,8 +31359,9 @@
       },
       "rarity": "Mythic",
       "targets": [
-        50605,
-        50608
+        50608,
+        2970,
+        31753
       ],
       "tradePrice": 1000.0
     },
@@ -35348,7 +35420,20 @@
       "guid": 50900,
       "icon": "data/ui/fhd/base/icon_content/items_specialist/unique/icon_3d_specialist_hooded_01.png",
       "infoDescription": null,
-      "name": null,
+      "name": {
+        "brazilian": null,
+        "english": "Caera",
+        "french": null,
+        "german": null,
+        "italian": null,
+        "japanese": null,
+        "korean": null,
+        "polish": null,
+        "russian": null,
+        "simplified_chinese": null,
+        "spanish": null,
+        "traditional_chinese": null
+      },
       "rarity": "Quest",
       "targets": [
         50571
@@ -35362,8 +35447,34 @@
       "effectScope": "Area",
       "guid": 50977,
       "icon": "data/ui/fhd/base/icon_content/items_specialist/unique/icon_3d_specialist_hooded_01.png",
-      "infoDescription": null,
-      "name": null,
+      "infoDescription": {
+        "brazilian": null,
+        "english": "Someone who will help you build up Mercury-Lugus for Julia",
+        "french": null,
+        "german": null,
+        "italian": null,
+        "japanese": null,
+        "korean": null,
+        "polish": null,
+        "russian": null,
+        "simplified_chinese": null,
+        "spanish": null,
+        "traditional_chinese": null
+      },
+      "name": {
+        "brazilian": null,
+        "english": "Julia's Belief Specialist",
+        "french": null,
+        "german": null,
+        "italian": null,
+        "japanese": null,
+        "korean": null,
+        "polish": null,
+        "russian": null,
+        "simplified_chinese": null,
+        "spanish": null,
+        "traditional_chinese": null
+      },
       "rarity": "Quest",
       "targets": [],
       "tradePrice": 1000.0
@@ -35376,7 +35487,20 @@
       "guid": 51012,
       "icon": "data/ui/fhd/base/icon_content/items_specialist/unique/icon_3d_specialist_hooded_01.png",
       "infoDescription": null,
-      "name": null,
+      "name": {
+        "brazilian": null,
+        "english": "Maria Bacca",
+        "french": null,
+        "german": null,
+        "italian": null,
+        "japanese": null,
+        "korean": null,
+        "polish": null,
+        "russian": null,
+        "simplified_chinese": null,
+        "spanish": null,
+        "traditional_chinese": null
+      },
       "rarity": "Quest",
       "targets": [
         50569
@@ -39174,7 +39298,7 @@
       },
       "name": {
         "brazilian": "Moccix, arauta da heráldica",
-        "english": "Moccix. Escutcheological Herald",
+        "english": "Moccix, Escutcheological Herald",
         "french": "Moccix, héraut héraldique",
         "german": "Moccix. Wappenschild-Herold",
         "italian": "Moccix, messaggero escatologico",
@@ -42137,7 +42261,7 @@
         "french": "Soutirer leur argent aux petites gens ? Un art qu'il maîtrise depuis l'enfance. Il ourdit son ascension depuis ses cinq ans, et personne ne l'a vu venir. ",
         "german": "Er weiß, wie man Münzen aus einfachen Leuten herausbekommt. Seinen Aufstieg zur Macht plante er bereits im Alter von fünf Jahren. ",
         "italian": "Sa come estorcere monete alla gente comune. Pianifica la sua ascesa al potere da quando aveva V anni. ",
-        "japanese": "​庶民​から​金​を​巻き上げる​術​を​知​って​いる。​５​歳​の​頃​から​権力​へ​の​道​を​画策​してき​た。 ",
+        "japanese": "​庶民​から​金​を​巻き上げる​術​を​知​って​いる。​5​歳​の​頃​から​権力​へ​の​道​を​画策​してき​た。 ",
         "korean": "​평민들에게서 ​돈을 ​뜯어내는 ​방법을 ​잘 ​압니다. ​5​살 ​때부터 ​권력을 ​잡기 ​위한 ​음모를 ​꾸며왔습니다. ",
         "polish": "Wie jak wycisnąć grosz z prostych ludzi. Planuje swoje dojście do władzy, od kiedy skończył pięć lat. ",
         "russian": "Умеет вытряхивать деньги из простолюдинов. Мечтал о восхождении к власти с пятилетнего возраста. ",
@@ -46190,7 +46314,7 @@
       },
       "name": {
         "brazilian": "Belmaglo Atrius Leo, nomeador nobre",
-        "english": "Belmaglo Atrius Leo, Noble Nominator",
+        "english": "Belmagla Atria Lea, Noble Nominator",
         "french": "Belmaglo Atrius Leo, noble dispensateur",
         "german": "Belmaglo Atrius Leo, edler Ernenner",
         "italian": "Belmaglo Atrius Leo, nobile nominatore",
