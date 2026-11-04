@@ -6,6 +6,7 @@ import tkinter as tk
 from tkinter import messagebox
 import base64
 import math
+import zlib
 import copy
 import json
 import os
@@ -19,8 +20,12 @@ from config import (
     DEFAULT_TILE_SIZE, MIN_TILE_SIZE, MAX_TILE_SIZE, ZOOM_FACTOR,
     resource_path, FONT_SMALL, FONT_XSMALL,
 )
-from data_manager import BuildingData, get_data_manager, _get_45_grid_counts
-from dialogs import save_settings
+from data_manager import (BuildingData, get_data_manager, _get_45_grid_counts, _is_linear_piece,
+                          EMBANKMENT_NORMAL_OF, EMBANKMENT_MODULES,
+                          EMBANKMENT_BUILDINGS, EMBANKMENT_FREE_AREA, EMBANKMENT_VARIANTS,
+                          SLOT_REFERENCE_BUILDING, SLUICE_GATE, COASTAL_BUILDINGS, COAST_OR_LAND_BUILDINGS,
+                          DEPOTS, WATER_TOWERS, QUAYS)
+from ui_common import save_settings
 
 try:
     from PIL import Image, ImageTk, ImageDraw
@@ -31,9 +36,11 @@ except ImportError:
 # ── Island tile categories (must match extract_islands.py) ───────────────────
 _ISLE_SEA       = 0   # open sea / out of bounds
 _ISLE_LAND      = 1   # non-buildable terrain (cliffs, mountains)
-_ISLE_BUILDABLE = 2   # regular buildable land
+_ISLE_BUILDABLE = 2   # regular buildable land (dry land on Aegyptus islands)
 _ISLE_HARBOUR   = 3   # buildable coastal water (harbour zone)
-_ISLE_MARSH     = 4   # marsh / irrigation area (buildable)
+_ISLE_MARSH     = 4   # marsh / irrigation area (buildable, Albion)
+_ISLE_RIVERBANK = 5   # Nile riverbank / embankment (buildable, Aegyptus)
+_ISLE_FERTILE   = 6   # native fertile ground (buildable, Aegyptus)
 
 # Background colours per tile type, keyed by light_mode bool
 _ISLE_COLORS = {
@@ -43,6 +50,8 @@ _ISLE_COLORS = {
         _ISLE_BUILDABLE: '#1e3c1a',   # forest green
         _ISLE_HARBOUR:   '#0d2848',   # deep coastal blue
         _ISLE_MARSH:     '#3a4c10',   # olive-yellow (clearly distinct from green)
+        _ISLE_RIVERBANK: '#164a44',   # dark teal (between harbour blue and land green)
+        _ISLE_FERTILE:   '#2c6a12',   # rich green (lusher than dry land)
     },
     True: {   # light theme
         _ISLE_SEA:       '#4878b8',   # saturated blue
@@ -50,11 +59,14 @@ _ISLE_COLORS = {
         _ISLE_BUILDABLE: '#88c870',   # clear grass green
         _ISLE_HARBOUR:   '#60a0d0',   # coastal blue
         _ISLE_MARSH:     '#c8d838',   # yellow-green (clearly distinct from grass)
+        _ISLE_RIVERBANK: '#48b4a0',   # teal (clearly distinct from harbour and grass)
+        _ISLE_FERTILE:   '#3c9628',   # deep green (darker than dry grass)
     },
 }
 
 # Tiles on which land buildings may be placed
-_ISLE_BUILDABLE_TILES = {_ISLE_BUILDABLE, _ISLE_MARSH}
+_ISLE_BUILDABLE_TILES = {_ISLE_BUILDABLE, _ISLE_MARSH, _ISLE_RIVERBANK, _ISLE_FERTILE}
+
 
 ROAD_FILL_COLORS = {
     'Dirt Road':        '#c8a870',
@@ -64,8 +76,11 @@ ROAD_FILL_COLORS = {
     'Aqueduct Source':  '#5aaad4',
     'Aqueduct Cistern': '#3a80b4',
     'Drainage Channel': '#6a9080',
+    'Water Channel':    '#3aa0b0',
 }
 ROAD_FILL_DEFAULT = '#888888'
+ROAD_FILL_COLORS.update({f'{k} Bridge': v for k, v in list(ROAD_FILL_COLORS.items())
+                         if k.endswith('Road')})
 
 ROAD_PRIORITY = {
     'Dirt Road':   1,
@@ -77,6 +92,8 @@ ROAD_PRIORITY = {
 ROAD_STREET_DISTANCE_MULTIPLIER = {
     'Paved Road':  1.5,
     'Marble Road': 1.5,
+    'Paved Road Bridge':  1.5,
+    'Marble Road Bridge': 1.5,
 }
 ROAD_STREET_DISTANCE_DEFAULT = 1.0  # Dirt Road and anything else: no bonus
 
@@ -86,8 +103,21 @@ def _road_street_distance_cost(bd: BuildingData) -> float:
     multiplier = ROAD_STREET_DISTANCE_MULTIPLIER.get(bd.get_name('english'), ROAD_STREET_DISTANCE_DEFAULT)
     return 1.0 / multiplier
 
-MODULE_CONFLICT_LIGHTEN_STEP = 0.30  # blend-toward-white amount per rank in a colour-conflict cluster
-MODULE_CONFLICT_LIGHTEN_MAX  = 0.85  # cap so a large cluster doesn't wash out to white
+# Shade variants for farms whose fields touch a same-coloured farm's fields:
+# (blend amount, toward white (+) or black (-)); index 0 is the plain colour.
+MODULE_CONFLICT_SHADES = (0.0, 0.30, -0.25, 0.55, -0.45, 0.75)
+
+def _shade_color(hex_color: str, amount: float) -> str:
+    """Blend toward white (amount > 0) or black (amount < 0)."""
+    if amount >= 0:
+        return _lighten_color(hex_color, amount)
+    h = hex_color.lstrip('#')
+    if len(h) != 6:
+        return hex_color
+    k = 1.0 + amount
+    r, g, b = (int(int(h[i:i + 2], 16) * k) for i in (0, 2, 4))
+    return f'#{r:02x}{g:02x}{b:02x}'
+
 
 def _lighten_color(hex_color: str, amount: float) -> str:
     """Blend a '#rrggbb' colour toward white by `amount` (0-1)."""
@@ -108,7 +138,7 @@ def _lighten_color(hex_color: str, amount: float) -> str:
 # GUIDs 19723/29525) qualifies - Aqueduct Source and Aqueduct Cistern are
 # large single-placement endpoint structures, not drag-drawn like a road.
 _ROAD_LIKE_INFRA = frozenset({
-    'Aqueduct', 'Drainage Channel',
+    'Aqueduct', 'Drainage Channel', 'Water Channel',
 })
 
 
@@ -173,11 +203,13 @@ def _nibble_centroid(nibble: int) -> tuple[float, float]:
 
 def _is_drag_placeable(bd: BuildingData) -> bool:
     """True for buildings that support drag-to-place (roads, aqueducts, modules, fields)."""
-    return _is_road_like(bd) or bd.get_category_english() in _DRAG_PLACEABLE_CATEGORIES
+    return (_is_road_like(bd) or _is_linear_piece(bd)      # roads, aqueducts, walls, hedges
+            or bd.get_category_english() in _DRAG_PLACEABLE_CATEGORIES)
 
 
 _HOUSE_CATEGORIES = frozenset({
     'Roman Residence', 'Celtic Residence', 'Romano-Celtic Residence',
+    'Aegyptian Residence', 'Graeco-Roman Residence',
 })
 
 def _is_house(bd: BuildingData) -> bool:
@@ -189,24 +221,132 @@ def _road_priority(bd: BuildingData) -> int:
     """Return placement priority for road buildings (0 = not a road)."""
     if 'Road' not in bd.get_category_english():
         return 0
-    return ROAD_PRIORITY.get(bd.get_name('english'), 1)
+    name = bd.get_name('english')
+    if name.endswith(' Bridge'):
+        # Same rank as its road type: neither evicts the other where they join
+        return ROAD_PRIORITY.get(name[:-len(' Bridge')], 1)
+    return ROAD_PRIORITY.get(name, 1)
 
 
 # Infrastructure that a road may run underneath/across without colliding (the thin arch/canal segments - not the bulky source/cistern endpoints).
-_ROAD_CROSSABLE_INFRA = frozenset({'Aqueduct', 'Drainage Channel'})
+_ROAD_CROSSABLE_INFRA = frozenset({'Aqueduct', 'Drainage Channel', 'Water Channel'})
 
-# Building GUIDs for Governor Villa (Latium + Celtic) and Officium (Latium + Albion)
-# — used for the always-on radius overlay toggle and ghost-placement ring preview.
-_VILLA_OFFICIUM_GUIDS = frozenset({31032, 31050, 87350, 87351})
+# Building GUIDs for Governor Villa (Latium + Celtic + Aegyptus) and Officium
+# (Latium + Albion + Aegyptus) — used for the always-on radius overlay toggle
+# and ghost-placement ring preview.
+_VILLA_OFFICIUM_GUIDS = frozenset({31032, 31050, 87350, 87351, 149838, 149839})
+# Circle radius of each Villa/Officium (assets.xml RadiusDistance, equal to its
+# RestrictionRadius - the area that may not overlap another one).  The building
+# data keeps only one radius per building, for the Aegyptian Villa its
+# StreetDistance (40), which reaches 4 tiles further than the circle.
+_VILLA_CIRCLE_RADIUS = {31032: 36, 31050: 36, 149838: 36, 87350: 24, 87351: 24, 149839: 24}
 
-# Well, Watchtower, Latrine (Roman + Celtic) — Amenity-category buildings that are
-# immune to incoming radius buffs from other buildings (never count as "affected"
-# or receive attribute bonuses), while still emitting their own buff normally.
-_BUFF_IMMUNE_GUIDS = frozenset({71264, 71265, 71266, 71267, 71268, 71269})
+
+# Villa and Officium of each region, by island name prefix.
+_REGION_VILLA_OFFICIUM = {'roman': (31032, 87351), 'celtic': (31050, 87350), 'egypt': (149838, 149839)}
+_VILLA_GUIDS = frozenset(v for v, _o in _REGION_VILLA_OFFICIUM.values())
+_REGION_DEPOT = {'roman': 4115, 'celtic': 29663, 'egypt': 159123}
+_REGION_PIER = {'roman': 31608, 'celtic': 31611, 'egypt': 179570}
+# Aegyptus is left out for now: its Depots and Piers belong on the coast, not in the harbour.
+_DEPOT_PLANNER_REGIONS = frozenset({'roman', 'celtic'})
+# Coast tiles on the island background, per light_mode.
+_COAST_COLORS = {False: (92, 84, 42), True: (232, 214, 140)}
+
+# Building slots of an island (extract_islands.read_slots): M = mountain, R = river,
+# S = Albion marsh.  Solid outline = fixed slot, dashed = the map generator may or
+# may not activate it.  Colours per light_mode.
+_SLOT_COLORS = {False: {'M': '#f2a33a', 'R': '#39c0f0', 'S': '#b5e04a'},
+                True:  {'M': '#a85a00', 'R': '#0a6ea8', 'S': '#55701a'}}
+_SLOT_SNAP_RANGE = 7.0     # tiles from the cursor to a slot building's centre
+_SLOT_POSITION_TOLERANCE = 0.3   # stamps and imports round diagonal positions slightly
+_PLACED_INDEX_CELL = 16          # tiles
+
+
+def _slot_kind(bd: BuildingData) -> Optional[str]:
+    """The slot kind a building must stand on, or None for free-standing buildings."""
+    if bd.mountain_building:
+        return 'M'
+    if bd.river_building:
+        return 'R'
+    return 'S' if bd.guid == SLUICE_GATE else None
+
+
+def _rotate_nibble_90cw(nibble: int) -> int:
+    """Field tile triangles after a 90° CW turn (bit3=T → bit2=R → bit1=B → bit0=L → T)."""
+    return (nibble >> 1) | ((nibble & 1) << 3)
+
+
+def _villa_circle(bd: BuildingData, r_val: float = None) -> float:
+    """Circle radius of a Villa/Officium, scaled like r_val (a range upgrade
+    of its stored radius), or the stored radius for other buildings."""
+    base = bd.radius.get('value', 0) if isinstance(bd.radius, dict) else 0
+    circle = _VILLA_CIRCLE_RADIUS.get(bd.guid, base)
+    if r_val is not None and base:
+        circle *= r_val / base
+    return circle
+
+# Well, Watchtower, Latrine (Roman + Celtic + Egyptian) — Amenity-category buildings
+# that are immune to incoming radius buffs from other buildings (never count as
+# "affected" or receive attribute bonuses), while still emitting their own buff normally.
+_BUFF_IMMUNE_GUIDS = frozenset({71264, 71265, 71266, 71267, 71268, 71269,
+                                 152993, 152994, 152995})
+
+def _clip_network(bd: BuildingData):
+    """Network whose 45°/90° junctions clip the exposed diamond corner:
+    'road' (streets, aqueducts, channels - one group, as before), 'wall'
+    (wall/palisade pieces) or 'hedge'; None for anything else."""
+    if _is_road_like(bd):
+        return 'road'
+    if bd.width == 1 and bd.height == 1 and _is_linear_piece(bd):
+        return 'wall' if bd.get_category_english() == 'Defensive Building' else 'hedge'
+    return None
+
+
+def _is_gate(bd: BuildingData) -> bool:
+    """City gates: 1×N pieces of the wall network."""
+    return bd.get_category_english() == 'Defensive Building' and bd.width == 1 and bd.height > 1
+
 
 def _is_road_crossable_infra(bd: BuildingData) -> bool:
+    if bd.get_category_english() == 'Defensive Building':
+        return bd.width == 1 and bd.height > 1      # gates: streets run through them
     return (bd.get_category_english() == 'Infrastructure Building'
             and bd.get_name('english') in _ROAD_CROSSABLE_INFRA)
+
+
+def _orthogonal_only(bd: BuildingData) -> bool:
+    """1×1 field modules stay on the 90° grid: 45° field tiles mixed with 90°
+    ones are cut off by the game, and 90° tiles with auto-fitted half/quarter
+    pieces can fill any area.  Pastures and larger modules keep 45°."""
+    return bd.get_category_english() == 'Cultivation Area' and bd.width == 1 and bd.height == 1
+
+
+# 1×1 draggable farm field tiles (counted by area, edge-connected to their
+# farm); larger cultivation modules such as Lotus Ponds count one each.
+_is_field_tile = _orthogonal_only
+
+
+def _tile_centred(bd: BuildingData) -> bool:
+    """At 45° these pieces are centred on a tile centre (a game graph node):
+    network pieces and wall gates (1×N defensive pieces on the wall line)."""
+    return _is_linear_piece(bd) or (bd.get_category_english() == 'Defensive Building'
+                                    and bd.width == 1 and bd.height > 1)
+
+
+def _draw_layer(bd: Optional[BuildingData]) -> float:
+    """Draw order: quay tiles (0) and roads (1-3) underneath, then network
+    pieces such as walls, aqueducts and channels (5), buildings on top (10) -
+    so towers and gates on a wall, or fields under an aqueduct, stay visible."""
+    if bd is None:
+        return 10
+    pri = _road_priority(bd)
+    if pri > 0:
+        return pri
+    if bd.get_category_english() == 'Ground Patterns' and bd.width == 1 and bd.height == 1:
+        return 0
+    if _is_linear_piece(bd):
+        return 5
+    return 10
 
 
 def _can_coexist(bd_a: BuildingData, bd_b: BuildingData) -> bool:
@@ -214,6 +354,21 @@ def _can_coexist(bd_a: BuildingData, bd_b: BuildingData) -> bool:
     a_road, b_road = _road_priority(bd_a) > 0, _road_priority(bd_b) > 0
     if a_road and b_road:
         return True  # road vs road: overlap allowed, eviction handles priority
+    if bd_a.guid == bd_b.guid and _is_linear_piece(bd_a):
+        return True  # 45° aqueduct/wall corner diamonds overlap their neighbours
+    for x, y in ((bd_a, bd_b), (bd_b, bd_a)):
+        cx, cy = x.get_category_english(), y.get_category_english()
+        if cx == 'Cultivation Area' and y.get_name('english') == 'Aqueduct':
+            return True  # aqueduct arches span farm fields
+        if (cx == 'Defensive Building' and cy == 'Defensive Building'
+                and _is_linear_piece(y) and not _is_linear_piece(x)):
+            return True  # towers and gates sit on the wall line
+        if x.guid in QUAYS and y.guid not in QUAYS and (
+                y.guid in COASTAL_BUILDINGS or y.guid in COAST_OR_LAND_BUILDINGS):
+            return True  # coastal buildings and towers stand on quays
+        if (cx == 'Defensive Building' and _is_linear_piece(x)
+                and (_road_priority(y) > 0 or _is_road_crossable_infra(y))):
+            return True  # walls cross roads and aqueducts
     a_cross, b_cross = _is_road_crossable_infra(bd_a), _is_road_crossable_infra(bd_b)
     return (a_road and b_cross) or (b_road and a_cross)
 
@@ -404,11 +559,13 @@ def _overlaps_nonbuildable_half(poly: list, tx: int, ty: int, quad: int) -> bool
     return True  # overlapping on all axes
 
 
-class CanvasWidget(tk.Frame):
-    """Main canvas widget with grid, building placement, etc."""
+class CanvasCore:
+    """Main canvas logic with grid, building placement, etc.  UI-toolkit
+    neutral: a shell class (CanvasWidget for Tk, qt_canvas.QtCanvasWidget for
+    Qt) supplies self.canvas (tk.Canvas API) and the hooks below."""
 
     def __init__(self, master, app, **kwargs):
-        super().__init__(master, bg=BG_MAIN, **kwargs)
+        self._init_shell(master, **kwargs)
         self.app = app
         self.dm = get_data_manager()
 
@@ -416,7 +573,7 @@ class CanvasWidget(tk.Frame):
         self.tile_size = DEFAULT_TILE_SIZE   # current pixel size of one tile
         self.pan_x = 0.0                     # canvas origin in screen coords
         self.pan_y = 0.0
-        self.show_45_grid = tk.BooleanVar(value=self._setting('show_45_grid', True))
+        self.show_45_grid = self._bool_var(self._setting('show_45_grid', True))
 
 
         # Buildings
@@ -435,6 +592,7 @@ class CanvasWidget(tk.Frame):
         # full redraw when the overlay toggles are on.
         self._villa_pb_cache: Optional[list] = None
         self._free_area_pb_cache: Optional[list] = None
+        self._effect_targets_cache: Optional[tuple] = None   # (fingerprint, [targets]) - see _effect_targets
 
         # Connected-road-network graph, used for StreetDistance BFS.
         # Rebuilt lazily (see _get_road_graph) whenever placed_buildings changes.
@@ -483,23 +641,27 @@ class CanvasWidget(tk.Frame):
         self._pending_photo_cache_clear = False  # see _on_mousewheel / _redraw
 
         # Delete mode
-        self.delete_mode = tk.BooleanVar(value=False)
+        self.delete_mode = self._bool_var(False)
 
         # Light / dark mode
-        self.light_mode = tk.BooleanVar(value=self._setting('light_mode', False))
+        self.light_mode = self._bool_var(self._setting('light_mode', False))
 
         # Road / module display settings
-        self.road_show_outline  = tk.BooleanVar(value=self._setting('road_show_outline', True))
-        self.road_show_icon     = tk.BooleanVar(value=self._setting('road_show_icon', True))
-        self.module_show_icon   = tk.BooleanVar(value=self._setting('module_show_icon', True))
+        self.road_show_outline  = self._bool_var(self._setting('road_show_outline', True))
+        self.road_show_icon     = self._bool_var(self._setting('road_show_icon', True))
+        self.module_show_icon   = self._bool_var(self._setting('module_show_icon', True))
 
         # Placement-mode toggles
-        self.module_rect_mode = tk.BooleanVar(value=self._setting('module_rect_mode', False))  # 1x1 modules/fields: rectangle-fill drag
-        self.line_mode        = tk.BooleanVar(value=self._setting('line_mode', False))  # roads/channels/aqueducts: click-click line tool
+        self.module_rect_mode = self._bool_var(self._setting('module_rect_mode', False))  # 1x1 modules/fields: rectangle-fill drag
+        self.line_mode        = self._bool_var(self._setting('line_mode', False))  # roads/channels/aqueducts: click-click line tool
 
         # Overlay toggles
-        self.show_villa_radius   = tk.BooleanVar(value=self._setting('show_villa_radius', False))   # always-on Villa/Officium radius rings
-        self.show_villa_in_range = tk.BooleanVar(value=self._setting('show_villa_in_range', False)) # light-blue highlight inside Villa/Officium radius
+        self.show_villa_radius   = self._bool_var(self._setting('show_villa_radius', False))   # always-on Villa/Officium radius rings
+        self.show_villa_in_range = self._bool_var(self._setting('show_villa_in_range', False)) # light-blue highlight inside Villa/Officium radius
+        self.show_slots = self._bool_var(self._setting('show_slots', True))   # mountain/river/marsh slots drawn on the island
+        # Ceres' "Vervactor's Plough" religion effect: farms and plantations
+        # support +50% modules (for +50% base productivity)
+        self.ceres_modules = self._bool_var(self._setting('ceres_modules', False))
 
         # Persist these display/tool settings across app restarts.
         for _key, _var in [
@@ -512,8 +674,20 @@ class CanvasWidget(tk.Frame):
             ('line_mode', self.line_mode),
             ('show_villa_radius', self.show_villa_radius),
             ('show_villa_in_range', self.show_villa_in_range),
+            ('show_slots', self.show_slots),
+            ('ceres_modules', self.ceres_modules),
         ]:
             _var.trace_add('write', lambda *_a, k=_key, v=_var: self._persist_setting(k, v))
+
+        # Island slots and the Villa/Officium planner
+        self._island_slots: list = []       # dicts: kind, fixed, u, v, deg (stored-tile frame)
+        self._island_coast: Optional[bytes] = None   # 1 per coast tile, same frame as _island_tiles
+        self._island_coast_core: Optional[bytes] = None   # coast without its landward line
+        self._island_rot_steps = 0          # 90° CW turns since the island was loaded
+        self._slot_cache: dict = {}         # (guid, slot index) -> (gx, gy, rotation)
+        self._slot_free_rotation = None     # build rotation to restore when leaving a slot
+        self._pick_callback = None          # next placement reports its position instead
+        self._plan_preview = None           # planner result shown on the canvas
 
         # Road drag-placement state
         self._road_drag_active = False
@@ -539,6 +713,8 @@ class CanvasWidget(tk.Frame):
         # Multi-building paste ghost state (Ctrl+V with >1 building copied,
         # or move mode below re-using the same machinery)
         self._paste_active = False
+        self._paste_is_stamp = False         # game stamp: the coast and riverbank tile rules don't apply
+        self._placed_index = None            # see _build_placed_index
         self._paste_clipboard: list = []     # cloned PlacedBuilding items, original positions
         self._paste_anchor_orig = None       # (gx, gy) whole-tile reference anchor at copy time
         self._paste_ghost_pos = None         # (gx, gy) current mouse-tracked target anchor
@@ -579,6 +755,7 @@ class CanvasWidget(tk.Frame):
         self._deferred_island_bg_id = None          # kept so _on_pan_start cancel is harmless
         self._deferred_stats_id = None              # deferred info-panel stats update
 
+        self._clipboard: list = []
         self._build_ui()
         self._bind_events()
         self._center_view()
@@ -590,88 +767,29 @@ class CanvasWidget(tk.Frame):
             return default
         return settings.get(key, default)
 
-    def _persist_setting(self, key: str, var: tk.BooleanVar, *_):
+    # ── shell hooks (overridden by the toolkit shell) ──────────────────────
+    def _init_shell(self, master, **kwargs):
+        raise NotImplementedError
+
+    def _bool_var(self, value: bool):
+        """A boolean setting variable with get()/set()/trace_add('write', cb)."""
+        raise NotImplementedError
+
+    def _make_photo(self, img):
+        """Turn a PIL image into an image object for canvas.create_image()."""
+        raise NotImplementedError
+
+    def _message(self, kind: str, title: str, text: str):
+        """Show a message box; kind is 'info' or 'error'."""
+        raise NotImplementedError
+
+    def _persist_setting(self, key: str, var, *_):
         """Write a display/tool checkbox's current value back to app.settings and save it, so it survives an app restart."""
         settings = getattr(self.app, 'settings', None)
         if settings is None:
             return
         settings[key] = var.get()
         save_settings(settings)
-
-    # ------------------------------------------------------------------ #
-    #  UI construction
-    # ------------------------------------------------------------------ #
-    def _build_ui(self):
-        self.canvas = tk.Canvas(
-            self, bg=BG_MAIN, highlightthickness=0,
-            cursor="crosshair"
-        )
-        self.canvas.pack(fill=tk.BOTH, expand=True)
-
-        # Bottom-right overlay: quick display-setting toggles
-        self._overlay_frame = tk.Frame(self.canvas, bg=BG_SECTION, bd=1, relief=tk.FLAT)
-        self._overlay_frame.place(relx=1.0, rely=1.0, anchor='se', x=-4, y=-4)
-
-        self._make_hotbar_checkbox(self._overlay_frame, "45° Grid", self.show_45_grid).pack(side=tk.TOP, anchor='w', padx=6, pady=(4, 2))
-        self._make_hotbar_checkbox(self._overlay_frame, "Module Icons", self.module_show_icon).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
-        self._make_hotbar_checkbox(self._overlay_frame, "Road Icons", self.road_show_icon).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
-        self._make_hotbar_checkbox(self._overlay_frame, "Module Box Fill", self.module_rect_mode).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
-        self._make_hotbar_checkbox(self._overlay_frame, "Road Line Tool", self.line_mode).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
-        self._make_hotbar_checkbox(self._overlay_frame, "Villa/Offic. Radius", self.show_villa_radius).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
-        self._make_hotbar_checkbox(self._overlay_frame, "In-Range Highlight", self.show_villa_in_range).pack(side=tk.TOP, anchor='w', padx=6, pady=(2, 4))
-
-    def _make_hotbar_checkbox(self, parent, label: str, variable: tk.BooleanVar) -> tk.Frame:
-        """Small Unicode-glyph checkbox for the bottom-right canvas overlay
-        (matching the View menu's underlying setting, just quicker to reach)."""
-        frame = tk.Frame(parent, bg=BG_SECTION, cursor='hand2')
-        glyph = tk.Label(frame, text='☐', bg=BG_SECTION, fg=FG_GOLD, font=FONT_SMALL, cursor='hand2')
-        glyph.pack(side=tk.LEFT, padx=(0, 4))
-        tk.Label(frame, text=label, bg=BG_SECTION, fg=FG_DIM, font=FONT_SMALL, cursor='hand2').pack(side=tk.LEFT)
-
-        def _refresh(*_):
-            glyph.config(text='☑' if variable.get() else '☐')
-            self._redraw()
-
-        def _toggle(*_):
-            variable.set(not variable.get())
-
-        variable.trace_add('write', _refresh)
-        for w in [frame] + list(frame.winfo_children()):
-            w.bind('<Button-1>', _toggle)
-        _refresh()
-        return frame
-
-    def _bind_events(self):
-        c = self.canvas
-        c.bind("<Configure>", self._on_resize)
-        c.bind("<MouseWheel>", self._on_mousewheel)          # Windows/Mac
-        c.bind("<Button-4>", self._on_mousewheel)            # Linux scroll up
-        c.bind("<Button-5>", self._on_mousewheel)            # Linux scroll down
-        c.bind("<ButtonPress-2>", self._on_pan_start)
-        c.bind("<B2-Motion>", self._on_pan_move)
-        c.bind("<ButtonRelease-2>", self._on_pan_end)
-        c.bind("<ButtonPress-1>", self._on_left_click)
-        c.bind("<B1-Motion>", self._on_left_drag)
-        c.bind("<ButtonRelease-1>", self._on_left_release)
-        c.bind("<ButtonPress-3>", self._on_right_click)
-        c.bind("<Double-Button-1>", self._on_double_click)
-        c.bind("<Motion>", self._on_mouse_move)
-        c.bind("<Leave>", self._on_mouse_leave)
-
-        # Keyboard – bound at top-level via app
-        self.bind_all("<Delete>", self._on_delete_key)
-        self.bind_all("<comma>", self._on_rotate_ccw)
-        self.bind_all("<period>", self._on_rotate_cw)
-        self.bind_all("<Control-z>", self._on_undo)
-        self.bind_all("<Control-y>", self._on_redo)
-        self.bind_all("<Control-c>", self._on_copy)
-        self.bind_all("<Control-v>", self._on_paste)
-        self.bind_all("<Control-a>", self._on_select_all)
-        self.bind_all("<KeyPress-m>", lambda e: self.start_move_mode())
-        self.bind_all("<KeyPress-M>", lambda e: self.start_move_mode())
-        self.bind_all("<Shift-KeyPress-u>", self._on_road_swap)
-        self.bind_all("<Shift-KeyPress-U>", self._on_road_swap)
-        self._clipboard: list = []
 
     # ------------------------------------------------------------------ #
     #  Coordinate helpers
@@ -698,7 +816,8 @@ class CanvasWidget(tk.Frame):
         return cx, cy
 
     @staticmethod
-    def _snap_45_anchor(gx_raw: float, gy_raw: float, nw: int, nh: int):
+    def _snap_45_anchor(gx_raw: float, gy_raw: float, nw: int, nh: int,
+                        tile_centre: Optional[bool] = None):
         """
         Snap the anchor (top-left of bounding box) of a 45°-rotated building
         so that all four building edges fall exactly on diagonal grid lines.
@@ -712,6 +831,14 @@ class CanvasWidget(tk.Frame):
         offset_u = 0.5 if nw % 2 == 1 else 0.0
         offset_v = 0.5 if nh % 2 == 1 else 0.0
         bbox_half = (nw + nh) * 0.25
+        if tile_centre or (tile_centre is None and nw == 2 and nh == 2):
+            # 45° network pieces (roads, aqueducts, channels, walls, hedges -
+            # the only 2×2 pieces) and wall gates must sit on a tile centre:
+            # the game's graph nodes are tile centres, and a diagonal road
+            # centred on a tile corner is rebuilt by the game as a blob of
+            # straight road.
+            cx_raw, cy_raw = gx_raw + bbox_half, gy_raw + bbox_half
+            return math.floor(cx_raw) + 0.5 - bbox_half, math.floor(cy_raw) + 0.5 - bbox_half
         # Centre from raw anchor
         u_raw = gx_raw + gy_raw + 2 * bbox_half   # = Cx + Cy
         v_raw = gx_raw - gy_raw                    # = Cx - Cy (bbox_half cancels)
@@ -744,7 +871,8 @@ class CanvasWidget(tk.Frame):
         else:
             nw, nh = _get_45_grid_counts(bd, rot)
             bbox_half = (nw + nh) * 0.25
-            return self._snap_45_anchor(cx - bbox_half, cy - bbox_half, nw, nh)
+            return self._snap_45_anchor(cx - bbox_half, cy - bbox_half, nw, nh,
+                                        _tile_centred(bd))
 
     def snap_to_grid(self, gx: float, gy: float, rotation: int = 0, bd: BuildingData = None):
         """Snap grid coords to tile or 0.5-tile grid depending on rotation."""
@@ -753,7 +881,7 @@ class CanvasWidget(tk.Frame):
             return float(math.floor(gx)), float(math.floor(gy))
         elif bd is not None:
             nw, nh = _get_45_grid_counts(bd, rot)
-            return self._snap_45_anchor(gx, gy, nw, nh)
+            return self._snap_45_anchor(gx, gy, nw, nh, _tile_centred(bd))
         else:
             # No building data: snap to nearest 45°-grid corner (both-odd fallback)
             return self._snap_45_anchor(gx, gy, 1, 1)
@@ -788,11 +916,13 @@ class CanvasWidget(tk.Frame):
         if self._island_tiles is not None:
             self._draw_island_bg()
         self._draw_grid(w, h)
+        self._draw_island_slots()
         in_range = self._draw_buildings()
         self._draw_radius_overlay()
         villa_in_range = self._get_villa_in_range()
         self._draw_villa_in_range_highlights(villa_in_range)
         self._draw_in_range_highlights(in_range)
+        self._draw_plan_preview()
         self._draw_ghost()
         if self._box_sel_rect is not None:
             # Redrawn separately
@@ -932,12 +1062,17 @@ class CanvasWidget(tk.Frame):
             _ortho: set = set()
             for _pb in self.placed_buildings:
                 _bd = self.dm.get_building(_pb.guid)
-                if _bd and _is_road_like(_bd) and not _pb.nibble:
-                    _pos = (math.floor(_pb.grid_x), math.floor(_pb.grid_y))
+                _net = _clip_network(_bd) if _bd else None
+                if _net and not _pb.nibble:
+                    _pos = (_net, math.floor(_pb.grid_x), math.floor(_pb.grid_y))
                     if _pb.rotation % 360 not in (0, 90, 180, 270):
                         _diag.add(_pos)
                     else:
                         _ortho.add(_pos)
+                elif _bd is not None and _is_gate(_bd):
+                    _d, _o = self._gate_wall_positions(_pb, _bd)
+                    _diag |= _d
+                    _ortho |= _o
             self._road_pos_cache = (_diag, _ortho)
         diag_road_pos, ortho_road_pos = self._road_pos_cache
 
@@ -947,16 +1082,7 @@ class CanvasWidget(tk.Frame):
         # The sort order depends only on building type (guid), not position, so cache it and only rebuild when placed_buildings changes.
         if self._draw_order_cache is None:
             def _draw_key(pb):
-                bd = self.dm.get_building(pb.guid)
-                if not bd:
-                    return 10
-                pri = _road_priority(bd)
-                if pri > 0:
-                    return pri  # 1-3: road tiles drawn underneath buildings
-                if (bd.get_category_english() == 'Ground Patterns'
-                        and bd.width == 1 and bd.height == 1):
-                    return 0    # 1x1 quay tiles also drawn underneath
-                return 10       # all other buildings drawn on top of roads/quays
+                return _draw_layer(self.dm.get_building(pb.guid))
             self._draw_order_cache = sorted(self.placed_buildings, key=_draw_key)
 
         for pb in self._draw_order_cache:
@@ -1005,8 +1131,11 @@ class CanvasWidget(tk.Frame):
             bd = self.dm.get_building(pb.guid)
             if not bd:
                 continue
+            # The Villa/Officium area is the radius circle, also for the
+            # Aegyptian Villa whose own Prestige effect runs along the streets.
             in_range.update(self._compute_in_range_ids(
-                bd, pb.grid_x, pb.grid_y, pb.rotation, exclude_id=pb.instance_id))
+                bd, pb.grid_x, pb.grid_y, pb.rotation, exclude_id=pb.instance_id,
+                r_val_override=_villa_circle(bd), r_type='Radius'))
         return in_range
 
     def _draw_villa_in_range_highlights(self, villa_in_range: set):
@@ -1020,6 +1149,73 @@ class CanvasWidget(tk.Frame):
             if not bd:
                 continue
             self._draw_reach_fill(bd, pb.grid_x, pb.grid_y, pb.rotation, '#00e5ff')
+
+    def _draw_stair_connectors(self, pb: PlacedBuilding, bd: BuildingData, fill: str,
+                               outline: str, ortho_pos: set, diag_pos: set):
+        """Staircase step of a network: this straight piece and the next one
+        one row up or down to the right touch only at a corner (the game's
+        one-step diagonal edge between them).  The joint covers half of each
+        of the two cells beside both pieces - drawn as triangles with a
+        diagonal border, where that cell is free."""
+        net = _clip_network(bd)
+        if not net:
+            return
+        c = self.canvas
+        x, y = math.floor(pb.grid_x), math.floor(pb.grid_y)
+        tag = f'bld_{pb.instance_id}'
+        for dy in (-1, 1):
+            if ((net, x + 1, y + dy) not in ortho_pos or (net, x + 1, y) in ortho_pos
+                    or (net, x, y + dy) in ortho_pos):
+                continue
+            if dy < 0:      # next piece up-right: cell above keeps its lower-right half,
+                tris = [((x, y + dy), [(x, y), (x + 1, y - 1), (x + 1, y)]),
+                        # the cell to the right its upper-left half
+                        ((x + 1, y), [(x + 1, y), (x + 2, y), (x + 1, y + 1)])]
+            else:           # next piece down-right: cell below keeps its upper-right half,
+                tris = [((x, y + dy), [(x, y + 1), (x + 1, y + 1), (x + 1, y + 2)]),
+                        # the cell to the right its lower-left half
+                        ((x + 1, y), [(x + 1, y), (x + 1, y + 1), (x + 2, y + 1)])]
+            for cell, tri in tris:
+                if self._collision_map.get(cell) or (net, cell[0], cell[1]) in diag_pos:
+                    continue        # occupied: e.g. the step of a parallel road
+                pts = [v for gx, gy in tri for v in self.grid_to_canvas(gx, gy)]
+                c.create_polygon(pts, fill=fill, outline='', tags=tag)
+                (ax, ay), (bx, by) = self._stair_diagonal(tri)
+                c.create_line(*self.grid_to_canvas(ax, ay), *self.grid_to_canvas(bx, by),
+                              fill=outline, tags=tag)
+
+    @staticmethod
+    def _stair_diagonal(tri: list) -> tuple:
+        """The diagonal side of a right triangle given by three grid points."""
+        for i in range(3):
+            a, b = tri[i], tri[(i + 1) % 3]
+            if a[0] != b[0] and a[1] != b[1]:
+                return a, b
+        return tri[0], tri[1]
+
+    def _gate_wall_positions(self, pb: PlacedBuilding, bd: BuildingData) -> tuple:
+        """Wall-network positions a gate stands on, as (diagonal, orthogonal)
+        sets in the format of _road_pos_cache: a gate is part of the wall line,
+        so wall pieces next to it keep their joint corners."""
+        if pb.rotation % 90 == 0:
+            return set(), {('wall', tx, ty) for tx, ty in
+                           _get_occupied_tiles(bd, pb.grid_x, pb.grid_y, pb.rotation)}
+        pts = self._get_poly_pts(bd, pb.grid_x, pb.grid_y, pb.rotation)
+        cx, cy = sum(pts[0::2]) / 4, sum(pts[1::2]) / 4
+        e1 = (pts[2] - pts[0], pts[3] - pts[1])
+        e2 = (pts[4] - pts[2], pts[5] - pts[3])
+        dx, dy = max(e1, e2, key=lambda e: e[0] ** 2 + e[1] ** 2)   # long side
+        ux, uy = (dx > 0) - (dx < 0), (dy > 0) - (dy < 0)
+        half = (bd.height - 1) / 2
+        if abs(cx - round(cx)) < 0.25 and abs(cy - round(cy)) < 0.25:
+            half /= 2           # one-step gate centred on a tile corner: nodes at its ends
+        nodes = set()
+        k = -half
+        while k <= half + 1e-9:
+            # a node's 2×2 diamond is anchored one tile up-left of its centre
+            nodes.add(('wall', math.floor(cx + k * ux - 1), math.floor(cy + k * uy - 1)))
+            k += 1
+        return nodes, set()
 
     def _draw_placed_building(self, pb: PlacedBuilding, ghost=False, alpha_factor=1.0, in_range=False, parent_color_ranks: Optional[dict] = None, diag_road_pos: set = None, ortho_road_pos: set = None):
         bd = self.dm.get_building(pb.guid)
@@ -1121,11 +1317,14 @@ class CanvasWidget(tk.Frame):
                         fill='', outline=FG_GOLD, width=1,
                         dash=(3, 3), tags=f'bld_{pb.instance_id}'
                     )
+                if w == 1 and h == 1 and ortho_road_pos is not None:
+                    self._draw_stair_connectors(pb, bd, fill, outline_c, ortho_road_pos, diag_road_pos)
 
-            # Icon (skipped for roads/modules per display settings)
+            # Icon (skipped for roads/modules per display settings; field
+            # tiles only from tile size 8 up - too small in the overview)
             center_cx = cx0 + px_w / 2
             center_cy = cy0 + px_h / 2
-            if road_fill is None and not skip_module_icon:
+            if road_fill is None and not skip_module_icon and (ts >= 8 or not _is_field_tile(bd)):
                 icon_px = max(1, int(min(px_w, px_h) * 0.65))
                 icon = self._get_icon(bd, icon_px)
                 if icon:
@@ -1156,6 +1355,10 @@ class CanvasWidget(tk.Frame):
 
             cx = cx0 + bbox_px
             cy = cy0 + bbox_px
+            if _is_gate(bd):
+                # a gate is part of the wall line: as wide as the 2-unit wall
+                # pieces around it (same centre and length)
+                nw, nh = (2, nh) if nw < nh else (nw, 2)
 
             pts = [
                 cx + (nh - nw) * half, cy - (nw + nh) * half,
@@ -1177,17 +1380,18 @@ class CanvasWidget(tk.Frame):
             #   corner: a 1×1 road at anchor (ax,ay) covers [ax,ax+1]×[ay,ay+1],
             #   so corner (px,py) is covered when any of the 4 anchors
             #   {px-1,px}×{py-1,py} is present in ortho_road_pos.
-            if (is_road and nw == 2 and nh == 2
+            net = _clip_network(bd) if not ghost else None
+            if (net and nw == 2 and nh == 2
                     and diag_road_pos is not None and ortho_road_pos is not None):
                 gx_r = math.floor(pb.grid_x)
                 gy_r = math.floor(pb.grid_y)
-                # Diagonal neighbours; each covers exactly two diamond corners:
+                # Diagonal neighbours of the same network; each covers two corners:
                 #   NE (−1,−1) → T and L   NW (−1,+1) → L and B
                 #   SE (+1,−1) → T and R   SW (+1,+1) → R and B
-                ne  = (gx_r - 1, gy_r - 1) in diag_road_pos
-                sw  = (gx_r + 1, gy_r + 1) in diag_road_pos
-                nw_ = (gx_r - 1, gy_r + 1) in diag_road_pos
-                se  = (gx_r + 1, gy_r - 1) in diag_road_pos
+                ne  = (net, gx_r - 1, gy_r - 1) in diag_road_pos
+                sw  = (net, gx_r + 1, gy_r + 1) in diag_road_pos
+                nw_ = (net, gx_r - 1, gy_r + 1) in diag_road_pos
+                se  = (net, gx_r + 1, gy_r - 1) in diag_road_pos
                 if ne + sw + nw_ + se == 1:
                     # Corner canvas positions (in grid tile units from anchor):
                     #   T → (gx+1, gy)   R → (gx+2, gy+1)
@@ -1195,11 +1399,16 @@ class CanvasWidget(tk.Frame):
                     # A 1×1 ortho tile at (ax,ay) covers corner (px,py) when
                     # px-1 ≤ ax ≤ px  AND  py-1 ≤ ay ≤ py.
                     def _oc(px, py):  # ortho covers corner (px,py)?
-                        return (px, py) in ortho_road_pos
-                    t_ok = ne or se or _oc(gx_r + 1, gy_r    )
-                    r_ok = sw or se or _oc(gx_r + 2, gy_r + 1)
-                    b_ok = sw or nw_ or _oc(gx_r + 1, gy_r + 2)
-                    l_ok = ne or nw_ or _oc(gx_r,     gy_r + 1)
+                        return (net, px, py) in ortho_road_pos
+                    # A diagonal piece one tile straight N/E/S/W is the other
+                    # end of a 1-tile spacer step the game puts between two
+                    # parallel diagonal runs: that corner is the joint, keep it.
+                    def _dc(dx, dy):
+                        return (net, gx_r + dx, gy_r + dy) in diag_road_pos
+                    t_ok = ne or se or _oc(gx_r + 1, gy_r    ) or _dc(0, -1)
+                    r_ok = sw or se or _oc(gx_r + 2, gy_r + 1) or _dc(1, 0)
+                    b_ok = sw or nw_ or _oc(gx_r + 1, gy_r + 2) or _dc(0, 1)
+                    l_ok = ne or nw_ or _oc(gx_r,     gy_r + 1) or _dc(-1, 0)
                     miss = (not t_ok, not r_ok, not b_ok, not l_ok)
                     if miss.count(True) == 1:
                         # Clip only the 2 outer sub-triangles of the missing corner by replacing that corner with the midpoints of its two adjacent edges.
@@ -1252,8 +1461,8 @@ class CanvasWidget(tk.Frame):
                     c.create_polygon(s_pts, fill='', outline=FG_GOLD,
                                      width=1, dash=(3, 3), tags=tag)
 
-            if road_fill is None and not skip_module_icon and ts >= 8:
-                icon_px = max(8, int(bbox_px * 0.65))
+            if road_fill is None and not skip_module_icon:
+                icon_px = max(1, int(bbox_px * 0.65))
                 icon = self._get_icon(bd, icon_px)
                 if icon:
                     c.create_image(cx, cy, image=icon, anchor='center', tags='ghost' if ghost else f'bld_{pb.instance_id}')
@@ -1287,8 +1496,12 @@ class CanvasWidget(tk.Frame):
         # Check collision
         bd = self.dm.get_building(self.build_mode_guid)
         if bd:
-            collision = (self._check_collision(bd, gx, gy, self.build_rotation)
-                         or self._check_module_radius(bd, gx, gy)
+            nib = self._module_fit(bd, gx, gy, self.build_rotation)
+            if nib:
+                ghost_pb.nibble = nib      # field tile auto-fitted to a half/quarter
+            collision = (nib is None
+                         or self._module_limit_exceeded(bd, nib)
+                         or self._check_module_radius(bd, gx, gy, self.build_rotation)
                          or self._check_villa_officium_overlap(bd, gx, gy, self.build_rotation))
             old_sel = set(self.selected_ids)
             self.selected_ids = set()
@@ -1348,15 +1561,19 @@ class CanvasWidget(tk.Frame):
         oy = self._paste_ghost_pos[1] - self._paste_anchor_orig[1]
         old_sel = set(self.selected_ids)
         self.selected_ids = set()
+        if self._paste_is_stamp:
+            self._placed_index = self._build_placed_index()
         for pb in self._paste_clipboard:
             bd = self.dm.get_building(pb.guid)
             if not bd:
                 continue
             gx, gy = pb.grid_x + ox, pb.grid_y + oy
-            ghost_pb = PlacedBuilding(pb.guid, gx, gy, pb.rotation, instance_id=-1)
+            ghost_pb = PlacedBuilding(pb.guid, gx, gy, pb.rotation, instance_id=-1, nibble=pb.nibble)
             self._draw_placed_building(ghost_pb, ghost=True)
-            if self._check_collision(bd, gx, gy, pb.rotation):
+            if self._check_collision(bd, gx, gy, pb.rotation, nibble=pb.nibble,
+                                     edge_rules=not self._paste_is_stamp):
                 self._draw_collision_tint(bd, gx, gy, pb.rotation)
+        self._placed_index = None
         self.selected_ids = old_sel
 
     @staticmethod
@@ -1429,7 +1646,8 @@ class CanvasWidget(tk.Frame):
                 if pair in checked_pairs:
                     continue
                 checked_pairs.add(pair)
-                if self._polys_touch(road_polys[rid], road_polys[other_id]):
+                if (self._polys_touch(road_polys[rid], road_polys[other_id])
+                        or self._corner_step(road_polys[rid], road_polys[other_id], tile_to_roads)):
                     road_neighbors[rid].add(other_id)
                     road_neighbors[other_id].add(rid)
 
@@ -1438,6 +1656,21 @@ class CanvasWidget(tk.Frame):
         self._road_graph = (tile_to_roads, road_tiles, road_neighbors, road_polys, road_cost)
         self._road_graph_dirty = False
         return self._road_graph
+
+    @staticmethod
+    def _corner_step(pa: list, pb: list, tile_to_roads: dict) -> bool:
+        """Two straight 1×1 road squares touching only at a corner, with no
+        road on either square beside both: a one-step diagonal edge of the
+        game's network (a staircase step), so they are connected."""
+        if len(pa) != 8 or len(pb) != 8:
+            return False
+        ax, ay, bx, by = min(pa[0::2]), min(pa[1::2]), min(pb[0::2]), min(pb[1::2])
+        if (max(pa[0::2]) - ax != 1 or max(pa[1::2]) - ay != 1
+                or max(pb[0::2]) - bx != 1 or max(pb[1::2]) - by != 1
+                or abs(ax - bx) != 1 or abs(ay - by) != 1
+                or ax % 1 or ay % 1 or bx % 1 or by % 1):
+            return False
+        return not tile_to_roads.get((int(bx), int(ay))) and not tile_to_roads.get((int(ax), int(by)))
 
     def _incremental_road_graph_update(self, pb_add=None, evict_ids=()):
         """Update the cached road graph for one new road tile and/or evictions.
@@ -1494,7 +1727,8 @@ class CanvasWidget(tk.Frame):
                             candidates |= tile_to_roads.get((col + dc, row + dr), set())
                 candidates.discard(rid_new)
                 for other_id in candidates:
-                    if self._polys_touch(poly_new, road_polys[other_id]):
+                    if (self._polys_touch(poly_new, road_polys[other_id])
+                            or self._corner_step(poly_new, road_polys[other_id], tile_to_roads)):
                         road_neighbors[rid_new].add(other_id)
                         road_neighbors[other_id].add(rid_new)
 
@@ -1543,7 +1777,7 @@ class CanvasWidget(tk.Frame):
 
     def _compute_in_range_ids(self, bd_sel: BuildingData, gx: float, gy: float,
                                rotation: int, exclude_id: int = None,
-                               r_val_override: float = None) -> set:
+                               r_val_override: float = None, r_type: str = None) -> set:
         """Return instance_ids of (non-road, non-module) buildings within
         bd_sel's effect radius, for a building at gx,gy,rotation. Works for
         either a placed building (pass its instance_id as exclude_id) or a
@@ -1552,28 +1786,19 @@ class CanvasWidget(tk.Frame):
         applying a tech range upgrade)."""
         if not isinstance(bd_sel.radius, dict):
             return set()
-        r_type = bd_sel.radius.get('type', 'Radius')
+        r_type = r_type or bd_sel.radius.get('type', 'Radius')
         r_val  = r_val_override if r_val_override is not None else bd_sel.radius.get('value', 0)
 
         in_range = set()
 
         if r_type == 'Radius':
             scx, scy = self._building_center(bd_sel, gx, gy, rotation)
-            for pb in self.placed_buildings:
+            r2 = r_val * r_val
+            for pb, _bd, ocx, ocy, _rect in self._effect_targets():
                 if pb.instance_id == exclude_id:
                     continue
-                bd = self.dm.get_building(pb.guid)
-                if not bd:
-                    continue
-                if bd.guid in _BUFF_IMMUNE_GUIDS:
-                    continue
-                # Roads, channels, modules/fields, and purely decorative items
-                # aren't meaningful targets for an effect radius.
-                if _is_road_like(bd) or bd.get_category_english() in _RADIUS_EXCLUDED_CATEGORIES:
-                    continue
-                ocx, ocy = self._building_center(bd, pb.grid_x, pb.grid_y, pb.rotation)
                 dx, dy = ocx - scx, ocy - scy
-                if math.sqrt(dx * dx + dy * dy) <= r_val:
+                if dx * dx + dy * dy <= r2:
                     in_range.add(pb.instance_id)
         else:
             # StreetDistance: real graph distance along the connected road
@@ -1605,18 +1830,10 @@ class CanvasWidget(tk.Frame):
             min_col -= 2;  max_col += 2
             min_row -= 2;  max_row += 2
 
-            for pb in self.placed_buildings:
+            for pb, bd, _cx, _cy, (x0, y0, x1, y1) in self._effect_targets():
                 if pb.instance_id == exclude_id:
                     continue
-                bd = self.dm.get_building(pb.guid)
-                if not bd:
-                    continue
-                if bd.guid in _BUFF_IMMUNE_GUIDS:
-                    continue
-                if _is_road_like(bd) or bd.get_category_english() in _RADIUS_EXCLUDED_CATEGORIES:
-                    continue
                 # Spatial pre-filter using footprint bounding box
-                x0, y0, x1, y1 = self._footprint_rect(bd, pb)
                 if (math.ceil(x1) < min_col or math.floor(x0) > max_col or
                         math.ceil(y1) < min_row or math.floor(y0) > max_row):
                     continue
@@ -1626,6 +1843,30 @@ class CanvasWidget(tk.Frame):
                     in_range.add(pb.instance_id)
 
         return in_range
+
+    def _effect_targets(self) -> list:
+        """Buildings an effect radius can reach - no roads/channels, modules,
+        fields, decoration or buff-immune buildings - with their centre and
+        footprint box.  The same list serves every effect building, so it is
+        built once per layout state instead of re-classifying all placed
+        buildings for each of them (189 effect buildings x 12k buildings on a
+        large savegame import)."""
+        key = (id(self.placed_buildings), len(self.placed_buildings))
+        if self._effect_targets_cache is not None and self._effect_targets_cache[0] == key:
+            return self._effect_targets_cache[1]
+        targets = []
+        for pb in self.placed_buildings:
+            bd = self.dm.get_building(pb.guid)
+            if not bd or bd.guid in _BUFF_IMMUNE_GUIDS:
+                continue
+            # Roads, channels, modules/fields, and purely decorative items
+            # aren't meaningful targets for an effect radius.
+            if _is_road_like(bd) or bd.get_category_english() in _RADIUS_EXCLUDED_CATEGORIES:
+                continue
+            cx, cy = self._building_center(bd, pb.grid_x, pb.grid_y, pb.rotation)
+            targets.append((pb, bd, cx, cy, self._footprint_rect(bd, pb)))
+        self._effect_targets_cache = (key, targets)
+        return targets
 
     def _get_in_range_ids(self) -> set:
         """Return instance_ids of buildings within the selected building's effect radius."""
@@ -1681,6 +1922,33 @@ class CanvasWidget(tk.Frame):
         ids = self._compute_in_range_ids(bd_sel, gx, gy, rotation, exclude_id,
                                          r_val_override)
         return [pb.guid for pb in self.placed_buildings if pb.instance_id in ids]
+
+    def _in_range_ids_by_scope(self, bd: BuildingData, gx: float, gy: float, rotation: int,
+                               exclude_id: int = None, r_val_override: float = None):
+        """{effectScope: instance ids} for a street-distance building, whose
+        Radius-scoped effects (e.g. the Aegyptian Villa's items) reach every
+        building within the same value as a circle; None for other buildings."""
+        if not isinstance(bd.radius, dict) or bd.radius.get('type') != 'StreetDistance':
+            return None
+        return {'StreetDistance': self._compute_in_range_ids(bd, gx, gy, rotation, exclude_id,
+                                                             r_val_override, r_type='StreetDistance'),
+                'Radius': self._compute_in_range_ids(bd, gx, gy, rotation, exclude_id,
+                                                     _villa_circle(bd, r_val_override), r_type='Radius')}
+
+    def get_in_range_guids_by_scope(self, bd_sel: BuildingData, gx: float, gy: float,
+                                    rotation: int, exclude_id: int = None,
+                                    active_tech_guids: set = None):
+        """Like get_in_range_guids, per effect scope (see _in_range_ids_by_scope)."""
+        r_val_override = None
+        if active_tech_guids and isinstance(bd_sel.radius, dict):
+            mult = self.dm.get_range_multiplier(bd_sel.guid, active_tech_guids)
+            if mult != 1.0:
+                r_val_override = bd_sel.radius.get('value', 0) * mult
+        by = self._in_range_ids_by_scope(bd_sel, gx, gy, rotation, exclude_id, r_val_override)
+        if by is None:
+            return None
+        return {t: [pb.guid for pb in self.placed_buildings if pb.instance_id in ids]
+                for t, ids in by.items()}
 
     def _draw_radius_overlay(self):
         """Draw effect-radius/module-radius indicators for either the single
@@ -1766,8 +2034,6 @@ class CanvasWidget(tk.Frame):
         mod_color  = '#0d47a1' if light else '#4fc3f7'
         free_color = '#1b5e20' if light else '#4caf50'
         line_w     = 3 if light else 2
-        eff_dash   = (10, 3) if light else (8, 4)
-        thin_dash  = (8, 3) if light else (4, 4)
 
         if has_radius:
             r_type = bd.radius.get('type', 'Radius')
@@ -1775,9 +2041,17 @@ class CanvasWidget(tk.Frame):
             r_px   = r_val * ts
             if r_type == 'Radius':
                 c.create_oval(cx - r_px, cy - r_px, cx + r_px, cy + r_px,
-                              outline=eff_color, fill='', width=line_w, dash=eff_dash,
+                              outline=eff_color, fill='', width=line_w,
                               tags=('radius_overlay', canvas_tag))
             else:
+                if bd.guid in _VILLA_OFFICIUM_GUIDS:
+                    # Villa/Officium areas may not overlap; the placement check
+                    # (_check_villa_officium_overlap) uses this circle even when
+                    # the effect itself spreads along the streets.
+                    rc_px = _villa_circle(bd, r_val) * ts
+                    c.create_oval(cx - rc_px, cy - rc_px, cx + rc_px, cy + rc_px,
+                                  outline=eff_color, fill='', width=line_w,
+                                  tags=('radius_overlay', canvas_tag))
                 # StreetDistance – real graph distance along the connected
                 # road network (paved/marble tiles cost less, see
                 # _road_street_distance_cost), not a geometric shape, so
@@ -1806,13 +2080,13 @@ class CanvasWidget(tk.Frame):
             r_eff = bd.module_build_radius + min(bd.width, bd.height) / 2
             r_px = r_eff * ts
             c.create_oval(cx - r_px, cy - r_px, cx + r_px, cy + r_px,
-                          outline=mod_color, fill='', width=line_w, dash=thin_dash,
+                          outline=mod_color, fill='', width=line_w,
                           tags=('radius_overlay', canvas_tag))
 
         if has_free_radius:
             r_px = bd.free_area_productivity['influenceRadius'] * ts
             c.create_oval(cx - r_px, cy - r_px, cx + r_px, cy + r_px,
-                          outline=free_color, fill='', width=line_w, dash=thin_dash,
+                          outline=free_color, fill='', width=line_w,
                           tags=('radius_overlay', canvas_tag))
 
     def _draw_reach_outline(self, bd: BuildingData, gx: float, gy: float,
@@ -1904,7 +2178,7 @@ class CanvasWidget(tk.Frame):
             except Exception:
                 pass
 
-        photo = ImageTk.PhotoImage(img)
+        photo = self._make_photo(img)
         self._photo_cache[key] = photo
         return photo
 
@@ -2031,6 +2305,7 @@ class CanvasWidget(tk.Frame):
                     self._pb_by_id_cache.pop(eid, None)
             self._pb_by_id_cache[pb.instance_id] = pb
 
+        self._effect_targets_cache = None
         # ── Update Villa/Officium and free-area subset caches ────────────
         if self._villa_pb_cache is not None:
             if evict:
@@ -2057,33 +2332,14 @@ class CanvasWidget(tk.Frame):
             if bd is None:
                 self._draw_order_cache.append(pb)
             else:
-                pri = _road_priority(bd)
-                is_quay = (bd.get_category_english() == 'Ground Patterns'
-                           and bd.width == 1 and bd.height == 1)
-                if is_quay:
-                    new_key = 0
-                elif pri > 0:
-                    new_key = pri  # 1, 2, or 3 for road-like tiles
-                else:
-                    new_key = 10  # regular buildings always on top
+                new_key = _draw_layer(bd)
                 if new_key == 10:
                     self._draw_order_cache.append(pb)
                 else:
                     # Insert before the first entry with a higher priority value.
                     inserted = False
                     for i, existing in enumerate(self._draw_order_cache):
-                        ebd = self.dm.get_building(existing.guid)
-                        if ebd is None:
-                            existing_key = 10
-                        else:
-                            epri = _road_priority(ebd)
-                            if epri > 0:
-                                existing_key = epri
-                            elif (ebd.get_category_english() == 'Ground Patterns'
-                                  and ebd.width == 1 and ebd.height == 1):
-                                existing_key = 0
-                            else:
-                                existing_key = 10
+                        existing_key = _draw_layer(self.dm.get_building(existing.guid))
                         if existing_key > new_key:
                             self._draw_order_cache.insert(i, pb)
                             inserted = True
@@ -2100,8 +2356,9 @@ class CanvasWidget(tk.Frame):
                 # the cache and let _draw_buildings() rebuild it on demand.
                 self._road_pos_cache = None
                 diag_set, ortho_set = set(), set()
-            if bd is not None and _is_road_like(bd) and not pb.nibble:
-                pos = (math.floor(pb.grid_x), math.floor(pb.grid_y))
+            net = _clip_network(bd) if bd is not None else None
+            if net and not pb.nibble:
+                pos = (net, math.floor(pb.grid_x), math.floor(pb.grid_y))
                 if pb.rotation % 360 not in (0, 90, 180, 270):
                     diag_set.add(pos)
                 else:
@@ -2159,7 +2416,7 @@ class CanvasWidget(tk.Frame):
         if self._island_quads is not None and ts >= 4:
             self._render_island_quads(scaled, left, top, right, bottom, ts)
 
-        photo = ImageTk.PhotoImage(scaled)
+        photo = self._make_photo(scaled)
         self._island_chunk_photos[key] = photo
         return photo
 
@@ -2218,9 +2475,12 @@ class CanvasWidget(tk.Frame):
     def _try_place_road_at(self, gx: float, gy: float):
         """Place one road/module tile without pushing undo (used during drag-placement)."""
         bd = self.dm.get_building(self.build_mode_guid)
-        if not bd or self._check_collision(bd, gx, gy, self.build_rotation):
+        if not bd:
             return
-        if self._check_module_radius(bd, gx, gy):
+        nib = self._module_fit(bd, gx, gy, self.build_rotation)
+        if nib is None or self._module_limit_exceeded(bd, nib):
+            return
+        if self._check_module_radius(bd, gx, gy, self.build_rotation):
             return
         # Block placement if it would polygon-overlap any tile placed in this drag session
         if self._road_drag_placed_ids:
@@ -2246,7 +2506,7 @@ class CanvasWidget(tk.Frame):
             for eid in evict:
                 self.canvas.delete(f'bld_{eid}')
         pb = PlacedBuilding(self.build_mode_guid, gx, gy, self.build_rotation,
-                            parent_id=self._module_parent_id)
+                            parent_id=self._module_parent_id, nibble=nib)
         self.placed_buildings.append(pb)
         self._road_drag_placed_ids.add(pb.instance_id)
         self._road_drag_last_pos = (gx, gy)
@@ -2386,7 +2646,7 @@ class CanvasWidget(tk.Frame):
         for (pgx, pgy) in perimeter_pos:
             if self._check_collision(bd, pgx, pgy, road_rot):
                 continue
-            if self._check_module_radius(bd, pgx, pgy):
+            if self._check_module_radius(bd, pgx, pgy, road_rot):
                 continue
             # 45° roads coexist with each other so _check_collision won't prevent
             # stacking; use a polygon overlap check against already-placed roads.
@@ -2428,6 +2688,11 @@ class CanvasWidget(tk.Frame):
             return
 
         if self.build_mode_guid is not None:
+            if self._move_mode_active:
+                # Moving one building puts down exactly that building (no house
+                # block / line / rectangle drag), which also ends the move.
+                self._place_building(event)
+                return
             bd = self.dm.get_building(self.build_mode_guid)
             if bd and _is_house(bd):
                 # Residence block: drag out a max-2-wide, custom-length block of houses
@@ -2436,9 +2701,10 @@ class CanvasWidget(tk.Frame):
                 self._house_drag_positions = (
                     [self._ghost_grid_pos] if self._ghost_grid_pos is not None else [])
                 self._redraw()
-            elif bd and _is_road_like(bd) and self.line_mode.get():
-                # Building click → surround block (takes priority over line tool)
-                hit_iid = self._find_building_at(event.x, event.y)
+            elif bd and (_is_road_like(bd) or _is_linear_piece(bd)) and self.line_mode.get():
+                # Building click → surround block (takes priority over line tool;
+                # roads/aqueducts/channels only - walls and hedges just draw lines)
+                hit_iid = self._find_building_at(event.x, event.y) if _is_road_like(bd) else None
                 hit_pb  = next((p for p in self.placed_buildings
                                 if p.instance_id == hit_iid), None) if hit_iid else None
                 hit_bd  = self.dm.get_building(hit_pb.guid) if hit_pb else None
@@ -2581,7 +2847,7 @@ class CanvasWidget(tk.Frame):
                         new_y = float(math.floor(raw_y + 0.5))
                     else:
                         nw, nh = _get_45_grid_counts(bd, rot)
-                        new_x, new_y = self._snap_45_anchor(raw_x, raw_y, nw, nh)
+                        new_x, new_y = self._snap_45_anchor(raw_x, raw_y, nw, nh, _tile_centred(bd))
                     candidates[pb.instance_id] = (new_x, new_y, bd, rot)
 
                 # Pass 2: rigid-block move - all buildings move together or none do.
@@ -2786,7 +3052,24 @@ class CanvasWidget(tk.Frame):
             bbox_half = (nw + nh) * 0.25
             # Centre the ghost on the cursor, then snap anchor to full 45°-grid tile
             gx, gy = self._snap_45_anchor(gx_raw - bbox_half, gy_raw - bbox_half,
-                                          nw, nh)
+                                          nw, nh, _tile_centred(bd))
+
+        slot = self._slot_snap(bd, gx_raw, gy_raw)
+        rot_before = self.build_rotation
+        if slot is not None:
+            gx, gy, slot_rot = slot
+            if self._slot_free_rotation is None:
+                self._slot_free_rotation = self.build_rotation
+            self.build_rotation = slot_rot
+        elif self._slot_free_rotation is not None:
+            # Left the slot: back to the rotation the user had, on its own grid.
+            self.build_rotation = self._slot_free_rotation
+            self._slot_free_rotation = None
+            self._update_ghost(cx, cy)
+            self._redraw()
+            return
+        if self.build_rotation % 90 != rot_before % 90:
+            self._layout_dirty = True       # the grid shown follows the rotation
 
         self._ghost_grid_pos = (gx, gy)
 
@@ -2822,9 +3105,16 @@ class CanvasWidget(tk.Frame):
             return
 
         gx, gy = self._ghost_grid_pos
-        if self._check_collision(bd, gx, gy, self.build_rotation):
+        nib = self._module_fit(bd, gx, gy, self.build_rotation)
+        if nib is None or self._module_limit_exceeded(bd, nib):
             return
-        if self._check_module_radius(bd, gx, gy):
+        if self._check_module_radius(bd, gx, gy, self.build_rotation):
+            return
+        if self._pick_callback is not None:
+            # The planner asked for a position: report it, don't build.
+            callback, rotation = self._pick_callback, self.build_rotation
+            self.cancel_build_mode()
+            callback(gx, gy, rotation)
             return
         if self._check_villa_officium_overlap(bd, gx, gy, self.build_rotation):
             return
@@ -2837,8 +3127,10 @@ class CanvasWidget(tk.Frame):
             evicted_pbs = [p for p in evicted_pbs if p is not None]
             self.placed_buildings = [p for p in self.placed_buildings
                                      if p.instance_id not in evict]
-        pb = PlacedBuilding(self.build_mode_guid, gx, gy, self.build_rotation,
-                            parent_id=self._module_parent_id)
+        place_guid = self._embankment_variant_for(self.build_mode_guid, gx, gy,
+                                                  self.build_rotation)
+        pb = PlacedBuilding(place_guid, gx, gy, self.build_rotation,
+                            parent_id=self._module_parent_id, nibble=nib)
         self.placed_buildings.append(pb)
         if self._pending_paste_effects:
             eff = self._pending_paste_effects
@@ -2867,7 +3159,11 @@ class CanvasWidget(tk.Frame):
         self._schedule_deferred_stats_update()
         if self._move_mode_active:
             # The move is done - clear the snapshot first so cancel_build_mode
-            # below doesn't try to restore the building we just placed.
+            # below doesn't try to restore the building we just placed.  The
+            # building must still join the draw-order cache, or the full
+            # redraw in cancel_build_mode leaves it out (invisible until the
+            # next layout change rebuilds the cache).
+            self._incremental_add_building(pb, evict=evict)
             self._move_mode_active = False
             self._move_restore_snapshot = []
             self.cancel_build_mode()
@@ -3025,20 +3321,35 @@ class CanvasWidget(tk.Frame):
             return
         self._push_undo()
         placed_any = False
-        for gx, gy in self._module_rect_positions:
-            if self._check_collision(bd, gx, gy, self.build_rotation):
-                continue
-            if self._check_module_radius(bd, gx, gy):
-                continue
-            evict = self._get_roads_to_evict(bd, gx, gy, self.build_rotation)
-            if evict:
-                self.placed_buildings = [p for p in self.placed_buildings
-                                         if p.instance_id not in evict]
-            pb = PlacedBuilding(self.build_mode_guid, gx, gy, self.build_rotation,
-                                parent_id=self._module_parent_id)
-            self.placed_buildings.append(pb)
-            self._rebuild_collision()
-            placed_any = True
+        pending = list(self._module_rect_positions)
+        parent = self._get_pb_by_id(self._module_parent_id) if self._module_parent_id is not None else None
+        if parent is not None:
+            # grow outward from the farm: a field tile is only kept by the game
+            # when it joins the farm's field edge to edge (see field_reach)
+            pbd = self.dm.get_building(parent.guid)
+            fcx, fcy = self._building_center(pbd, parent.grid_x, parent.grid_y, parent.rotation)
+            pending.sort(key=lambda p: (p[0] + 0.5 - fcx) ** 2 + (p[1] + 0.5 - fcy) ** 2)
+        while pending:
+            remaining = []
+            for gx, gy in pending:
+                nib = self._module_fit(bd, gx, gy, self.build_rotation)
+                if nib is None or self._module_limit_exceeded(bd, nib):
+                    remaining.append((gx, gy))
+                    continue
+                if self._check_module_radius(bd, gx, gy, self.build_rotation):
+                    continue
+                evict = self._get_roads_to_evict(bd, gx, gy, self.build_rotation)
+                if evict:
+                    self.placed_buildings = [p for p in self.placed_buildings
+                                             if p.instance_id not in evict]
+                pb = PlacedBuilding(self.build_mode_guid, gx, gy, self.build_rotation,
+                                    parent_id=self._module_parent_id, nibble=nib)
+                self.placed_buildings.append(pb)
+                self._rebuild_collision()
+                placed_any = True
+            if len(remaining) == len(pending) or parent is None:
+                break                      # no progress (or nothing to grow from)
+            pending = remaining
         if placed_any:
             self._notify_layout_change()
         else:
@@ -3124,6 +3435,15 @@ class CanvasWidget(tk.Frame):
         exits automatically once everything has been placed."""
         if not self._paste_clipboard or self._paste_ghost_pos is None:
             return
+        stamp = self._paste_is_stamp
+        stamp_evict: set = set()
+        on_map: set = set()
+        if stamp:
+            self._move_id_remap = {}    # each stamping links its own farms
+            # Field tiles never block and roads may overlap roads, so without this a
+            # repeated click would stack those pieces on themselves.
+            on_map = {(p.guid, p.grid_x, p.grid_y, p.rotation, p.nibble) for p in self.placed_buildings}
+            self._placed_index = self._build_placed_index()
         ox = self._paste_ghost_pos[0] - self._paste_anchor_orig[0]
         oy = self._paste_ghost_pos[1] - self._paste_anchor_orig[1]
         self._push_undo()
@@ -3135,11 +3455,16 @@ class CanvasWidget(tk.Frame):
             if not bd:
                 continue
             gx, gy = pb.grid_x + ox, pb.grid_y + oy
-            if self._check_collision(bd, gx, gy, pb.rotation):
+            if (pb.guid, gx, gy, pb.rotation, pb.nibble) in on_map:
+                continue
+            if self._check_collision(bd, gx, gy, pb.rotation, nibble=pb.nibble, edge_rules=not stamp):
                 remaining.append(pb)
                 continue
             evict = self._get_roads_to_evict(bd, gx, gy, pb.rotation)
-            if evict:
+            if stamp:
+                # roads on the map make way once the stamp is down; its own pieces stay
+                stamp_evict |= evict - {p.instance_id for p in newly_placed} if evict else set()
+            elif evict:
                 self.placed_buildings = [p for p in self.placed_buildings
                                          if p.instance_id not in evict]
             # A module's clipboard-time parent_id points at the parent's
@@ -3150,7 +3475,8 @@ class CanvasWidget(tk.Frame):
             # callers), so a module placed after its parent in an *earlier*
             # pass still resolves to the parent's real, already-placed id.
             resolved_parent_id = self._move_id_remap.get(pb.parent_id, pb.parent_id)
-            new_pb = PlacedBuilding(pb.guid, gx, gy, pb.rotation, parent_id=resolved_parent_id)
+            new_pb = PlacedBuilding(pb.guid, gx, gy, pb.rotation, parent_id=resolved_parent_id,
+                                    nibble=pb.nibble)
             self.placed_buildings.append(new_pb)
             self._move_id_remap[pb.instance_id] = new_pb.instance_id
             eff = self._clipboard_effects.get(pb.instance_id)
@@ -3162,13 +3488,28 @@ class CanvasWidget(tk.Frame):
                 if eff.get('boosts'):
                     self._active_item_boosts[new_pb.instance_id] = set(eff['boosts'])
             newly_placed.append(new_pb)
-            self._rebuild_collision()
+            if stamp:
+                # thousands of pieces: extend the map rather than rebuild it for each
+                self._add_to_placed_lookups(new_pb, bd)
+            else:
+                self._rebuild_collision()
             placed_any = True
+        self._placed_index = None
+        if stamp and placed_any:
+            if stamp_evict:
+                self.placed_buildings = [p for p in self.placed_buildings
+                                         if p.instance_id not in stamp_evict]
+            self._rebuild_collision()
         # Fix up parent_id for siblings placed in this same pass (a parent
         # processed after its module within this one call, say).
         for new_pb in newly_placed:
             if new_pb.parent_id in self._move_id_remap:
                 new_pb.parent_id = self._move_id_remap[new_pb.parent_id]
+        if stamp:
+            new_ids = {p.instance_id for p in newly_placed}
+            for new_pb in newly_placed:
+                if new_pb.parent_id not in new_ids:
+                    new_pb.parent_id = None     # its farm was blocked
         if placed_any:
             self._notify_layout_change()
         else:
@@ -3232,8 +3573,12 @@ class CanvasWidget(tk.Frame):
         bd = self.dm.get_building(guid)
         if not bd or not bd.is_placeable():
             return
+        self._pick_callback = None
+        self._leave_slot_rotation()
         self.build_mode_guid = guid
         self._module_parent_id = module_parent_id
+        if _orthogonal_only(bd) and self.build_rotation % 90:
+            self.build_rotation = 0
         self._ghost_grid_pos = None
         self._reset_placement_modes()
         self.selected_ids = set()
@@ -3241,7 +3586,14 @@ class CanvasWidget(tk.Frame):
         self._notify_selection()
         self._redraw()
 
+    def _leave_slot_rotation(self):
+        if self._slot_free_rotation is not None:
+            self.build_rotation = self._slot_free_rotation
+            self._slot_free_rotation = None
+
     def cancel_build_mode(self):
+        self._pick_callback = None
+        self._leave_slot_rotation()
         self.build_mode_guid = None
         self._module_parent_id = None
         self._ghost_grid_pos = None
@@ -3285,6 +3637,7 @@ class CanvasWidget(tk.Frame):
         if is_module_change:
             self._module_touch_pairs_cache = None
             self._parent_color_ranks_cache = None
+        self._effect_targets_cache = None      # positions may have changed (moves)
         if not preserve_draw_caches:
             self._draw_order_cache = None
             self._road_pos_cache = None
@@ -3331,6 +3684,7 @@ class CanvasWidget(tk.Frame):
         unconditional full rebuild on every placement made placing a building
         or dragging a road scale with total city size instead of staying
         roughly constant-time."""
+        self._effect_targets_cache = None
         if evicted_pbs:
             for epb in evicted_pbs:
                 ebd = self.dm.get_building(epb.guid)
@@ -3427,31 +3781,16 @@ class CanvasWidget(tk.Frame):
         return pairs
 
     def _get_parent_color_ranks(self) -> dict:
-        """Rank (0, 1, 2, ...) of each parent within its colour-conflict
-        cluster: the connected group of parents that share their base
-        colour AND are linked, directly or transitively, by at least one
-        pair of touching modules. Rank 0 - the earliest-placed (lowest
-        instance_id) parent in the cluster - keeps the original colour
-        unchanged; rank k>0 is lightened by k steps, so three or more
-        mutually-touching same-coloured areas each end up a visually
-        distinct shade rather than only ever telling two apart."""
+        """Shade index (see MODULE_CONFLICT_SHADES) of each parent whose
+        modules touch the modules of a parent with the same base colour.
+        Greedy graph colouring in placement order: every parent takes the
+        lowest shade none of its touching same-coloured neighbours uses, so
+        neighbours always differ however large a block of farms is (a rank
+        within the whole connected cluster ran out of distinct shades after
+        four).  Parents without such a neighbour keep the plain colour."""
         if self._parent_color_ranks_cache is not None:
             return self._parent_color_ranks_cache
-        parent_of: dict = {}
-
-        def find(x):
-            parent_of.setdefault(x, x)
-            root = x
-            while parent_of[root] != root:
-                root = parent_of[root]
-            while parent_of[x] != root:
-                parent_of[x], x = root, parent_of[x]
-            return root
-
-        def union(a, b):
-            ra, rb = find(a), find(b)
-            if ra != rb:
-                parent_of[ra] = rb
+        neighbours: dict = {}
 
         color_cache: dict = {}
         def parent_color(parent_pb):
@@ -3466,27 +3805,31 @@ class CanvasWidget(tk.Frame):
             if not parent_a or not parent_b:
                 continue
             ca, cb = parent_color(parent_a), parent_color(parent_b)
-            if ca is None or ca != cb:
+            if ca is None or ca != cb or parent_a is parent_b:
                 continue
-            union(parent_a.instance_id, parent_b.instance_id)
+            neighbours.setdefault(parent_a.instance_id, set()).add(parent_b.instance_id)
+            neighbours.setdefault(parent_b.instance_id, set()).add(parent_a.instance_id)
 
-        clusters: dict = {}
-        for pid in parent_of:
-            clusters.setdefault(find(pid), []).append(pid)
-
-        ranks: dict = {}
-        for members in clusters.values():
-            if len(members) < 2:
-                continue
-            for rank, pid in enumerate(sorted(members)):
-                if rank > 0:
-                    ranks[pid] = rank
+        shade: dict = {}
+        n = len(MODULE_CONFLICT_SHADES)
+        for pid in sorted(neighbours):
+            used = {shade[o] for o in neighbours[pid] if o in shade}
+            k = 0
+            while k in used and k < n - 1:
+                k += 1
+            shade[pid] = k
+        ranks = {pid: k for pid, k in shade.items() if k}
         self._parent_color_ranks_cache = ranks
         return ranks
 
     def _get_placed_by_id(self, instance_id) -> Optional[PlacedBuilding]:
         if instance_id is None:
             return None
+        # Indexed lookup (a linear scan here cost ~170 ms per full redraw on
+        # a 12k-building import); scan only for ids not indexed yet.
+        pb = self._get_pb_by_id(instance_id)
+        if pb is not None:
+            return pb
         for pb in self.placed_buildings:
             if pb.instance_id == instance_id:
                 return pb
@@ -3526,8 +3869,7 @@ class CanvasWidget(tk.Frame):
         base = self.dm.get_building_color(color_bd)
         rank = parent_color_ranks.get(owner_id, 0)
         if rank > 0:
-            amount = min(rank * MODULE_CONFLICT_LIGHTEN_STEP, MODULE_CONFLICT_LIGHTEN_MAX)
-            return _lighten_color(base, amount)
+            return _shade_color(base, MODULE_CONFLICT_SHADES[rank % len(MODULE_CONFLICT_SHADES)])
         return base
 
     @staticmethod
@@ -3550,6 +3892,35 @@ class CanvasWidget(tk.Frame):
                 bcx + (nw - nh) * q, bcy + (nw + nh) * q,
                 bcx - (nw + nh) * q, bcy + (nh - nw) * q,
             ]
+
+    _NIBBLE_TRIANGLES = {8: ((1, 1), (0, 0), (2, 0)), 4: ((1, 1), (2, 0), (2, 2)),
+                         2: ((1, 1), (2, 2), (0, 2)), 1: ((1, 1), (0, 2), (0, 0))}
+
+    def _collision_polys(self, bd: BuildingData, gx: float, gy: float,
+                         rotation: int, nibble: int = 0, shrink_network: bool = False) -> list:
+        """Convex polygons used for overlap tests.  Partial field tiles use
+        their triangles.  With shrink_network a 45° network piece (2×2 diamond)
+        only claims the part inside its own tile - its tips may reach into an
+        orthogonal building's tiles as they do in game."""
+        if nibble and nibble & 0xF != 0xF and rotation % 90 == 0:
+            return [[v for fx, fy in tri for v in (gx + fx * 0.5, gy + fy * 0.5)]
+                    for bit, tri in self._NIBBLE_TRIANGLES.items() if nibble & bit]
+        pts = self._get_poly_pts(bd, gx, gy, rotation)
+        if shrink_network and rotation % 90 and _is_linear_piece(bd):
+            cx = sum(pts[0::2]) / 4
+            cy = sum(pts[1::2]) / 4
+            pts = [cx + (pts[i] - cx) * 0.5 if i % 2 == 0 else cy + (pts[i] - cy) * 0.5
+                   for i in range(len(pts))]
+        return [pts]
+
+    def _pieces_overlap(self, bd_a, gx_a, gy_a, rot_a, nib_a, bd_b, gx_b, gy_b, rot_b, nib_b) -> bool:
+        def solid_square(bd, rot, nib):
+            # an orthogonal building (not a field tile) next to a 45° network piece
+            return (rot % 90 == 0 and not nib
+                    and bd.get_category_english() != 'Cultivation Area' and not _is_linear_piece(bd))
+        polys_a = self._collision_polys(bd_a, gx_a, gy_a, rot_a, nib_a, solid_square(bd_b, rot_b, nib_b))
+        polys_b = self._collision_polys(bd_b, gx_b, gy_b, rot_b, nib_b, solid_square(bd_a, rot_a, nib_a))
+        return any(self._polys_overlap(a, b) for a in polys_a for b in polys_b)
 
     @staticmethod
     def _polys_adjacent(pts_a: list, pts_b: list) -> bool:
@@ -3589,7 +3960,8 @@ class CanvasWidget(tk.Frame):
                 max_a = max(pts_a[j]*nx + pts_a[j+1]*ny for j in range(0, len(pts_a), 2))
                 min_b = min(pts_b[j]*nx + pts_b[j+1]*ny for j in range(0, len(pts_b), 2))
                 max_b = max(pts_b[j]*nx + pts_b[j+1]*ny for j in range(0, len(pts_b), 2))
-                if max_a <= min_b or max_b <= min_a:
+                tol = 1e-4 * math.hypot(nx, ny)   # float noise at √2 positions
+                if max_a <= min_b + tol or max_b <= min_a + tol:
                     return False
         return True
 
@@ -3611,6 +3983,17 @@ class CanvasWidget(tk.Frame):
         """
         n_a = len(pts_a) // 2
         n_b = len(pts_b) // 2
+        # Fast path - two axis-aligned rectangles (the common building-vs-road
+        # case): their edge normals are just the x and y axes, so the SAT test
+        # below reduces to two interval overlaps with the same result.
+        if (n_a == 4 and n_b == 4
+                and pts_a[1] == pts_a[3] and pts_a[2] == pts_a[4] and pts_a[5] == pts_a[7] and pts_a[6] == pts_a[0]
+                and pts_b[1] == pts_b[3] and pts_b[2] == pts_b[4] and pts_b[5] == pts_b[7] and pts_b[6] == pts_b[0]):
+            ox = min(pts_a[2], pts_b[2]) - max(pts_a[0], pts_b[0])
+            oy = min(pts_a[5], pts_b[5]) - max(pts_a[1], pts_b[1])
+            if ox < -eps or oy < -eps:
+                return False
+            return max(ox, oy) > eps
         max_overlap = -math.inf
         for pts, n in ((pts_a, n_a), (pts_b, n_b)):
             for i in range(n):
@@ -3631,9 +4014,301 @@ class CanvasWidget(tk.Frame):
                 max_overlap = max(max_overlap, overlap)
         return max_overlap > eps          # need at least one axis with a real shared span
 
-    def _check_module_radius(self, bd: BuildingData, gx: float, gy: float) -> bool:
+    def _field_fit_nibble(self, bd: BuildingData, gx: float, gy: float, rotation: int) -> int:
+        """For a 1×1 field tile that collides as a full square: the quarter
+        triangles that are still free, as a nibble mask (0 = nothing fits).
+        This fills the half/quarter tiles along 45° houses, roads and
+        aqueducts the way the game shapes its field polygons."""
+        if (bd.get_category_english() != 'Cultivation Area' or rotation % 90
+                or bd.width != 1 or bd.height != 1):
+            return 0
+        nib = 0
+        for bit in (8, 4, 2, 1):
+            if not self._check_collision(bd, gx, gy, rotation, nibble=bit):
+                nib |= bit
+        return nib
+
+    def _module_fit(self, bd: BuildingData, gx: float, gy: float, rotation: int):
+        """None if the tile cannot be placed, else the nibble to place it with
+        (0 = full tile).  Field tiles of a farm are also reduced to the
+        triangles that join the farm's field edge to edge (see field_reach)."""
+        if self._check_collision(bd, gx, gy, rotation):
+            nib = self._field_fit_nibble(bd, gx, gy, rotation)
+            if not nib:
+                return None
+        else:
+            nib = 0xF
+        if (self._module_parent_id is not None and rotation % 90 == 0
+                and _is_field_tile(bd)):
+            parent = self._get_pb_by_id(self._module_parent_id)
+            if parent is not None:
+                nib = self._connected_bits(parent, round(gx), round(gy), nib)
+                if not nib:
+                    return None
+        return 0 if nib == 0xF else nib
+
+    # ── Field connectivity ───────────────────────────────────────────────
+    #
+    # The game keeps only the part of a farm's field that is joined to the
+    # farm edge to edge; pieces touching it only at a corner (a lone quarter
+    # triangle, the far half of a bow-tie cell) are dropped together with
+    # everything that hangs off them (verified in game: 57.25 exported →
+    # 53.5 kept = the edge-connected part).  Fields are handled per quarter
+    # triangle of a tile: T/R/B/L (bits 8/4/2/1).
+
+    _TRI_OUTER = {8: ((0, 0), (1, 0)), 4: ((1, 0), (1, 1)),
+                  2: ((1, 1), (0, 1)), 1: ((0, 1), (0, 0))}      # tile side of each triangle
+    _TRI_INNER = {8: (4, 1), 4: (8, 2), 2: (4, 1), 1: (8, 2)}     # same-tile edge neighbours
+    _TRI_ACROSS = {8: (0, -1, 2), 4: (1, 0, 1), 2: (0, 1, 8), 1: (-1, 0, 4)}
+
+    def _field_triangles(self, parent_id: int) -> set:
+        tris = set()
+        for p in self.placed_buildings:
+            if p.parent_id != parent_id or p.rotation % 90:
+                continue
+            bd = self.dm.get_building(p.guid)
+            if bd is None or not _is_field_tile(bd):
+                continue
+            nib = p.nibble & 0xF if p.nibble else 0xF
+            c, r = round(p.grid_x), round(p.grid_y)
+            tris.update((c, r, b) for b in (8, 4, 2, 1) if nib & b)
+        return tris
+
+    def _farm_edges(self, parent: 'PlacedBuilding') -> list:
+        pbd = self.dm.get_building(parent.guid)
+        pts = self._get_poly_pts(pbd, parent.grid_x, parent.grid_y, parent.rotation)
+        n = len(pts) // 2
+        return [((pts[2 * i], pts[2 * i + 1]), (pts[2 * ((i + 1) % n)], pts[2 * ((i + 1) % n) + 1]))
+                for i in range(n)]
+
+    @staticmethod
+    def _segments_share_edge(a, b, eps: float = 1e-6) -> bool:
+        """True if two segments are collinear and overlap with positive length."""
+        (ax, ay), (bx, by) = a
+        dx, dy = bx - ax, by - ay
+        for (px, py) in b:
+            if abs(dx * (py - ay) - dy * (px - ax)) > eps * max(1.0, abs(dx) + abs(dy)):
+                return False
+        ln = dx * dx + dy * dy
+        t = sorted(((px - ax) * dx + (py - ay) * dy) / ln for px, py in b)
+        return min(1.0, t[1]) - max(0.0, t[0]) > 1e-6
+
+    def _tri_edges(self, c: int, r: int, bit: int) -> list:
+        o1, o2 = self._TRI_OUTER[bit]
+        cx, cy = c + 0.5, r + 0.5
+        a, b = (c + o1[0], r + o1[1]), (c + o2[0], r + o2[1])
+        return [(a, b), ((cx, cy), a), ((cx, cy), b)]
+
+    def _touches_farm(self, c: int, r: int, bit: int, farm_edges: list) -> bool:
+        return any(self._segments_share_edge(fe, te)
+                   for te in self._tri_edges(c, r, bit) for fe in farm_edges)
+
+    def field_reach(self, parent: 'PlacedBuilding', tris: set = None) -> set:
+        """Field triangles joined to the farm edge to edge."""
+        tris = self._field_triangles(parent.instance_id) if tris is None else tris
+        if not tris:
+            return set()
+        farm_edges = self._farm_edges(parent)
+        x0, y0, x1, y1 = (min(p[0] for e in farm_edges for p in e) - 1, min(p[1] for e in farm_edges for p in e) - 1,
+                          max(p[0] for e in farm_edges for p in e) + 1, max(p[1] for e in farm_edges for p in e) + 1)
+        seeds = [t for t in tris if x0 <= t[0] <= x1 and y0 <= t[1] <= y1 and self._touches_farm(*t, farm_edges)]
+        reach, stack = set(seeds), list(seeds)
+        while stack:
+            c, r, b = stack.pop()
+            nbrs = [(c, r, x) for x in self._TRI_INNER[b]]
+            dc, dr, ob = self._TRI_ACROSS[b]
+            nbrs.append((c + dc, r + dr, ob))
+            for n in nbrs:
+                if n in tris and n not in reach:
+                    reach.add(n)
+                    stack.append(n)
+        return reach
+
+    def _connected_bits(self, parent: 'PlacedBuilding', c: int, r: int, nib: int) -> int:
+        """Reduce a candidate field nibble to the triangles that would join the
+        farm's field (or the farm itself) edge to edge."""
+        reach = self.field_reach(parent)
+        farm_edges = self._farm_edges(parent)
+        keep = set()
+        for b in (8, 4, 2, 1):
+            if not nib & b:
+                continue
+            dc, dr, ob = self._TRI_ACROSS[b]
+            if (c + dc, r + dr, ob) in reach or self._touches_farm(c, r, b, farm_edges):
+                keep.add(b)
+        grown = True
+        while grown:                       # spread inside the tile along shared edges
+            grown = False
+            for b in (8, 4, 2, 1):
+                if nib & b and b not in keep and any(x in keep for x in self._TRI_INNER[b]):
+                    keep.add(b)
+                    grown = True
+        return sum(keep)
+
+    def field_cut_off(self, parent: 'PlacedBuilding') -> float:
+        """Field area (tiles) of a farm that the game would drop as not
+        edge-connected to the farm."""
+        tris = self._field_triangles(parent.instance_id)
+        return (len(tris) - len(self.field_reach(parent, tris))) / 4
+
+    def module_area(self, parent_id: int, parent_bd: BuildingData) -> float:
+        """Module area used by a farm, in tiles, counted like the exported
+        stamp and the game: 1×1 fields by the area they cover (quarter
+        triangles, overlapping pieces counted once), other modules (pastures,
+        larger fields) one each.  Additional modules (e.g. silos) are not part
+        of the limit.  The game shows this value rounded down."""
+        tris = self._field_triangles(parent_id)
+        other = 0
+        for p in self.placed_buildings:
+            if p.parent_id != parent_id or p.guid == parent_bd.additional_module_guid:
+                continue
+            bd = self.dm.get_building(p.guid)
+            is_field = bd is not None and _is_field_tile(bd) and p.rotation % 90 == 0
+            if not is_field:
+                other += 1
+        return len(tris) / 4 + other
+
+    _CERES_CATEGORIES = frozenset({'Arable Farm', 'Plantation'})
+
+    def effective_module_limit(self, farm_bd: BuildingData) -> int:
+        """Module limit including Ceres' Vervactor's Plough (+50% modules for
+        farms and plantations) when that toggle is on."""
+        limit = farm_bd.module_limit or 0
+        if self.ceres_modules.get() and farm_bd.get_category_english() in self._CERES_CATEGORIES:
+            return int(limit * 1.5)
+        return limit
+
+    def link_orphan_modules(self, pbs: list) -> int:
+        """Give farm-less modules (pastures, ponds, silos, dovecotes - anything
+        not a nibble field tile) a parent farm among *pbs*, as the game would
+        have owned them.  A module belongs to a farm whose module radius holds
+        its centre, or for farms without a radius, which it touches (farm or
+        one of its field tiles).  Closest pairs are assigned first and a farm
+        takes no more modules than its limit (additional modules: one), so
+        neighbouring farms split their modules sensibly.  Modules no farm can
+        own that way go to the nearest farm of the right type.
+        Returns the number of modules linked."""
+        farms_by_mod: dict = {}
+        farms: dict = {}
+        for pb in pbs:
+            bd = self.dm.get_building(pb.guid)
+            if bd and not pb.nibble and (bd.module_guid or bd.additional_module_guid):
+                farms[pb.instance_id] = (pb, bd)
+                for g in (bd.module_guid, bd.additional_module_guid):
+                    if g:
+                        farms_by_mod.setdefault(g, []).append(pb.instance_id)
+        orphans = [pb for pb in pbs if pb.parent_id is None and not pb.nibble
+                   and pb.guid in farms_by_mod and pb.instance_id not in farms]
+        if not orphans:
+            return 0
+
+        def centre(pb, bd):
+            return self._building_center(bd, pb.grid_x, pb.grid_y, pb.rotation)
+
+        def touching(a: set, b: set) -> bool:
+            return any((x + dx, y + dy) in b for x, y in a
+                       for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+
+        # tiles of each radius-less farm plus its field tiles (for the touch rule)
+        owned_tiles: dict = {}
+        for fid, (fpb, fbd) in farms.items():
+            if not fbd.module_build_radius:
+                owned_tiles[fid] = _get_occupied_tiles(fbd, fpb.grid_x, fpb.grid_y, fpb.rotation)
+        for pb in pbs:
+            if pb.nibble and pb.parent_id in owned_tiles:
+                owned_tiles[pb.parent_id].add((int(pb.grid_x), int(pb.grid_y)))
+
+        # remaining capacity: module area already used (fields), additional modules placed
+        cap: dict = {}
+        for fid, (fpb, fbd) in farms.items():
+            used = self.module_area(fid, fbd) if fbd.module_limit else 0
+            cap[(fid, 'm')] = (self.effective_module_limit(fbd) - used) if fbd.module_limit else float('inf')
+            cap[(fid, 'a')] = 1 - sum(1 for p in pbs if p.parent_id == fid
+                                      and p.guid == fbd.additional_module_guid)
+
+        pairs = []      # (distance², in_reach, module, farm id, capacity key)
+        for m in orphans:
+            mbd = self.dm.get_building(m.guid)
+            mcx, mcy = centre(m, mbd)
+            mtiles = None
+            for fid in farms_by_mod[m.guid]:
+                fpb, fbd = farms[fid]
+                fcx, fcy = centre(fpb, fbd)
+                d2 = (mcx - fcx) ** 2 + (mcy - fcy) ** 2
+                if fbd.module_build_radius:
+                    r = fbd.module_build_radius + min(fbd.width, fbd.height) / 2
+                    reach = d2 <= r * r
+                else:
+                    if mtiles is None:
+                        mtiles = _get_occupied_tiles(mbd, m.grid_x, m.grid_y, m.rotation)
+                    reach = touching(mtiles, owned_tiles[fid])
+                key = (fid, 'a' if m.guid == fbd.additional_module_guid else 'm')
+                pairs.append((d2, reach, m, fid, key))
+        pairs.sort(key=lambda p: p[0])
+
+        # 1) as many modules as possible to a farm in reach without exceeding
+        #    its limit: matching with augmenting paths (closest farm tried first)
+        options: dict = {}            # module id -> [(farm id, key)] by distance
+        for d2, reach, m, fid, key in pairs:
+            if reach:
+                options.setdefault(m.instance_id, []).append((fid, key))
+        slots = {k: max(0, int(c + 1e-9)) for k, c in cap.items()}
+        holders: dict = {}            # key -> [module ids]
+        owner: dict = {}              # module id -> (farm id, key)
+
+        def place(mid, seen):
+            for fid, key in options.get(mid, ()):
+                if key in seen:
+                    continue
+                seen.add(key)
+                held = holders.setdefault(key, [])
+                if len(held) < slots[key]:
+                    held.append(mid); owner[mid] = (fid, key)
+                    return True
+                for other in held:
+                    if place(other, seen):
+                        held.remove(other); held.append(mid); owner[mid] = (fid, key)
+                        return True
+            return False
+
+        # modules closest to any farm pick first
+        for mid in dict.fromkeys(p[2].instance_id for p in pairs):
+            place(mid, set())
+
+        by_id = {m.instance_id: m for m in orphans}
+        for mid, (fid, key) in owner.items():
+            by_id[mid].parent_id = fid
+        linked = len(owner)
+        # 2) in reach of a full farm  3) otherwise the nearest farm of the right type
+        for rule in (lambda reach: reach, lambda reach: True):
+            for d2, reach, m, fid, key in pairs:
+                if m.parent_id is None and rule(reach):
+                    m.parent_id = fid
+                    linked += 1
+        if linked:
+            self._parent_color_ranks_cache = None
+        return linked
+
+    def _module_limit_exceeded(self, bd: BuildingData, nibble: int) -> bool:
+        """True if placing this module tile for the current parent farm would
+        exceed the farm's module limit - the game trims fields beyond it."""
+        pid = self._module_parent_id
+        if pid is None:
+            return False
+        parent = self._get_pb_by_id(pid)
+        pbd = self.dm.get_building(parent.guid) if parent else None
+        if not pbd or not pbd.module_limit or bd.guid == pbd.additional_module_guid:
+            return False
+        add = bin(nibble & 0xF).count('1') / 4 if nibble else 1.0
+        return self.module_area(pid, pbd) + add > self.effective_module_limit(pbd) + 1e-9
+
+    def _check_module_radius(self, bd: BuildingData, gx: float, gy: float,
+                             rotation: int = 0) -> bool:
         """Return True if placement must be blocked: the building is a module and
-        at least one parent exists, but none are within their module_build_radius."""
+        at least one parent exists, but none are within their module_build_radius.
+        The module's footprint centre must lie inside the circle - for a 1×1
+        field that is the tile centre; a 5×3 pasture may not just poke its
+        corner tile into the radius."""
         guid = bd.guid
         parents = [
             (pb, pbd)
@@ -3644,7 +4319,7 @@ class CanvasWidget(tk.Frame):
         ]
         if not parents:
             return False
-        mcx, mcy = gx + 0.5, gy + 0.5
+        mcx, mcy = self._building_center(bd, gx, gy, rotation)
         for pb, pbd in parents:
             pcx, pcy = self._building_center(pbd, pb.grid_x, pb.grid_y, pb.rotation)
             r = pbd.module_build_radius + min(pbd.width, pbd.height) / 2
@@ -3659,7 +4334,7 @@ class CanvasWidget(tk.Frame):
         their service areas may never overlap, checked symmetrically in both directions."""
         if bd.guid not in _VILLA_OFFICIUM_GUIDS or not isinstance(bd.radius, dict):
             return False
-        r_new = bd.radius.get('value', 0)
+        r_new = _villa_circle(bd)
         ncx, ncy = self._building_center(bd, gx, gy, rotation)
         for pb in self._get_villa_pbs():
             if exclude_ids and pb.instance_id in exclude_ids:
@@ -3667,34 +4342,73 @@ class CanvasWidget(tk.Frame):
             pbd = self.dm.get_building(pb.guid)
             if not pbd or not isinstance(pbd.radius, dict):
                 continue
-            r_other = pbd.radius.get('value', 0)
+            r_other = _villa_circle(pbd)
             pcx, pcy = self._building_center(pbd, pb.grid_x, pb.grid_y, pb.rotation)
             if math.hypot(ncx - pcx, ncy - pcy) < r_new + r_other:
                 return True
         return False
 
     def _check_collision(self, bd: BuildingData, gx: float, gy: float,
-                          rotation: int, exclude_ids: set = None) -> bool:
+                          rotation: int, exclude_ids: set = None, nibble: int = 0,
+                          edge_rules: bool = True) -> bool:
         occupied = _get_occupied_tiles(bd, gx, gy, rotation)
         rot = rotation % 360
 
         # Island blocking: any tile outside bounds or not in the buildable set blocks placement.
+        # edge_rules=False lifts the coast and riverbank tile rules, which are estimates
+        # or too fine for what the game itself built (game stamps, see _commit_paste).
         if self._island_tiles is not None:
             iw, ih = self._island_w, self._island_h
-            # River-crossable buildings (river buildings, roads, aqueducts, walls)
+            # Mines, river buildings and Sluice Gates exist only on their slots.
+            slot_kind = _slot_kind(bd)
+            if slot_kind and not self._on_slot(bd, slot_kind, gx, gy, rotation):
+                return True
+            # River-crossable buildings (slot buildings, roads, aqueducts, walls)
             # may be placed on any in-bounds tile, including river/unbuildable land.
             _river_crossable = (
-                getattr(bd, 'river_building', None)
+                slot_kind
                 or _is_road_like(bd)
                 or bd.get_category_english() == 'Defensive Building'
             )
-            # Water buildings (waterBuilding: true or "optional") may also occupy harbour tiles.
-            if _river_crossable:
-                valid_tiles = {_ISLE_LAND, _ISLE_BUILDABLE, _ISLE_MARSH, _ISLE_HARBOUR}
-            elif getattr(bd, 'water_building', None):
-                valid_tiles = _ISLE_BUILDABLE_TILES | {_ISLE_HARBOUR}
-            else:
+            # A building with the normal/riverbank switch stands entirely on one
+            # kind of ground (it becomes the matching variant when placed).
+            _switch = bd.guid in EMBANKMENT_VARIANTS or bd.guid in EMBANKMENT_NORMAL_OF
+            _coast = self._island_coast
+            # Coast tiles are for coastal buildings; roads, walls, towers, aqueducts and
+            # ornaments stand on them as well (seen in savegames).  Others may use the
+            # coast's landward line.
+            _avoid_coast = edge_rules and _coast is not None and not (
+                _river_crossable or bd.guid in COASTAL_BUILDINGS or bd.guid in COAST_OR_LAND_BUILDINGS
+                or getattr(bd, 'water_building', None) or bd.get_category_english() == 'Ornament')
+            if bd.guid in EMBANKMENT_MODULES or bd.guid in EMBANKMENT_BUILDINGS:
+                valid_tiles = {_ISLE_RIVERBANK} if edge_rules else _ISLE_BUILDABLE_TILES
+            elif bd.guid in COASTAL_BUILDINGS and _coast is not None:
+                if edge_rules and not self._coastal_fit(occupied, shore_free=bd.guid in DEPOTS):
+                    return True
+                valid_tiles = set(_ISLE_COLORS[False])
+                if not edge_rules:
+                    valid_tiles.discard(_ISLE_LAND)
+            elif bd.guid in WATER_TOWERS:
+                valid_tiles = _ISLE_BUILDABLE_TILES | {_ISLE_LAND, _ISLE_HARBOUR, _ISLE_SEA}
+            elif _river_crossable:
+                valid_tiles = _ISLE_BUILDABLE_TILES | {_ISLE_LAND, _ISLE_HARBOUR}
+            elif _switch:
                 valid_tiles = _ISLE_BUILDABLE_TILES
+                on_bank = sum(1 for tx, ty in occupied if 0 <= tx < iw and 0 <= ty < ih
+                              and self._island_tiles[ty * iw + tx] == _ISLE_RIVERBANK)
+                if edge_rules and 0 < on_bank < len(occupied):
+                    return True
+            elif getattr(bd, 'water_building', None):
+                # Water buildings (waterBuilding: true or "optional") may also occupy harbour tiles.
+                valid_tiles = (_ISLE_BUILDABLE_TILES | {_ISLE_HARBOUR}) - {_ISLE_RIVERBANK}
+            elif bd.guid in _VILLA_GUIDS:
+                valid_tiles = _ISLE_BUILDABLE_TILES - {_ISLE_RIVERBANK, _ISLE_MARSH}
+            else:
+                valid_tiles = _ISLE_BUILDABLE_TILES - {_ISLE_RIVERBANK}
+            if not edge_rules:
+                valid_tiles = valid_tiles | {_ISLE_RIVERBANK}
+                if bd.guid in _VILLA_GUIDS:
+                    valid_tiles = valid_tiles | {_ISLE_MARSH}
             # For diagonal buildings pre-compute the polygon once for half-tile precision.
             bld_poly = (self._get_poly_pts(bd, gx, gy, rotation)
                         if rot not in (0, 90, 180, 270) else None)
@@ -3703,15 +4417,34 @@ class CanvasWidget(tk.Frame):
                     return True
                 idx = ty * iw + tx
                 tile_type = self._island_tiles[idx]
+                if _avoid_coast and self._island_coast_core[idx]:
+                    return True
                 if tile_type not in valid_tiles:
-                    # Diagonal buildings: allow a cut LAND tile only if the building
-                    # does not actually touch the non-buildable (land-coloured) half.
-                    if (tile_type == _ISLE_LAND and bld_poly is not None
+                    # Diagonal buildings: allow a cut tile of a forbidden kind only if the
+                    # building does not actually touch that tile's own coloured half.
+                    if (tile_type in (_ISLE_LAND, _ISLE_RIVERBANK, _ISLE_MARSH) and bld_poly is not None
                             and self._island_quads is not None):
                         q_mask = self._island_quads[idx]
                         if q_mask and not _overlaps_nonbuildable_half(bld_poly, tx, ty, q_mask):
                             continue
                     return True
+                if edge_rules and tile_type == _ISLE_RIVERBANK and self._island_quads is not None:
+                    # A 45°-cut riverbank tile: the cut half belongs to the
+                    # neighbour it bevels against (north for N cuts, south for
+                    # S cuts).  Only the kept half may be used if that neighbour
+                    # isn't valid ground for this building; 1×1 field tiles are
+                    # auto-fitted to that half (see _field_fit_nibble).
+                    q_mask = self._island_quads[idx]
+                    if q_mask:
+                        ny = ty - 1 if (q_mask & 0b1000) == 0 else ty + 1
+                        cut_type = (self._island_tiles[ny * iw + tx] if 0 <= ny < ih else _ISLE_SEA)
+                        if cut_type not in valid_tiles:
+                            if bld_poly is not None:
+                                # the cut half is the kept half of the opposite cut
+                                if _overlaps_nonbuildable_half(bld_poly, tx, ty, ~q_mask & 0xF):
+                                    return True
+                            elif not nibble or (nibble & 0xF) & ~q_mask:
+                                return True
 
         if rot in (0, 90, 180, 270):
             for t in occupied:
@@ -3726,11 +4459,18 @@ class CanvasWidget(tk.Frame):
                         occ_bd = self.dm.get_building(occ_pb.guid)
                         if occ_bd and _can_coexist(bd, occ_bd):
                             continue
+                        partial = (nibble and nibble & 0xF != 0xF) or (
+                            occ_pb.nibble and occ_pb.nibble & 0xF != 0xF) or (
+                            occ_pb.rotation % 90 and occ_bd is not None and _is_linear_piece(occ_bd))
+                        if partial and occ_bd is not None and not self._pieces_overlap(
+                                bd, gx, gy, rotation, nibble,
+                                occ_bd, occ_pb.grid_x, occ_pb.grid_y, occ_pb.rotation, occ_pb.nibble):
+                            continue
                     return True
             return False
         else:
             poly_new = self._get_poly_pts(bd, gx, gy, rotation)
-            for pb in self.placed_buildings:
+            for pb in self._placed_near(poly_new):
                 if exclude_ids and pb.instance_id in exclude_ids:
                     continue
                 bd_other = self.dm.get_building(pb.guid)
@@ -3740,9 +4480,77 @@ class CanvasWidget(tk.Frame):
                     continue
                 poly_other = self._get_poly_pts(bd_other, pb.grid_x, pb.grid_y,
                                                  pb.rotation)
-                if self._polys_overlap(poly_new, poly_other):
+                if self._polys_overlap(poly_new, poly_other) and self._pieces_overlap(
+                        bd, gx, gy, rotation, nibble,
+                        bd_other, pb.grid_x, pb.grid_y, pb.rotation, pb.nibble):
                     return True
             return False
+
+    def _build_placed_index(self) -> dict:
+        """Placed buildings per map cell, for checking thousands of stamp pieces against
+        the map.  Only valid while the map doesn't change, so it lives for one pass."""
+        index: dict = {}
+        cell = _PLACED_INDEX_CELL
+        for pb in self.placed_buildings:
+            bd = self.dm.get_building(pb.guid)
+            if not bd:
+                continue
+            pts = self._get_poly_pts(bd, pb.grid_x, pb.grid_y, pb.rotation)
+            for cy in range(int(min(pts[1::2]) // cell), int(max(pts[1::2]) // cell) + 1):
+                for cx in range(int(min(pts[0::2]) // cell), int(max(pts[0::2]) // cell) + 1):
+                    index.setdefault((cx, cy), []).append(pb)
+        return index
+
+    def _add_to_placed_lookups(self, pb: 'PlacedBuilding', bd: BuildingData):
+        """Make a just placed building visible to _check_collision, as a rebuild would."""
+        if self._pb_by_id_cache is not None:
+            self._pb_by_id_cache[pb.instance_id] = pb
+        if not pb.nibble:
+            for t in _get_occupied_tiles(bd, pb.grid_x, pb.grid_y, pb.rotation):
+                self._collision_map.setdefault(t, []).append(pb.instance_id)
+        if self._placed_index is not None:
+            pts = self._get_poly_pts(bd, pb.grid_x, pb.grid_y, pb.rotation)
+            cell = _PLACED_INDEX_CELL
+            for cy in range(int(min(pts[1::2]) // cell), int(max(pts[1::2]) // cell) + 1):
+                for cx in range(int(min(pts[0::2]) // cell), int(max(pts[0::2]) // cell) + 1):
+                    self._placed_index.setdefault((cx, cy), []).append(pb)
+
+    def _placed_near(self, poly: list):
+        """The placed buildings a polygon could touch (all of them without an index)."""
+        if self._placed_index is None:
+            return self.placed_buildings
+        cell = _PLACED_INDEX_CELL
+        near: dict = {}
+        for cy in range(int(min(poly[1::2]) // cell), int(max(poly[1::2]) // cell) + 1):
+            for cx in range(int(min(poly[0::2]) // cell), int(max(poly[0::2]) // cell) + 1):
+                for pb in self._placed_index.get((cx, cy), ()):
+                    near[pb.instance_id] = pb
+        return near.values()
+
+    def _coastal_fit(self, occupied, shore_free: bool = False) -> bool:
+        """A coastal building stands on coast and harbour tiles.  It may reach one tile
+        further (the coast tiles are derived from terrain height, see
+        extract_islands.read_coast) and out over the sea, but must touch the shore: a
+        coast tile on Aegyptus, a coast or harbour tile elsewhere.
+        Single tiles are chained quay pieces and shore_free buildings (outside Aegyptus,
+        where they too must touch the coast) don't need the shore either: they only need
+        to stay off normal land."""
+        iw, ih = self._island_w, self._island_h
+        coast, tiles = self._island_coast, self._island_tiles
+        needs_coast = (self._island_name or '').startswith('egypt')
+        touches = (shore_free and not needs_coast) or len(occupied) == 1
+        for tx, ty in occupied:
+            if not (0 <= tx < iw and 0 <= ty < ih):
+                return False
+            idx = ty * iw + tx
+            kind = tiles[idx]
+            if coast[idx] or kind == _ISLE_HARBOUR:
+                touches = touches or bool(coast[idx]) or not needs_coast
+            elif kind != _ISLE_SEA and not any(
+                    0 <= nx < iw and 0 <= ny < ih and (coast[ny * iw + nx] or tiles[ny * iw + nx] == _ISLE_HARBOUR)
+                    for nx, ny in ((tx - 1, ty), (tx + 1, ty), (tx, ty - 1), (tx, ty + 1))):
+                return False
+        return touches
 
     def _get_roads_to_evict(self, bd: BuildingData, gx: float, gy: float,
                              rotation: int) -> set:
@@ -3766,7 +4574,7 @@ class CanvasWidget(tk.Frame):
                             to_evict.add(occ_id)
         else:
             poly_new = self._get_poly_pts(bd, gx, gy, rotation)
-            for pb in self.placed_buildings:
+            for pb in self._placed_near(poly_new):
                 occ_bd = self.dm.get_building(pb.guid)
                 if not occ_bd:
                     continue
@@ -3939,53 +4747,6 @@ class CanvasWidget(tk.Frame):
                 ]
         return []
 
-    def _show_road_swap_dialog(self, from_guid: int, options: list):
-        """Show a small borderless popup listing road types to swap to."""
-        popup = tk.Toplevel(self)
-        popup.wm_overrideredirect(True)
-        popup.configure(bg=BORDER_GOLD)          # gold border via 1px bg padding
-
-        inner = tk.Frame(popup, bg=BG_SECTION)
-        inner.pack(padx=1, pady=1)
-
-        tk.Label(inner, text="Swap ALL roads to:", bg=BG_SECTION,
-                 fg=FG_GOLD, font=FONT_SMALL, padx=10, pady=6).pack(fill=tk.X)
-        tk.Frame(inner, height=1, bg=BORDER_COLOR).pack(fill=tk.X, padx=6)
-
-        for guid, name in options:
-            def _pick(g=guid):
-                try:
-                    popup.destroy()
-                except Exception:
-                    pass
-                self._swap_all_roads(from_guid, g)
-
-            btn = tk.Button(inner, text=name, bg=BG_SECTION, fg=FG_MAIN,
-                            activebackground=BG_HOVER, activeforeground=FG_GOLD,
-                            relief=tk.FLAT, font=FONT_SMALL, anchor='w',
-                            padx=12, pady=5, cursor='hand2', command=_pick)
-            btn.pack(fill=tk.X, padx=2, pady=1)
-
-        tk.Frame(inner, height=4, bg=BG_SECTION).pack()
-
-        # Position centred over the canvas
-        popup.update_idletasks()
-        pw = popup.winfo_reqwidth()
-        ph = popup.winfo_reqheight()
-        rx = self.canvas.winfo_rootx() + (self.canvas.winfo_width()  - pw) // 2
-        ry = self.canvas.winfo_rooty() + (self.canvas.winfo_height() - ph) // 2
-        popup.geometry(f'+{rx}+{ry}')
-
-        def _close(e=None):
-            try:
-                popup.destroy()
-            except Exception:
-                pass
-
-        popup.bind('<Escape>', _close)
-        popup.bind('<FocusOut>', lambda e: self.after(50, _close))
-        popup.after(10, popup.focus_set)
-
     def _swap_all_roads(self, from_guid: int, to_guid: int):
         """Replace every placed building of from_guid with to_guid."""
         targets = [pb for pb in self.placed_buildings if pb.guid == from_guid]
@@ -4024,12 +4785,16 @@ class CanvasWidget(tk.Frame):
         buildings' positions analytically."""
         if self.build_mode_guid is not None:
             old_rot = self.build_rotation
-            self.build_rotation = (self.build_rotation + 45 * direction) % 360
+            bd = self.dm.get_building(self.build_mode_guid)
+            step = 90 if bd is not None and _orthogonal_only(bd) else 45
+            self.build_rotation = (self.build_rotation + step * direction) % 360
             self._resnap_ghost(old_rot)
             self._notify_build_rotation()
             self._redraw()
         elif self._paste_active:
             self._rotate_paste_clipboard(direction)
+            if any(_orthogonal_only(b) for b in (self.dm.get_building(p.guid) for p in self._paste_clipboard) if b):
+                self._rotate_paste_clipboard(direction)     # field tiles: 90° steps only
             self._redraw()
 
     def _rotate_paste_clipboard(self, direction: int):
@@ -4278,11 +5043,74 @@ class CanvasWidget(tk.Frame):
             min_gy = min(pb.grid_y for pb in items)
             self._paste_anchor_orig = (float(math.floor(min_gx)), float(math.floor(min_gy)))
             self._paste_active = True
+            self._paste_is_stamp = False
             self._paste_ghost_pos = None
             self.selected_ids = set()
             self.canvas.config(cursor='crosshair')
             self._notify_selection()
             self._redraw()
+
+    def start_stamp_placement(self, imports: list) -> int:
+        """Attach a game stamp (savegame-style BuildingImport records, see
+        stamps.stamp_to_imports) to the cursor as a multi-building paste ghost.
+        Field tiles are linked to their farm the same way as savegame imports.
+        What the game built is ground truth for the coast and riverbank tile rules, so
+        those don't apply to a stamp; everything else does (see _commit_paste).
+        Returns the number of items in the ghost."""
+        pbs: list = []
+        pos_to_farm: dict = {}
+        modules: list = []
+        for b in imports:
+            if b.nibble or b.is_blueprint:
+                continue
+            bd = self.dm.get_building(b.guid)
+            if bd is None:
+                continue
+            gx, gy = b.col, b.row
+            # gates keep the game's position: a one-step diagonal gate is
+            # centred on a tile corner, which the node snapping would move
+            if b.direction % 90 and not _is_gate(bd):
+                gx, gy = self.snap_to_grid(gx, gy, b.direction, bd)
+            pb = PlacedBuilding(b.guid, gx, gy, b.direction)
+            pbs.append(pb)
+            if bd.module_guid or bd.additional_module_guid:
+                pos_to_farm[(round(b.col), round(b.row))] = pb
+            elif b.parent_col is not None:
+                modules.append((pb, b))
+        # modules a game stamp ties to their farm (shared ComplexOwnerID)
+        for pb, b in modules:
+            farm = pos_to_farm.get((round(b.parent_col), round(b.parent_row)))
+            if farm is not None:
+                pb.parent_id = farm.instance_id
+        for b in imports:
+            if not b.nibble or self.dm.get_building(b.guid) is None:
+                continue
+            farm = (pos_to_farm.get((round(b.parent_col), round(b.parent_row)))
+                    if b.parent_col is not None else None)
+            pbs.append(PlacedBuilding(b.guid, b.col, b.row, b.direction, nibble=b.nibble,
+                                      parent_id=farm.instance_id if farm else None))
+        if not pbs:
+            return 0
+        self.link_orphan_modules(pbs)
+        self.cancel_build_mode()
+        self._move_id_remap = {}
+        self._paste_clipboard = pbs
+        self._paste_anchor_orig = (float(math.floor(min(pb.grid_x for pb in pbs))),
+                                   float(math.floor(min(pb.grid_y for pb in pbs))))
+        self._paste_active = True
+        self._paste_is_stamp = True
+        self._paste_ghost_pos = None
+        self.selected_ids = set()
+        self.canvas.config(cursor='crosshair')
+        self._notify_selection()
+        self._redraw()
+        return len(pbs)
+
+    def get_selected_buildings(self) -> list:
+        """Selected PlacedBuildings plus the field tiles/modules of selected farms."""
+        sel = set(self.selected_ids)
+        return [pb for pb in self.placed_buildings
+                if pb.instance_id in sel or (pb.parent_id is not None and pb.parent_id in sel)]
 
     def start_move_mode(self):
         """Hotkey M: pick up the current selection (copy, delete the
@@ -4361,6 +5189,7 @@ class CanvasWidget(tk.Frame):
             min_gy = min(c.grid_y for c in clones)
             self._paste_anchor_orig = (float(math.floor(min_gx)), float(math.floor(min_gy)))
             self._paste_active = True
+            self._paste_is_stamp = False
             self._paste_ghost_pos = self._paste_anchor_orig
             self.canvas.config(cursor='crosshair')
             self._move_mode_active = True
@@ -4434,6 +5263,8 @@ class CanvasWidget(tk.Frame):
         }
         if self._island_name:
             d['island'] = self._island_name
+            d['island_slots'] = [[s['kind'], int(s['fixed']), s['u'], s['v'], s['deg']]
+                                 for s in self._island_slots]
         return d
 
     def load_layout_dict(self, data: dict):
@@ -4443,6 +5274,8 @@ class CanvasWidget(tk.Frame):
         if self.placed_buildings:
             max_id = max(pb.instance_id for pb in self.placed_buildings)
             PlacedBuilding._next_id = max_id + 1
+            # layouts saved from older savegame imports have farm-less modules
+            self.link_orphan_modules(self.placed_buildings)
         self._active_tech_effects = {
             int(iid): set(guids)
             for iid, guids in data.get('active_tech_effects', {}).items()
@@ -4460,6 +5293,8 @@ class CanvasWidget(tk.Frame):
         island_name = data.get('island')
         if island_name:
             self._load_island_data_only(island_name)
+            if 'island_slots' in data:      # a savegame island keeps its real slots
+                self._set_island_slots({'slots': data['island_slots']})
         else:
             self.clear_island()
         self._rebuild_collision()
@@ -4541,6 +5376,8 @@ class CanvasWidget(tk.Frame):
         n = W * H
         new_tiles = bytearray(n)
         new_quads = bytearray(n) if self._island_quads is not None else None
+        new_coast = bytearray(n) if self._island_coast is not None else None
+        new_core = bytearray(n) if self._island_coast_core is not None else None
 
         for old_row in range(H):
             for old_col in range(W):
@@ -4553,10 +5390,17 @@ class CanvasWidget(tk.Frame):
                 new_tiles[new_idx] = self._island_tiles[old_idx]
                 if new_quads is not None:
                     new_quads[new_idx] = _rotate_quad_90cw(self._island_quads[old_idx])
+                if new_coast is not None:
+                    new_coast[new_idx] = self._island_coast[old_idx]
+                    new_core[new_idx] = self._island_coast_core[old_idx]
 
+        self._island_coast = bytes(new_coast) if new_coast is not None else None
+        self._island_coast_core = bytes(new_core) if new_core is not None else None
         self._island_tiles = bytes(new_tiles)
         self._island_quads = bytes(new_quads) if new_quads is not None else None
         self._island_w, self._island_h = H, W
+        self._island_rot_steps = (self._island_rot_steps + 1) % 4
+        self._slot_cache.clear()
 
         # PIL rotate(-90) = 90° CW in screen coordinates (y-down)
         if self._island_base_img_dark is not None:
@@ -4595,6 +5439,7 @@ class CanvasWidget(tk.Frame):
                 (rot + 90) % 360,
                 pb.instance_id,
                 parent_id=pb.parent_id,
+                nibble=_rotate_nibble_90cw(pb.nibble),
             ))
         self.placed_buildings = new_placed
 
@@ -4611,9 +5456,100 @@ class CanvasWidget(tk.Frame):
     #  Island import
     # ------------------------------------------------------------------ #
 
+    def import_savegame_island(self, island, source: str, phase=None, progress=None):
+        """Load a savegame IslandImport: terrain + placed buildings, field
+        tiles linked to their farms, then collision map and redraw.
+        phase(msg) and progress(i, total) report to a loading dialog."""
+        phase = phase or (lambda msg: None)
+        # Phase 1: terrain
+        phase("Loading island terrain…")
+        if island.island_key in self.dm.get_island_names():
+            self.load_island(island.island_key)
+            self.set_island_source(source)
+        else:
+            self.placed_buildings.clear()
+            self._rebuild_collision()
+
+        # Phase 2: place buildings.
+        # Non-nibble buildings first so the pos_to_farm lookup is fully
+        # populated before nibble tiles are placed.
+        dm = self.dm
+        all_buildings = [b for b in island.buildings
+                         if not b.is_blueprint
+                         and (b.nibble or dm.get_building(b.guid) is not None)]
+        non_nibble = [b for b in all_buildings if not b.nibble]
+        nibble_blds = [b for b in all_buildings if b.nibble]
+
+        total = len(all_buildings)
+        phase(f"Placing {total} buildings…")
+
+        # Pass 1: regular buildings — track farm positions for parent linking.
+        # pos_to_farm: rounded (col, row) → PlacedBuilding for farm-type buildings.
+        pos_to_farm: dict = {}
+        for i, b in enumerate(non_nibble):
+            bd = dm.get_building(b.guid)
+            gx, gy = b.col, b.row
+            # gates keep the game's position (see start_stamp_placement)
+            if b.direction % 360 not in (0, 90, 180, 270) and bd is not None and not _is_gate(bd):
+                gx, gy = self.snap_to_grid(gx, gy, b.direction, bd)
+            pb = PlacedBuilding(b.guid, gx, gy, b.direction)
+            self.placed_buildings.append(pb)
+            if bd and (bd.module_guid or bd.additional_module_guid):
+                pos_to_farm[(round(pb.grid_x), round(pb.grid_y))] = pb
+            if progress and i % 250 == 0 and i > 0:
+                progress(i, total)
+
+        # Pass 2: nibble tiles — assign parent_id from the pre-computed
+        # parent_col/parent_row stored by the parser (polygon-entry-level match).
+        # Each polygon entry belongs to ONE farm; boundary cells between two
+        # farms get two separate nibble tiles with different parent_ids so each
+        # portion is coloured in its farm's colour independently.
+        if nibble_blds:
+            phase(f"Placing {len(nibble_blds)} farm field tiles…")
+        for b in nibble_blds:
+            parent_id = None
+            if b.parent_col is not None:
+                farm_pb = pos_to_farm.get((round(b.parent_col), round(b.parent_row)))
+                if farm_pb:
+                    parent_id = farm_pb.instance_id
+            self.placed_buildings.append(PlacedBuilding(b.guid, b.col, b.row, b.direction,
+                                                        nibble=b.nibble, parent_id=parent_id))
+
+        # Pass 3: whole-building modules (pastures, ponds, silos, dovecotes)
+        # carry no owner in the savegame - link them to their farms.
+        self.link_orphan_modules(self.placed_buildings)
+
+        if island.slots is not None:
+            self._keep_savegame_slots(island.slots)
+
+        # Phase 3: collision map (fast — nibble tiles are skipped)
+        phase("Rebuilding collision map…")
+        self._rebuild_collision()
+        self._notify_layout_change()
+
+        # Phase 4: render
+        phase("Rendering canvas…")
+        self._redraw()
+
+    def set_island_source(self, source: Optional[str]):
+        """Note where the current island came from (e.g. a savegame file name)."""
+        self._island_source = source
+        self._update_island_label()
+
+    def _update_island_label(self):
+        if not self._island_name:
+            self._show_island_label(None)
+            return
+        text = f"Island: {self._island_name}"
+        if self._island_source:
+            text += f"\n{self._island_source}"
+        self._show_island_label(text)
+
     def clear_island(self):
         """Remove the active island overlay and unblock all island tiles."""
+        self._island_source = None
         self._island_name = None
+        self._update_island_label()
         self._island_w = 0
         self._island_h = 0
         self._island_tiles = None
@@ -4624,11 +5560,540 @@ class CanvasWidget(tk.Frame):
         self._island_bg_cache_key = None
         self._island_chunk_photos.clear()
         self._drawn_island_chunks.clear()
+        self._island_coast = None
+        self._island_coast_core = None
+        self._set_island_slots(None)
+
+    def _set_island_coast(self, data: dict):
+        """Unpack the coast tiles; stored mirrored like the tiles (_unpack_island_tiles)."""
+        raw = data.get('coast')
+        if not raw:
+            self._island_coast = self._island_coast_core = None
+            return
+        cells = zlib.decompress(base64.b64decode(raw))
+        iw = self._island_w
+        self._island_coast = b''.join(cells[rs:rs + iw][::-1] for rs in range(0, len(cells), iw))
+        self._derive_coast_edges()
+
+    def _derive_coast_edges(self):
+        """From the coast tiles: the core normal buildings must avoid (all but the line
+        next to normal land, which they may use) and the 45° cuts along that border.
+        Coast is painted over land like marsh: it bevels against land of its own kind,
+        while fertile tiles already bevel against plain land themselves."""
+        iw, ih = self._island_w, self._island_h
+        coast, tiles = self._island_coast, self._island_tiles
+        quads = bytearray(self._island_quads) if self._island_quads is not None else None
+        core = bytearray(iw * ih)
+
+        def normal_land(x, y):
+            if not (0 <= x < iw and 0 <= y < ih):
+                return False
+            i = y * iw + x
+            return not coast[i] and tiles[i] in _ISLE_BUILDABLE_TILES
+
+        for i, on_coast in enumerate(coast):
+            if not on_coast:
+                continue
+            ty, tx = divmod(i, iw)
+            if not any(normal_land(tx + dx, ty + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+                core[i] = 1
+            elif quads is not None and not quads[i]:
+                kind = tiles[i]
+                n = normal_land(tx, ty - 1) and tiles[i - iw] == kind
+                s = normal_land(tx, ty + 1) and tiles[i + iw] == kind
+                w = normal_land(tx - 1, ty) and tiles[i - 1] == kind
+                e = normal_land(tx + 1, ty) and tiles[i + 1] == kind
+                if (n != s) and (e != w):
+                    quads[i] = (0b0011 if e else 0b0110) if n else (0b1001 if e else 0b1100)
+        self._island_coast_core = bytes(core)
+        if quads is not None:
+            self._island_quads = bytes(quads)
+
+    def _set_island_slots(self, data: Optional[dict]):
+        """Take over the slots of freshly loaded island data."""
+        self._island_slots = [
+            {'kind': s[0], 'fixed': bool(s[1]), 'u': s[2], 'v': s[3], 'deg': s[4] % 360}
+            for s in (data.get('slots') or [])] if data else []
+        self._island_rot_steps = 0
+        self._slot_cache.clear()
+        self._plan_preview = None
+
+    def _slot_placement(self, bd: BuildingData, index: int) -> tuple:
+        """(gx, gy, rotation) of bd on a slot.  A slot-bound building stands exactly at
+        the slot's position and direction, so this is the savegame import's own
+        conversion (verified against mines and river buildings in real saves)."""
+        key = (bd.guid, index)
+        hit = self._slot_cache.get(key)
+        if hit is None:
+            from savegame_parser import _convert_to_grid
+            slot = self._island_slots[index]
+            size = self._island_w
+            # Stored-tile frame = template rotation 2 of the importer; each 90° CW
+            # layout turn is one rotation step back.
+            tmpl = {'x': 0, 'z': 0, 'w': size, 'h': size, 'rot': (2 - self._island_rot_steps) % 4}
+            conv = _convert_to_grid([(bd.guid, slot['u'], 0.0, slot['v'],
+                                      math.radians(slot['deg']), False)], tmpl, self.dm)[0]
+            gx, gy, rot = conv.col, conv.row, conv.direction
+            if rot % 90:
+                gx, gy = self.snap_to_grid(gx, gy, rot, bd)
+            hit = self._slot_cache[key] = (gx, gy, rot)
+        return hit
+
+    def _slot_snap(self, bd: BuildingData, gx_raw: float, gy_raw: float) -> Optional[tuple]:
+        """Placement on the nearest free slot within range of the cursor, for buildings
+        that belong on slots."""
+        kind = _slot_kind(bd)
+        if kind is None or self._island_tiles is None:
+            return None
+        best, best_d = None, _SLOT_SNAP_RANGE
+        for i, slot in enumerate(self._island_slots):
+            if slot['kind'] != kind:
+                continue
+            gx, gy, rot = self._slot_placement(bd, i)
+            cx, cy = self._building_center(bd, gx, gy, rot)
+            d = math.hypot(cx - gx_raw, cy - gy_raw)
+            if d < best_d and not self._check_collision(bd, gx, gy, rot):
+                best, best_d = (gx, gy, rot), d
+        return best
+
+    def _on_slot(self, bd: BuildingData, kind: str, gx: float, gy: float, rotation: int) -> bool:
+        """Whether bd at this position and direction stands on a slot of this kind."""
+        rot = rotation % 360
+        for i, slot in enumerate(self._island_slots):
+            if slot['kind'] == kind:
+                sx, sy, srot = self._slot_placement(bd, i)
+                if (srot == rot and abs(sx - gx) <= _SLOT_POSITION_TOLERANCE
+                        and abs(sy - gy) <= _SLOT_POSITION_TOLERANCE):
+                    return True
+        return False
+
+    def _slot_building(self, kind: str) -> Optional[BuildingData]:
+        return self.dm.get_building(SLOT_REFERENCE_BUILDING[kind])
+
+    def _keep_savegame_slots(self, found: list):
+        """Reduce the island's slots to those a savegame really has: the slot objects
+        it lists (found = [(kind, BuildingImport)]) and those a building stands on."""
+        placed = [(kind, pb) for pb, bd, kind in
+                  ((pb, bd, _slot_kind(bd)) for pb in self.placed_buildings
+                   for bd in (self.dm.get_building(pb.guid),) if bd is not None) if kind]
+        kept = []
+        for i, slot in enumerate(self._island_slots):
+            kind = slot['kind']
+            bd = self._slot_building(kind)
+            if bd is None:
+                continue
+            gx, gy, _rot = self._slot_placement(bd, i)
+            cx, cy = self._building_center(bd, gx, gy, _rot)
+            has_object = any(k == kind and max(abs(b.col - gx), abs(b.row - gy)) <= 1.0 for k, b in found)
+            occupied = any(k == kind and math.hypot(*(a - b for a, b in zip(
+                self._building_center(self.dm.get_building(pb.guid), pb.grid_x, pb.grid_y, pb.rotation),
+                (cx, cy)))) <= 1.0 for k, pb in placed)
+            if has_object or occupied:
+                kept.append({**slot, 'fixed': True})     # no longer a "maybe"
+        self._island_slots = kept
+        self._slot_cache.clear()
+
+    def _draw_island_slots(self):
+        """Footprints of the island's slots, above the terrain and below buildings."""
+        if not self._island_slots or not self.show_slots.get():
+            return
+        c = self.canvas
+        ts = self.tile_size
+        colors = _SLOT_COLORS[self.light_mode.get()]
+        width = 2 if ts >= 3 else 1
+        for i, slot in enumerate(self._island_slots):
+            color = colors[slot['kind']]
+            dash = None if slot['fixed'] else (5, 3)
+            bd = self._slot_building(slot['kind'])
+            if bd is None:
+                continue
+            gx, gy, rot = self._slot_placement(bd, i)
+            poly = self._get_poly_pts(bd, gx, gy, rot)
+            cx, cy = self._building_center(bd, gx, gy, rot)
+            pts = []
+            for k in range(0, len(poly), 2):
+                pts.extend(self.grid_to_canvas(poly[k], poly[k + 1]))
+            c.create_polygon(*pts, outline=color, fill=color, stipple='gray25', width=width,
+                             dash=dash, tags=('slot_marker',))
+            if ts >= 5:
+                px, py = self.grid_to_canvas(cx, cy)
+                c.create_text(px, py, text=slot['kind'], fill=color,
+                              font=('Segoe UI', max(8, min(16, int(ts))), 'bold'),
+                              tags=('slot_marker',))
+
+    # ------------------------------------------------------------------ #
+    #  Villa / Officium planner (see villa_optimizer.py)
+    # ------------------------------------------------------------------ #
+    def planner_guids(self) -> Optional[tuple]:
+        """(Villa GUID, Officium GUID) of the current island's region."""
+        if not self._island_name or self._island_tiles is None:
+            return None
+        return _REGION_VILLA_OFFICIUM.get(self._island_name.split('_')[0].lower())
+
+    def planner_buildings(self) -> tuple:
+        """The placed (villas, officia) of the current region."""
+        guids = self.planner_guids() or (None, None)
+        villas = [p for p in self.placed_buildings if p.guid == guids[0]]
+        officia = [p for p in self.placed_buildings if p.guid == guids[1]]
+        return villas, officia
+
+    def _territory_mask(self):
+        """Tiles of the island's own territory (Aegyptus pieces overlap, see
+        extract_islands.read_active_territory), in the current canvas frame."""
+        import numpy as np
+        data = self.dm.get_island(self._island_name) or {}
+        size = self._island_w
+        mask = np.ones((size, size), dtype=bool)
+        rect = data.get('active_rect')
+        if rect:
+            mask[:] = False
+            mask[max(0, rect[1]):rect[3], max(0, rect[0]):rect[2]] = True
+        grid = data.get('active_grid')
+        if grid:
+            bits = np.frombuffer(base64.b64decode(grid['bits']), dtype=np.uint8)
+            stride = (grid['w'] + 31) // 32 * 4
+            on = np.unpackbits(bits.reshape(-1, stride), axis=1, bitorder='little')[:grid['h'], :grid['w']]
+            cells = np.kron(on, np.ones((grid['cell'], grid['cell']), dtype=np.uint8)).astype(bool)
+            h, w = min(size, cells.shape[0]), min(size, cells.shape[1])
+            full = np.zeros((size, size), dtype=bool)
+            full[:h, :w] = cells[:h, :w]
+            mask &= full
+        mask = mask[:, ::-1]        # stored tiles are shown mirrored left-right
+        return np.rot90(mask, -self._island_rot_steps)
+
+    def _planner_shapes(self, guid: int, diagonal: bool) -> list:
+        """The orientations a planner may use on one grid.  All share one centre
+        lattice (a position's fractional part), so the search can treat them alike."""
+        from villa_optimizer import Shape
+        bd = self.dm.get_building(guid)
+        ref = 200
+        shapes = []
+        for rot in ((45, 135) if diagonal else (0, 90)):
+            gx, gy = self._snap_anchor_from_center(bd, ref + 0.5, ref + 0.5, rot)
+            cx, cy = self._building_center(bd, gx, gy, rot)
+            i, j = math.floor(cx), math.floor(cy)
+            fx, fy = cx - i, cy - j
+            if shapes and (fx, fy) != (shapes[0].fx, shapes[0].fy):
+                continue
+            shapes.append(Shape(rot, gx - i, gy - j, fx, fy,
+                                [(tx - i, ty - j) for tx, ty in _get_occupied_tiles(bd, gx, gy, rot)]))
+        return shapes
+
+    def planner_villa_fits(self, model, gx: float, gy: float, rotation: int) -> bool:
+        """Whether a Villa position obeys the planner's ground rules."""
+        bd = self.dm.get_building(self.planner_guids()[0])
+        return all(0 <= ty < model.h and 0 <= tx < model.w and model.villa_ok[ty, tx]
+                   for tx, ty in _get_occupied_tiles(bd, gx, gy, rotation))
+
+    def planner_officia_on_marsh(self, officia: list) -> int:
+        """How many of these Officium positions use marsh tiles (which must be drained
+        with canals in the game before they can be built there)."""
+        bd = self.dm.get_building(self.planner_guids()[1])
+        iw = self._island_w
+        return sum(1 for gx, gy, rot, *_rest in officia
+                   if any(self._island_tiles[ty * iw + tx] == _ISLE_MARSH
+                          for tx, ty in _get_occupied_tiles(bd, gx, gy, rot)))
+
+    def build_island_model(self, keep_villa: bool, keep_officia: bool, diagonal: bool = False,
+                           objective: str = 'land'):
+        """Terrain, free space and slots for villa_optimizer.  A Villa/Officium that
+        doesn't stay is ignored: the plan replaces it.  diagonal selects the 45° grid,
+        objective what the coverage counts: 'land', 'riverbank' or 'marsh' tiles."""
+        import numpy as np
+        from villa_optimizer import IslandModel, OFFICIUM_RADIUS, VILLA_RADIUS
+        iw, ih = self._island_w, self._island_h
+        tiles = np.frombuffer(self._island_tiles, dtype=np.uint8).reshape(ih, iw)
+        territory = self._territory_mask()
+        coast = core = np.zeros((ih, iw), dtype=bool)
+        if self._island_coast is not None:
+            coast = np.frombuffer(self._island_coast, dtype=np.uint8).reshape(ih, iw).astype(bool) & territory
+            core = np.frombuffer(self._island_coast_core, dtype=np.uint8).reshape(ih, iw).astype(bool)
+        # The coast core isn't normal building land: like harbour tiles it doesn't count.
+        land = np.isin(tiles, list(_ISLE_BUILDABLE_TILES)) & territory & ~core
+
+        buildable = land.copy()
+        villas, officia = self.planner_buildings()
+        replaced = set()
+        if not keep_villa:
+            replaced |= {p.instance_id for p in villas}
+        if not keep_officia:
+            replaced |= {p.instance_id for p in officia}
+        for pb in self.placed_buildings:
+            if pb.instance_id in replaced:
+                continue
+            bd = self.dm.get_building(pb.guid)
+            if pb.nibble or bd is None:
+                tiles_used = ((int(pb.grid_x), int(pb.grid_y)),)
+            else:
+                tiles_used = _get_occupied_tiles(bd, pb.grid_x, pb.grid_y, pb.rotation)
+            for tx, ty in tiles_used:
+                if 0 <= tx < iw and 0 <= ty < ih:
+                    buildable[ty, tx] = False
+
+        harbour = tiles == _ISLE_HARBOUR
+
+        slots = []
+        for i, slot in enumerate(self._island_slots):
+            bd = self._slot_building(slot['kind'])
+            if bd is None:
+                continue
+            gx, gy, rot = self._slot_placement(bd, i)
+            cx, cy = self._building_center(bd, gx, gy, rot)
+            # The land a slot building will need stays free.
+            for tx, ty in _get_occupied_tiles(bd, gx, gy, rot):
+                if 0 <= tx < iw and 0 <= ty < ih:
+                    buildable[ty, tx] = False
+            slots.append((slot['kind'], slot['fixed'], cx, cy))
+
+        villa_guid, officium_guid = self.planner_guids()
+        riverbank = (tiles == _ISLE_RIVERBANK) & territory
+        marsh = (tiles == _ISLE_MARSH) & territory
+        target = {'riverbank': riverbank, 'marsh': marsh}.get(objective, land)
+
+        kept = []
+        ys, xs = np.ogrid[:ih, :iw]
+        covered = np.zeros((ih, iw), dtype=bool)
+        for pbs, radius, keep in ((villas, VILLA_RADIUS, keep_villa), (officia, OFFICIUM_RADIUS, keep_officia)):
+            if not keep:
+                continue
+            for pb in pbs:
+                bd = self.dm.get_building(pb.guid)
+                cx, cy = self._building_center(bd, pb.grid_x, pb.grid_y, pb.rotation)
+                # A kept Villa is the plan's own Villa: its tiles count there.
+                if pbs is officia:
+                    kept.append((cx, cy, radius))
+                    covered |= (xs + 0.5 - cx) ** 2 + (ys + 0.5 - cy) ** 2 <= radius * radius
+        return IslandModel(land=land, target=target, villa_ok=buildable & ~riverbank & ~marsh,
+                           officium_ok=buildable & ~riverbank,
+                           villa_shapes=self._planner_shapes(villa_guid, diagonal),
+                           officium_shapes=self._planner_shapes(officium_guid, diagonal),
+                           harbour=harbour & territory, coast=coast, marsh=marsh, riverbank=riverbank,
+                           slots=slots, kept=kept, kept_cover=int(np.count_nonzero(target & covered)))
+
+    # ------------------------------------------------------------------ #
+    #  Depot planner (see depot_optimizer.py)
+    # ------------------------------------------------------------------ #
+    def depot_guid(self) -> Optional[int]:
+        if not self._island_name or self._island_tiles is None:
+            return None
+        return _REGION_DEPOT.get(self._island_name.split('_')[0].lower())
+
+    def depot_planner_available(self) -> bool:
+        return (self.depot_guid() is not None
+                and self._island_name.split('_')[0].lower() in _DEPOT_PLANNER_REGIONS)
+
+    def pier_guid(self) -> Optional[int]:
+        return _REGION_PIER.get((self._island_name or '').split('_')[0].lower())
+
+    def piers_need_coast(self) -> bool:
+        """Aegyptus harbour buildings must touch a coast tile (see _coastal_fit)."""
+        return (self._island_name or '').startswith('egypt')
+
+    def _depot_free_tiles(self, use_coast: bool):
+        """(free, harbour, coast) as bool arrays: where a Depot could stand right now."""
+        import numpy as np
+        iw, ih = self._island_w, self._island_h
+        bd = self.dm.get_building(self.depot_guid())
+        tiles = np.frombuffer(self._island_tiles, dtype=np.uint8).reshape(ih, iw)
+        territory = self._territory_mask()
+        harbour = (tiles == _ISLE_HARBOUR) & territory
+        coast = np.zeros((ih, iw), dtype=bool)
+        if self._island_coast is not None:
+            coast = np.frombuffer(self._island_coast, dtype=np.uint8).reshape(ih, iw).astype(bool) & territory
+        free = harbour | coast if use_coast else harbour.copy()
+        for pb in self.placed_buildings:
+            other = self.dm.get_building(pb.guid)
+            if other is None or pb.nibble or _can_coexist(bd, other):
+                continue
+            for tx, ty in _get_occupied_tiles(other, pb.grid_x, pb.grid_y, pb.rotation):
+                if 0 <= tx < iw and 0 <= ty < ih:
+                    free[ty, tx] = False
+        for i, slot in enumerate(self._island_slots):
+            slot_bd = self._slot_building(slot['kind'])
+            if slot_bd is not None:
+                gx, gy, rot = self._slot_placement(slot_bd, i)
+                for tx, ty in _get_occupied_tiles(slot_bd, gx, gy, rot):
+                    if 0 <= tx < iw and 0 <= ty < ih:
+                        free[ty, tx] = False
+        return free, harbour, coast
+
+    def build_harbour_areas(self, use_coast: bool = True) -> list:
+        """The island's harbour areas (connected harbour and coast tiles), largest first."""
+        import numpy as np
+        from depot_optimizer import HarbourArea
+        free, harbour, coast = self._depot_free_tiles(use_coast)
+        iw, ih = self._island_w, self._island_h
+        tiles = np.frombuffer(self._island_tiles, dtype=np.uint8).reshape(ih, iw)
+        sea = np.pad(tiles == _ISLE_SEA, 1, constant_values=True)
+        water_side = harbour | coast
+        seen = np.zeros((ih, iw), dtype=bool)
+        found = []
+        for sy, sx in zip(*np.nonzero(harbour)):
+            if seen[sy, sx]:
+                continue
+            seen[sy, sx] = True
+            stack, cells = [(int(sy), int(sx))], []
+            while stack:
+                y, x = stack.pop()
+                cells.append((y, x))
+                for ny, nx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+                    if 0 <= ny < ih and 0 <= nx < iw and water_side[ny, nx] and not seen[ny, nx]:
+                        seen[ny, nx] = True
+                        stack.append((ny, nx))
+            found.append(cells)
+        depot_guids = set(_REGION_DEPOT.values())
+        areas = []
+        for cells in sorted(found, key=len, reverse=True):
+            ys = [c[0] for c in cells]
+            xs = [c[1] for c in cells]
+            y0, y1, x0, x1 = min(ys), max(ys) + 1, min(xs), max(xs) + 1
+            inside = np.zeros((y1 - y0, x1 - x0), dtype=bool)
+            for y, x in cells:
+                inside[y - y0, x - x0] = True
+            area_harbour = harbour[y0:y1, x0:x1] & inside
+            area = HarbourArea(len(areas) + 1, x0, y0, free[y0:y1, x0:x1] & inside, area_harbour,
+                               coast[y0:y1, x0:x1] & inside, sea[y0:y1 + 2, x0:x1 + 2],
+                               int(area_harbour.sum()), centre=((x0 + x1) / 2, (y0 + y1) / 2))
+            cell_set = set(cells)
+            for pb in self.placed_buildings:
+                if pb.guid in depot_guids:
+                    bd = self.dm.get_building(pb.guid)
+                    cx, cy = self._building_center(bd, pb.grid_x, pb.grid_y, pb.rotation)
+                    if (int(cy), int(cx)) in cell_set:
+                        area.existing += 1
+            areas.append(area)
+        return areas
+
+    def depot_plan_cuts_off(self, depots: list, piers: list = ()) -> int:
+        """Buildings on the map that would lose their way to the open sea through a plan
+        (Depots block water, and harbour buildings need access for their ships)."""
+        import numpy as np
+        from depot_optimizer import sea_access_lost
+        iw, ih = self._island_w, self._island_h
+        tiles = np.frombuffer(self._island_tiles, dtype=np.uint8).reshape(ih, iw)
+        water = (tiles == _ISLE_HARBOUR) | (tiles == _ISLE_SEA)
+        depot_guids = set(_REGION_DEPOT.values())
+        users = []
+        for pb in self.placed_buildings:
+            bd = self.dm.get_building(pb.guid)
+            if bd is None or pb.nibble or pb.guid in QUAYS:
+                continue
+            occupied = _get_occupied_tiles(bd, pb.grid_x, pb.grid_y, pb.rotation)
+            for tx, ty in occupied:
+                if 0 <= tx < iw and 0 <= ty < ih:
+                    water[ty, tx] = False
+            if bd.guid in COASTAL_BUILDINGS and bd.guid not in depot_guids:
+                users.append([(x + dx, y + dy) for x, y in occupied
+                              for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))])
+        if not users:
+            return 0
+        for guid, plan in ((self.depot_guid(), depots), (self.pier_guid(), piers)):
+            bd = self.dm.get_building(guid)
+            for gx, gy, rot in plan:
+                for tx, ty in _get_occupied_tiles(bd, gx, gy, rot):
+                    if 0 <= tx < iw and 0 <= ty < ih:
+                        water[ty, tx] = False
+        return sea_access_lost(water, users)
+
+    def apply_depot_plan(self, depots: list, piers: list = ()) -> tuple:
+        """Build Depots and Trading Piers as one undo step, through the normal placement
+        checks.  Returns (placed, refused)."""
+        if self.depot_guid() is None:
+            return 0, 0
+        self._push_undo()
+        placed = refused = 0
+        for guid, plan in ((self.pier_guid(), piers), (self.depot_guid(), depots)):
+            bd = self.dm.get_building(guid)
+            for gx, gy, rot in plan:
+                if self._check_collision(bd, gx, gy, rot):
+                    refused += 1
+                    continue
+                self.placed_buildings.append(PlacedBuilding(guid, gx, gy, rot))
+                self._rebuild_collision()
+                placed += 1
+        self._plan_preview = None
+        self._notify_layout_change()
+        if hasattr(self.app, 'mark_dirty'):
+            self.app.mark_dirty()
+        self._redraw()
+        return placed, refused
+
+    def start_villa_pick(self, callback):
+        """Let the user position the Villa with the normal ghost; the next valid click
+        calls callback(gx, gy, rotation) instead of building."""
+        guids = self.planner_guids()
+        if guids:
+            self.set_build_mode(guids[0])
+            self._pick_callback = callback
+
+    def set_plan_preview(self, preview: Optional[dict]):
+        """preview = {'villa': (gx, gy, rot) or None, 'officia': [(gx, gy, rot), …]}."""
+        self._plan_preview = preview
+        self._redraw()
+
+    def _draw_plan_preview(self):
+        preview = self._plan_preview
+        guids = self.planner_guids()
+        if not preview or not guids:
+            return
+        from villa_optimizer import OFFICIUM_RADIUS, VILLA_RADIUS
+        c = self.canvas
+        ts = self.tile_size
+        light = self.light_mode.get()
+        items = [(guids[1], pos, OFFICIUM_RADIUS, '#0d47a1' if light else '#4fc3f7') for pos in preview.get('officia', [])]
+        items += [(self.depot_guid(), pos, 0, '#0d47a1' if light else '#4fc3f7') for pos in preview.get('depots', [])]
+        items += [(self.pier_guid(), pos, 0, '#b8860b' if light else FG_GOLD) for pos in preview.get('piers', [])]
+        if preview.get('villa'):
+            items.append((guids[0], preview['villa'], VILLA_RADIUS, '#b8860b' if light else FG_GOLD))
+        for guid, (gx, gy, rot), radius, color in items:
+            bd = self.dm.get_building(guid)
+            if bd is None:
+                continue
+            gcx, gcy = self._building_center(bd, gx, gy, rot)
+            cx, cy = self.grid_to_canvas(gcx, gcy)
+            if radius:
+                r = radius * ts
+                c.create_oval(cx - r, cy - r, cx + r, cy + r, outline=color, fill=color, stipple='gray12',
+                              width=2, tags=('plan_preview',))
+            poly = self._get_poly_pts(bd, gx, gy, rot)
+            pts = []
+            for k in range(0, len(poly), 2):
+                pts.extend(self.grid_to_canvas(poly[k], poly[k + 1]))
+            c.create_polygon(*pts, outline=color, fill=color, stipple=None if radius else 'gray50', width=2,
+                             tags=('plan_preview',))
+
+    def apply_villa_plan(self, villa: Optional[tuple], officia: list, replace_ids: set) -> tuple:
+        """Build a plan as one undo step.  Every position goes through the normal
+        placement checks.  Returns (placed, refused)."""
+        guids = self.planner_guids()
+        if not guids:
+            return 0, 0
+        self._push_undo()
+        if replace_ids:
+            self.placed_buildings = [p for p in self.placed_buildings if p.instance_id not in replace_ids]
+            self._rebuild_collision()
+        placed = refused = 0
+        requests = ([(guids[0], villa)] if villa else []) + [(guids[1], pos) for pos in officia]
+        for guid, (gx, gy, rot) in requests:
+            bd = self.dm.get_building(guid)
+            if (bd is None or self._check_collision(bd, gx, gy, rot)
+                    or self._check_villa_officium_overlap(bd, gx, gy, rot)):
+                refused += 1
+                continue
+            self.placed_buildings.append(PlacedBuilding(guid, gx, gy, rot))
+            self._rebuild_collision()
+            placed += 1
+        self._plan_preview = None
+        self._notify_layout_change()
+        if hasattr(self.app, 'mark_dirty'):
+            self.app.mark_dirty()
+        self._redraw()
+        return placed, refused
 
     def _unpack_island_tiles(self, raw: bytes):
         """
         Unpack island tile bytes from island_data.json.
-        Version 3 format: lower nibble = tile type (0-4), upper nibble = quadrant mask.
+        Version 3 format: lower nibble = tile type (0-6), upper nibble = quadrant mask.
         Version 2 format: full byte = tile type (no quads).
 
         Data is stored with X=0 at the east edge; we flip each row left-right here
@@ -4658,16 +6123,19 @@ class CanvasWidget(tk.Frame):
 
     def load_island(self, name: str):
         """Load island outline from data_manager and apply it to the canvas."""
-        import tkinter.messagebox as _mb
         data = self.dm.get_island(name)
         if not data:
-            _mb.showerror("Island", f"Island '{name}' not found in data.")
+            self._message('error', "Island", f"Island '{name}' not found in data.")
             return
 
         self._island_name = name
+        self._island_source = None
+        self._update_island_label()
         self._island_w    = data['width']
         self._island_h    = data['height']
         self._unpack_island_tiles(base64.b64decode(data['tiles']))
+        self._set_island_coast(data)
+        self._set_island_slots(data)
 
         if PIL_AVAILABLE:
             self._island_base_img_dark  = self._make_island_base_image(dark=True)
@@ -4699,9 +6167,12 @@ class CanvasWidget(tk.Frame):
         if not data:
             return
         self._island_name = name
+        self._update_island_label()
         self._island_w    = data['width']
         self._island_h    = data['height']
         self._unpack_island_tiles(base64.b64decode(data['tiles']))
+        self._set_island_coast(data)
+        self._set_island_slots(data)
         if PIL_AVAILABLE:
             self._island_base_img_dark  = self._make_island_base_image(dark=True)
             self._island_base_img_light = self._make_island_base_image(dark=False)
@@ -4728,6 +6199,9 @@ class CanvasWidget(tk.Frame):
 
         tiles = self._island_tiles
         pixels = [color_table.get(t, sea_rgb) for t in tiles]
+        if self._island_coast is not None:
+            sand = _COAST_COLORS[not dark]
+            pixels = [sand if c else p for p, c in zip(pixels, self._island_coast)]
 
         img = Image.new('RGB', (self._island_w, self._island_h))
         img.putdata(pixels)
@@ -4799,9 +6273,12 @@ class CanvasWidget(tk.Frame):
             return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
 
         color_table = {t: _hex_rgb(col) for t, col in _ISLE_COLORS[light].items()}
+        coast = self._island_coast
 
         def color_at(tx, ty):
             if 0 <= tx < iw and 0 <= ty < ih:
+                if coast is not None and coast[ty * iw + tx]:
+                    return _COAST_COLORS[light]
                 return color_table.get(tiles[ty * iw + tx], color_table[_ISLE_SEA])
             return color_table[_ISLE_SEA]
 
@@ -5004,17 +6481,26 @@ class CanvasWidget(tk.Frame):
             active_boosts_s = self._active_item_boosts.get(pb.instance_id, set())
             if not bd.functional_effects and not bd.public_service_effect and not active_tech and not active_items_s:
                 continue
+            r_eff = self._effective_r_val(bd, pb.instance_id)
             in_range_ids = self._compute_in_range_ids(
                 bd, pb.grid_x, pb.grid_y, pb.rotation, exclude_id=pb.instance_id,
-                r_val_override=self._effective_r_val(bd, pb.instance_id))
-            if not in_range_ids:
+                r_val_override=r_eff)
+            by_scope = (self._in_range_ids_by_scope(bd, pb.grid_x, pb.grid_y, pb.rotation,
+                                                    pb.instance_id, r_eff)
+                        if active_items_s else None)
+            if not in_range_ids and not by_scope:
                 continue
             in_range_instances = [(p.instance_id, p.guid) for p in self.placed_buildings
                                   if p.instance_id in in_range_ids]
-            if not in_range_instances:
+            by_scope_instances = None
+            if by_scope:
+                guid_of = {p.instance_id: p.guid for p in self.placed_buildings}
+                by_scope_instances = {t: [(i, guid_of[i]) for i in ids] for t, ids in by_scope.items()}
+            if not in_range_instances and not by_scope_instances:
                 continue
             contributions = dm.compute_radius_effect_contributions(
-                bd.guid, in_range_instances, active_tech, active_items_s, active_boosts_s)
+                bd.guid, in_range_instances, active_tech, active_items_s, active_boosts_s,
+                in_range_by_scope=by_scope_instances)
             for iid, items in contributions.items():
                 for attr, amount, icon, _display in items:
                     per_target.setdefault(iid, {}).setdefault(attr, []).append(amount)
@@ -5084,6 +6570,59 @@ class CanvasWidget(tk.Frame):
             self.app.building_info_panel.show_building(new_bd, pb.rotation,
                                                        free_tiles, placed_building=pb)
 
+    def _embankment_variant_for(self, guid: int, gx: float, gy: float,
+                                rotation: int) -> int:
+        """For an Aegyptus building with the normal/riverbank switch, return the variant
+        matching the terrain under its footprint: the riverbank variant when all footprint
+        tiles are riverbank, else the normal one. Any other guid is returned unchanged, as
+        is everything when no island is loaded (no terrain to decide on)."""
+        if guid in EMBANKMENT_VARIANTS:
+            normal, riverbank = guid, EMBANKMENT_VARIANTS[guid]
+        elif guid in EMBANKMENT_NORMAL_OF:
+            normal, riverbank = EMBANKMENT_NORMAL_OF[guid], guid
+        else:
+            return guid
+        bd = self.dm.get_building(guid)
+        if self._island_tiles is None or not bd:
+            return guid
+        iw, ih = self._island_w, self._island_h
+        tiles = _get_occupied_tiles(bd, gx, gy, rotation)
+        on_bank = sum(1 for tx, ty in tiles
+                      if 0 <= tx < iw and 0 <= ty < ih
+                      and self._island_tiles[ty * iw + tx] == _ISLE_RIVERBANK)
+        return riverbank if tiles and on_bank == len(tiles) else normal
+
+    def swap_embankment_variant(self, instance_id: int):
+        """Toggle a placed building between its normal and riverbank variant,
+        converting a farm's attached field modules to the matching module type."""
+        pb = self._get_pb_by_id(instance_id)
+        if not pb:
+            return
+        if pb.guid in EMBANKMENT_VARIANTS:
+            new_guid = EMBANKMENT_VARIANTS[pb.guid]
+        elif pb.guid in EMBANKMENT_NORMAL_OF:
+            new_guid = EMBANKMENT_NORMAL_OF[pb.guid]
+        else:
+            return
+        old_bd, new_bd = self.dm.get_building(pb.guid), self.dm.get_building(new_guid)
+        if not old_bd or not new_bd:
+            return
+        if (self._island_tiles is not None
+                and self._embankment_variant_for(new_guid, pb.grid_x, pb.grid_y, pb.rotation) != new_guid):
+            self._message('info', "Variant",
+                          "The riverbank version needs all its tiles on riverbank, "
+                          "the normal version none.")
+            return
+        self._push_undo()
+        pb.guid = new_guid
+        for child in self.placed_buildings:
+            if child.parent_id == instance_id and child.guid == old_bd.module_guid:
+                child.guid = new_bd.module_guid
+        self._rebuild_collision()
+        self._notify_layout_change()
+        self._redraw()
+        self._notify_selection()
+
     def _count_free_tiles_in_radius(self, pb: 'PlacedBuilding',
                                      bd: BuildingData) -> int:
         """Count empty grid tiles within influenceRadius using quarter-triangle sampling.
@@ -5107,12 +6646,18 @@ class CanvasWidget(tk.Frame):
         cy0 = int(math.floor(gcy))
         _S = 1 / 6
         _L = 5 / 6
+        # Beadmaker / Wild Goose Chaser / Big Game Hunter only count riverbank tiles.
+        bank_only = bd.guid in EMBANKMENT_FREE_AREA and self._island_tiles is not None
+        iw, ih = self._island_w, self._island_h
         quarters = 0
         for dy in range(-r_int, r_int + 1):
             for dx in range(-r_int, r_int + 1):
                 col = cx0 + dx
                 row = cy0 + dy
                 if (col, row) in self._collision_map:
+                    continue
+                if bank_only and not (0 <= col < iw and 0 <= row < ih
+                                      and self._island_tiles[row * iw + col] == _ISLE_RIVERBANK):
                     continue
                 for qx, qy in ((col + 0.5, row + _S), (col + _L, row + 0.5),
                                (col + 0.5, row + _L), (col + _S, row + 0.5)):
@@ -5151,7 +6696,7 @@ class CanvasWidget(tk.Frame):
                    include_info_stats: Optional[dict] = None):
         """Export current layout to PNG with icons and optional info side-panel."""
         if not PIL_AVAILABLE:
-            messagebox.showerror("Export Error",
+            self._message('error', "Export Error",
                                  "Pillow is not installed. Cannot export PNG.\n"
                                  "Run: pip install Pillow")
             return
@@ -5160,7 +6705,7 @@ class CanvasWidget(tk.Frame):
         has_buildings = bool(self.placed_buildings)
 
         if not has_buildings and not has_island:
-            messagebox.showinfo("Export", "No buildings placed.")
+            self._message('info', "Export", "No buildings placed.")
             return
 
         dm = self.dm
@@ -5341,7 +6886,7 @@ class CanvasWidget(tk.Frame):
             img.paste(info_img, (canvas_w, 0))
 
         img.save(path)
-        messagebox.showinfo("Export", f"Exported to:\n{path}")
+        self._message('info', "Export", f"Exported to:\n{path}")
 
     def _load_icon_pil(self, bd: 'BuildingData', size: int) -> Optional['Image.Image']:
         """Return a PIL Image for a building icon (no tkinter cache)."""
@@ -5450,3 +6995,155 @@ class CanvasWidget(tk.Frame):
                 icon_line(icon, f"{amt}  {self.dm.get_product_name(pid)}")
 
         return panel
+
+
+class CanvasWidget(CanvasCore, tk.Frame):
+    """Tk shell around CanvasCore: tk.Canvas, Tk variables and widgets."""
+
+    def _init_shell(self, master, **kwargs):
+        tk.Frame.__init__(self, master, bg=BG_MAIN, **kwargs)
+
+    def _bool_var(self, value: bool):
+        return tk.BooleanVar(value=value)
+
+    def _make_photo(self, img):
+        return ImageTk.PhotoImage(img)
+
+    def _message(self, kind: str, title: str, text: str):
+        (messagebox.showerror if kind == 'error' else messagebox.showinfo)(title, text)
+
+    def _show_island_label(self, text: Optional[str]):
+        if text is None:
+            self._island_label.place_forget()
+            return
+        self._island_label.config(text=text)
+        self._island_label.place(relx=0.0, rely=0.0, anchor='nw', x=4, y=4)
+
+    # ------------------------------------------------------------------ #
+    #  UI construction
+    # ------------------------------------------------------------------ #
+    def _build_ui(self):
+        self.canvas = tk.Canvas(
+            self, bg=BG_MAIN, highlightthickness=0,
+            cursor="crosshair"
+        )
+        self.canvas.pack(fill=tk.BOTH, expand=True)
+
+        # Bottom-right overlay: quick display-setting toggles
+        self._overlay_frame = tk.Frame(self.canvas, bg=BG_SECTION, bd=1, relief=tk.FLAT)
+        self._overlay_frame.place(relx=1.0, rely=1.0, anchor='se', x=-4, y=-4)
+
+        # Top-left overlay: which island is loaded, and from where (hidden when none)
+        self._island_source: Optional[str] = None
+        self._island_label = tk.Label(self.canvas, bg=BG_SECTION, fg=FG_GOLD, font=FONT_SMALL,
+                                      justify='left', padx=6, pady=3)
+
+        self._make_hotbar_checkbox(self._overlay_frame, "45° Grid", self.show_45_grid).pack(side=tk.TOP, anchor='w', padx=6, pady=(4, 2))
+        self._make_hotbar_checkbox(self._overlay_frame, "Module Icons", self.module_show_icon).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
+        self._make_hotbar_checkbox(self._overlay_frame, "Road Icons", self.road_show_icon).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
+        self._make_hotbar_checkbox(self._overlay_frame, "Module Box Fill", self.module_rect_mode).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
+        self._make_hotbar_checkbox(self._overlay_frame, "Road Line Tool", self.line_mode).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
+        self._make_hotbar_checkbox(self._overlay_frame, "Villa/Offic. Radius", self.show_villa_radius).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
+        self._make_hotbar_checkbox(self._overlay_frame, "In-Range Highlight", self.show_villa_in_range).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
+        self._make_hotbar_checkbox(self._overlay_frame, "Building Slots", self.show_slots).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
+        self._make_hotbar_checkbox(self._overlay_frame, "Ceres: +50% Farm Fields", self.ceres_modules).pack(side=tk.TOP, anchor='w', padx=6, pady=(2, 4))
+        self.ceres_modules.trace_add('write', lambda *_a: self._notify_selection())
+
+    def _make_hotbar_checkbox(self, parent, label: str, variable: tk.BooleanVar) -> tk.Frame:
+        """Small Unicode-glyph checkbox for the bottom-right canvas overlay
+        (matching the View menu's underlying setting, just quicker to reach)."""
+        frame = tk.Frame(parent, bg=BG_SECTION, cursor='hand2')
+        glyph = tk.Label(frame, text='☐', bg=BG_SECTION, fg=FG_GOLD, font=FONT_SMALL, cursor='hand2')
+        glyph.pack(side=tk.LEFT, padx=(0, 4))
+        tk.Label(frame, text=label, bg=BG_SECTION, fg=FG_DIM, font=FONT_SMALL, cursor='hand2').pack(side=tk.LEFT)
+
+        def _refresh(*_):
+            glyph.config(text='☑' if variable.get() else '☐')
+            self._redraw()
+
+        def _toggle(*_):
+            variable.set(not variable.get())
+
+        variable.trace_add('write', _refresh)
+        for w in [frame] + list(frame.winfo_children()):
+            w.bind('<Button-1>', _toggle)
+        _refresh()
+        return frame
+
+    def _bind_events(self):
+        c = self.canvas
+        c.bind("<Configure>", self._on_resize)
+        c.bind("<MouseWheel>", self._on_mousewheel)          # Windows/Mac
+        c.bind("<Button-4>", self._on_mousewheel)            # Linux scroll up
+        c.bind("<Button-5>", self._on_mousewheel)            # Linux scroll down
+        c.bind("<ButtonPress-2>", self._on_pan_start)
+        c.bind("<B2-Motion>", self._on_pan_move)
+        c.bind("<ButtonRelease-2>", self._on_pan_end)
+        c.bind("<ButtonPress-1>", self._on_left_click)
+        c.bind("<B1-Motion>", self._on_left_drag)
+        c.bind("<ButtonRelease-1>", self._on_left_release)
+        c.bind("<ButtonPress-3>", self._on_right_click)
+        c.bind("<Double-Button-1>", self._on_double_click)
+        c.bind("<Motion>", self._on_mouse_move)
+        c.bind("<Leave>", self._on_mouse_leave)
+
+        # Keyboard – bound at top-level via app
+        self.bind_all("<Delete>", self._on_delete_key)
+        self.bind_all("<comma>", self._on_rotate_ccw)
+        self.bind_all("<period>", self._on_rotate_cw)
+        self.bind_all("<Control-z>", self._on_undo)
+        self.bind_all("<Control-y>", self._on_redo)
+        self.bind_all("<Control-c>", self._on_copy)
+        self.bind_all("<Control-v>", self._on_paste)
+        self.bind_all("<Control-a>", self._on_select_all)
+        self.bind_all("<KeyPress-m>", lambda e: self.start_move_mode())
+        self.bind_all("<KeyPress-M>", lambda e: self.start_move_mode())
+        self.bind_all("<Shift-KeyPress-u>", self._on_road_swap)
+        self.bind_all("<Shift-KeyPress-U>", self._on_road_swap)
+
+    def _show_road_swap_dialog(self, from_guid: int, options: list):
+        """Show a small borderless popup listing road types to swap to."""
+        popup = tk.Toplevel(self)
+        popup.wm_overrideredirect(True)
+        popup.configure(bg=BORDER_GOLD)          # gold border via 1px bg padding
+
+        inner = tk.Frame(popup, bg=BG_SECTION)
+        inner.pack(padx=1, pady=1)
+
+        tk.Label(inner, text="Swap ALL roads to:", bg=BG_SECTION,
+                 fg=FG_GOLD, font=FONT_SMALL, padx=10, pady=6).pack(fill=tk.X)
+        tk.Frame(inner, height=1, bg=BORDER_COLOR).pack(fill=tk.X, padx=6)
+
+        for guid, name in options:
+            def _pick(g=guid):
+                try:
+                    popup.destroy()
+                except Exception:
+                    pass
+                self._swap_all_roads(from_guid, g)
+
+            btn = tk.Button(inner, text=name, bg=BG_SECTION, fg=FG_MAIN,
+                            activebackground=BG_HOVER, activeforeground=FG_GOLD,
+                            relief=tk.FLAT, font=FONT_SMALL, anchor='w',
+                            padx=12, pady=5, cursor='hand2', command=_pick)
+            btn.pack(fill=tk.X, padx=2, pady=1)
+
+        tk.Frame(inner, height=4, bg=BG_SECTION).pack()
+
+        # Position centred over the canvas
+        popup.update_idletasks()
+        pw = popup.winfo_reqwidth()
+        ph = popup.winfo_reqheight()
+        rx = self.canvas.winfo_rootx() + (self.canvas.winfo_width()  - pw) // 2
+        ry = self.canvas.winfo_rooty() + (self.canvas.winfo_height() - ph) // 2
+        popup.geometry(f'+{rx}+{ry}')
+
+        def _close(e=None):
+            try:
+                popup.destroy()
+            except Exception:
+                pass
+
+        popup.bind('<Escape>', _close)
+        popup.bind('<FocusOut>', lambda e: self.after(50, _close))
+        popup.after(10, popup.focus_set)

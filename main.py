@@ -210,6 +210,7 @@ class App(tk.Tk):
         file_menu.add_command(label="Clear Island", command=self._clear_island)
         file_menu.add_separator()
         file_menu.add_command(label="Export as PNG…", command=self._export_png)
+        file_menu.add_command(label="Save Selection as Stamp…", command=lambda: self.stamp_action('export'))
         file_menu.add_separator()
         file_menu.add_command(label="Exit", command=self._on_exit)
         self._file_menu = file_menu
@@ -273,6 +274,7 @@ class App(tk.Tk):
         # Settings menu
         settings_menu = tk.Menu(menubar, tearoff=0, bg=BG_SECTION, fg=FG_MAIN, activebackground=BG_MAIN, activeforeground=FG_GOLD)
         settings_menu.add_command(label="Change Language…", command=self._change_language)
+        settings_menu.add_command(label="External Tools…", command=self._external_tools)
         settings_menu.add_separator()
         settings_menu.add_command(label="Reset Building Colours…", command=self._reset_building_colors)
         menubar.add_cascade(label="Settings", menu=settings_menu)
@@ -306,6 +308,58 @@ class App(tk.Tk):
         self._current_path = ''
         self.dirty = False
         self.title(APP_TITLE)
+
+    # ── Stamps ──────────────────────────────────────────────────────────────
+
+    def get_stamp_library(self, reload: bool = False) -> dict:
+        import stamps
+        if reload or getattr(self, '_stamp_library', None) is None:
+            try:
+                self._stamp_library = stamps.load_library()
+            except OSError:
+                self._stamp_library = {}
+        return self._stamp_library
+
+    def _fdb_exe(self):
+        tools = ensure_tools(self, self.settings)
+        if tools is None:
+            return None
+        save_settings(self.settings)
+        return tools['FileDBReader']
+
+    def place_stamp(self, entry) -> None:
+        """Decode a game stamp and attach it to the cursor."""
+        import stamps
+        fdb = self._fdb_exe()
+        if fdb is None:
+            return
+        self.config(cursor='watch'); self.update_idletasks()
+        try:
+            data = stamps.decode_stamp(entry.pipette, fdb)
+            imports = stamps.stamp_to_imports(data, self.canvas_widget.dm)
+        except Exception as exc:
+            messagebox.showerror("Stamp", f"Could not read stamp '{entry.name}':\n{exc}", parent=self)
+            return
+        finally:
+            self.config(cursor='')
+        self.build_menu._close_all_popups()
+        if not self.canvas_widget.start_stamp_placement(imports):
+            messagebox.showinfo("Stamp", f"Stamp '{entry.name}' contains nothing the layout tool knows.",
+                                parent=self)
+
+    def stamp_action(self, action: str) -> None:
+        if action == 'reload':
+            self.get_stamp_library(reload=True)
+            self.build_menu._close_all_popups()
+            self.build_menu.refresh_stamps()
+        elif action == 'export':
+            pbs = self.canvas_widget.get_selected_buildings()
+            if not pbs:
+                messagebox.showinfo("Save as Stamp", "Select the buildings to store in the stamp first.",
+                                    parent=self)
+                return
+            self.build_menu._close_all_popups()
+            _StampExportDialog(self, pbs)
 
     def _import_savegame(self):
         tools = ensure_tools(self, self.settings)
@@ -364,7 +418,6 @@ class App(tk.Tk):
     def _load_savegame_island(self, island) -> None:
         """Load an IslandImport into the canvas: terrain + placed buildings."""
         import tkinter.ttk as ttk
-        from canvas_widget import PlacedBuilding
 
         # ── Loading overlay ──────────────────────────────────────────────
         dlg = tk.Toplevel(self)
@@ -393,72 +446,15 @@ class App(tk.Tk):
             _phase_lbl.config(text=msg)
             dlg.update()
 
+        def _progress(i: int, total: int):
+            _phase_lbl.config(text=f"Placing buildings… {i} / {total}")
+            dlg.update()
+
         try:
-            # Phase 1: terrain
-            _phase("Loading island terrain…")
-            names = self.canvas_widget.dm.get_island_names()
-            if island.island_key in names:
-                self.canvas_widget.load_island(island.island_key)
-            else:
-                self.canvas_widget.placed_buildings.clear()
-                self.canvas_widget._rebuild_collision()
-
-            # Phase 2: place buildings.
-            # Non-nibble buildings first so the pos_to_farm lookup is fully
-            # populated before nibble tiles are placed.
-            dm = self.canvas_widget.dm
-            all_buildings = [b for b in island.buildings
-                             if not b.is_blueprint
-                             and (b.nibble or dm.get_building(b.guid) is not None)]
-            non_nibble = [b for b in all_buildings if not b.nibble]
-            nibble_blds = [b for b in all_buildings if b.nibble]
-
-            total = len(all_buildings)
-            _phase(f"Placing {total} buildings…")
-
-            # Pass 1: regular buildings — track farm positions for parent linking.
-            # pos_to_farm: rounded (col, row) → PlacedBuilding for farm-type buildings.
-            pos_to_farm: dict = {}
-            for i, b in enumerate(non_nibble):
-                bd = dm.get_building(b.guid)
-                gx, gy = b.col, b.row
-                if b.direction % 360 not in (0, 90, 180, 270) and bd is not None:
-                    gx, gy = self.canvas_widget.snap_to_grid(gx, gy, b.direction, bd)
-                pb = PlacedBuilding(b.guid, gx, gy, b.direction)
-                self.canvas_widget.placed_buildings.append(pb)
-                if bd and (bd.module_guid or bd.additional_module_guid):
-                    pos_to_farm[(round(pb.grid_x), round(pb.grid_y))] = pb
-                if i % 250 == 0 and i > 0:
-                    _phase_lbl.config(text=f"Placing buildings… {i} / {total}")
-                    dlg.update()
-
-            # Pass 2: nibble tiles — assign parent_id from the pre-computed
-            # parent_col/parent_row stored by the parser (polygon-entry-level match).
-            # Each polygon entry belongs to ONE farm; boundary cells between two
-            # farms get two separate nibble tiles with different parent_ids so each
-            # portion is coloured in its farm's colour independently.
-            if nibble_blds:
-                _phase(f"Placing {len(nibble_blds)} farm field tiles…")
-            for b in nibble_blds:
-                parent_id = None
-                if b.parent_col is not None:
-                    key = (round(b.parent_col), round(b.parent_row))
-                    farm_pb = pos_to_farm.get(key)
-                    if farm_pb:
-                        parent_id = farm_pb.instance_id
-                pb = PlacedBuilding(b.guid, b.col, b.row, b.direction,
-                                    nibble=b.nibble, parent_id=parent_id)
-                self.canvas_widget.placed_buildings.append(pb)
-
-            # Phase 3: collision map (fast — nibble tiles are skipped)
-            _phase("Rebuilding collision map…")
-            self.canvas_widget._rebuild_collision()
-            self.canvas_widget._notify_layout_change()
-
-            # Phase 4: render — keep the dialog visible so there is no blank gap
-            # between the overlay closing and the buildings appearing on canvas.
-            _phase("Rendering canvas…")
-            self.canvas_widget._redraw()
+            savegame = os.path.basename(getattr(self, '_savegame_file', '') or '')
+            self.canvas_widget.import_savegame_island(
+                island, f"from savegame: {savegame}" if savegame else "from savegame",
+                phase=_phase, progress=_progress)
             self.dirty = True
 
             dlg.destroy()
@@ -468,7 +464,7 @@ class App(tk.Tk):
                 dlg.destroy()
 
     def _load_island(self):
-        names = self.canvas_widget.dm.get_island_names()
+        names = self.canvas_widget.dm.get_settable_island_names()
         if not names:
             messagebox.showinfo("Load Island", "No island data found.\nRun extract_islands.py first.")
             return
@@ -547,6 +543,14 @@ class App(tk.Tk):
             self.build_menu.update_language()
             # Refresh info panel if a building is selected
             self.canvas_widget._notify_selection()
+
+    def _external_tools(self):
+        """Show where RdaConsole / FileDBReader are taken from; locate or download them."""
+        from tool_manager import _ToolSetupDialog, get_tool_paths
+        dlg = _ToolSetupDialog(self, self.settings, get_tool_paths(self.settings))
+        dlg._ok_btn.config(text='Close', state='normal')
+        self.wait_window(dlg)
+        save_settings(self.settings)
 
     def _reset_building_colors(self):
         if not (self.dm.building_color_overrides or self.dm.category_color_overrides):
@@ -659,6 +663,148 @@ class _IslandSwitcherDialog(tk.Toplevel):
 
 
 # ── Savegame import dialog ───────────────────────────────────────────────────
+
+class _StampExportDialog(tk.Toplevel):
+    """Name a selection and write it into the game's stamp folder."""
+
+    _NO_FOLDER = "(no folder – top level)"
+    _NEW_FOLDER = "New folder…"
+
+    def __init__(self, app, pbs: list):
+        import tkinter.ttk as ttk
+        import stamps
+        super().__init__(app)
+        self._app, self._pbs = app, pbs
+        self.title("Save Selection as Stamp")
+        self.resizable(False, False)
+        self.configure(bg=BG_MAIN)
+        self.transient(app)
+        self.grab_set()
+        dm = app.canvas_widget.dm
+        lbl = dict(bg=BG_MAIN, fg=FG_MAIN, font=('Segoe UI', 9))
+        tk.Label(self, text="Save Selection as Stamp", bg=BG_MAIN, fg=FG_GOLD,
+                 font=('Segoe UI', 12, 'bold')).grid(row=0, column=0, columnspan=2, sticky='w', padx=16, pady=(12, 8))
+
+        tk.Label(self, text="Name", **lbl).grid(row=1, column=0, sticky='w', padx=16, pady=3)
+        self._stamp_name = tk.StringVar()
+        ttk.Entry(self, textvariable=self._stamp_name, width=36).grid(row=1, column=1, sticky='we', padx=(0, 16), pady=3)
+
+        tk.Label(self, text="Region", **lbl).grid(row=2, column=0, sticky='w', padx=16, pady=3)
+        regions = list(stamps.REGION_FOLDERS)
+        cur = app.build_menu._current_region
+        self._region_choice = tk.StringVar(value=cur if cur in regions else regions[0])
+        cb_region = ttk.Combobox(self, textvariable=self._region_choice, values=regions, state='readonly', width=34)
+        cb_region.grid(row=2, column=1, sticky='we', padx=(0, 16), pady=3)
+
+        tk.Label(self, text="Folder", **lbl).grid(row=3, column=0, sticky='w', padx=16, pady=3)
+        self._folder_choice = tk.StringVar(value=self._NO_FOLDER)
+        self._cb_folder = ttk.Combobox(self, textvariable=self._folder_choice, state='readonly', width=34)
+        self._cb_folder.grid(row=3, column=1, sticky='we', padx=(0, 16), pady=3)
+        self._new_folder = tk.StringVar()
+        self._new_entry = ttk.Entry(self, textvariable=self._new_folder, width=36)
+        self._new_lbl = tk.Label(self, text="New folder name", **lbl)
+
+        tk.Label(self, text="Icon", **lbl).grid(row=5, column=0, sticky='w', padx=16, pady=3)
+        counts: dict = {}
+        for pb in pbs:
+            bd = dm.get_building(pb.guid)
+            if bd and pb.parent_id is None and not pb.nibble and 'Road' not in bd.get_category_english():
+                counts[pb.guid] = counts.get(pb.guid, 0) + 1
+        ranked = sorted(counts, key=lambda g: (dm.get_building(g).get_category_english() == 'Infrastructure Building',
+                                                -counts[g]))
+        self._icons = {dm.get_building(g).get_name(app.language): g for g in ranked}
+        self._icon_choice = tk.StringVar(value=next(iter(self._icons), ''))
+        ttk.Combobox(self, textvariable=self._icon_choice, values=list(self._icons), state='readonly',
+                     width=34).grid(row=5, column=1, sticky='we', padx=(0, 16), pady=3)
+
+        tk.Label(self, text="Anno 117 rewrites its stamp folder while it runs: close the game\n"
+                            "before saving. New stamps show up in game after the next start.",
+                 bg=BG_MAIN, fg=FG_DIM, font=('Segoe UI', 8), justify='left'
+                 ).grid(row=6, column=0, columnspan=2, sticky='w', padx=16, pady=(8, 4))
+        bf = tk.Frame(self, bg=BG_MAIN)
+        bf.grid(row=7, column=0, columnspan=2, sticky='e', padx=16, pady=(4, 12))
+        ttk.Button(bf, text="Cancel", command=self.destroy).pack(side=tk.RIGHT, padx=(6, 0))
+        ttk.Button(bf, text="Save Stamp", command=self._save).pack(side=tk.RIGHT)
+
+        cb_region.bind('<<ComboboxSelected>>', lambda e: self._fill_folders())
+        self._cb_folder.bind('<<ComboboxSelected>>', lambda e: self._toggle_new())
+        self._fill_folders()
+        self.bind('<Return>', lambda e: self._save())
+        self.bind('<Escape>', lambda e: self.destroy())
+        self.update_idletasks()
+        self.geometry(f'+{app.winfo_rootx() + app.winfo_width() // 2 - self.winfo_reqwidth() // 2}'
+                      f'+{app.winfo_rooty() + app.winfo_height() // 2 - self.winfo_reqheight() // 2}')
+
+    def _folders(self) -> list:
+        import stamps
+        return [it.name for it in self._app.get_stamp_library().get(self._region_choice.get(), [])
+                if isinstance(it, stamps.StampFolder)]
+
+    def _fill_folders(self):
+        self._cb_folder['values'] = [self._NO_FOLDER] + self._folders() + [self._NEW_FOLDER]
+        if self._folder_choice.get() not in self._cb_folder['values']:
+            self._folder_choice.set(self._NO_FOLDER)
+        self._toggle_new()
+
+    def _toggle_new(self):
+        if self._folder_choice.get() == self._NEW_FOLDER:
+            self._new_lbl.grid(row=4, column=0, sticky='w', padx=16, pady=3)
+            self._new_entry.grid(row=4, column=1, sticky='we', padx=(0, 16), pady=3)
+            self._new_entry.focus_set()
+        else:
+            self._new_lbl.grid_remove()
+            self._new_entry.grid_remove()
+
+    def _save(self):
+        import stamps
+        name = self._stamp_name.get().strip()
+        if not name:
+            messagebox.showwarning("Save as Stamp", "Please enter a name.", parent=self)
+            return
+        folder = self._folder_choice.get()
+        if folder == self._NEW_FOLDER:
+            folder = self._new_folder.get().strip()
+            if not folder:
+                messagebox.showwarning("Save as Stamp", "Please enter a folder name.", parent=self)
+                return
+        elif folder == self._NO_FOLDER:
+            folder = ''
+        cw, dm = self._app.canvas_widget, self._app.canvas_widget.dm
+        over = []
+        for pb in self._pbs:
+            fbd = dm.get_building(pb.guid)
+            if fbd and fbd.module_limit and pb.parent_id is None:
+                area = cw.module_area(pb.instance_id, fbd)
+                cut = cw.field_cut_off(pb)
+                limit = cw.effective_module_limit(fbd)
+                if area > limit + 1e-9:
+                    over.append(f"{fbd.get_name(self._app.language)}: {area:g} / {limit}")
+                if cut > 1e-9:
+                    over.append(f"{fbd.get_name(self._app.language)}: {cut:g} tiles only touch the "
+                                f"field at a corner")
+        if over and not messagebox.askyesno(
+                "Save as Stamp",
+                "The game will drop field tiles of these farms when the stamp is placed "
+                "(over the module limit, or not joined to the farm edge to edge):\n\n" + "\n".join(over) +
+                "\n\nSave anyway?", parent=self):
+            return
+        fdb = self._app._fdb_exe()
+        if fdb is None:
+            return
+        try:
+            pipette, auto_icon = stamps.encode_stamp(self._pbs, dm, fdb)
+            icon = self._icons.get(self._icon_choice.get(), auto_icon)
+            path = stamps.save_stamp(self._region_choice.get(), name, folder, pipette, icon,
+                                     library=self._app.get_stamp_library())
+        except Exception as exc:
+            messagebox.showerror("Save as Stamp", f"Could not save the stamp:\n{exc}", parent=self)
+            return
+        self._app.get_stamp_library(reload=True)
+        self._app.build_menu.refresh_stamps()
+        self.destroy()
+        messagebox.showinfo("Save as Stamp", f"Stamp '{name}' saved to\n{path}\n\n"
+                            "It appears in game after the next start.", parent=self._app)
+
 
 class _SavegameImportDialog(tk.Toplevel):
     """

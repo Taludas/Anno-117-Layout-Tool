@@ -97,7 +97,8 @@ def _check_dotnet() -> bool:
     try:
         result = subprocess.run(
             ['dotnet', '--list-runtimes'],
-            capture_output=True, timeout=8
+            capture_output=True, timeout=8,
+            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),   # no console window from the windowed exe
         )
         output = result.stdout.decode('utf-8', errors='ignore')
         for line in output.splitlines():

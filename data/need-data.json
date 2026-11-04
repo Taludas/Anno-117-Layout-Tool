@@ -99,6 +99,1059 @@
     "needProduct": 145221,
     "supplyWeight": 4.0
   },
+  "149797": {
+    "guid": 149797,
+    "icon": "data/ui/fhd/base/icon_content/building/icon_3d_public_roman_marketplace.png",
+    "needAttributes": {
+      "Money": 1.0,
+      "Population": 1.0
+    },
+    "needDescription": {
+      "brazilian": "O trabalho não para, com camelos derrubando cofres e cuspindo nos recém-chegados.",
+      "english": "Busy, busy, with kamels knocking over coffers and spitting on new arrivals. ",
+      "french": "Quelle agitation ! Les chameaux renversent les cargaisons et crachent sur les nouveaux arrivants. ",
+      "german": "Hier ist immer viel los: auch wegen Kamelen, die Kisten umtreten und Neuankömmlinge anspucken.",
+      "italian": "Un gran trambusto, con i cammelli che rovesciano forzieri e sputano sui nuovi arrivati.",
+      "japanese": "​忙しい、​忙しい。​ラクダ​が​金庫​を​ひ​っ​くり返し​たり、​新参​者​に​唾​を​吐​き​かけ​たり​し​て​いる。",
+      "korean": "​상자를 ​쓰러뜨리고 ​새로 ​온 ​이들에게 ​침을 ​뱉느라 ​낙타들이 ​정말 ​분주합니다.",
+      "polish": "Ruch, ruch, wieczny ruch, wielbłądy przewracają skrzynie i opluwają nowo przybyłych.",
+      "russian": "Шумное и оживленное место, где верблюды то и дело опрокидывают чьи-то сундуки и плюются в новоприбывших.",
+      "simplified_chinese": "​熙熙攘攘，​骆驼​撞​翻​钱​箱，​还​朝​初​来​乍​到​的​人​吐​口水。",
+      "spanish": "Un ajetreo constante, donde los camellos van derribando arcas y escupiendo a todo el que llega.",
+      "traditional_chinese": "​熱鬧​非凡，​駱駝​撞倒​貨​箱，​還​朝​新​來的​人​吐​口水。"
+    },
+    "needProduct": 2671,
+    "supplyWeight": 1.0
+  },
+  "149798": {
+    "guid": 149798,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_dates_goods.png",
+    "needAttributes": {
+      "Health": 1.0,
+      "Population": 1.0
+    },
+    "needDescription": {
+      "brazilian": "Palmeiras pesadas de tâmaras reúnem multidões, que esperam sob as árvores com sacos de colheita à mão.",
+      "english": "Palms heavy with dates gather expectant crowds below, harvesting bags at the ready.",
+      "french": "Les palmiers croulant sous les dattes attirent une foule impatiente, sacs de récolte déjà en main.",
+      "german": "Unter mit Datteln schwer behangenen Palmen versammeln sich erwartungsvolle Menschen mit Erntesäcken.",
+      "italian": "Le palme cariche di datteri attirano le folle munite di sacchi da riempire.",
+      "japanese": "​ナツメヤシ​が​たくさん​実​っ​た​木の下​に​は​人々​が​期待​を​寄せ​て​集まり、​収穫​用​の​袋​を​用意​する。",
+      "korean": "​대추가 ​탐스럽게 ​주렁주렁 ​달린 ​야자나무 ​아래, ​기대 ​가득한 ​사람들이 ​수확용 ​가방을 ​들고 ​모여 ​있습니다.",
+      "polish": "Palmy uginające się pod ciężarem daktyli przyciągają wyczekujące tłumy z workami gotowymi do zbiorów.",
+      "russian": "Когда на пальмовых ветвях созревают финики, к ним приходят целые толпы, заранее запасшиеся мешками.",
+      "simplified_chinese": "​椰​枣​挂满​枝​头。​树​下​是​提​着​采​收​袋、​满怀​期待​的​人群。",
+      "spanish": "Bajo las palmeras cargadas de dátiles aguarda siempre una multitud, lista para recolectar la cosecha.",
+      "traditional_chinese": "​結實​累累​的​椰棗​樹下，​聚集​的​人們​提著​採​收​袋，​滿懷​期待​地​等候。"
+    },
+    "needProduct": 151680,
+    "supplyWeight": 1.0
+  },
+  "151715": {
+    "guid": 151715,
+    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_porridge_goods.png",
+    "needAttributes": {
+      "Population": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Grãos nilóticos tornam isso tão nutritivo e sem graça quanto mingau latino.",
+      "english": "Nilotic grain strains make this both as nutritious and bland as Latin porridge.",
+      "french": "Les variétés de céréales nilotes rendent cette préparation aussi nourrissante qu'insipide, à l'image du gruau latin.",
+      "german": "Dank der nilotischen Getreidesorten ist dieses Gericht ebenso nahrhaft und fade wie lateinischer Haferbrei.",
+      "italian": "I cereali del Nilo rendono questa zuppa nutriente quanto insipida, proprio come la zuppa d'avena latina.",
+      "japanese": "​ナイル​の​穀物​は、​ローマ​の​粥​に​負け​ず​劣​ら​ず​栄養​たっぷり​で​味気​ない。",
+      "korean": "​나일강 ​유역의 ​곡물 ​품종 ​덕분에 ​라틴식 ​죽만큼이나 ​영양가 ​있으나 ​밋밋한 ​죽입니다.",
+      "polish": "Nilowe odmiany zbóż sprawiają, że ta potrawa jest równie pożywna, co mdła niczym łacińska owsianka.",
+      "russian": "Из зерна тех сортов, что выращивают нилоты, еда получается столь же питательная и столь же пресная, как и римская каша.",
+      "simplified_chinese": "​尼罗​河谷​出产​的​谷物​让​它​和​拉丁​人的​粥​一样​营养，​也​同样​寡​淡。",
+      "spanish": "Los cereales del Nilo hacen que esta comida sea tan nutritiva e insípida como las gachas latinas.",
+      "traditional_chinese": "​尼羅河​品種​的​穀物​讓​它​既​富​含​營養，​又​像​拉丁​粥​一樣​清淡。"
+    },
+    "needProduct": 2136,
+    "supplyWeight": 1.0
+  },
+  "151716": {
+    "guid": 151716,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_stuffed_goose_goods.png",
+    "needAttributes": {
+      "Health": -1.0,
+      "Money": 2.0,
+      "Population": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Nos dias de banquete, ou em qualquer dia, um ganso recheado nadando em gordura alimenta uma multidão.",
+      "english": "Feast days— any day really— a stuffed goose swum in fat will feed a crowd.",
+      "french": "Les jours de fête... ou n'importe quel autre jour... une oie farcie nageant dans sa graisse rassasie une foule entière.",
+      "german": "An Festtagen – und allen anderen Tagen – reicht eine in Fett geschmorte, knusprige Gans für eine Menge hungriger Mäuler.",
+      "italian": "Durante i giorni festivi, ma non solo, un'oca grassa può sfamare una folla.",
+      "japanese": "​脂​の​したたる​ガチョウ​の​詰め​物​は、​祝祭日​に​限​ら​ず、​どんな​日​でも​大勢​の​腹​を​満​た​し​て​くれる。",
+      "korean": "​축제일은 ​물론 ​평시에도, ​기름을 ​듬뿍 ​두르고 ​속을 ​채워 ​구워낸 ​거위 ​한 ​마리면 ​여러 ​사람이 ​배불리 ​먹고도 ​남습니다.",
+      "polish": "W dni uczty - a właściwie każdego dnia - faszerowana gęś pieczona w tłuszczu nakarmi cały tłum.",
+      "russian": "Нашпигованным гусем, поданным в озерце собственного жира, можно накормить целую толпу в праздничный день – да и в будний тоже.",
+      "simplified_chinese": "​油脂​四​溢​的​烤​填​鹅，​足以​喂饱​一群人，​不愧是​节日​必备​（其实​哪​天​吃​都​行）。",
+      "spanish": "En días festivos (o en cualquier otro), una oca rellena bañada en grasa es capaz de saciar a toda una multitud.",
+      "traditional_chinese": "​適合​節慶​日​或​任何​日子​享用。​浸在​油脂​中的​填​餡​鵝，​足以​餵飽​整​群​人。"
+    },
+    "needProduct": 151689,
+    "supplyWeight": 2.0
+  },
+  "151717": {
+    "guid": 151717,
+    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_beer_goods.png",
+    "needAttributes": {
+      "Happiness": 2.0,
+      "Knowledge": -1.0,
+      "Money": 1.0,
+      "Population": 1.0
+    },
+    "needDescription": {
+      "brazilian": "A mistura de quente e frio torna a cerveja especial para o Aegyptus, mas amada em qualquer lugar.",
+      "english": "Hot-cold mash mixes make beer special to Aegyptus, but beloved all over. ",
+      "french": "Le brassage alternant chaud et froid donne à la bière d'Égypte son caractère unique, apprécié dans tout l'empire. ",
+      "german": "Die Mischung aus Kalt- und Heißmaischen macht das Bier in Aegyptus einzigartig, wobei es sich allgemeiner Beliebtheit erfreut.",
+      "italian": "Le poltiglie calde e fredde creano una birra speciale per l'Aegyptus, ma amata in tutto il mondo.",
+      "japanese": "​冷暖​の​差​を​使​って​作る​アイギュプト​固有​の​ビール​は、​世界中​で​愛飲​さ​れ​て​いる。",
+      "korean": "​뜨겁고 ​차가운 ​재료를 ​섞어 ​만든 ​맥주는 ​아이깁투스의 ​특산물이지만 ​어디서나 ​사랑받습니다.",
+      "polish": "Połączenie gorącego i zimnego zacieru sprawia, że piwo z Egiptu jest wyjątkowe, i ceni się wszędzie.",
+      "russian": "Сочетание горячего и холодного затирания делает эгиптское пиво особенным, но любят его все!",
+      "simplified_chinese": "​冷​热​麦​浆​混​酿造​就​了​埃​古​普​托​斯​啤酒​的​独特​风味，​令​它​备受​喜爱。",
+      "spanish": "La maceración en caliente y en frío es lo que hace que la cerveza de Egipto sea tan especial como querida en todo el mundo.",
+      "traditional_chinese": "​冷熱​麥​汁​交融，​造就​埃及​獨特​的​啤酒​風味，​也​受到​各地​喜愛。"
+    },
+    "needProduct": 2154,
+    "supplyWeight": 2.0
+  },
+  "151718": {
+    "guid": 151718,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_lotus_tea_goods.png",
+    "needAttributes": {
+      "Happiness": 2.0,
+      "Money": 3.0
+    },
+    "needDescription": {
+      "brazilian": "Caneca de êxtase fumegante para comedores de lótus que podem pagar o preço da entrada.",
+      "english": "A mug of steamy bliss for lotus-eaters who can pay the price of admission.  ",
+      "french": "Une tasse de pur bonheur fumant pour les amateurs de lotus prêts à en payer le prix.  ",
+      "german": "Eine Tasse heißer Glückseligkeit für Lotophagen, die sich den Preis leisten können.  ",
+      "italian": "Una tazza di estasi fumante per i mangiatori di loto che possono permettersi il prezzo.",
+      "japanese": "​入場​料​を​支払える​「スイレン​喰​らい」​に、​湯気​の​立つ​至福​の​一杯​を​ふるまう。",
+      "korean": "​연꽃을 ​좋아하고 ​입장료를 ​낼 ​여유가 ​있는 ​자들을 ​위한 ​따뜻한 ​행복 ​한 ​잔입니다.",
+      "polish": "Kubek parującej rozkoszy dla miłośników lotosu, których stać na tę cenę.",
+      "russian": "Кружка горячего блаженства для любителей лотоса, которые могут позволить себе его оплатить.",
+      "simplified_chinese": "​一杯​热​腾腾​的​幸福，​只要​你​付​得​起​价格。",
+      "spanish": "Una taza de felicidad para aquellos amantes del loto que puedan permitirse su precio.",
+      "traditional_chinese": "​一杯​熱氣​蒸騰​的​極樂，​專屬​於​付​得​起​入場​費​的​忘憂​者。"
+    },
+    "needProduct": 151690,
+    "supplyWeight": 4.0
+  },
+  "151719": {
+    "guid": 151719,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_kahk_goods.png",
+    "needAttributes": {
+      "Belief": 1.0,
+      "Money": 2.0,
+      "Population": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Doce extravagante, melhor apreciado com um gole de chá. Bom para crianças e deuses.",
+      "english": "An extravagant sweet, better taken with a slurp of tea, good for children and gods alike.",
+      "french": "Une gourmandise somptueuse, idéale avec une gorgée de thé, qui ravit aussi bien les enfants que les dieux.",
+      "german": "Eine besondere Süßspeise, die Kinder und Götter erfreut. Am besten trinkt man einen Schluck Tee dazu.",
+      "italian": "Un dolce stravagante, da gustare con del tè, ottimo per bambini e dèi.",
+      "japanese": "​贅沢​な​甘​さ。​お茶​と​一緒​に​食べる​と​さらに​美味​しく、​子供​に​も​神々​に​も​好​かれる。",
+      "korean": "​차 ​한 ​모금과 ​함께 ​먹으면 ​더욱 ​좋은, ​사치스러운 ​다과류로, ​아이들과 ​신들 ​모두에게 ​사랑받습니다.",
+      "polish": "Wyszukany przysmak, najlepiej spożywany przy siorbaniu herbaty, dobry zarówno dla dzieci, jak i bogów.",
+      "russian": "Изысканное лакомство, которое лучше всего есть с чашкой чая. Полезно и детям, и богам.",
+      "simplified_chinese": "​一种​奢侈​的​甜点，​配​一口​热​茶​最佳，​孩子​和​神明​都​喜欢。",
+      "spanish": "Un dulce extravagante, mejor si se acompaña con un sorbo de té. Todo un manjar tanto para niños como para dioses.",
+      "traditional_chinese": "​奢華​的​甜點，​最好​配​上​一口​茶，​孩子​與​眾​神​都​適合​享用。"
+    },
+    "needProduct": 151691,
+    "supplyWeight": 4.0
+  },
+  "151720": {
+    "guid": 151720,
+    "icon": "data/ui/fhd/dlc03/icon_content/building/icon_3d_public_egypt_firepit.png",
+    "needAttributes": {
+      "Belief": 1.0,
+      "Population": 1.0
+    },
+    "needDescription": {
+      "brazilian": "Como chacais nas dunas noturnas, eles vêm para se aquecer com as histórias de Kumat.",
+      "english": "Like Jackals across the night dunes they come, to warm to firetales of Kumat.",
+      "french": "Tels des chacals parcourant les dunes nocturnes, ils viennent écouter les récits au coin du feu de Kumat.",
+      "german": "Sie kommen bei Nacht über die Dünen wie die Schakale, um sich an den Feuern von Kumat und den Geschichten zu wärmen.",
+      "italian": "Arrivano come sciacalli percorrendo le dune notturne e si scaldano con le storie di Kumat.",
+      "japanese": "​夜​の​砂丘​を​駆ける​ジャッカル​の​ごと​く、​人々​は​ク​マト​の​焚き火​に​集まり、​物語​を​聞​い​て​温まる。",
+      "korean": "​그들은 ​밤의 ​모래언덕을 ​가로지르는 ​자칼들처럼 ​찾아와 ​쿠마트의 ​불가 ​이야기에 ​귀를 ​기울입니다.",
+      "polish": "Przybywają niczym szakale przemierzające nocne wydmy, by ogrzać się przy opowieściach o Kumacie.",
+      "russian": "Словно шакалы, бесшумно пересекающие ночные дюны, приходят они, чтобы согреться и послушать у огня легенды Кумата.",
+      "simplified_chinese": "​就像​夜晚​沙丘​上​的​豺狼，​借​库​马​特​的​篝火​和​故事​温暖​身心。",
+      "spanish": "Como chacales a través de las dunas por la noche, acuden buscando el calor de los relatos de Kumat.",
+      "traditional_chinese": "​他們​如​夜間​沙丘​上​的​胡​狼​聚集，​在​火​邊​聆聽​庫​馬​特​的​古老​故事。"
+    },
+    "needProduct": 151674,
+    "supplyWeight": 1.0
+  },
+  "151721": {
+    "guid": 151721,
+    "icon": "data/ui/fhd/base/icon_content/building/icon_3d_public_roman_sanctuary.png",
+    "needAttributes": {
+      "Belief": 2.0,
+      "Happiness": 1.0
+    },
+    "needDescription": {
+      "brazilian": "Espaços sagrados sempre estiveram presentes na vida no Aegyptus, porém agora têm um toque romano.",
+      "english": "Sacral spaces were ever a feature of life in Aegyptus, albeit now with a Roman twist.",
+      "french": "Les lieux sacrés ont toujours fait partie de la vie en Égypte, même si Rome leur a désormais imprimé sa marque.",
+      "german": "Schreine war schon immer ein fester Bestandteil des Lebens in Aegyptus, auch wenn jetzt die Römer den Ton angeben.",
+      "italian": "Gli spazi sacri sono sempre stati una caratteristica della vita in Aegyptus, anche se ora hanno un tocco di romanità.",
+      "japanese": "​聖​所​は​常に​アイギュプト​の​生活​の​一部​で​あっ​た​が、​今​では​そこ​に​ローマ​の​要素​が​加​わ​って​いる。",
+      "korean": "​신성한 ​공간은 ​아이깁투스 ​생활의 ​오랜 ​특징이었으며, ​이제는 ​로마식으로 ​변형되었습니다.",
+      "polish": "Miejsca kultu od zawsze były nieodłącznym elementem życia w Egipcie, chociaż dziś noszą też rzymskie elementy.",
+      "russian": "Священные места всегда были неотъемлемой частью эгиптской жизни, пусть теперь в них чувствуется римское влияние.",
+      "simplified_chinese": "​圣​所​自古​便是​埃​古​普​托​斯​生活​的​一部分，​如今​只是​多​了​几​分​罗马​色彩。",
+      "spanish": "Los espacios sagrados han sido siempre un rasgo distintivo de la vida en Egipto, aunque ahora cuentan con un toque romano.",
+      "traditional_chinese": "​神聖​空間​向來是​埃及​生活​的​一部分，​只是​如今​多​了​羅馬​風格。"
+    },
+    "needProduct": 2679,
+    "supplyWeight": 2.0
+  },
+  "151722": {
+    "guid": 151722,
+    "icon": "data/ui/fhd/dlc03/icon_content/building/icon_3d_public_egypt_apothecary.png",
+    "needAttributes": {
+      "Health": 2.0,
+      "Knowledge": 1.0
+    },
+    "needDescription": {
+      "brazilian": "A vara de cura de Asclépio chegou ao Aegyptus com os Ptolomeus.",
+      "english": "The healing rod of Asclepius came to Aegyptus with the Ptolemies.",
+      "french": "Le bâton guérisseur d'Asclépios est arrivé en Égypte avec les Ptolémées.",
+      "german": "Der heilende Stab des Asclepius kam mit den Ptolemäern nach Aegyptus.",
+      "italian": "La verga curativa di Asclepius giunse in Aegyptus con i Tolomei.",
+      "japanese": "​アスクレピオス​の​治癒​の​杖​は、​プトレマイオス​朝​と共に​アイギュプト​に​も​たら​さ​れ​た。",
+      "korean": "​아스클레피오스의 ​치유 ​지팡이는 ​프톨레마이오스 ​왕조와 ​함께 ​아이깁투스에 ​전해졌습니다.",
+      "polish": "Lecząca laska Asclepiusa przybyła do Egiptu wraz z Ptolemeuszami.",
+      "russian": "Исцеляющий жезл Асклепия попал в Эгипт вместе с Птолемеями.",
+      "simplified_chinese": "​医​神​的​治愈​之​杖​随​托勒密​王朝​传​入​了​埃​古​普​托​斯。",
+      "spanish": "La vara de Asclepio se arraigó en Egipto con la llegada de los ptolomeos.",
+      "traditional_chinese": "​阿​斯克​勒​庇​俄​斯​的​醫療​之​杖，​隨​托勒密​王朝​傳入​埃及。"
+    },
+    "needProduct": 151675,
+    "supplyWeight": 2.0
+  },
+  "151723": {
+    "guid": 151723,
+    "icon": "data/ui/fhd/dlc03/icon_content/building/icon_3d_public_egypt_tomb.png",
+    "needAttributes": {
+      "Belief": 2.0,
+      "Prestige": 4.0
+    },
+    "needDescription": {
+      "brazilian": "Uma exibição como essa da jornada para o além é reservada para poucos dignatários.",
+      "english": "Such a display of the journey to the afterlife is reserved for the dignified few.",
+      "french": "Une telle représentation du voyage vers l'au-delà est réservée à quelques privilégiés.",
+      "german": "Solch eine Darstellung der Reise ins Jenseits ist nur wenigen Würdigen vorbehalten.",
+      "italian": "Un simile spettacolo del viaggio nell'aldilà è riservato a pochi degni.",
+      "japanese": "​死後​の​世界​へ​の​旅路​を​これほど​鮮やか​に​表せる​の​は、​一​握り​の​高貴​な​者​だけ​だ。",
+      "korean": "​내세로의 ​여정을 ​이처럼 ​화려하게 ​표현하는 ​것은 ​품위 ​있는 ​소수에게만 ​허락된 ​일입니다.",
+      "polish": "Tak okazałą demonstrację podróży do życia pozagrobowego zarezerwowano dla nielicznych dostojników.",
+      "russian": "Подобным образом обставить переход в иной мир могут лишь немногие избранные.",
+      "simplified_chinese": "​对​来世​之​旅​的​展示，​仅​属于​少数​身份​尊贵​之​人。",
+      "spanish": "Semejante representación del viaje al más allá está solo al alcance de unos pocos dignos.",
+      "traditional_chinese": "​展現​來世​旅程​的​安息​之​所，​只​保留​給​少數​尊貴​的​人。"
+    },
+    "needProduct": 151676,
+    "supplyWeight": 4.0
+  },
+  "151724": {
+    "guid": 151724,
+    "icon": "data/ui/fhd/dlc03/icon_content/building/icon_3d_public_egypt_observatory.png",
+    "needAttributes": {
+      "Belief": 5.0,
+      "Knowledge": 3.0
+    },
+    "needDescription": {
+      "brazilian": "Para observar as estrelas, a rotação dos céus, em busca de significado ou de medições.",
+      "english": "Stargazing, the rotation of the heavens, for meaning or for measure.",
+      "french": "Observer les étoiles et la course des cieux, pour y chercher un sens... ou une mesure.",
+      "german": "Die Sterne beobachten und die Rotation des Himmels vermessen. Als Sinn oder als Maß der Dinge.",
+      "italian": "Osservare le stelle, la rotazione dei cieli, per trovare un senso o una misura.",
+      "japanese": "​星空​を​眺め、​天体​の​回転​に​意味​や​尺度​を​求める。",
+      "korean": "​별 ​관측, ​하늘의 ​순환. ​의미를 ​찾기 ​위해서든, ​측량을 ​위해서든.",
+      "polish": "Obserwacja gwiazd i ruchu niebios, dla poznania sensu lub zachowania miary.",
+      "russian": "Здесь наблюдают за вращением небесных светил – в поисках знания или удовольствия.",
+      "simplified_chinese": "​观​星，​望​天​穹​流​转。​或​为​求​索，​或​为​度量。",
+      "spanish": "Para observar las estrellas y la rotación de los cielos, ya sea para buscar significado o establecer medidas.",
+      "traditional_chinese": "​仰望​星空，​觀察​天體​運轉，​可用​以​尋求​意義，​也​可用​於​測量。"
+    },
+    "needProduct": 151677,
+    "supplyWeight": 4.0
+  },
+  "151725": {
+    "guid": 151725,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_usekh_collar_goods.png",
+    "needAttributes": {
+      "Happiness": 1.0,
+      "Money": 1.0
+    },
+    "needDescription": {
+      "brazilian": "Peitorais largos de fabricação humilde. Belas lembranças de tempos passados.",
+      "english": "Broad pectorals of humble make. Pretty reminders of bygone days. ",
+      "french": "De larges pectoraux d'une facture modeste. De jolis souvenirs d'un temps révolu. ",
+      "german": "Breite Kragen als Zierstücke, schlicht, aber gut gefertigt. Eine hübsche Würdigung der Vergangenheit.",
+      "italian": "Pettorali modesti e robusti. Ricordi dei tempi andati.",
+      "japanese": "​素朴​な​作り​で、​胸部​の​幅​が​広い。​大昔​の​時代​を​今​に​伝える​美しい​品物​だ。",
+      "korean": "​소박하게 ​만들어진 ​넓은 ​흉판으로, ​지나간 ​시절을 ​떠올리게 ​하는 ​아름다운 ​유물입니다.",
+      "polish": "Szerokie napierśniki skromnego wykonania. Piękne wspomnienie minionych czasów.",
+      "russian": "Широкие пекторали скромной работы – прекрасное напоминание о былых временах.",
+      "simplified_chinese": "​做工​质​朴​的​宽​项​饰，​令人​忆起​美好​往昔。",
+      "spanish": "De piezas anchas y artesanía humilde. Un precioso recuerdo de una época pasada.",
+      "traditional_chinese": "​做工​樸實​的​寬大​胸飾。​訴說著​往昔​歲月​的​美麗。"
+    },
+    "needProduct": 151693,
+    "supplyWeight": 1.0
+  },
+  "151726": {
+    "guid": 151726,
+    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_tunics_goods.png",
+    "needAttributes": {
+      "Money": 2.0
+    },
+    "needDescription": {
+      "brazilian": "O clima do Aegyptus evidencia ainda mais a utilidade universal da túnica.",
+      "english": "The climate of Aegyptus further demonstrates the tunic's universal utility.",
+      "french": "Le climat d'Égypte démontre une fois de plus toute l'utilité de la tunique.",
+      "german": "Das Klima in Aegyptus demonstriert erneut den universellen Nutzen einer Tunika.",
+      "italian": "Il clima dell'Aegyptus dimostra ulteriormente l'utilità universale della tunica.",
+      "japanese": "​アイギュプト​の​気候​は、​チュニック​の​普遍​的​な​有用​性​を​ます​ます​証明​する。",
+      "korean": "​아이깁투스의 ​기후는 ​튜닉의 ​범용성을 ​더욱 ​잘 ​보여줍니다.",
+      "polish": "Klimat Egiptu stanowi kolejny dowód na uniwersalną użyteczność tuniki.",
+      "russian": "Климат Эгипта в очередной раз показывает, что туника – весьма удобная одежда.",
+      "simplified_chinese": "​埃​古​普​托​斯​的​气候​进一步​证明​了​丘​尼​卡​外衣​的​普​适​性。",
+      "spanish": "El clima de Egipto no hace sino confirmar la utilidad de las túnicas.",
+      "traditional_chinese": "​埃及​的​氣候​進一步​證明​了​丘​尼​卡​的​普遍​實用性。"
+    },
+    "needProduct": 2141,
+    "supplyWeight": 1.0
+  },
+  "151727": {
+    "guid": 151727,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_kohl_goods.png",
+    "needAttributes": {
+      "Belief": 1.0,
+      "Health": 1.0,
+      "Money": 1.0
+    },
+    "needDescription": {
+      "brazilian": "Aplicado nos olhos para afastar insetos e os raios mais fortes de Rá.",
+      "english": "Eye smear to ward off insects and the sternest rays of Ra. ",
+      "french": "Fard protecteur contre les insectes et les rayons les plus ardents de Râ. ",
+      "german": "Diese Schminke wird gern aufgetragen, um Insekten und Ras alles versengenden Blick abzuwehren. ",
+      "italian": "Unguento per gli occhi per tenere lontani gli insetti e i raggi più intensi di Ra.",
+      "japanese": "​虫​や、​太陽神​ラ​ー​の​強烈​な​光輝​から​目​を​守る​ため​の​アイメイク。",
+      "korean": "​벌레와 ​라 ​신의 ​가장 ​강렬한 ​햇살을 ​막아주는 ​눈 ​화장입니다.",
+      "polish": "Maź do oczu chroniąca przed owadami i najbardziej palącymi promieniami Ra.",
+      "russian": "Отличное средство защитить глаза и от насекомых, и от беспощадных лучей Ра.",
+      "simplified_chinese": "​既能​驱​赶​飞虫，​也能​抵御​太阳​神​最​炽烈​的​光芒。",
+      "spanish": "Ungüento para los ojos, ideal para ahuyentar insectos y mitigar los rayos de Ra.",
+      "traditional_chinese": "​塗抹​於​眼​周​可​驅趕​昆蟲，​也能​抵禦​拉​神​猛烈​的​陽光。"
+    },
+    "needProduct": 151694,
+    "supplyWeight": 2.0
+  },
+  "151728": {
+    "guid": 151728,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_shenti_goods.png",
+    "needAttributes": {
+      "Money": 2.0,
+      "Prestige": 1.0
+    },
+    "needDescription": {
+      "brazilian": "Tanga plissada que tradicionalmente confere status quando usada sob o peito nu.",
+      "english": "A pleated loin-cloth traditionally conferring status when worn beneath a bared chest.",
+      "french": "Un pagne plissé qui, porté sous un torse nu, est depuis toujours un signe de statut.",
+      "german": "Ein plissierter Lendenschurz, traditionell einem bestimmten Status zugewiesen, wenn er mit nacktem Oberkörper getragen wird.",
+      "italian": "Un perizoma plissettato che conferisce un certo status quando indossato sotto un petto scoperto.",
+      "japanese": "​プリーツ​入り​の​腰布。​伝統​的​に​胸​を​あらわ​にし​て​身​につける​こと​で​地位​を​示す。",
+      "korean": "​지위를 ​나타내기 ​위해 ​전통적으로 ​상체를 ​드러낸 ​채 ​착용하는, ​주름 ​잡힌 ​허리 ​천입니다.",
+      "polish": "Plisowana przepaska biodrowa, tradycyjnie oznaczająca wysoki status, gdy nosi się ją pod nagą piersią.",
+      "russian": "В сочетании с обнаженным торсом традиционная набедренная повязка немало сообщает о статусе владельца.",
+      "simplified_chinese": "​打​褶​的​缠​腰布，​按照​传统​会​袒胸​穿戴​以​彰显​身份。",
+      "spanish": "Un faldellín plisado, símbolo tradicional de estatus para quien lo luce con el torso al descubierto.",
+      "traditional_chinese": "​傳統​百​褶​腰布，​搭配​裸露​上身​的​穿著​可​象徵​身分​地位。"
+    },
+    "needProduct": 151695,
+    "supplyWeight": 2.0
+  },
+  "151729": {
+    "guid": 151729,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_kalasiris_goods.png",
+    "needAttributes": {
+      "Money": 2.0,
+      "Prestige": 3.0
+    },
+    "needDescription": {
+      "brazilian": "Com um corte distintamente puro, é o uniforme das mulheres há séculos.",
+      "english": "Of a distinctively pure cut, it has been the uniform of women for centuries.",
+      "french": "D'une coupe d'une grande pureté, il habille les femmes depuis des siècles.",
+      "german": "Mit dem unverwechselbar schlichten Schnitt ist dies seit Jahrhunderten die typische Kleidung der Frauen.",
+      "italian": "Per secoli è stato l'uniforme delle donne, dal taglio puro e distintivo.",
+      "japanese": "​素朴​な​カット​が​特徴​で、​何​世紀​に​も​わ​たり​女性​の​正装​として​使​われ​て​きた。",
+      "korean": "​독보적으로 ​순수한 ​재단이 ​특징으로, ​수 ​세기 ​동안 ​여성들의 ​의복으로 ​자리해 ​왔습니다.",
+      "polish": "Ubiór o wyjątkowo prostym kroju. Od stuleci stanowi strój kobiet.",
+      "russian": "Эти прекрасно скроенные одеяния служили женщинам многие века.",
+      "simplified_chinese": "​剪裁​素雅，​作为​女性​常服​流传​了​几个​世纪。",
+      "spanish": "De corte puro y distintivo, ha sido el atuendo de las mujeres durante siglos.",
+      "traditional_chinese": "​剪裁​獨特​又​純粹，​數百​年來​一直是​女性​服裝​的​不二​選擇。"
+    },
+    "needProduct": 151696,
+    "supplyWeight": 4.0
+  },
+  "151730": {
+    "guid": 151730,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_perfumed_oil_goods.png",
+    "needAttributes": {
+      "Belief": 1.0,
+      "Health": 2.0,
+      "Money": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Óleos perfumados podem acalmar os aflitos, no lar ou no altar.",
+      "english": "Fragrant oils may soothe the afflicted, at home or at the altar.",
+      "french": "Des huiles parfumées qui apaisent les souffrants, au foyer comme à l'autel.",
+      "german": "Duftende Öle können die Betroffenen zuhause oder am Altar beruhigen.",
+      "italian": "Gli oli profumati possono lenire gli afflitti, a casa o sull'altare.",
+      "japanese": "​香油​は​家​でも​祭壇​でも、​苛​ま​れる​者​の​苦しみ​を​和らげる。",
+      "korean": "​향기로운 ​오일은 ​집에서든 ​제단 ​앞에서든 ​고통받는 ​이들을 ​달래줄 ​수 ​있습니다.",
+      "polish": "Pachnące olejki mogą przynieść ulgę cierpiącym, zarówno w domu, jak i przy ołtarzu.",
+      "russian": "Ароматные масла принесут облегчение больным – как дома, так и у алтаря.",
+      "simplified_chinese": "​芬芳​的​精油​可以​抚​慰​病痛，​适合​放在​家中​或​祭坛​前。",
+      "spanish": "Esencias aromáticas que calman a los afligidos, ya sea en el hogar o en el altar.",
+      "traditional_chinese": "​芳香​油，​無論​是在​家中​或​祭壇​前​都可​用來​安撫​受苦​之​人。"
+    },
+    "needProduct": 151697,
+    "supplyWeight": 4.0
+  },
+  "151731": {
+    "guid": 151731,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_talismans_goods.png",
+    "needAttributes": {
+      "Belief": 1.0,
+      "Money": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Bons companheiros azuis que oferecem proteção espiritual contra forças nefastas.",
+      "english": "Cool blue companions, offering spiritual protection before nefarious forces.",
+      "french": "De fraîches compagnes d'azur offrant une protection spirituelle contre les forces maléfiques.",
+      "german": "Schöne, blaue Begleiter, die spirituellen Schutz vor bösen Mächten bieten.",
+      "italian": "Talismani blu che offrono protezione spirituale contro ogni male.",
+      "japanese": "​涼し気​な​青色​の​お供​は、​邪悪​な​力​に対する​精神​的​な​守り​を​授​け​て​くれる。",
+      "korean": "​사악한 ​기운으로부터 ​영적 ​보호를 ​제공하는 ​시원한 ​파란빛의 ​동반자들입니다.",
+      "polish": "Chłodni, błękitni towarzysze zapewniający duchową ochronę przed złowrogimi siłami.",
+      "russian": "Прохладно-голубые спутники, предлагающие духовную защиту от зловещих сил.",
+      "simplified_chinese": "​清爽​的​蓝色​随身​物品，​在​邪恶​力量​面前​提供​精神​庇护。",
+      "spanish": "Amuletos de azul intenso que brindan protección espiritual ante cualquier fuerza maligna.",
+      "traditional_chinese": "​冷​藍色​的​隨身​物品，​為​人​抵禦​邪惡​力量​的​侵襲。"
+    },
+    "needProduct": 151699,
+    "supplyWeight": 2.0
+  },
+  "151732": {
+    "guid": 151732,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_oil_lamps_goods.png",
+    "needAttributes": {
+      "Belief": 1.0,
+      "FireSafety": -2.0,
+      "Knowledge": 2.0,
+      "Population": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Iluminam os lugares de aprendizado do Aegyptus, apesar dos grandes incêndios.",
+      "english": "Enlightening for Aegyptus's places of learning, great fires notwithstanding. ",
+      "french": "Une source de savoir pour les lieux d'étude d'Égypte, malgré quelques incendies mémorables. ",
+      "german": "Eine Erleuchtung für die Bildungsstätten in Aegyptus, wenn man mal von den Bränden absieht.",
+      "italian": "Nonostante i grandi incendi, illumina i luoghi di apprendimento dell'Aegyptus.",
+      "japanese": "​大火​にもかかわらず​アイギュプト​の​学問​所​を​明​る​く​照らす。",
+      "korean": "​큰 ​화재에도 ​불구하고 ​아이깁투스의 ​학문을 ​위한 ​공간을 ​밝혀줍니다.",
+      "polish": "Źródło światła dla egipskich miejsc nauki, wielkie pożary wliczone w cenę.",
+      "russian": "Неизменно служит просвещению в эгиптских храмах познания, невзирая на великие пожары.",
+      "simplified_chinese": "​照亮​了​埃​古​普​托​斯​的​求知​之地，​尽管​也​常​酿​成​大火。",
+      "spanish": "Iluminan los lugares del saber de Egipto, a pesar de los incendios.",
+      "traditional_chinese": "​即使​時常​釀成​大火，​仍能​為​埃及​的​學習​場所​帶來​啟發。"
+    },
+    "needProduct": 151700,
+    "supplyWeight": 2.0
+  },
+  "151733": {
+    "guid": 151733,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_sistrum_rattle_goods.png",
+    "needAttributes": {
+      "Belief": 2.0,
+      "Happiness": 2.0,
+      "Money": 1.0
+    },
+    "needDescription": {
+      "brazilian": "A batida percussiva da música aegypcia. Alegrai-vos nos hinos!",
+      "english": "The percussive backbeat to the Aegyptian song— rejoice in hymn!",
+      "french": "La pulsation qui rythme les chants d'Égypte. Que les hymnes s'élèvent !",
+      "german": "Der schlagende Rhythmus des aegyptischen Lieds – los, ein Lied!",
+      "italian": "Le percussioni della musica d'Aegyptus rallegrano!",
+      "japanese": "​アイギュプト​の​歌​を​彩る​打楽器​の​リズム。​賛歌​を​歌​い、​歓喜​しよう！",
+      "korean": "​아이깁투스의 ​가락과 ​함께 ​박자가 ​울려 ​퍼집니다. ​찬가를 ​부르며 ​기뻐하라!",
+      "polish": "Rytmiczny akompaniament egipskiej pieśni - radujmy się hymnem!",
+      "russian": "Ритмичные удары неизменно сопровождают эгиптское пение гимнов – возрадуемся же!",
+      "simplified_chinese": "​为​埃​古​普​托​斯​的​歌谣​敲​响​节拍​——​齐声​颂赞​吧！",
+      "spanish": "El latido percusivo de la música de Egipto: ¡que resuene el himno!",
+      "traditional_chinese": "​埃及​樂曲​中的​打擊​節奏​——​在​讚歌​中​歡欣​吧！"
+    },
+    "needProduct": 151701,
+    "supplyWeight": 4.0
+  },
+  "151735": {
+    "guid": 151735,
+    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_fine_glass_goods.png",
+    "needAttributes": {
+      "Money": 5.0,
+      "Prestige": 3.0
+    },
+    "needDescription": {
+      "brazilian": "A luz solar aegypcia brilha mais forte através desses vidros articulados.",
+      "english": "Aegyptian sunlight coruscates all the brighter through these articulate glazes.",
+      "french": "Le soleil d'Égypte resplendit de plus belle à travers ces émaux finement ouvragés.",
+      "german": "Das aegyptische Sonnenlicht glitzert durch diese kunstvollen Glasuren noch viel heller.",
+      "italian": "La luce del sole d'Aegyptus brilla ancora più forte attraverso queste vetrate lavorate.",
+      "japanese": "​アイギュプト​の​太陽光​は、​この​精巧​な​釉​薬​を​通​せ​ば​ます​ます​明​る​く​輝く。",
+      "korean": "​아이깁투스의 ​햇살은 ​이 ​정교한 ​유약을 ​통해 ​더욱 ​눈부시게 ​빛납니다.",
+      "polish": "Egipskie słońce lśni jeszcze jaśniej dzięki tym kunsztownym szkliwom.",
+      "russian": "Свет эгиптского солнца блистает еще ярче сквозь эту кристальную прозрачность.",
+      "simplified_chinese": "​埃​古​普​托​斯​的​阳光​透过​这些​工艺​精巧​的​玻璃，​显得​愈​发​耀眼。",
+      "spanish": "La luz solar de Egipto irradia con mayor intensidad al atravesar estos vidrios labrados.",
+      "traditional_chinese": "​埃及​陽光​穿過​這些​精細​釉彩​時，​更​顯​璀璨​耀眼。"
+    },
+    "needProduct": 2151,
+    "supplyWeight": 4.0
+  },
+  "151736": {
+    "guid": 151736,
+    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_handmirros_goods.png",
+    "needAttributes": {
+      "Health": 2.0,
+      "Knowledge": 2.0,
+      "Money": 4.0
+    },
+    "needDescription": {
+      "brazilian": "Para refletir os raios de Rá, ou para nossa própria autorreflexão.",
+      "english": "To reflect the rays of Ra, or for our own self-reflection.",
+      "french": "Pour refléter les rayons de Râ... ou son propre reflet.",
+      "german": "Um die Strahlen des Ra oder eben sich selbst zu reflektieren.",
+      "italian": "In grado di riflettere i raggi di Ra o la propria immagine.",
+      "japanese": "​ラ​ー​の​光​を​映す​ため、​あるいは​己​を​映す​ため​の​もの。",
+      "korean": "​라 ​신의 ​광선을 ​반사하기 ​위해, ​혹은 ​우리 ​자신을 ​비추기 ​위해.",
+      "polish": "Aby odbijać promienie Ra lub samego siebie.",
+      "russian": "Отражает лучи Ра – или наше представление о себе.",
+      "simplified_chinese": "​用​来​映照​太阳​神​的​光芒，​或者​用于​映照​我们​自己。",
+      "spanish": "Para reflejar los rayos de Ra, o a uno mismo.",
+      "traditional_chinese": "​映照​拉​神​的​光輝，​或​供​我們​自我​省​思。"
+    },
+    "needProduct": 2162,
+    "supplyWeight": 4.0
+  },
+  "151737": {
+    "guid": 151737,
+    "icon": "data/ui/fhd/dlc01/icon_content/production_goods/icon_3d_boardgame_goods.png",
+    "needAttributes": {
+      "Happiness": 3.0,
+      "Knowledge": 3.0,
+      "Money": 4.0
+    },
+    "needDescription": {
+      "brazilian": "Um jogo para rivalizar com Senet, que os aegypcios tanto gostam.",
+      "english": "A game to rival Senet, that Aegyptians so enjoy.",
+      "french": "Un jeu capable de rivaliser avec le senet, le préféré des Égyptiens.",
+      "german": "Ein Spiel, das es mit Senet aufnehmen kann, das die Aegypter so gerne spielen.",
+      "italian": "Un gioco che rivaleggia con il Senet, molto amato dal popolo dell'Aegyptus.",
+      "japanese": "​アイギュプト​人​が​大いに​楽しむ​ゲーム​で、​セネト​に​も​匹敵​する。",
+      "korean": "​아이깁투스인들이 ​즐기는, ​세네트에 ​필적할 ​만한 ​게임입니다.",
+      "polish": "Gra mogąca rywalizować z Senetem, którą Egipcjanie darzą wielkim upodobaniem.",
+      "russian": "Игра, которая может посостязаться с сенетом, который так любят эгиптяне.",
+      "simplified_chinese": "​足以​和​塞​尼​特​棋​媲美​的​游戏，​深受​埃​古​普​托​斯​人​喜爱。",
+      "spanish": "Un juego que compite con el senet, predilecto entre los egipcianos.",
+      "traditional_chinese": "​一種​足以​媲美​塞​尼​特，​並​深受​埃及​人​喜愛​的​遊戲。"
+    },
+    "needProduct": 145221,
+    "supplyWeight": 4.0
+  },
+  "151738": {
+    "guid": 151738,
+    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_cheese_goods.png",
+    "needAttributes": {
+      "Money": 1.0,
+      "Population": 2.0
+    },
+    "needDescription": {
+      "brazilian": "O queijo Sanga tem uma acidez saborosa que lembra os queijos de Hellas.",
+      "english": "Sanga Cheese has a moreish tartness, redolent of the cheeses of Hellas.  ",
+      "french": "Le fromage sanga offre une agréable pointe d'acidité qui rappelle les fromages d'Hellas.  ",
+      "german": "Sangakäse hat eine köstliche Säure, die an den Käse aus Hellas erinnert.  ",
+      "italian": "Il formaggio Sanga ha un sapore acidulo che ricorda quello dei formaggi dell'Ellade.",
+      "japanese": "​サンガ​牛​の​チーズ​は、​ギリシャ​の​チーズ​を​思​わせ​る​よう​な、​くせ​に​なる​酸味​が​ある。",
+      "korean": "​상가 ​치즈는 ​헬라스의 ​치즈를 ​연상시키는, ​자꾸 ​손이 ​가는 ​새콤한 ​맛이 ​납니다.",
+      "polish": "Ser Sanga ma przyjemnie kwaskowaty smak, przywodzący na myśl sery Helleńczyków.",
+      "russian": "Ароматная терпкость сыра санга напоминает сыры Эллады.",
+      "simplified_chinese": "​桑​加​牛​的​奶​酪酸​香​诱​人，​回味​无穷，​不禁​令人​想起​希腊​奶​酪。",
+      "spanish": "El queso de vaca sanga posee una acidez adictiva que evoca a los quesos de Hellas.",
+      "traditional_chinese": "​桑​加​起​司​有​種​令人​一口​接​一口​的​酸​香，​讓人​想起​希臘​的​起​司。"
+    },
+    "needProduct": 2153,
+    "supplyWeight": 2.0
+  },
+  "151739": {
+    "guid": 151739,
+    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_bread_goods.png",
+    "needAttributes": {
+      "Belief": 1.0,
+      "Population": 3.0
+    },
+    "needDescription": {
+      "brazilian": "Também satisfaz os deuses do Nilo, mas não é tão lucrativo no celeiro que é o Aegyptus.",
+      "english": "Satisfies the Nile gods too, but not as lucrative in the breadbasket that is Aegyptus.",
+      "french": "Satisfait aussi les dieux du Nil, mais s'avère moins rentable dans le grenier à blé qu'est l'Égypte.",
+      "german": "Stellt zwar die Nilgötter zufrieden, aber macht einen in Aegyptus nicht reich.",
+      "italian": "Soddisfa anche gli dèi del Nilo, ma non è così redditizio nel granaio che è l'Aegyptus.",
+      "japanese": "​ナイル​の​神々​も​満足​する​が、​アイギュプト​という​パン​籠​に​比べ​れ​ば​見劣り​する。",
+      "korean": "​나일강의 ​신들도 ​만족시킬 ​정도지만, ​곡창지대인 ​아이깁투스에서는 ​그다지 ​수익성이 ​높지 ​않습니다.",
+      "polish": "Zadowala również bogów Nilu, lecz nie jest tak dochodowe w spichlerzu imperium, jakim jest Egipt.",
+      "russian": "По вкусу даже богам Нила, но в такой житнице, как Эгипт, больших прибылей не приносит.",
+      "simplified_chinese": "​它​同样​可以​取悦​尼罗​河​诸​神。​但在​埃​古​普​托​斯​这个​粮仓，​却​不是​很有​赚​头。",
+      "spanish": "Aunque satisface a los dioses del Nilo, no es muy lucrativo en el granero de Egipto.",
+      "traditional_chinese": "​也能​滿足​尼羅河​諸​神，​但在​埃及​這​座​糧倉​裡​並不​怎麼​有利可圖。"
+    },
+    "needProduct": 2137,
+    "supplyWeight": 2.0
+  },
+  "151740": {
+    "guid": 151740,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_appetizers_goods.png",
+    "needAttributes": {
+      "Belief": -1.0,
+      "Happiness": -1.0,
+      "Money": 2.0,
+      "Population": 2.0,
+      "Prestige": 3.0
+    },
+    "needDescription": {
+      "brazilian": "As criaturas do Nilo são sagradas para os aegypcios, mas nada poderia aborrecer um romano em um banquete.",
+      "english": "Creatures of the Nile are sacred to Aegyptians, but nothing could upset a Roman at a banquet.",
+      "french": "Les créatures du Nil sont sacrées pour les Égyptiens, mais aucun Romain ne saurait résister à un bon banquet.",
+      "german": "Die Geschöpfe des Nils sind den Aegypter heilig, aber das stört ja keinen Römer beim Bankett.",
+      "italian": "Le creature del Nilo sono sacre per la gente dell'Aegyptus, ma niente può turbare un romano durante un banchetto.",
+      "japanese": "​ナイル​の​生き物​は​アイギュプト​人​にとって​神聖​な​もの​だが、​宴席​の​ローマ​人​にとって​そんな​こと​は​関係​ない。",
+      "korean": "​나일강의 ​생물들은 ​아이깁투스인에게 ​신성한 ​것이지만, ​그로 ​인해 ​로마인의 ​연회 ​자리가 ​불편해지는 ​일은 ​없습니다.",
+      "polish": "Stworzenia Nilu są święte dla Egipcjan, ale nic nie zepsuje bankietu Rzymianinowi.",
+      "russian": "Для эгиптян все обитатели берегов Нила священны, но для римлянина на пиршественном ложе нет ничего святого.",
+      "simplified_chinese": "​尼罗​河​的​生​灵​对​埃及​人​而言​神圣​无比，​可​罗马​人​在​宴席​上​向来​生​冷​不​忌。",
+      "spanish": "Las criaturas del Nilo son sagradas para los egipcianos, pero no hay nada capaz de arruinarle un banquete a un romano.",
+      "traditional_chinese": "​尼羅河​生物​對​埃及​人​而言​是​神聖​的，​但在​羅馬​人的​宴席​上，​沒有​什麼​是​不能​端​上桌​的。"
+    },
+    "needProduct": 151692,
+    "supplyWeight": 4.0
+  },
+  "151741": {
+    "guid": 151741,
+    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_wine_goods.png",
+    "needAttributes": {
+      "Belief": 2.0,
+      "Happiness": 2.0,
+      "Knowledge": -1.0,
+      "Money": 4.0
+    },
+    "needDescription": {
+      "brazilian": "Qualidade à parte, a uva inevitavelmente também chegou ao Aegyptus.",
+      "english": "Can't speak to the quality, but inevitably, the grape has reached Aegyptus too.",
+      "french": "Impossible de garantir sa qualité, mais la vigne a fini, elle aussi, par gagner l'Égypte.",
+      "german": "Zur Qualität lässt sich nichts sagen, aber zwangsläufig hat die Traube nun auch Aegyptus erreicht.",
+      "italian": "Non posso giudicare la qualità, ma inevitabilmente l'uva è arrivata anche in Aegyptus.",
+      "japanese": "​品質​について​は​なんとも​言​え​ない​が、​やはり​ブドウ​は​アイギュプト​に​も​た​ど​り​着い​た​の​だ。",
+      "korean": "​품질은 ​장담할 ​수 ​없지만, ​어쩔 ​수 ​없이 ​포도도 ​아이깁투스에 ​들어오고 ​말았습니다.",
+      "polish": "Trudno mówić o jakości, ale nieuchronnie winorośl dotarła również do Egiptu.",
+      "russian": "За качество не поручиться, но рано или поздно сок виноградной лозы достигает и Эгипта.",
+      "simplified_chinese": "​品质​如何​暂且​不论，​葡萄​总算是​传​到​埃​古​普​托​斯​了。",
+      "spanish": "La calidad es dudosa; sin embargo, la uva también ha llegado, inevitablemente, a Egipto.",
+      "traditional_chinese": "​品質​如何​姑且​不論，​但​葡萄​終究​也來​到了​埃及。"
+    },
+    "needProduct": 2138,
+    "supplyWeight": 4.0
+  },
+  "151742": {
+    "guid": 151742,
+    "icon": "data/ui/fhd/base/icon_content/building/icon_3d_public_roman_grammaticus.png",
+    "needAttributes": {
+      "Knowledge": 3.0
+    },
+    "needDescription": {
+      "brazilian": "Quando combinado com a Biblioteca, torna o Aegyptus um paraíso para os estudiosos.",
+      "english": "When coupled with the Library, makes Aegyptus a scholar's paradise. ",
+      "french": "Associé à la Bibliothèque, il fait de l'Égypte un véritable paradis pour les érudits. ",
+      "german": "Kombiniert man den Grammaticus mit einer Bibliothek, wird Aegyptus zum Paradies für Gelehrte.",
+      "italian": "Insieme alla biblioteca, rende l'Aegyptus un paradiso per gli studiosi.",
+      "japanese": "​図書館​と​組み合わせ​れ​ば、​アイギュプト​は​学者​たち​の​楽園​と​なる。",
+      "korean": "​도서관과 ​결합될 ​때, ​아이깁투스는 ​학자들의 ​낙원이 ​됩니다.",
+      "polish": "W połączeniu z biblioteką czyni Egipt prawdziwym rajem dla uczonych.",
+      "russian": "В сочетании с библиотекой, без сомнения, сделает Эгипт раем для людей ученых.",
+      "simplified_chinese": "​配​上​图书​馆，​它​就是​埃​古​普​托​斯​学者​的​天堂。",
+      "spanish": "En combinación con la biblioteca, convierte a Egipto en un paraíso para los eruditos.",
+      "traditional_chinese": "​若與​圖書館​搭配，​便能​讓​埃及​成為​學者​的​天堂。"
+    },
+    "needProduct": 2680,
+    "supplyWeight": 2.0
+  },
+  "151743": {
+    "guid": 151743,
+    "icon": "data/ui/fhd/base/icon_content/building/icon_3d_construction_category_aqueduct.png",
+    "needAttributes": {
+      "FireSafety": 3.0,
+      "Health": 1.0
+    },
+    "needDescription": {
+      "brazilian": "Nem o Nilo é suficiente para os romanos, com todos os incêndios e males que eles têm que extinguir.",
+      "english": "The Nile is not enough for Romans, with all the fires and ills they have to extinguish.",
+      "french": "Le Nil ne suffit pas aux Romains, tant ils ont d'incendies et de malheurs à éteindre.",
+      "german": "Der Nil allein genügt den Römern nicht, nicht bei all den Bränden und Übeln, die sie bekämpfen müssen.",
+      "italian": "Con tutti gli incendi e i mali da estinguere, il Nilo non basta ai Romani.",
+      "japanese": "​ローマ​人​に​は​ナイル​川​で​さえ​も​不十分​だ。​消​さ​な​け​れ​ば​なら​ない​火事​や​病気​が​多​すぎる​の​だ。",
+      "korean": "​꺼야 ​할 ​불과 ​해결해야 ​할 ​문제가 ​산더미 ​같은 ​로마인들에게 ​나일강으로는 ​충분하지 ​않습니다.",
+      "polish": "Sam Nil nie wystarcza Rzymianom przy tylu pożarach i nieszczęściach, które muszą gasić.",
+      "russian": "Римлянам мало Нила, особенно если учесть, как часто им приходится тушить пламя – в городах и в сердцах.",
+      "simplified_chinese": "​对​罗马​人​来说​尼罗​河水​还​不够，​毕竟​他们​还有​那么​多​的​火灾​和​病患​需要​解决。",
+      "spanish": "El agua del Nilo no es suficiente para los romanos, con la de incendios y males que han de sofocar.",
+      "traditional_chinese": "​對​羅馬​人​而言，​尼羅河​還​不夠，​畢竟​他們​有​太多​火災​與​麻煩​需要​處理。"
+    },
+    "needProduct": 30724,
+    "supplyWeight": 4.0
+  },
+  "151744": {
+    "guid": 151744,
+    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_sandals_goods.png",
+    "needAttributes": {
+      "Money": 2.0,
+      "Population": 1.0
+    },
+    "needDescription": {
+      "brazilian": "Para onde quer que o exército marche, essas almas certamente o seguirão.",
+      "english": "To whichever desehert the army marches, these souls are sure to follow.",
+      "french": "Malheureuse l'armée en marche, quand le sable du désert se mêle à ses semelles.",
+      "german": "Zu welcher Wüste auch immer diese Armee marschiert, sie wissen nie, wo sie die Sandale drückt.",
+      "italian": "Ovunque marci l'esercito, questi lo seguiranno.",
+      "japanese": "​軍隊​が​砂漠​を​どこ​まで​進​もう​とも、​これらの​魂​は​お供​として​つい​て​くる。",
+      "korean": "​군대가 ​어느 ​사막으로 ​행군하든, ​이 ​영혼은 ​반드시 ​뒤를 ​따릅니다.",
+      "polish": "Niezależnie od tego, dokąd armia podąży przez pustynię, te kapcie z pewnością ruszą wraz z nią.",
+      "russian": "Пустыня, пустошь, дешрет – где бы ни шагать легионам, а ноги надо беречь.",
+      "simplified_chinese": "​无论​军队​开​赴​哪​片​沙漠，​这些​鞋子​都会​一路​相​随。",
+      "spanish": "A cualquier desierto al que marche el ejército, las huellas que dejan estas sandalias nunca los abandonarán.",
+      "traditional_chinese": "​無論​軍隊​行​向​哪​片​沙漠，​這些​靈魂​肯定​都會​跟隨。"
+    },
+    "needProduct": 2144,
+    "supplyWeight": 2.0
+  },
+  "151745": {
+    "guid": 151745,
+    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_lavender_soap_goods.png",
+    "needAttributes": {
+      "Health": 2.0,
+      "Population": 1.0
+    },
+    "needDescription": {
+      "brazilian": "O asseio aegypcio é famoso em todo o império. Agora é necessário doutrinar os gregos fedorentos.",
+      "english": "Aegyptian cleanliness is famed across the empire— now to indoctrinate the reeky greeks.",
+      "french": "La propreté des Égyptiens est proverbiale. Il est temps d'en inculquer les principes aux Grecs malodorants.",
+      "german": "Aegyptische Reinheit ist im ganzen Reich bekannt: Jetzt werden die miefenden Griechen bekehrt.",
+      "italian": "La pulizia del popolo dell'Aegyptus è rinomata in tutto l'impero, ma ora bisogna inculcarla ai fetidi greci.",
+      "japanese": "​アイギュプト​の​清潔​さ​は​帝国​中​に​知​ら​れ​て​いる。​次​は​体臭​の​きつい​ギリシャ​人​を​教育​しよう。",
+      "korean": "​아이깁투스인의 ​청결함은 ​제국 ​전역에 ​명성이 ​자자하죠. ​이제 ​냄새나는 ​그리스인들을 ​교화할 ​차례입니다.",
+      "polish": "Egipska dbałość o czystość słynie w całym imperium. Czas teraz ucywilizować cuchnących Greków.",
+      "russian": "Эгиптяне славятся по всей империи своей чистоплотностью – привить бы ее пахучим грекам!",
+      "simplified_chinese": "​埃及​人​以​爱​干净​闻名​整个​帝国，​该​让​那些​臭​烘烘​的​希腊​人​也​学​学​了。",
+      "spanish": "La pulcritud egipciana goza de fama en todo el imperio; es hora de educar a esos apestosos griegos.",
+      "traditional_chinese": "​埃及​人的​整潔​早已​聞​名​帝國​——​現在​該來​教化​那些​發臭​的​希臘​人​了。"
+    },
+    "needProduct": 2143,
+    "supplyWeight": 2.0
+  },
+  "151746": {
+    "guid": 151746,
+    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_brooch_goods.png",
+    "needAttributes": {
+      "Happiness": 3.0,
+      "Money": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Broches importados rendem um bom comércio para vendedores ambulantes sob a pirâmide.",
+      "english": "Imported brooches turn quite a trade for hawkers under the pyramid.",
+      "french": "Les broches importées font le bonheur des marchands ambulants au pied des pyramides.",
+      "german": "Importierte Broschen sind für die Straßenhändler, die im Schatten der Pyramide lagern, ein sehr lukratives Geschäft.",
+      "italian": "Le spille importate sono molto richieste dai venditori ambulanti sotto la piramide.",
+      "japanese": "​ピラミッド​の​下​で​行​商人​が​売る​輸入​ブローチ​は、​かなり​の​利益​を​生む。",
+      "korean": "​수입 ​브로치는 ​피라미드 ​아래의 ​행상인들에게 ​꽤 ​짭짤한 ​거래 ​물품입니다.",
+      "polish": "Sprowadzane brosze cieszą się niezwykłą popularnością wśród sprzedawców pod piramidą.",
+      "russian": "Заморские фибулы приносят немалую прибыль торговцам в тени пирамиды.",
+      "simplified_chinese": "​进口​胸针​让​金字塔​下​叫​卖​的​小贩​把​生意​做得​红​红​火​火。",
+      "spanish": "Los broches importados suponen un gran negocio para los vendedores ambulantes que aguardan bajo la pirámide.",
+      "traditional_chinese": "​進口​胸針​讓​金字塔​下​的​小​販​生意興隆。"
+    },
+    "needProduct": 2156,
+    "supplyWeight": 2.0
+  },
+  "151747": {
+    "guid": 151747,
+    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_necklaces_goods.png",
+    "needAttributes": {
+      "Money": 6.0
+    },
+    "needDescription": {
+      "brazilian": "Valorizados como ornamentos, porém colares não têm o mesmo poder no Aegyptus.",
+      "english": "Prized for their novelty value, but necklaces don't hold the same sway in Aegyptus.",
+      "french": "Appréciés pour leur exotisme, les colliers n'exercent pourtant pas le même attrait en Égypte.",
+      "german": "Halsketten werden als neue Modeerscheinung durchaus geschätzt, und doch haben sie in Aegyptus nicht denselben Stellenwert.",
+      "italian": "Apprezzate per la loro novità, ma le collane non hanno lo stesso peso in Aegyptus.",
+      "japanese": "​物​珍​し​さ​ゆえに​珍重​さ​れる​ネックレス​だが、​アイギュプト​では​そんなに​価値​の​ある​もの​では​ない。",
+      "korean": "​희소하다 ​보니 ​귀하게 ​여겨지지만, ​목걸이는 ​아이깁투스에서는 ​그만큼의 ​인기는 ​없습니다.",
+      "polish": "Cenione za swoją niezwykłość, choć naszyjniki nie cieszą się w Egipcie powodzeniem.",
+      "russian": "Ожерелья привлекают многих своим современным видом, но среди жителей Эгипта имеют не слишком большой вес.",
+      "simplified_chinese": "​因为​新奇​备受​青睐，​但是​这些​项链​在​埃​古​普​托​斯​没有​那么​大​的​影响​力。",
+      "spanish": "Valorados por su carácter exótico, aunque en Egipto no gozan del mismo atractivo.",
+      "traditional_chinese": "​項鍊​因​新奇​而​受​珍視，​但在​埃及​並沒有​同等​影響力。"
+    },
+    "needProduct": 2146,
+    "supplyWeight": 4.0
+  },
+  "151748": {
+    "guid": 151748,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_bathing_milk_goods.png",
+    "needAttributes": {
+      "Health": 2.0,
+      "Prestige": 3.0
+    },
+    "needDescription": {
+      "brazilian": "Popularizado por uma patrícia famosa, que lavava suas aflições no leite de muitas jumentas.",
+      "english": "Popularised by a famed patrician, who bathed away her ills in the milk of many donkeys. ",
+      "french": "Popularisé par une célèbre patricienne qui soignait ses maux dans le lait de centaines d'ânesses. ",
+      "german": "Ein Wundermittel, das durch eine berühmte Patrizierin bekannt wurde, die einst ihre Wehwehchen in Eselsmilch ertränkte.",
+      "italian": "Reso popolare da una nota patrizia, che lavava i suoi mali nel latte d'asina.",
+      "japanese": "​大量​の​ロバ​の​乳​に​浸​かって​病​を​癒​した、​高​名​な​パトリキ​の​婦人​が​広め​た。",
+      "korean": "​수많은 ​당나귀의 ​젖으로 ​목욕하며 ​병을 ​씻어냈다는 ​유명한 ​파트리키 ​여인 ​덕분에 ​널리 ​알려지게 ​되었습니다.",
+      "polish": "Spopularyzowane przez słynną patrycjuszkę, która leczyła swoje dolegliwości kąpielami w mleku wielu oślic.",
+      "russian": "Модой на подобные купания мир обязан знаменитой патрицианке, которая смывала с себя недуги молоком множества ослиц.",
+      "simplified_chinese": "​由​一位​著名​女​贵族​推广​开​来​——​她​曾​遍​取​驴​奶​沐浴，​以此​祛​除​病痛。",
+      "spanish": "Popularizada por una reconocida patricia, quien solía mitigar sus males bañándose en leche de burra.",
+      "traditional_chinese": "​由​一位​著名​女性​貴族​推廣，​她​曾​以​許多​母​驢​的​乳汁​洗去​病痛。"
+    },
+    "needProduct": 151698,
+    "supplyWeight": 4.0
+  },
+  "151749": {
+    "guid": 151749,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_scribes_sets_goods.png",
+    "needAttributes": {
+      "FireSafety": -1.0,
+      "Knowledge": 4.0
+    },
+    "needDescription": {
+      "brazilian": "Papiro e tinta de escriba. Permitem que os estudiosos leiam rolos e rolos de dados.",
+      "english": "Scribbler's papyrus and ink, allowing scholars to scroll through reels of data.",
+      "french": "Papyrus et encre pour les scribes. Tout le nécessaire pour permettre aux érudits de consigner des rouleaux entiers de savoir.",
+      "german": "Papyrus und Tinte des Schreibers spielen bei der Aufbereitung von Wissen eine wichtige (Schrift)rolle.",
+      "italian": "Papiro e inchiostro che permettono agli studiosi di consultare rotoli e rotoli di dati.",
+      "japanese": "​書記​の​パピルス​と​インク​が​あれ​ば、​学者​たち​が​巻物​から​効率​的​に​情報​を​得​られる​よう​に​なる。",
+      "korean": "​서기들이 ​사용했던 ​파피루스와 ​잉크 ​덕분에 ​훗날 ​학자들이 ​방대한 ​자료를 ​열람할 ​수 ​있게 ​되었습니다.",
+      "polish": "Papirus i atrament skryby, dzięki którym uczeni mogą przeglądać zwoje pełne wiedzy.",
+      "russian": "Папирус и чернила для писак; ученым же остается лишь проматывать ленту в поисках чего-нибудь ценного.",
+      "simplified_chinese": "​抄写员​的​莎草​纸​和​墨水，​让​学者​得以​翻​阅​一​卷​又一​卷​的​文献。",
+      "spanish": "El papiro y la tinta permiten a los eruditos recorrer rollos de datos.",
+      "traditional_chinese": "​抄寫​員​的​莎​草紙​與​墨水，​讓​學者​得以​翻閱​一​卷​又一​卷​的​資料。"
+    },
+    "needProduct": 151702,
+    "supplyWeight": 2.0
+  },
+  "151750": {
+    "guid": 151750,
+    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_olive_oil_goods.png",
+    "needAttributes": {
+      "FireSafety": -1.0,
+      "Health": 1.0,
+      "Money": 2.0,
+      "Population": 1.0
+    },
+    "needDescription": {
+      "brazilian": "Além dos benefícios corporais, também lubrifica as engrenagens da máquina burocrática.",
+      "english": "Corporeal benefits aside, it also lubricates wheels in the bureaucratic machine. ",
+      "french": "Outre ses vertus pour le corps, elle facilite aussi les rouages de la bureaucratie. ",
+      "german": "Abgesehen von den vielen gesundheitlichen Vorteilen schmiert es auch die Räder der bürokratischen Maschinerie.",
+      "italian": "Oltre ai benefici fisici, lubrifica anche gli ingranaggi della macchina burocratica.",
+      "japanese": "​肉体​的​な​利点​以外​に​も、​官僚​機構​の​歯車​に​油​を​注​す​効果​も​ある。",
+      "korean": "​몸에 ​주는 ​이점은 ​차치하더라도, ​관료주의라는 ​기계의 ​톱니바퀴에 ​윤활유 ​역할도 ​합니다.",
+      "polish": "Pomijając korzyści dla ciała, smaruje również koła biurokratycznej machiny.",
+      "russian": "Весьма вкусно и полезно для тела, а еще неплохо смазывает колеса бюрократической машины.",
+      "simplified_chinese": "​除了​滋养​身体，​也能​润滑​官僚​机器。",
+      "spanish": "Más allá de sus beneficios corporales, también lubrica las ruedas de la maquinaria de la burocracia.",
+      "traditional_chinese": "​除了​有益​身體​之外，​它​也能​潤滑​官僚​機器​的​齒輪。"
+    },
+    "needProduct": 2149,
+    "supplyWeight": 2.0
+  },
+  "151751": {
+    "guid": 151751,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_ivory_casket_goods.png",
+    "needAttributes": {
+      "Belief": 1.0,
+      "Money": 3.0,
+      "Prestige": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Recipientes magistrais para papiros e outros, frequentemente esculpidos com imagens religiosas.",
+      "english": "Magisterial receptacles for papyrii and c., often carved with religious imagery.",
+      "french": "De majestueux coffrets destinés aux papyrus et autres écrits, souvent ornés de motifs religieux.",
+      "german": "Ein prächtiges Kästchen zum Verstauen von Papyri etc., oft verziert mit religiösen Darstellungen.",
+      "italian": "Contenitori magistrali per papiri e altri documenti, spesso scolpiti con immagini religiose.",
+      "japanese": "​パピルス​など​を​収める​ため​の​威厳​ある​容器。​多く​は​宗教​的​な​彫刻​が​施​さ​れ​て​いる。",
+      "korean": "​파피루스 ​등을 ​보관하는 ​위엄 ​있는 ​용기로, ​종종 ​종교적 ​문양이 ​새겨져 ​있습니다.",
+      "polish": "Dostojne pojemniki na papirusy i inne zwoje, często zdobione motywami religijnymi.",
+      "russian": "Резные вместилища папирусов, записей магистратов и т. д., нередко украшенные религиозными изображениями.",
+      "simplified_chinese": "​用于​存放​莎草​纸​等​物品​的​庄严​容器，​通常​雕刻​有​宗教​图案。",
+      "spanish": "Receptáculos magistrales para papiros y otros afines, a menudo tallados con imaginería religiosa.",
+      "traditional_chinese": "​用於​盛​放​文件​等​物​的​莊嚴​容器，​常​刻​有​宗教​圖案。"
+    },
+    "needProduct": 151703,
+    "supplyWeight": 4.0
+  },
+  "151752": {
+    "guid": 151752,
+    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_lounger_goods.png",
+    "needAttributes": {
+      "FireSafety": -1.0,
+      "Happiness": 1.0,
+      "Money": 5.0,
+      "Population": 1.0,
+      "Prestige": 2.0
+    },
+    "needDescription": {
+      "brazilian": "A astuta Philopatra tinha várias destas para seus visitantes diplomáticos se reclinarem.",
+      "english": "The astute Philopatra had several for her diplomatic visitors to recline over. ",
+      "french": "La perspicace Philopatra en possédait plusieurs pour le confort de ses visiteurs diplomatiques. ",
+      "german": "Die scharfsinnige Philopatra hatte viele davon, damit ihre diplomatischen Gäste sich zurücklehnen konnten.",
+      "italian": "L'astuta Philoparta ne aveva diversi su cui i suoi ospiti diplomatici potevano sdraiarsi.",
+      "japanese": "​賢い​フィロパトラ​は、​外交使節​団​の​訪問​客​が​横​に​なれる​場所​を​用意​し​てい​た。",
+      "korean": "​필로파트라는 ​영리하게도 ​외교 ​방문객들이 ​쉴 ​수 ​있도록 ​이 ​의자를 ​여러 ​개 ​갖추어 ​두었습니다.",
+      "polish": "Przenikliwa Filopatra miała ich kilka, aby jej dyplomatyczni goście mieli się na czym wylegiwać.",
+      "russian": "Проницательная Филопатра держала подобные сидения для дипломатических гостей.",
+      "simplified_chinese": "​精明​的​克​娄​巴特​拉​准备​了​好几​张​躺椅，​供​外交​访客​斜​倚​休憩。",
+      "spanish": "La astuta Philopatra disponía de varios, donde sus invitados diplomáticos solían descansar.",
+      "traditional_chinese": "​精明​的​克​麗​奧​佩​脫​拉​有​好​幾張​這種​躺椅，​供​外交​訪客​斜​倚​休憩。"
+    },
+    "needProduct": 2147,
+    "supplyWeight": 4.0
+  },
+  "151753": {
+    "guid": 151753,
+    "icon": "data/ui/fhd/dlc01/icon_content/production_goods/icon_3d_idol_goods.png",
+    "needAttributes": {
+      "Belief": 2.0,
+      "Money": 3.0,
+      "Population": 1.0
+    },
+    "needDescription": {
+      "brazilian": "Ídolos misteriosos não atraem menos atenção e devoção aqui no delta.",
+      "english": "Mysterious idols draw no less attention and devotion here in the delta.",
+      "french": "Les mystérieuses idoles suscitent ici, dans le delta, autant de fascination que de dévotion.",
+      "german": "Mysteriöse Götzen ziehen hier im Delta nicht weniger Aufmerksamkeit und Verehrung auf sich.",
+      "italian": "Qui nel delta, gli idoli misteriosi non attirano meno attenzione e devozione.",
+      "japanese": "​ここ​デルタ​でも、​謎​めい​た​偶像​は​他​と​変​わら​ず​注目​と​信仰​を​集め​て​いる。",
+      "korean": "​신비로운 ​우상들은 ​이 ​삼각주에서도 ​변함없이 ​주목과 ​헌신을 ​받고 ​있습니다.",
+      "polish": "Tajemnicze bożki przyciągają tu, w delcie, nie mniejszą uwagę i oddanie.",
+      "russian": "Здесь, в дельте, таинственные кумиры не менее почитаемы и привлекают немало внимания.",
+      "simplified_chinese": "​这些​不可​思议​的​的​神像​在​三角洲​地区​同样​收到​人们​的​关注​和​崇拜。",
+      "spanish": "Los ídolos misteriosos despiertan el mismo interés y devoción en el Delta que en cualquier otro lugar.",
+      "traditional_chinese": "​神祕​偶像​在​三角洲​同樣​吸引​了​大量​關注​與​虔誠。"
+    },
+    "needProduct": 145220,
+    "supplyWeight": 2.0
+  },
+  "151754": {
+    "guid": 151754,
+    "icon": "data/ui/fhd/base/icon_content/building/icon_3d_public_roman_temple.png",
+    "needAttributes": {
+      "Belief": 6.0,
+      "Population": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Em uma terra repleta de crenças novas e antigas, os templos são tão vitais quanto nunca.",
+      "english": "In a land awash with beliefs new and old, temples are as vital now as ever.",
+      "french": "Dans une terre où cohabitent croyances anciennes et nouvelles, les temples demeurent plus essentiels que jamais.",
+      "german": "In einem Land, in dem alter und neuer Glauben aufeinandertreffen, sind Tempel so wichtig wie eh und je.",
+      "italian": "In una terra brulicante di credenze nuove e antiche, i templi sono oggi più vitali che mai.",
+      "japanese": "​新旧​の​信仰​が​入り​混じる​地​において、​神殿​は​今​も​なお​不可欠​な​存在​で​ある。",
+      "korean": "​새로운 ​믿음과 ​오래된 ​믿음이 ​넘쳐나는 ​이때, ​신전은 ​지금 ​그 ​어느 ​때보다 ​중요합니다.",
+      "polish": "W krainie skąpanej w nowych i starych wierzeniach świątynie są równie ważne, jak zawsze.",
+      "russian": "Земле, где процветают и древние, и новые верования, храмы нужны как никогда.",
+      "simplified_chinese": "​在​这​片​新旧​信仰​交​汇​的​土地​上，​神庙​一如既往​地​不可或缺。",
+      "spanish": "En una tierra colmada de nuevas y antiguas creencias, los templos resultan hoy tan vitales como antaño.",
+      "traditional_chinese": "​在​這片​新、​舊​信仰​交融​的​土地​上，​神廟​如今​仍​一如既往​地​重要。"
+    },
+    "needProduct": 2684,
+    "supplyWeight": 4.0
+  },
+  "151755": {
+    "guid": 151755,
+    "icon": "data/ui/fhd/base/icon_content/building/icon_3d_public_roman_library.png",
+    "needAttributes": {
+      "FireSafety": -2.0,
+      "Knowledge": 7.0,
+      "Prestige": 3.0
+    },
+    "needDescription": {
+      "brazilian": "Famosa por registrar a sabedoria dos tempos. Esperamos que não pegue fogo de novo.",
+      "english": "Famed for enscrolling the wisdom of the ages, we'll hope it doesn't catch fire again.",
+      "french": "Célèbre pour avoir consigné le savoir des âges, espérons simplement qu'elle ne brûle pas une seconde fois.",
+      "german": "Da sie dafür bekannt ist, die Weisheit der Jahrhunderte in sich zu vereinen, hoffen wir, dass sie nicht wieder in Flammen aufgeht.",
+      "italian": "Famosa per contenere la saggezza dei secoli, speriamo che non prenda di nuovo fuoco.",
+      "japanese": "​古来​より​の​知恵​を​巻物​に​記す​こと​で​名高い。​二度と​燃​え​ない​こと​を​祈​ろう。",
+      "korean": "​시대의 ​지혜를 ​담아 ​두기로 ​유명한 ​곳으로, ​다시는 ​불에 ​타지 ​않기를 ​바랍니다.",
+      "polish": "Słynna z przechowywania mądrości wieków. Miejmy nadzieję, że znowu się nie zapali.",
+      "russian": "Прославленное хранилище вековой мудрости – главное, чтобы оно снова не загорелось.",
+      "simplified_chinese": "​因为​收藏​了​古今​智慧​而​闻名，​但愿​这次​别再​失火​了。",
+      "spanish": "Afamada por albergar la sabiduría de los siglos. Esperemos que no vuelva a ser víctima del fuego.",
+      "traditional_chinese": "​以​收藏​歷代​智慧​而​聞​名，​希望​它​不要​再​著​火​了。"
+    },
+    "needProduct": 2678,
+    "supplyWeight": 4.0
+  },
+  "151756": {
+    "guid": 151756,
+    "icon": "data/ui/fhd/base/icon_content/building/icon_3d_wonder_roman_bathhouse.png",
+    "needAttributes": {
+      "FireSafety": 3.0,
+      "Health": 2.0,
+      "Population": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Embora os locais prefiram um mergulho no Nilo, os romanos aglomeram-se em águas mais higienizadas.",
+      "english": "Though locals prefer a dip in the Nile, Romans flock to waters more sanitised.",
+      "french": "Si les habitants préfèrent les eaux du Nil, les Romains privilégient des bains plus salubres.",
+      "german": "Obwohl Einheimische das Planschen im Nil bevorzugen, zieht es Römer eher in hygienischere Gewässer.",
+      "italian": "Anche se la gente del posto preferisce fare un bagno nel Nilo, i romani preferiscono acque più igieniche.",
+      "japanese": "​地元民​は​ナイル​川​に​浸かる​こと​を​好む​が、​ローマ​人​は​より​衛生​的​な​水​場​に​群がる。",
+      "korean": "​현지인들은 ​나일강에서 ​목욕하는 ​것을 ​선호하지만, ​로마인들은 ​더 ​위생적인 ​물을 ​찾아 ​몰려듭니다.",
+      "polish": "Choć miejscowi wolą kąpiel w Nilu, Rzymianie tłumnie wybierają lepiej oczyszczone wody.",
+      "russian": "Хотя местные жители предпочитают плескаться в Ниле, римляне склоняются к более цивилизованному омовению.",
+      "simplified_chinese": "​当地​人​更​喜欢​去​尼罗​河​里​泡​一泡，​而​罗马​人​却​纷纷​涌​向​卫生​条件​更好​的​水域。",
+      "spanish": "Aunque los lugareños prefieren un chapuzón en el Nilo, los romanos se inclinan por aguas más limpias.",
+      "traditional_chinese": "​雖然​在​地​人​更​喜歡​在​尼羅河​沐浴，​但​羅馬​人​偏愛​更​衛生​的​浴場。"
+    },
+    "needProduct": 2685,
+    "supplyWeight": 4.0
+  },
   "152717": {
     "guid": 152717,
     "icon": "data/ui/fhd/dlc02/icon_content/hippodrome/icon_3d_construction_category_hippodrome.png",
@@ -125,6 +1178,457 @@
     },
     "needProduct": 152719,
     "supplyWeight": 8.0
+  },
+  "155858": {
+    "guid": 155858,
+    "icon": "data/ui/fhd/dlc03/icon_content/sector_project/icon_3d_sector_project.png",
+    "needAttributes": {
+      "Happiness": 4.0,
+      "Prestige": 4.0
+    },
+    "needDescription": {
+      "brazilian": "Pequenos erros de topografia na base se acumulariam catastroficamente no alto, mas a estrutura se mantém elegantemente unida.",
+      "english": "Tiny surveying errors at the base would compound catastrophically upward, yet the structure holds together elegantly.",
+      "french": "La moindre erreur d'arpentage à la base se répercuterait de façon catastrophique jusqu'au sommet, et pourtant l'édifice demeure d'une remarquable stabilité.",
+      "german": "Winzige Vermessungsfehler am Fundament würden sich nach oben hin katastrophal verstärken, doch das Bauwerk hält elegant zusammen.",
+      "italian": "Dei piccoli errori di misurazione possono provocare conseguenze catastrofiche, ma la struttura appare solida ed elegante.",
+      "japanese": "​基礎​の​測量​に​わずか​な​誤差​が​あっ​た​ならば、​それら​が​積み重なる​と​壊滅​的​に​崩壊​する​はず​だが、​この​建造​物​は​優美​に​組み​上げ​ら​れ​て​いる。",
+      "korean": "​기초에서의 ​작은 ​측량 ​오차가 ​위로 ​올라갈수록 ​치명적으로 ​커질 ​수 ​있건만, ​구조물은 ​우아하게 ​버텨냅니다.",
+      "polish": "Drobne błędy pomiarowe u podstawy doprowadziłyby wyżej do katastrofy, a jednak cała konstrukcja zachowuje elegancką spójność.",
+      "russian": "Мельчайшие недочеты в основании постройки так умножились бы к ее вершине, что это привело бы к катастрофе, однако элегантное сооружение стоит, как ни в чем не бывало.",
+      "simplified_chinese": "​地基​上​的​毫​厘​之​差，​向上​累加​定​会​酿​成​大错，​而​这​座​建筑​却​优雅​地​屹立​至今。",
+      "spanish": "Cualquier mínimo error en la base habría condenado la estructura al colapso; sin embargo, se mantiene firme con una elegancia impecable.",
+      "traditional_chinese": "​基底​上​細微​的​測量​誤差，​都會​向上​累積​成​災難​性的​偏差，​然而​這​座​結構​仍​優雅​地​支撐著。"
+    },
+    "needProduct": 155933,
+    "supplyWeight": 4.0
+  },
+  "157040": {
+    "guid": 157040,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_dates_goods.png",
+    "needAttributes": {
+      "Health": 1.0,
+      "Population": 1.0,
+      "Prestige": 3.0
+    },
+    "needDescription": {
+      "brazilian": "Sobremesas meladas cobiçadas por senadores exigentes.",
+      "english": "Sticky desserts prized by discerning senators.",
+      "french": "Des douceurs moelleuses très appréciées des sénateurs les plus raffinés.",
+      "german": "Klebriges Dessert, geschätzt von anspruchsvollen Senatoren.",
+      "italian": "Dolci viscosi amati da senatori esigenti.",
+      "japanese": "​好み​の​うるさい​元老院​議員​に​愛​さ​れる、​粘り気​の​ある​デザート。",
+      "korean": "​안목 ​있는 ​원로원 ​의원들이 ​탐내는 ​달콤한 ​후식입니다.",
+      "polish": "Lepkie desery cenione przez wybrednych senatorów.",
+      "russian": "Липкие сласти в цене у взыскательных сенаторов.",
+      "simplified_chinese": "​深受​挑剔​元老​喜爱​的​甜点。",
+      "spanish": "Dulces y de textura melosa, el manjar predilecto de los senadores más refinados.",
+      "traditional_chinese": "​黏​口​的​甜點，​深受​講究​的​元老​珍視。"
+    },
+    "needProduct": 151680,
+    "supplyWeight": 4.0
+  },
+  "157041": {
+    "guid": 157041,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_kohl_goods.png",
+    "needAttributes": {
+      "Belief": 1.0,
+      "Health": 1.0,
+      "Money": 3.0,
+      "Prestige": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Aprimora a visão sob a luz da tocha.",
+      "english": "Sharpens the torchlit gaze.",
+      "french": "Affûte le regard à la lueur des torches.",
+      "german": "Der Schlafzimmerblick wird verstärkt.",
+      "italian": "Aumenta la luce delle torce.",
+      "japanese": "​松明​に​照​ら​さ​れ​た​眼光​を​鋭​く​する。",
+      "korean": "​횃불 ​아래 ​시선을 ​더욱 ​날카롭게 ​만들어 ​줍니다.",
+      "polish": "Wyostrza spojrzenie w blasku pochodni.",
+      "russian": "Делает пламенные взгляды еще острее.",
+      "simplified_chinese": "​火炬​映照​下，​目光​更​显​凌​厉。",
+      "spanish": "Agudiza la mirada bajo el resplandor de las antorchas.",
+      "traditional_chinese": "​讓​火光​映照​下​的​凝視​更加​銳利。"
+    },
+    "needProduct": 151694,
+    "supplyWeight": 4.0
+  },
+  "157042": {
+    "guid": 157042,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_scribes_sets_goods.png",
+    "needAttributes": {
+      "FireSafety": -1.0,
+      "Knowledge": 4.0,
+      "Money": 2.0,
+      "Prestige": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Para contratos, poesia e erros custosos.",
+      "english": "For contracts, poetry, and expensive mistakes.",
+      "french": "Pour les contrats, la poésie... et les coûteuses erreurs.",
+      "german": "Für Verträge, Poesie und kostspielige Fehler.",
+      "italian": "Per contratti, poesie ed errori onerosi.",
+      "japanese": "​契約、​詩、​そして​高​く​つい​た​過ち​の​ため​に。",
+      "korean": "​계약, ​시, ​그리고 ​값비싼 ​실수를 ​위한 ​것입니다.",
+      "polish": "Do spisywania umów, poezji i kosztownych pomyłek.",
+      "russian": "Для договоров, стихотворений и дорогостоящих ошибок.",
+      "simplified_chinese": "​用于​契约、​诗歌​和​昂贵​的​笔误。",
+      "spanish": "Para contratos, poesía y errores caros.",
+      "traditional_chinese": "​用於​抄寫​委託、​詩作，​以及​代價​高昂​的​錯誤。"
+    },
+    "needProduct": 151702,
+    "supplyWeight": 4.0
+  },
+  "157043": {
+    "guid": 157043,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_kahk_goods.png",
+    "needAttributes": {
+      "Happiness": 4.0,
+      "Money": 4.0,
+      "Population": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Rico em mel, nozes e especiarias importadas.",
+      "english": "Rich with honey, nuts, and imported spice.",
+      "french": "Riche en miel, en fruits à coque et en épices d'importation.",
+      "german": "Reich an Honig, Nüssen und importierten Gewürzen.",
+      "italian": "Ricco di miele, noci e spezie importate.",
+      "japanese": "​蜂蜜、​ナッツ、​輸入​香辛料​が​ふんだんに​使​われ​て​いる。",
+      "korean": "​꿀과 ​견과류, ​수입 ​향신료가 ​풍부하게 ​들어 ​있습니다.",
+      "polish": "Bogate w miód, orzechy i sprowadzane przyprawy.",
+      "russian": "Это лакомство обязано богатым вкусом сочетанию меда, орехов и иноземных пряностей.",
+      "simplified_chinese": "​富​含​蜂蜜、​坚果​和​进口​香料。",
+      "spanish": "Rico en miel, frutos secos y especias importadas.",
+      "traditional_chinese": "​富​含​蜂蜜、​堅果​與​進口​香料。"
+    },
+    "needProduct": 151691,
+    "supplyWeight": 8.0
+  },
+  "157044": {
+    "guid": 157044,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_bathing_milk_goods.png",
+    "needAttributes": {
+      "Happiness": 3.0,
+      "Health": 2.0,
+      "Money": 2.0,
+      "Prestige": 3.0
+    },
+    "needDescription": {
+      "brazilian": "Preferido pelas mulheres nobres das províncias orientais.",
+      "english": "Favoured by noblewomen of the eastern provinces.",
+      "french": "Très prisé des nobles dames des provinces orientales.",
+      "german": "Beliebt bei allen Edelfrauen der östlichen Provinzen.",
+      "italian": "Amato dalle nobili delle province orientali.",
+      "japanese": "​東部​属​州​の​貴婦人​たち​に​好​まれ​て​いる。",
+      "korean": "​동방 ​속주의 ​귀족 ​여성들이 ​즐겨 ​찾습니다.",
+      "polish": "Ulubione przez szlachetnie urodzone kobiety ze wschodnich prowincji.",
+      "russian": "Знатные госпожи из восточных провинций считают, что такие ванны весьма полезны.",
+      "simplified_chinese": "​深受​东方​行​省​的​贵族​女性​青睐。",
+      "spanish": "Preferida por la nobleza femenina de las provincias orientales.",
+      "traditional_chinese": "​深受​東方​省​分​的​女性​貴族​喜愛。"
+    },
+    "needProduct": 151698,
+    "supplyWeight": 8.0
+  },
+  "157045": {
+    "guid": 157045,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_ivory_casket_goods.png",
+    "needAttributes": {
+      "Belief": 1.0,
+      "Money": 6.0,
+      "Prestige": 3.0
+    },
+    "needDescription": {
+      "brazilian": "Delicados o suficiente para perfumes, joias e segredos.",
+      "english": "Delicate enough for perfumes, jewels, and secrets.",
+      "french": "Assez délicat pour renfermer parfums, bijoux et secrets.",
+      "german": "Delikat genug für Parfüm, Juwelen und Geheimnisse.",
+      "italian": "Perfetta per profumi, gioielli e segreti.",
+      "japanese": "​香水、​宝石、​秘密​に​ふさわしい​繊細​さ。",
+      "korean": "​향수, ​보석, ​그리고 ​비밀을 ​담기에 ​충분히 ​섬세합니다.",
+      "polish": "Na tyle delikatne, by skrywać perfumy, klejnoty i sekrety.",
+      "russian": "Эта деликатная вещица надежно сохранит благовония, драгоценности и тайны.",
+      "simplified_chinese": "​十分​精巧，​可以​存放​香料、​珠宝​和​秘密。",
+      "spanish": "Una pieza delicada digna de perfumes, joyas y secretos.",
+      "traditional_chinese": "​精緻​到​足以​盛​放​香水、​珠寶​與​祕密。"
+    },
+    "needProduct": 151703,
+    "supplyWeight": 8.0
+  },
+  "157046": {
+    "guid": 157046,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_sistrum_rattle_goods.png",
+    "needAttributes": {
+      "Belief": 2.0,
+      "Happiness": 2.0,
+      "Money": 4.0,
+      "Prestige": 2.0
+    },
+    "needDescription": {
+      "brazilian": "O sagrado Nilo ressoa com um tom de prata refinado.",
+      "english": "Sacred Nile rattles with a refined silver tone.",
+      "french": "Des sistres sacrés du Nil à la sonorité raffinée de l'argent.",
+      "german": "Heilige Nil-Rasseln mit einem veredelten Silberton.",
+      "italian": "Tintinna il Nilo emettendo un suono argenteo.",
+      "japanese": "​聖なる​ナイル​川​に、​澄​ん​だ​銀​の​音色​が​こだま​する。",
+      "korean": "​신성한 ​나일강의 ​정취를 ​담아 ​은은한 ​은빛 ​음색으로 ​울립니다.",
+      "polish": "Święty Nil rozbrzmiewa wyrafinowanym, srebrzystym brzmieniem.",
+      "russian": "Изысканный серебристый звон Священного Нила.",
+      "simplified_chinese": "​神圣​的​尼罗​河​叉​铃，​声音​清脆。",
+      "spanish": "Instrumento sagrado del Nilo con un refinado tono plateado.",
+      "traditional_chinese": "​神聖​的​尼羅河​樂器，​會​發出​細緻​悅耳​的​銀​鈴聲。"
+    },
+    "needProduct": 151701,
+    "supplyWeight": 8.0
+  },
+  "157047": {
+    "guid": 157047,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_kohl_goods.png",
+    "needAttributes": {
+      "Belief": 2.0,
+      "Health": 1.0,
+      "Money": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Deixa os olhos afiados como bicos de corvo.",
+      "english": "Makes the eyes look sharp as raven's beaks.",
+      "french": "Donne au regard l'acuité du bec d'un corbeau.",
+      "german": "So scharf und elegant wie der Schnabel eines Raben.",
+      "italian": "Rende la vista acuta come quella di un falco.",
+      "japanese": "​目元​を​カラス​の​嘴​の​ごと​く​鋭​く​見せる。",
+      "korean": "​눈매를 ​까마귀 ​부리처럼 ​날카롭게 ​만들어 ​줍니다.",
+      "polish": "Sprawia, że oczy stają się ostre niczym krucze dzioby.",
+      "russian": "Благодаря этому средству уголки подведенных глаз остры, точно клювы воронов.",
+      "simplified_chinese": "​令​双眼​如​鸦​喙​般​锐利。",
+      "spanish": "Afila la mirada como el pico de un cuervo.",
+      "traditional_chinese": "​讓​雙眼​銳利​如​渡​鴉​之​喙。"
+    },
+    "needProduct": 151694,
+    "supplyWeight": 2.0
+  },
+  "157048": {
+    "guid": 157048,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_talismans_goods.png",
+    "needAttributes": {
+      "Belief": 3.0,
+      "Money": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Aegypcios paranoicos os escondem em todos os cantos da casa.",
+      "english": "Paranoid Aegyptians tuck 'em into every corner of the house.",
+      "french": "Les Égyptiens les plus superstitieux en glissent dans tous les recoins de leur maison.",
+      "german": "Paranoide Aegypter stopfen sie sich in jede Ecke ihres Hauses.",
+      "italian": "La paranoia del popolo dell'Aegyptus li porta a nasconderli in ogni angolo della casa.",
+      "japanese": "​疑い深い​アイギュプト​人​は、​これら​を​家中​の​あらゆる​場所​に​隠し​て​いる。",
+      "korean": "​편집증적인 ​아이깁투스인들은 ​집의 ​구석구석에 ​이것을 ​숨겨 ​둡니다.",
+      "polish": "Paranoidalni Egipcjanie upychają je w każdy kąt swych domów.",
+      "russian": "Боязливые эгиптяне расставляют их буквально в каждом уголке дома.",
+      "simplified_chinese": "​多疑​的​埃及​人​把​它们​塞到​屋子​的​每​个​角落。",
+      "spanish": "Los egipcianos más paranoicos los colocan por toda la casa.",
+      "traditional_chinese": "​多疑​的​埃及​人​會​把​它們​塞進​家中​每個​角落。"
+    },
+    "needProduct": 151699,
+    "supplyWeight": 2.0
+  },
+  "157049": {
+    "guid": 157049,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_lotus_tea_goods.png",
+    "needAttributes": {
+      "Belief": 2.0,
+      "Happiness": 2.0,
+      "Money": 3.0
+    },
+    "needDescription": {
+      "brazilian": "Amargo na língua, doce ao engolir.",
+      "english": "Bitter on the tongue; sweet by the swallow.",
+      "french": "Amère sur la langue, douce à la déglutition.",
+      "german": "Bitter auf der Zunge, süßlich im Abgang.",
+      "italian": "Amaro al palato, ma dolce quando si ingoia.",
+      "japanese": "​舌​に​は​苦い​が、​飲み込む​と​甘い。",
+      "korean": "​혀끝엔 ​쓰지만, ​넘기면 ​달콤합니다.",
+      "polish": "Gorzka na języku, słodka w przełyku.",
+      "russian": "Легкая горечь – и сладкое послевкусие.",
+      "simplified_chinese": "​入口​微​苦，​回​甘​悠​长。",
+      "spanish": "Amargo al paladar pero dulce al tragar.",
+      "traditional_chinese": "​入口​苦澀；​吞下​後​甘甜。"
+    },
+    "needProduct": 151690,
+    "supplyWeight": 4.0
+  },
+  "157050": {
+    "guid": 157050,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_scribes_sets_goods.png",
+    "needAttributes": {
+      "FireSafety": -1.0,
+      "Knowledge": 4.0,
+      "Money": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Tudo o que é preciso para se sentir oficial.",
+      "english": "All that's needed to make one feel official.",
+      "french": "Tout ce qu'il faut pour se sentir investi d'une fonction officielle.",
+      "german": "Alles, was man braucht, um sich offiziell zu fühlen.",
+      "italian": "Tutto ciò che serve per darsi un'aria ufficiale.",
+      "japanese": "​これ​さえ​あれ​ば​役人​の​気分​に​なれる。",
+      "korean": "​공식적인 ​느낌을 ​주는 ​데 ​필요한 ​전부입니다.",
+      "polish": "Wszystko, czego potrzeba, by poczuć się oficjalnie.",
+      "russian": "Все, что нужно, чтобы почувствовать себя на службе государства.",
+      "simplified_chinese": "​有了​它，​顿​感​自己​身居​要​职。",
+      "spanish": "Indispensable para sentirte alguien importante.",
+      "traditional_chinese": "​有了​它，​便​足以​讓人​覺得​自己​像​個​官員。"
+    },
+    "needProduct": 151702,
+    "supplyWeight": 2.0
+  },
+  "157052": {
+    "guid": 157052,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_perfumed_oil_goods.png",
+    "needAttributes": {
+      "Health": 2.0,
+      "Money": 3.0,
+      "Prestige": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Perfume do deserto para mascarar o suor e o clima do norte.",
+      "english": "Desert perfume for masking northern weather and sweat.",
+      "french": "Un parfum du désert pour masquer les odeurs de pluie du Nord... et la transpiration.",
+      "german": "Wüstenparfüm, um das nördliche Wetter und den Schweiß zu überdecken.",
+      "italian": "Profumo del deserto per coprire il sudore e l'aria del nord.",
+      "japanese": "​北​の​気候​と​汗​の​匂い​を​覆い​隠す​ため​の​砂漠​の​香水。",
+      "korean": "​북방의 ​날씨와 ​땀 ​냄새를 ​가려주는 ​사막의 ​향수입니다.",
+      "polish": "Pustynne perfumy maskujące północną pogodę i pot.",
+      "russian": "Аромат пустыни поможет скрыть запахи северной непогоды и пота.",
+      "simplified_chinese": "​用于​掩盖​北地​气候​和​汗​味​的​沙漠​香水。",
+      "spanish": "Una fragancia desértica, ideal para disimular el clima norteño y el sudor.",
+      "traditional_chinese": "​用來​遮掩​北方​天氣​與​汗​味​的​沙漠​香​氛。"
+    },
+    "needProduct": 151697,
+    "supplyWeight": 4.0
+  },
+  "157053": {
+    "guid": 157053,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_appetizers_goods.png",
+    "needAttributes": {
+      "Money": 2.0,
+      "Population": 2.0,
+      "Prestige": 3.0
+    },
+    "needDescription": {
+      "brazilian": "Petiscos para saborear com cerveja e fofocas.",
+      "english": "Small bites for lingering over beer and gossip.",
+      "french": "De petites bouchées à savourer entre une bière et quelques ragots.",
+      "german": "Kleine Happen, um bei Bier und Tratsch zu verweilen.",
+      "italian": "Piccoli stuzzichini da condire con birra e chiacchiere.",
+      "japanese": "​ビール​と​噂​話​に​花​を​咲​か​せ​ながら​つまむ​の​に​ぴったり​な​軽食。",
+      "korean": "​맥주 ​한 ​잔과 ​수다를 ​즐기며 ​조금씩 ​집어 ​먹는 ​작은 ​한 ​입 ​거리 ​간식입니다.",
+      "polish": "Małe przekąski, nad którymi można długo przesiadywać przy piwie i plotkach.",
+      "russian": "Маленькие лакомства – как раз для сплетен под пиво.",
+      "simplified_chinese": "​适合​在​喝​啤酒​闲​聊​时​慢慢​享用​的​小吃。",
+      "spanish": "Aperitivos para acompañar las cervezas y los chismorreos.",
+      "traditional_chinese": "​適合​配​著​啤酒​與​八卦​慢慢​享用​的​小​點。"
+    },
+    "needProduct": 151692,
+    "supplyWeight": 4.0
+  },
+  "157054": {
+    "guid": 157054,
+    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_drinkhorns_goods.png",
+    "needAttributes": {
+      "Happiness": 2.0,
+      "Population": 1.0,
+      "Prestige": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Canecas polidas de chifre de boi com um aro de bronze reforçado.",
+      "english": "Polished ox-horn cup with a reinforced bronze rim.",
+      "french": "Coupe en corne de bœuf polie, cerclée de bronze.",
+      "german": "Ein poliertes Ochsentrinkhorn mit einem verstärkten Bronzerand.",
+      "italian": "Coppe di corno di bue rinforzate da un bordo di bronzo.",
+      "japanese": "​磨​か​れ​た​牛​の​角​の​杯。​頑丈​な​青銅​の​縁​が​つい​て​いる。",
+      "korean": "​청동 ​테두리로 ​보강된 ​광택 ​나는 ​소뿔 ​잔입니다.",
+      "polish": "Polerowany kubek z rogu wołu ze wzmacnianą brązową krawędzią.",
+      "russian": "Отполированный бычий рог для питья с бронзовым ободком.",
+      "simplified_chinese": "​抛光​牛角​杯，​镶​有​加固​青铜​杯​沿。",
+      "spanish": "Copa de cuerno de buey pulido, con bordes de bronce reforzado.",
+      "traditional_chinese": "​拋光​牛角​製成​的​杯子，​杯​緣​以​青銅​邊框​加固。"
+    },
+    "needProduct": 55954,
+    "supplyWeight": 2.0
+  },
+  "157055": {
+    "guid": 157055,
+    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_cloak_goods.png",
+    "needAttributes": {
+      "Health": 2.0,
+      "Money": 4.0,
+      "Population": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Mantos de lã macios, quentinhos como um cachorro adormecido.",
+      "english": "Soft wool cloaks, warm as a sleeping dog.",
+      "french": "Des manteaux de laine douce, aussi chauds qu'un chien endormi.",
+      "german": "Weiche Wollumhänge, warm wie ein schlafender Hund.",
+      "italian": "Mantelli di lana morbida e calda, come un cane che dorme.",
+      "japanese": "​柔らかい​羊毛​の​外套​は、​眠​って​いる​犬​の​よう​に​暖かい。",
+      "korean": "​잠든 ​개처럼 ​따뜻한 ​부드러운 ​양모 ​망토입니다.",
+      "polish": "Miękkie wełniane płaszcze, ciepłe niczym śpiący pies.",
+      "russian": "Плащ из мягкой шерсти греет, точно свернувшийся под боком спящий пес.",
+      "simplified_chinese": "​柔软​的​羊毛​披风，​暖和​得​像​条​睡着​的​狗。",
+      "spanish": "Mantos de lana suave, cálidos como los brazos de una madre.",
+      "traditional_chinese": "​柔軟​的​羊毛​斗篷，​溫暖​如​沉睡​的​狗。"
+    },
+    "needProduct": 2161,
+    "supplyWeight": 4.0
+  },
+  "157056": {
+    "guid": 157056,
+    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_tongue_in_aspic_goods.png",
+    "needAttributes": {
+      "Money": 5.0,
+      "Prestige": 2.0
+    },
+    "needDescription": {
+      "brazilian": "Ainda mantém a forma, apesar do balanço do mar. O sabor e o preço amadureceram.",
+      "english": "Still holds its shape despite a few wobbles at sea. Both flavour and price have matured.",
+      "french": "Malgré quelques roulis en mer, elles ont conservé leur forme. Leur goût comme leur prix se sont bonifiés.",
+      "german": "Angenehme Konsistenz, trotz der schaukeligen Überfahrt auf See. Sowohl das Aroma als auch der Preis sind gehoben.",
+      "italian": "Nonostante gli scossoni del mare, mantiene ancora la sua forma. Il sapore si percepisce molto... e anche il prezzo.",
+      "japanese": "​多少​海​で​揺​ら​れ​て​も​形​は​崩れ​てい​ない。​味​も​値段​も​熟成​し​て​いる。",
+      "korean": "​바다에서 ​몇 ​번 ​흔들렸어도 ​형태는 ​그대로입니다. ​맛도 ​가격도 ​함께 ​숙성되었습니다.",
+      "polish": "Wciąż zachowuje swój kształt mimo kilku morskich kiwnięć. Zarówno smak, jak i cena dojrzały z czasem.",
+      "russian": "Хотя эти лакомства немало помотало по морю, форму они сохранили. Оттенки вкуса и цена же лишь приумножились.",
+      "simplified_chinese": "​虽​经​海路​颠簸，​可​形态​依旧​完好，​且​风味​和​身​价​都​更上一层​楼。",
+      "spanish": "Aún mantiene su forma pese a los vaivenes del mar. Tanto su sabor como su precio han madurado con el tiempo.",
+      "traditional_chinese": "​儘管​在​海上​顛簸​了​幾回，​仍​保持​著​形狀。​風味​與​價格​都​已​成熟。"
+    },
+    "needProduct": 2155,
+    "supplyWeight": 4.0
+  },
+  "157057": {
+    "guid": 157057,
+    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_wig_goods.png",
+    "needAttributes": {
+      "FireSafety": -1.0,
+      "Money": 4.0,
+      "Prestige": 4.0
+    },
+    "needDescription": {
+      "brazilian": "Cachos finos fixados com cera e paciência infinita.",
+      "english": "Fine curls fixed with wax and endless patience.",
+      "french": "De fines boucles fixées à la cire et à force d'une infinie patience.",
+      "german": "Feine Locken, gewoben aus Wachs, Haar und endloser Geduld.",
+      "italian": "Riccioli fissati con cera e molta pazienza.",
+      "japanese": "​蜜蝋​と​果てしない​忍耐​によって​丁寧​に​整​え​ら​れ​た​巻き​毛。",
+      "korean": "​밀랍과 ​끝없는 ​인내로 ​고정시킨 ​섬세한 ​곱슬머리입니다.",
+      "polish": "Misternie ułożone loki utrwalone woskiem i bezgraniczną cierpliwością.",
+      "russian": "Прекрасные кудри, соединенные воском и бесконечным терпением мастера.",
+      "simplified_chinese": "​精致​卷发，​全凭​蜂蜡​和​无​尽​的​耐心​定型。",
+      "spanish": "Rizos perfectos moldeados con cera y una paciencia infinita.",
+      "traditional_chinese": "​細緻​的​捲髮，​在​無盡​的​耐心​之下​以​蠟​固定​製成。"
+    },
+    "needProduct": 31708,
+    "supplyWeight": 4.0
   },
   "173168": {
     "guid": 173168,
@@ -274,6 +1778,56 @@
       "traditional_chinese": "​使用​公用​馬匹​是​一項​特權，​它​象徵著​騎士​階級​的​身分，​也​為​貴族​提供​了​一項​愉悅​的​消遣。"
     },
     "needProduct": 2075,
+    "supplyWeight": 4.0
+  },
+  "179639": {
+    "guid": 179639,
+    "icon": "data/ui/fhd/base/icon_content/building/icon_3d_public_roman_theatre.png",
+    "needAttributes": {
+      "Happiness": 3.0,
+      "Knowledge": 1.0,
+      "Prestige": 1.0
+    },
+    "needDescription": {
+      "brazilian": "Uma cidade capaz de zombar de si mesma por meio de uma sátira, ou de aprender com uma tragédia, precisa de um teatro.",
+      "english": "A city that can afford to laugh at itself through satire, or else to learn from tragedy, needs a Theatre.",
+      "french": "Il faut un théâtre à toute cité qui prétend rire d'elle-même par la satire, ou s'élever par les leçons de la tragédie.",
+      "german": "Eine Stadt, die es sich leisten kann, durch Satire über sich selbst zu lachen oder aus einer Tragödie zu lernen, braucht ein Theater.",
+      "italian": "Una città che può permettersi di ridere di se stessa attraverso la satira o che voglia apprendere dalla tragedia ha bisogno di un teatro.",
+      "japanese": "​皮肉​を通じて​自ら​を​笑う​こと​が​できる、​あるいは​悲劇​から​学ぶ​こと​が​できる​都市​に​は、​劇場​が​必要​だ。",
+      "korean": "​풍자를 ​통해 ​스스로를 ​비웃거나 ​비극에서 ​교훈을 ​얻는 ​사람들의 ​도시에는 ​극장이 ​필요합니다.",
+      "polish": "Każde miasto, które potrafi śmiać się samo z siebie, oglądając satyry, lub woli uczyć się na dramatach, potrzebuje teatru.",
+      "russian": "Городу, жители которого способны посмеяться над собой в сатире или вынести уроки из трагедии, необходим театр.",
+      "simplified_chinese": "​每一​座​敢于​讥讽​自嘲，​或​从​悲剧​中​汲取​教训​的​城市，​都​值得​拥有​一座​剧场。",
+      "spanish": "Toda ciudad que sepa reírse de sí misma por medio de la sátira, o aprender por medio de la tragedia, necesita un teatro.",
+      "traditional_chinese": "​一座​能​藉由​譏諷​自嘲，​或​從​悲劇​中​學習​的​城市，​都​值得​擁有​一座​劇場。"
+    },
+    "needProduct": 2683,
+    "supplyWeight": 4.0
+  },
+  "185597": {
+    "guid": 185597,
+    "icon": "data/ui/fhd/base/icon_content/building/icon_3d_public_roman_gambling_house.png",
+    "needAttributes": {
+      "Happiness": -2.0,
+      "Money": 3.0,
+      "Population": 2.0
+    },
+    "needDescription": {
+      "brazilian": "A sorte foi lançada, e toda a contenção de classe, corroída por apostas promissoras. E mais tarde, arrependimentos.",
+      "english": "The dice has been cast, all restraint of their class eroded by promising bets. And later - regrets.",
+      "french": "Le sort en est jeté : la noblesse de leur rang s'efface sous l'attrait des mises. Viennent ensuite les regrets, tardifs et muets.",
+      "german": "Die Würfel sind gefallen, jegliche Zurückhaltung ihrer Klasse wird durch vielversprechende Wetten aufgehoben. Und später – das Bedauern.",
+      "italian": "Il dado è tratto, tutte le restrizioni imposte alla loro classe sono state erose da scommesse promettenti e poi... dai rimpianti.",
+      "japanese": "​賽​が​投​げ​ら​れ、​高貴​で​あら​ね​ば​という​自制心​は、​魅力​的​な​賭け​の​前​に​完全​に​崩れ​去​っ​た。​そして​後に​は… ​後悔​が​残る。",
+      "korean": "​주사위는 ​던져졌고, ​내기의 ​유혹으로 ​계급 ​내 ​절제는 ​무너졌습니다. ​그리고 ​이후에는 ​후회가 ​뒤따릅니다.",
+      "polish": "Kości zostały rzucone, a gorączka zakładów zaciera różnice klasowe. Później wszyscy też żałują tak samo.",
+      "russian": "Ставка сделана, кости брошены, и вот даже самый воспитанный римлянин готов забыть о сдержанности – о чем позже будет жалеть…",
+      "simplified_chinese": "​赌注​一下，​阶级​顾忌​全​抛光，​随​之​而来​的​仅存​悔恨。",
+      "spanish": "Al caer los dados, también lo hacen las jerarquías a causa de apuestas prometedoras. El arrepentimiento viene después.",
+      "traditional_chinese": "​賭注​一下，​階級​顧忌​全​拋光，​隨​之​而來​的​僅存​悔恨。"
+    },
+    "needProduct": 31757,
     "supplyWeight": 4.0
   },
   "2665": {
@@ -1221,7 +2775,7 @@
       "brazilian": "Túmulos são lugares de contemplação e comunhão com o que vem depois.",
       "english": "Barrows are a place of contemplation and communion with what comes after.",
       "french": "Les tertres funéraires sont propices au recueillement, et au dialogue silencieux avec ce qui vient après.",
-      "german": "Hügelgräber sind ein Ort des Nachdenkens und der Gemeinschaft, mit dem, was danach kommt.",
+      "german": "Hügelgräber sind ein Ort des gemeinschaftlichen Besinnens auf das, was danach kommt.",
       "italian": "I tumuli sono un luogo di contemplazione e comunione con il futuro.",
       "japanese": "​墳丘​墓​は、​瞑想​の​ため​の​場所​で​あり、​現世​と​冥界​が​交わる​場所​でも​ある。",
       "korean": "​무덤은 ​사후 ​세계와 ​교감하고 ​명상하는 ​장소입니다.",

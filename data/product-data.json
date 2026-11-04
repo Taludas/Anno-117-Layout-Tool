@@ -171,7 +171,7 @@
       "brazilian": "Armadura",
       "english": "Armour",
       "french": "Armures",
-      "german": "Rüstung",
+      "german": "Rüstungen",
       "italian": "Armatura",
       "japanese": "​防具",
       "korean": "​갑옷",
@@ -306,7 +306,7 @@
       "brazilian": "Conjuntos de Latrunculi",
       "english": "Latrunculi Sets",
       "french": "Plateaux de Latrunculi",
-      "german": "Latrunculi-Sets",
+      "german": "Latrunculispiele",
       "italian": "Componenti di Latrunculi",
       "japanese": "​ラ​トル​ン​クリ​一式",
       "korean": "​라트룬쿨리 ​세트",
@@ -332,6 +332,1569 @@
     },
     "productionRegions": [
       "Roman"
+    ],
+    "storageLevel": "Building"
+  },
+  "149685": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 0,
+    "guid": 149685,
+    "icon": "data/ui/fhd/dlc03/icon_content/workforce/icon_2d_thresher_workforce.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": true,
+    "name": {
+      "brazilian": "Mão de obra de debulhadoras",
+      "english": "Thresher Workforce",
+      "french": "Main-d'œuvre (Batteuses)",
+      "german": "Kornleser-Arbeitskraft",
+      "italian": "Manodopera delle trebbiatrici",
+      "japanese": "​麦打ち​人​の​労働​力",
+      "korean": "​타작꾼 ​노동력",
+      "polish": "Siła robocza - rolniczki",
+      "russian": "Рабочая сила – молотильщицы",
+      "simplified_chinese": "​打​谷​工​劳动​力",
+      "spanish": "Mano de obra trilladora",
+      "traditional_chinese": "​打穀​工​勞動力"
+    },
+    "productCategory": null,
+    "productionRegions": [],
+    "storageLevel": "Area"
+  },
+  "150543": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 0,
+    "guid": 150543,
+    "icon": "data/ui/fhd/dlc03/icon_content/workforce/icon_2d_potter_workforce.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": true,
+    "name": {
+      "brazilian": "Mão de obra de oleiros",
+      "english": "Potter Workforce",
+      "french": "Main-d'œuvre (Façonniers)",
+      "german": "Töpfer-Arbeitskraft",
+      "italian": "Manodopera dei vasai",
+      "japanese": "​陶工​の​労働​力",
+      "korean": "​도공 ​노동력",
+      "polish": "Siła robocza - garncarze",
+      "russian": "Рабочая сила – гончары",
+      "simplified_chinese": "​陶匠​劳动​力",
+      "spanish": "Mano de obra alfarera",
+      "traditional_chinese": "​陶工​勞動力"
+    },
+    "productCategory": null,
+    "productionRegions": [],
+    "storageLevel": "Area"
+  },
+  "150544": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 0,
+    "guid": 150544,
+    "icon": "data/ui/fhd/dlc03/icon_content/workforce/icon_2d_priestress_workforce.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": true,
+    "name": {
+      "brazilian": "Mão de obra de cantores",
+      "english": "Chanter Workforce",
+      "french": "Main-d'œuvre (Chantresses)",
+      "german": "Priester-Arbeitskraft",
+      "italian": "Manodopera dei cantori",
+      "japanese": "​奉唱​巫女​の​労働​力",
+      "korean": "​찬가사 ​노동력",
+      "polish": "Siła robocza - śpiewaczki",
+      "russian": "Рабочая сила - певчие",
+      "simplified_chinese": "​吟诵​者​劳动​力",
+      "spanish": "Mano de obra cantora",
+      "traditional_chinese": "​吟誦​者​勞動力"
+    },
+    "productCategory": null,
+    "productionRegions": [],
+    "storageLevel": "Area"
+  },
+  "150545": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 0,
+    "guid": 150545,
+    "icon": "data/ui/fhd/dlc03/icon_content/workforce/icon_2d_scribe_workforce.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": true,
+    "name": {
+      "brazilian": "Mão de obra de escribas",
+      "english": "Scribe Workforce",
+      "french": "Main-d'œuvre (Scribes)",
+      "german": "Schreiber-Arbeitskraft",
+      "italian": "Manodopera degli scribi",
+      "japanese": "​書記​の​労働​力",
+      "korean": "​서기 ​노동력",
+      "polish": "Siła robocza - skrybowie",
+      "russian": "Рабочая сила – писцы",
+      "simplified_chinese": "​抄写员​劳动​力",
+      "spanish": "Mano de obra escriba",
+      "traditional_chinese": "​抄寫​員​勞動力"
+    },
+    "productCategory": null,
+    "productionRegions": [],
+    "storageLevel": "Area"
+  },
+  "150546": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 0,
+    "guid": 150546,
+    "icon": "data/ui/fhd/dlc03/icon_content/workforce/icon_2d_gymnasiarch_workforce.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": true,
+    "name": {
+      "brazilian": "Mão de obra de gymnasiarcas",
+      "english": "Gymnasiarch Workforce",
+      "french": "Main-d'œuvre (Gymnasiarques)",
+      "german": "Gymnasiarch-Arbeitskraft",
+      "italian": "Manodopera dei ginnasiarchi",
+      "japanese": "​ギムナシアリコス​の​労働​力",
+      "korean": "​김나시아르코스 ​노동력",
+      "polish": "Siła robocza - gimnazjarchinie",
+      "russian": "Рабочая сила – гимнасиархи",
+      "simplified_chinese": "​体育​官​劳动​力",
+      "spanish": "Mano de obra gimnasiarca",
+      "traditional_chinese": "​體育​官​勞動力"
+    },
+    "productCategory": null,
+    "productionRegions": [],
+    "storageLevel": "Area"
+  },
+  "151674": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 0,
+    "guid": 151674,
+    "icon": "data/ui/fhd/dlc03/icon_content/building/icon_3d_public_egypt_firepit.png",
+    "infoDescription": null,
+    "isAbstract": true,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Fogueira",
+      "english": "Firepit",
+      "french": "Foyer",
+      "german": "Feuerstelle",
+      "italian": "Focolare",
+      "japanese": "​焚き火",
+      "korean": "​화덕",
+      "polish": "Ognisko",
+      "russian": "Костровая яма",
+      "simplified_chinese": "​火坑",
+      "spanish": "Fogata",
+      "traditional_chinese": "​火坑"
+    },
+    "productCategory": null,
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151675": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 0,
+    "guid": 151675,
+    "icon": "data/ui/fhd/dlc03/icon_content/building/icon_3d_public_egypt_apothecary.png",
+    "infoDescription": null,
+    "isAbstract": true,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Boticário",
+      "english": "Apothecary",
+      "french": "Apothicaire",
+      "german": "Apotheke",
+      "italian": "Speziale",
+      "japanese": "​薬屋",
+      "korean": "​약국",
+      "polish": "Aptekarz",
+      "russian": "Апотека",
+      "simplified_chinese": "​药剂​坊",
+      "spanish": "Apoteca",
+      "traditional_chinese": "​藥劑師"
+    },
+    "productCategory": null,
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151676": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 0,
+    "guid": 151676,
+    "icon": "data/ui/fhd/dlc03/icon_content/building/icon_3d_public_egypt_tomb.png",
+    "infoDescription": null,
+    "isAbstract": true,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Tumba de pedra",
+      "english": "Rock Tomb",
+      "french": "Tombeau rupestre",
+      "german": "Felsgrab",
+      "italian": "Tomba di roccia",
+      "japanese": "​岩窟​墓",
+      "korean": "​암굴 ​무덤",
+      "polish": "Grobowiec skalny",
+      "russian": "Гробница",
+      "simplified_chinese": "​岩石​陵墓",
+      "spanish": "Tumba rupestre",
+      "traditional_chinese": "​岩​墓"
+    },
+    "productCategory": null,
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151677": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 0,
+    "guid": 151677,
+    "icon": "data/ui/fhd/dlc03/icon_content/building/icon_3d_public_egypt_observatory.png",
+    "infoDescription": null,
+    "isAbstract": true,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Observatório",
+      "english": "Observatory",
+      "french": "Observatoire",
+      "german": "Observatorium",
+      "italian": "Osservatorio",
+      "japanese": "​天文台",
+      "korean": "​천문대",
+      "polish": "Obserwatorium",
+      "russian": "Обсерватория",
+      "simplified_chinese": "​观测​所",
+      "spanish": "Observatorio",
+      "traditional_chinese": "​觀測​所"
+    },
+    "productCategory": null,
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151678": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 8,
+    "guid": 151678,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_sesame_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Vagens de gergelim",
+      "english": "Sesame Pods",
+      "french": "Gousses de sésame",
+      "german": "Sesamkapseln",
+      "italian": "Baccelli di sesamo",
+      "japanese": "​ゴマ​の​さや",
+      "korean": "​참깨 ​꼬투리",
+      "polish": "Strąki sezamu",
+      "russian": "Стручки кунжута",
+      "simplified_chinese": "​芝麻​荚",
+      "spanish": "Vainas de sésamo",
+      "traditional_chinese": "​芝麻​莢"
+    },
+    "productCategory": {
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151679": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 12,
+    "guid": 151679,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_pomegranates_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Romãs",
+      "english": "Pomegranates",
+      "french": "Grenades",
+      "german": "Granatäpfel",
+      "italian": "Melograni",
+      "japanese": "​ザクロ",
+      "korean": "​석류",
+      "polish": "Granaty",
+      "russian": "Гранаты",
+      "simplified_chinese": "​石榴",
+      "spanish": "Granadas",
+      "traditional_chinese": "​石榴"
+    },
+    "productCategory": {
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151680": {
+    "associatedRegion": [
+      "Roman",
+      "Egyptian"
+    ],
+    "basePrice": 6,
+    "guid": 151680,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_dates_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Tâmaras",
+      "english": "Dates",
+      "french": "Dattes",
+      "german": "Datteln",
+      "italian": "Datteri",
+      "japanese": "​ナツメヤシ",
+      "korean": "​대추야자",
+      "polish": "Daktyle",
+      "russian": "Финики",
+      "simplified_chinese": "​椰​枣",
+      "spanish": "Dátiles",
+      "traditional_chinese": "​椰棗"
+    },
+    "productCategory": {
+      "brazilian": "Necessidade",
+      "english": "Need",
+      "french": "Besoin",
+      "german": "Bedürfnis",
+      "italian": "Bisogno",
+      "japanese": "​需要",
+      "korean": "​요구",
+      "polish": "Potrzeba",
+      "russian": "Потребность",
+      "simplified_chinese": "​需求",
+      "spanish": "Necesidad",
+      "traditional_chinese": "​需求"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151683": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 8,
+    "guid": 151683,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_sanga_cows_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Gado Sanga",
+      "english": "Sanga Cattle",
+      "french": "Bétail sanga",
+      "german": "Sangakühe",
+      "italian": "Bovini di Sanga",
+      "japanese": "​サンガ​牛",
+      "korean": "​상가 ​소",
+      "polish": "Bydło Sanga",
+      "russian": "Коровы санга",
+      "simplified_chinese": "​桑​加​牛",
+      "spanish": "Ganado sanga",
+      "traditional_chinese": "​桑​加​牛"
+    },
+    "productCategory": {
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151684": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 24,
+    "guid": 151684,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_camels_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Camelo",
+      "english": "Kamel",
+      "french": "Chameau",
+      "german": "Kamele",
+      "italian": "Cammello",
+      "japanese": "​ラクダ",
+      "korean": "​낙타",
+      "polish": "Wielbłąd",
+      "russian": "Верблюд",
+      "simplified_chinese": "​骆驼",
+      "spanish": "Camello",
+      "traditional_chinese": "​駱駝"
+    },
+    "productCategory": {
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151685": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 40,
+    "guid": 151685,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_egyptian_blue_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Azul aegypcio",
+      "english": "Aegyptian Blue",
+      "french": "Bleu égyptien",
+      "german": "Aegyptisch Blau",
+      "italian": "Blu d'Aegyptus",
+      "japanese": "​アイギュプト​の​青",
+      "korean": "​아이깁투스 ​블루",
+      "polish": "Błękit egipski",
+      "russian": "Эгиптская синь",
+      "simplified_chinese": "​埃及​蓝",
+      "spanish": "Azul egipciano",
+      "traditional_chinese": "​埃及​藍"
+    },
+    "productCategory": {
+      "brazilian": "Produto intermediário",
+      "english": "Intermediate Product",
+      "french": "Produit intermédiaire",
+      "german": "Zwischenprodukt",
+      "italian": "Prodotto intermedio",
+      "japanese": "​中間​財",
+      "korean": "​중간재",
+      "polish": "Produkt średniej jakości",
+      "russian": "Промежуточный продукт",
+      "simplified_chinese": "​中间​产品",
+      "spanish": "Producto intermedio",
+      "traditional_chinese": "​中間​產品"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151686": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 37,
+    "guid": 151686,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_honey_milk_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Leite com mel",
+      "english": "Honeyed Milk",
+      "french": "Lait au miel",
+      "german": "Honigmilch",
+      "italian": "Latte e miele",
+      "japanese": "​蜂蜜​入り​ミルク",
+      "korean": "​꿀 ​우유",
+      "polish": "Mleko z miodem",
+      "russian": "Молоко с медом",
+      "simplified_chinese": "​蜂蜜​奶",
+      "spanish": "Leche con miel",
+      "traditional_chinese": "​蜂蜜​乳"
+    },
+    "productCategory": {
+      "brazilian": "Produto intermediário",
+      "english": "Intermediate Product",
+      "french": "Produit intermédiaire",
+      "german": "Zwischenprodukt",
+      "italian": "Prodotto intermedio",
+      "japanese": "​中間​財",
+      "korean": "​중간재",
+      "polish": "Produkt średniej jakości",
+      "russian": "Промежуточный продукт",
+      "simplified_chinese": "​中间​产品",
+      "spanish": "Producto intermedio",
+      "traditional_chinese": "​中間​產品"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151687": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 32,
+    "guid": 151687,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_sesame_oil_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Óleo de gergelim",
+      "english": "Sesame Oil",
+      "french": "Huile de sésame",
+      "german": "Sesamöl",
+      "italian": "Olio di sesamo",
+      "japanese": "​ゴマ油",
+      "korean": "​참기름",
+      "polish": "Olej sezamowy",
+      "russian": "Кунжутное масло",
+      "simplified_chinese": "​芝麻油",
+      "spanish": "Aceite de sésamo",
+      "traditional_chinese": "​芝麻油"
+    },
+    "productCategory": {
+      "brazilian": "Produto intermediário",
+      "english": "Intermediate Product",
+      "french": "Produit intermédiaire",
+      "german": "Zwischenprodukt",
+      "italian": "Prodotto intermedio",
+      "japanese": "​中間​財",
+      "korean": "​중간재",
+      "polish": "Produkt średniej jakości",
+      "russian": "Промежуточный продукт",
+      "simplified_chinese": "​中间​产品",
+      "spanish": "Producto intermedio",
+      "traditional_chinese": "​中間​產品"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151688": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 25,
+    "guid": 151688,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_papyrus_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Papiro",
+      "english": "Papyrus",
+      "french": "Papyrus",
+      "german": "Papyrus",
+      "italian": "Papiro",
+      "japanese": "​パピルス",
+      "korean": "​파피루스",
+      "polish": "Papirus",
+      "russian": "Папирус",
+      "simplified_chinese": "​莎草​纸",
+      "spanish": "Papiro",
+      "traditional_chinese": "​莎​草紙"
+    },
+    "productCategory": {
+      "brazilian": "Produto intermediário",
+      "english": "Intermediate Product",
+      "french": "Produit intermédiaire",
+      "german": "Zwischenprodukt",
+      "italian": "Prodotto intermedio",
+      "japanese": "​中間​財",
+      "korean": "​중간재",
+      "polish": "Produkt średniej jakości",
+      "russian": "Промежуточный продукт",
+      "simplified_chinese": "​中间​产品",
+      "spanish": "Producto intermedio",
+      "traditional_chinese": "​中間​產品"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151689": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 44,
+    "guid": 151689,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_stuffed_goose_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Ganso recheado",
+      "english": "Stuffed Goose",
+      "french": "Oie farcie",
+      "german": "Gänsebraten",
+      "italian": "Oca ripiena",
+      "japanese": "​詰め​物入り​ガチョウ",
+      "korean": "​속을 ​채운 ​거위",
+      "polish": "Faszerowana gęś",
+      "russian": "Нашпигованный гусь",
+      "simplified_chinese": "​填​鹅",
+      "spanish": "Oca rellena",
+      "traditional_chinese": "​填​餡​鵝"
+    },
+    "productCategory": {
+      "brazilian": "Necessidade",
+      "english": "Need",
+      "french": "Besoin",
+      "german": "Bedürfnis",
+      "italian": "Bisogno",
+      "japanese": "​需要",
+      "korean": "​요구",
+      "polish": "Potrzeba",
+      "russian": "Потребность",
+      "simplified_chinese": "​需求",
+      "spanish": "Necesidad",
+      "traditional_chinese": "​需求"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151690": {
+    "associatedRegion": [
+      "Celtic",
+      "Egyptian"
+    ],
+    "basePrice": 52,
+    "guid": 151690,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_lotus_tea_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Chá de lótus azul",
+      "english": "Blue Lotus Tea",
+      "french": "Thé au lotus bleu",
+      "german": "Lotusblütentee",
+      "italian": "Tè di loto blu",
+      "japanese": "​青​スイレン​茶",
+      "korean": "​푸른 ​연꽃 ​차",
+      "polish": "Herbata z błękitnego lotosu",
+      "russian": "Чай из голубого лотоса",
+      "simplified_chinese": "​蓝​莲花​茶",
+      "spanish": "Té de loto azul",
+      "traditional_chinese": "​藍​蓮花​茶"
+    },
+    "productCategory": {
+      "brazilian": "Necessidade",
+      "english": "Need",
+      "french": "Besoin",
+      "german": "Bedürfnis",
+      "italian": "Bisogno",
+      "japanese": "​需要",
+      "korean": "​요구",
+      "polish": "Potrzeba",
+      "russian": "Потребность",
+      "simplified_chinese": "​需求",
+      "spanish": "Necesidad",
+      "traditional_chinese": "​需求"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151691": {
+    "associatedRegion": [
+      "Roman",
+      "Egyptian"
+    ],
+    "basePrice": 58,
+    "guid": 151691,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_kahk_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Kayk",
+      "english": "Kayk",
+      "french": "Kayk",
+      "german": "Kayk",
+      "italian": "Kayk",
+      "japanese": "​カフク",
+      "korean": "​카이크",
+      "polish": "Kahk",
+      "russian": "Каахк",
+      "simplified_chinese": "​糕点",
+      "spanish": "Kajta",
+      "traditional_chinese": "​凱​克​餅乾"
+    },
+    "productCategory": {
+      "brazilian": "Necessidade",
+      "english": "Need",
+      "french": "Besoin",
+      "german": "Bedürfnis",
+      "italian": "Bisogno",
+      "japanese": "​需要",
+      "korean": "​요구",
+      "polish": "Potrzeba",
+      "russian": "Потребность",
+      "simplified_chinese": "​需求",
+      "spanish": "Necesidad",
+      "traditional_chinese": "​需求"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151692": {
+    "associatedRegion": [
+      "Celtic",
+      "Egyptian"
+    ],
+    "basePrice": 60,
+    "guid": 151692,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_appetizers_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Travessas de carne vermelha",
+      "english": "Rare Meat Platters",
+      "french": "Plateaux de viandes rares",
+      "german": "Exquisite Fleischplatten",
+      "italian": "Vassoi di carne al sangue",
+      "japanese": "​希少​な​肉​の​盛り合わせ",
+      "korean": "​희귀한 ​고기 ​요리",
+      "polish": "Półmiski rzadkich mięs",
+      "russian": "Мясные деликатесы",
+      "simplified_chinese": "​珍​稀​肉​碟",
+      "spanish": "Bandejas de carne singular",
+      "traditional_chinese": "​稀有​肉​盤"
+    },
+    "productCategory": {
+      "brazilian": "Necessidade",
+      "english": "Need",
+      "french": "Besoin",
+      "german": "Bedürfnis",
+      "italian": "Bisogno",
+      "japanese": "​需要",
+      "korean": "​요구",
+      "polish": "Potrzeba",
+      "russian": "Потребность",
+      "simplified_chinese": "​需求",
+      "spanish": "Necesidad",
+      "traditional_chinese": "​需求"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151693": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 18,
+    "guid": 151693,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_usekh_collar_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Colares wesekh",
+      "english": "Wesekh Collars",
+      "french": "Colliers wesekh",
+      "german": "Zierkragen",
+      "italian": "Collari di Wesekh",
+      "japanese": "​ウェセク​の​首輪",
+      "korean": "​웨세크 ​목걸이",
+      "polish": "Kołnierze wesekh",
+      "russian": "Ожерелья-усехи",
+      "simplified_chinese": "​宽​项​饰",
+      "spanish": "Collar usej",
+      "traditional_chinese": "​寬​帶領​飾"
+    },
+    "productCategory": {
+      "brazilian": "Necessidade",
+      "english": "Need",
+      "french": "Besoin",
+      "german": "Bedürfnis",
+      "italian": "Bisogno",
+      "japanese": "​需要",
+      "korean": "​요구",
+      "polish": "Potrzeba",
+      "russian": "Потребность",
+      "simplified_chinese": "​需求",
+      "spanish": "Necesidad",
+      "traditional_chinese": "​需求"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151694": {
+    "associatedRegion": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "basePrice": 39,
+    "guid": 151694,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_kohl_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Kollurion",
+      "english": "Kollurion",
+      "french": "Kollurion",
+      "german": "Kollurion",
+      "italian": "Kollurion",
+      "japanese": "​コール",
+      "korean": "​콜루리온",
+      "polish": "Kollurion",
+      "russian": "Коллурий",
+      "simplified_chinese": "​眼影​墨",
+      "spanish": "Colirio",
+      "traditional_chinese": "​眼​膏"
+    },
+    "productCategory": {
+      "brazilian": "Necessidade",
+      "english": "Need",
+      "french": "Besoin",
+      "german": "Bedürfnis",
+      "italian": "Bisogno",
+      "japanese": "​需要",
+      "korean": "​요구",
+      "polish": "Potrzeba",
+      "russian": "Потребность",
+      "simplified_chinese": "​需求",
+      "spanish": "Necesidad",
+      "traditional_chinese": "​需求"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151695": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 51,
+    "guid": 151695,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_shenti_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Shentis",
+      "english": "Shentis",
+      "french": "Shentis",
+      "german": "Schentis",
+      "italian": "Shenti",
+      "japanese": "​シェンティ",
+      "korean": "​쉔티",
+      "polish": "Shentis",
+      "russian": "Схенти",
+      "simplified_chinese": "​缠​腰布",
+      "spanish": "Shentis",
+      "traditional_chinese": "​腰布"
+    },
+    "productCategory": {
+      "brazilian": "Necessidade",
+      "english": "Need",
+      "french": "Besoin",
+      "german": "Bedürfnis",
+      "italian": "Bisogno",
+      "japanese": "​需要",
+      "korean": "​요구",
+      "polish": "Potrzeba",
+      "russian": "Потребность",
+      "simplified_chinese": "​需求",
+      "spanish": "Necesidad",
+      "traditional_chinese": "​需求"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151696": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 112,
+    "guid": 151696,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_kalasiris_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Kalasirises",
+      "english": "Kalasirises",
+      "french": "Kalasiris",
+      "german": "Kalasiris",
+      "italian": "Kalasirises",
+      "japanese": "​カラシ​リス",
+      "korean": "​칼라시리스",
+      "polish": "Kalasiris",
+      "russian": "Калазирисы",
+      "simplified_chinese": "​卡拉​西​里斯​长​裙",
+      "spanish": "Kalasiris",
+      "traditional_chinese": "​卡拉​西​里斯"
+    },
+    "productCategory": {
+      "brazilian": "Necessidade",
+      "english": "Need",
+      "french": "Besoin",
+      "german": "Bedürfnis",
+      "italian": "Bisogno",
+      "japanese": "​需要",
+      "korean": "​요구",
+      "polish": "Potrzeba",
+      "russian": "Потребность",
+      "simplified_chinese": "​需求",
+      "spanish": "Necesidad",
+      "traditional_chinese": "​需求"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151697": {
+    "associatedRegion": [
+      "Celtic",
+      "Egyptian"
+    ],
+    "basePrice": 61,
+    "guid": 151697,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_perfumed_oil_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Óleos perfumados",
+      "english": "Perfumed Oils",
+      "french": "Huiles parfumées",
+      "german": "Duftöle",
+      "italian": "Oli profumati",
+      "japanese": "​香油",
+      "korean": "​향유",
+      "polish": "Pachnące olejki",
+      "russian": "Ароматные масла",
+      "simplified_chinese": "​芬芳​精油",
+      "spanish": "Aceites perfumados",
+      "traditional_chinese": "​芳香​油"
+    },
+    "productCategory": {
+      "brazilian": "Necessidade",
+      "english": "Need",
+      "french": "Besoin",
+      "german": "Bedürfnis",
+      "italian": "Bisogno",
+      "japanese": "​需要",
+      "korean": "​요구",
+      "polish": "Potrzeba",
+      "russian": "Потребность",
+      "simplified_chinese": "​需求",
+      "spanish": "Necesidad",
+      "traditional_chinese": "​需求"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151698": {
+    "associatedRegion": [
+      "Roman",
+      "Egyptian"
+    ],
+    "basePrice": 81,
+    "guid": 151698,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_bathing_milk_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Leite de Poppea",
+      "english": "Milk of Poppea",
+      "french": "Lait de Poppée",
+      "german": "Bademilch",
+      "italian": "Latte di Poppea",
+      "japanese": "​ポッパエア​の​ミルク",
+      "korean": "​포페아의 ​목욕유",
+      "polish": "Mleko Poppei",
+      "russian": "Молоко для ванн",
+      "simplified_chinese": "​波​佩​娅​牛奶",
+      "spanish": "Leche de Popea",
+      "traditional_chinese": "​波​佩​亞​奶​浴"
+    },
+    "productCategory": {
+      "brazilian": "Necessidade",
+      "english": "Need",
+      "french": "Besoin",
+      "german": "Bedürfnis",
+      "italian": "Bisogno",
+      "japanese": "​需要",
+      "korean": "​요구",
+      "polish": "Potrzeba",
+      "russian": "Потребность",
+      "simplified_chinese": "​需求",
+      "spanish": "Necesidad",
+      "traditional_chinese": "​需求"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151699": {
+    "associatedRegion": [
+      "Celtic",
+      "Egyptian"
+    ],
+    "basePrice": 63,
+    "guid": 151699,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_talismans_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Talismãs apotropaicos",
+      "english": "Apotropaic Talismans",
+      "french": "Talismans apotropaïques",
+      "german": "Talismane",
+      "italian": "Talismani apotropaici",
+      "japanese": "​魔除​け​の​お守り",
+      "korean": "​액막이 ​부적",
+      "polish": "Amulety ochronne",
+      "russian": "Обереги",
+      "simplified_chinese": "​辟邪​护符",
+      "spanish": "Talismanes apotropaicos",
+      "traditional_chinese": "​辟邪​護身符"
+    },
+    "productCategory": {
+      "brazilian": "Necessidade",
+      "english": "Need",
+      "french": "Besoin",
+      "german": "Bedürfnis",
+      "italian": "Bisogno",
+      "japanese": "​需要",
+      "korean": "​요구",
+      "polish": "Potrzeba",
+      "russian": "Потребность",
+      "simplified_chinese": "​需求",
+      "spanish": "Necesidad",
+      "traditional_chinese": "​需求"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151700": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 58,
+    "guid": 151700,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_oil_lamps_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Lâmpadas a óleo",
+      "english": "Oil Lamps",
+      "french": "Lampes à huile",
+      "german": "Öllampen",
+      "italian": "Lampade a olio",
+      "japanese": "​オイル​ランプ",
+      "korean": "​오일 ​램프",
+      "polish": "Lampy oliwne",
+      "russian": "Масляные лампы",
+      "simplified_chinese": "​油灯",
+      "spanish": "Lámparas de aceite",
+      "traditional_chinese": "​油燈"
+    },
+    "productCategory": {
+      "brazilian": "Necessidade",
+      "english": "Need",
+      "french": "Besoin",
+      "german": "Bedürfnis",
+      "italian": "Bisogno",
+      "japanese": "​需要",
+      "korean": "​요구",
+      "polish": "Potrzeba",
+      "russian": "Потребность",
+      "simplified_chinese": "​需求",
+      "spanish": "Necesidad",
+      "traditional_chinese": "​需求"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151701": {
+    "associatedRegion": [
+      "Roman",
+      "Egyptian"
+    ],
+    "basePrice": 68,
+    "guid": 151701,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_sistrum_rattle_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Sistros",
+      "english": "Sistrums",
+      "french": "Sistres",
+      "german": "Sistren",
+      "italian": "Sistrum",
+      "japanese": "​シ​スト​ラム",
+      "korean": "​시스트럼",
+      "polish": "Sistrum",
+      "russian": "Систры",
+      "simplified_chinese": "​叉​铃",
+      "spanish": "Sistros",
+      "traditional_chinese": "​叉​鈴"
+    },
+    "productCategory": {
+      "brazilian": "Necessidade",
+      "english": "Need",
+      "french": "Besoin",
+      "german": "Bedürfnis",
+      "italian": "Bisogno",
+      "japanese": "​需要",
+      "korean": "​요구",
+      "polish": "Potrzeba",
+      "russian": "Потребность",
+      "simplified_chinese": "​需求",
+      "spanish": "Necesidad",
+      "traditional_chinese": "​需求"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151702": {
+    "associatedRegion": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "basePrice": 82,
+    "guid": 151702,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_scribes_sets_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Conjuntos de escrita",
+      "english": "Scribing Sets",
+      "french": "Nécessaires de scribe",
+      "german": "Schreibgarnituren",
+      "italian": "Set da scrittura",
+      "japanese": "​書記​道具​一式",
+      "korean": "​필기구",
+      "polish": "Przybory skryby",
+      "russian": "Наборы для письма",
+      "simplified_chinese": "​抄写​用具",
+      "spanish": "Utillaje de escriba",
+      "traditional_chinese": "​抄寫​套​組"
+    },
+    "productCategory": {
+      "brazilian": "Necessidade",
+      "english": "Need",
+      "french": "Besoin",
+      "german": "Bedürfnis",
+      "italian": "Bisogno",
+      "japanese": "​需要",
+      "korean": "​요구",
+      "polish": "Potrzeba",
+      "russian": "Потребность",
+      "simplified_chinese": "​需求",
+      "spanish": "Necesidad",
+      "traditional_chinese": "​需求"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151703": {
+    "associatedRegion": [
+      "Roman",
+      "Egyptian"
+    ],
+    "basePrice": 138,
+    "guid": 151703,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_ivory_casket_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Caixões de marfim",
+      "english": "Ivory Caskets",
+      "french": "Coffrets en ivoire",
+      "german": "Elfenbeinschatullen",
+      "italian": "Scrigni d'avorio",
+      "japanese": "​象牙​の​小箱",
+      "korean": "​상아 ​바구니",
+      "polish": "Kościane szkatułki",
+      "russian": "Ларцы из слоновой кости",
+      "simplified_chinese": "​象牙​匣",
+      "spanish": "Ataúdes de marfil",
+      "traditional_chinese": "​象牙​寶​匣"
+    },
+    "productCategory": {
+      "brazilian": "Necessidade",
+      "english": "Need",
+      "french": "Besoin",
+      "german": "Bedürfnis",
+      "italian": "Bisogno",
+      "japanese": "​需要",
+      "korean": "​요구",
+      "polish": "Potrzeba",
+      "russian": "Потребность",
+      "simplified_chinese": "​需求",
+      "spanish": "Necesidad",
+      "traditional_chinese": "​需求"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151704": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 11,
+    "guid": 151704,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_mud_bricks_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Tijolos de barro",
+      "english": "Mud Bricks",
+      "french": "Briques de terre crue",
+      "german": "Lehmziegel",
+      "italian": "Mattoni di fango",
+      "japanese": "​泥​レンガ",
+      "korean": "​진흙벽돌",
+      "polish": "Cegły z mułu",
+      "russian": "Кирпичи из глинозема",
+      "simplified_chinese": "​泥砖",
+      "spanish": "Ladrillos de barro",
+      "traditional_chinese": "​泥磚"
+    },
+    "productCategory": {
+      "brazilian": "Material de construção",
+      "english": "Construction Material",
+      "french": "Matériau de construction",
+      "german": "Baumaterial",
+      "italian": "Materiale da costruzione",
+      "japanese": "​建設​資材",
+      "korean": "​건축 ​자재",
+      "polish": "Materiał budowlany",
+      "russian": "Строительный материал",
+      "simplified_chinese": "​建筑​材料",
+      "spanish": "Material de construcción",
+      "traditional_chinese": "​建築​材料"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151705": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 16,
+    "guid": 151705,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_limestone_bricks_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Tijolos de calcário",
+      "english": "Limestone Bricks",
+      "french": "Briques de calcaire",
+      "german": "Kalksteinziegel",
+      "italian": "Mattoni di calcare",
+      "japanese": "​石灰岩​レンガ",
+      "korean": "​석회석 ​벽돌",
+      "polish": "Bloki wapienne",
+      "russian": "Известняк",
+      "simplified_chinese": "​石灰岩​砖",
+      "spanish": "Ladrillos de caliza",
+      "traditional_chinese": "​石灰岩​磚"
+    },
+    "productCategory": {
+      "brazilian": "Material de construção",
+      "english": "Construction Material",
+      "french": "Matériau de construction",
+      "german": "Baumaterial",
+      "italian": "Materiale da costruzione",
+      "japanese": "​建設​資材",
+      "korean": "​건축 ​자재",
+      "polish": "Materiał budowlany",
+      "russian": "Строительный материал",
+      "simplified_chinese": "​建筑​材料",
+      "spanish": "Material de construcción",
+      "traditional_chinese": "​建築​材料"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151706": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 6,
+    "guid": 151706,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_beads_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Contas",
+      "english": "Beads",
+      "french": "Perles",
+      "german": "Perlen",
+      "italian": "Perline",
+      "japanese": "​ビーズ",
+      "korean": "​구슬",
+      "polish": "Koraliki",
+      "russian": "Бусы",
+      "simplified_chinese": "​珠饰",
+      "spanish": "Cuentas",
+      "traditional_chinese": "​串​珠"
+    },
+    "productCategory": {
+      "brazilian": "Matéria-prima",
+      "english": "Raw Material",
+      "french": "Matériau brut",
+      "german": "Rohmaterial",
+      "italian": "Materie prime",
+      "japanese": "​原料",
+      "korean": "​원자재",
+      "polish": "Surowiec",
+      "russian": "Сырье",
+      "simplified_chinese": "​原材料",
+      "spanish": "Material primario",
+      "traditional_chinese": "​原料"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151712": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 6,
+    "guid": 151712,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_wild_goose_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Gansos selvagens",
+      "english": "Wild Geese",
+      "french": "Oies sauvages",
+      "german": "Nilgänse",
+      "italian": "Oche selvatiche",
+      "japanese": "​雁",
+      "korean": "​야생 ​거위",
+      "polish": "Dzikie gęsi",
+      "russian": "Дикие гуси",
+      "simplified_chinese": "​野​鹅",
+      "spanish": "Ocas salvajes",
+      "traditional_chinese": "​野​鵝"
+    },
+    "productCategory": {
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151713": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 8,
+    "guid": 151713,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_blue_lotus_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Lótus azul",
+      "english": "Blue Lotus",
+      "french": "Lotus bleu",
+      "german": "Blaue Lotusblüten",
+      "italian": "Loto blu",
+      "japanese": "​青​スイレン",
+      "korean": "​푸른 ​연꽃",
+      "polish": "Błękitny lotos",
+      "russian": "Голубой лотос",
+      "simplified_chinese": "​蓝​莲花",
+      "spanish": "Loto azul",
+      "traditional_chinese": "​藍​蓮花"
+    },
+    "productCategory": {
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
+    },
+    "productionRegions": [
+      "Egyptian"
+    ],
+    "storageLevel": "Building"
+  },
+  "151714": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 12,
+    "guid": 151714,
+    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_hippos_goods.png",
+    "infoDescription": null,
+    "isAbstract": false,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Hipopótamos",
+      "english": "Hippopotami",
+      "french": "Hippopotames",
+      "german": "Flusspferde",
+      "italian": "Ippopotami",
+      "japanese": "​カバ",
+      "korean": "​하마",
+      "polish": "Hipopotamy",
+      "russian": "Гиппопотамы",
+      "simplified_chinese": "​河马",
+      "spanish": "Hipopótamo",
+      "traditional_chinese": "​河馬"
+    },
+    "productCategory": {
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
+    },
+    "productionRegions": [
+      "Egyptian"
     ],
     "storageLevel": "Building"
   },
@@ -362,6 +1925,36 @@
     "productCategory": null,
     "productionRegions": [
       "Roman"
+    ],
+    "storageLevel": "Building"
+  },
+  "155933": {
+    "associatedRegion": [
+      "Egyptian"
+    ],
+    "basePrice": 0,
+    "guid": 155933,
+    "icon": "data/ui/fhd/dlc03/icon_content/sector_project/icon_3d_sector_project.png",
+    "infoDescription": null,
+    "isAbstract": true,
+    "isWorkforce": false,
+    "name": {
+      "brazilian": "Pirâmides reformadas",
+      "english": "Renovated Pyramids",
+      "french": "Pyramides rénovées",
+      "german": "Restaurierte Pyramiden",
+      "italian": "Piramidi restaurate",
+      "japanese": "​改修​さ​れ​た​ピラミッド",
+      "korean": "​보수된 ​피라미드",
+      "polish": "Odnowione piramidy",
+      "russian": "Восстановленные пирамиды",
+      "simplified_chinese": "​翻修​过的​金字塔",
+      "spanish": "Pirámides renovadas",
+      "traditional_chinese": "​修復​後​的​金字塔"
+    },
+    "productCategory": null,
+    "productionRegions": [
+      "Egyptian"
     ],
     "storageLevel": "Building"
   },
@@ -482,18 +2075,18 @@
       "traditional_chinese": "​亞麻"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Roman",
@@ -528,18 +2121,18 @@
       "traditional_chinese": "​燕麥"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Roman",
@@ -574,18 +2167,18 @@
       "traditional_chinese": "​小麥"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Roman",
@@ -621,18 +2214,18 @@
       "traditional_chinese": "​葡萄"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Roman",
@@ -667,18 +2260,18 @@
       "traditional_chinese": "​薰​衣​草"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Roman",
@@ -712,18 +2305,18 @@
       "traditional_chinese": "​橄欖"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Roman",
@@ -758,18 +2351,18 @@
       "traditional_chinese": "​綿羊"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Roman",
@@ -804,18 +2397,18 @@
       "traditional_chinese": "​豬"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Roman",
@@ -850,18 +2443,18 @@
       "traditional_chinese": "​馬"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Roman",
@@ -897,18 +2490,18 @@
       "traditional_chinese": "​蜂窩"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Roman",
@@ -1259,18 +2852,18 @@
       "traditional_chinese": "​鱘魚"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Roman"
@@ -1345,18 +2938,18 @@
       "traditional_chinese": "​鯖魚"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Roman"
@@ -1479,18 +3072,18 @@
       "traditional_chinese": "​大麥"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Celtic",
@@ -1523,18 +3116,18 @@
       "traditional_chinese": "​染料​植物"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Celtic"
@@ -1790,18 +3383,18 @@
       "traditional_chinese": "​蘆葦"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Celtic",
@@ -1834,18 +3427,18 @@
       "traditional_chinese": "​原​牛"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Celtic"
@@ -1866,7 +3459,7 @@
       "brazilian": "Pequenos pássaros",
       "english": "Small Birds",
       "french": "Petits oiseaux",
-      "german": "Kleine Vögel",
+      "german": "Kleinvögel",
       "italian": "Piccoli uccelli",
       "japanese": "​小鳥",
       "korean": "​작은 ​새",
@@ -1877,18 +3470,18 @@
       "traditional_chinese": "​小鳥"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Celtic"
@@ -2010,18 +3603,18 @@
       "traditional_chinese": "​牡蠣"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Roman"
@@ -2224,7 +3817,7 @@
       "brazilian": "Madeira ornamentada",
       "english": "Ornate Wood",
       "french": "Bois ouvragé",
-      "german": "Verziertes Holz",
+      "german": "Holzfurniere",
       "italian": "Legno decorato",
       "japanese": "​装飾​木材",
       "korean": "​장식된 ​목재",
@@ -3783,7 +5376,7 @@
       "brazilian": "Bigas",
       "english": "Chariots",
       "french": "Chars",
-      "german": "Streitwagen",
+      "german": "Streitwägen",
       "italian": "Carri",
       "japanese": "​戦車",
       "korean": "​전차",
@@ -4922,18 +6515,18 @@
       "traditional_chinese": "​骨​螺"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Roman"
@@ -4967,18 +6560,18 @@
       "traditional_chinese": "​火​麻"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Roman",
@@ -5192,18 +6785,18 @@
       "traditional_chinese": "​藥草"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Celtic"
@@ -5235,18 +6828,18 @@
       "traditional_chinese": "​河​狸"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Celtic"
@@ -5310,7 +6903,7 @@
       "brazilian": "Adorno para cabeça",
       "english": "Head Piece",
       "french": "Couvre-chef",
-      "german": "Haarnetz",
+      "german": "Haarnetze",
       "italian": "Copricapo",
       "japanese": "​頭​飾り",
       "korean": "​머리 ​장식",
@@ -5321,18 +6914,18 @@
       "traditional_chinese": "​頭​飾"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Produto intermediário",
+      "english": "Intermediate Product",
+      "french": "Produit intermédiaire",
+      "german": "Zwischenprodukt",
+      "italian": "Prodotto intermedio",
+      "japanese": "​中間​財",
+      "korean": "​중간재",
+      "polish": "Produkt średniej jakości",
+      "russian": "Промежуточный продукт",
+      "simplified_chinese": "​中间​产品",
+      "spanish": "Producto intermedio",
+      "traditional_chinese": "​中間​產品"
     },
     "productionRegions": [
       "Celtic"
@@ -5928,18 +7521,18 @@
       "traditional_chinese": "​海​蓬​菜"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Celtic"
@@ -5971,18 +7564,18 @@
       "traditional_chinese": "​小​馬"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Celtic"
@@ -6057,18 +7650,18 @@
       "traditional_chinese": "​貝殼"
     },
     "productCategory": {
-      "brazilian": "Matéria-prima",
-      "english": "Raw Material",
-      "french": "Matériau brut",
-      "german": "Rohmaterial",
-      "italian": "Materie prime",
-      "japanese": "​原料",
-      "korean": "​원자재",
-      "polish": "Surowiec",
-      "russian": "Сырье",
-      "simplified_chinese": "​原材料",
-      "spanish": "Material primario",
-      "traditional_chinese": "​原料"
+      "brazilian": "Mercadorias Agrícolas",
+      "english": "Agricultural Good",
+      "french": "Produit agricole",
+      "german": "Landwirtschaftliche Ware",
+      "italian": "Prodotti agricoli",
+      "japanese": "​農産物",
+      "korean": "​농산물",
+      "polish": "Produkty rolne",
+      "russian": "Сельскохозяйственный товар",
+      "simplified_chinese": "​农​产品",
+      "spanish": "Producto agrícola",
+      "traditional_chinese": "​農業​貨物"
     },
     "productionRegions": [
       "Celtic"

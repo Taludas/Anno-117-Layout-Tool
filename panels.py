@@ -13,7 +13,8 @@ from config import (
     FONT_TITLE, FONT_HEADER, FONT_BODY, FONT_BOLD_SMALL, FONT_SMALL, FONT_XSMALL,
     REGION_DISPLAY, resource_path,
 )
-from data_manager import get_data_manager, BuildingData
+from data_manager import (get_data_manager, BuildingData, EMBANKMENT_VARIANTS,
+                          EMBANKMENT_NORMAL_OF, EMBANKMENT_FREE_AREA)
 from build_menu import MenuButton
 from dialogs import make_checkbox, save_settings
 
@@ -682,14 +683,21 @@ class BuildingInfoPanel(tk.Frame):
             mod_name = mod_bd.get_name(lang) if mod_bd else self.dm.get_building_name(bd.module_guid, lang)
             row("Module:", mod_name[:20])
             if bd.module_limit:
-                limit = bd.module_limit
+                limit = cw.effective_module_limit(bd) if cw else bd.module_limit
                 if cw and placed_building:
-                    placed = sum(1 for pm in cw.placed_buildings
-                                 if pm.guid == bd.module_guid
-                                 and pm.parent_id == placed_building.instance_id)
-                    done      = placed >= limit
-                    count_str = f"{'✓ ' if done else ''}{placed}/{limit}"
-                    row("Mod. Limit:", count_str, val_fg=FG_GOLD if done else FG_MAIN)
+                    # Area, not tile count: half/quarter field tiles count 0.5/0.25.
+                    # The game displays this rounded down.
+                    placed = cw.module_area(placed_building.instance_id, bd)
+                    done      = placed >= limit - 1e-9
+                    over      = placed > limit + 1e-9
+                    shown     = f'{placed:g}' + (f' (game: {int(placed)})' if placed % 1 else '')
+                    count_str = f"{'✓ ' if done and not over else ''}{shown}/{limit}"
+                    row("Mod. Limit:", count_str,
+                        val_fg='#e05050' if over else (FG_GOLD if done else FG_MAIN))
+                    cut = cw.field_cut_off(placed_building)
+                    if cut > 1e-9:
+                        # touching the farm's field only at a corner: the game drops it
+                        row("Cut off:", f"{cut:g} (not edge-connected)", val_fg='#e05050')
                 else:
                     row("Mod. Limit:", str(limit))
             if bd.module_build_radius:
@@ -778,9 +786,12 @@ class BuildingInfoPanel(tk.Frame):
 
                 # Effect bonuses (only for placed selected buildings)
                 if in_range_guids is not None:
+                    by_scope = cw.get_in_range_guids_by_scope(
+                        bd, placed_building.grid_x, placed_building.grid_y, placed_building.rotation,
+                        exclude_id=placed_building.instance_id, active_tech_guids=active_tech)
                     bonuses = self.dm.compute_radius_bonuses(
                         bd.guid, in_range_guids, active_tech,
-                        active_items_r, active_boosts_r)
+                        active_items_r, active_boosts_r, in_range_by_scope=by_scope)
                     for bonus in bonuses:
                         icon = _load_product_icon(bonus['icon'], 14)
                         total = bonus['total']
@@ -841,7 +852,9 @@ class BuildingInfoPanel(tk.Frame):
             inf_r  = bd.free_area_productivity.get('influenceRadius', '')
             needed = bd.free_area_productivity.get('neededArea', 0)
             tk.Frame(f, height=1, bg=FG_SEPARATOR).pack(fill=tk.X, pady=3)
-            tk.Label(f, text="Free Area", bg=BG_SECTION, fg=FG_GOLD, font=FONT_XSMALL).pack(anchor='w')
+            title = ("Free Area (riverbank tiles only)" if bd.guid in EMBANKMENT_FREE_AREA
+                     else "Free Area")
+            tk.Label(f, text=title, bg=BG_SECTION, fg=FG_GOLD, font=FONT_XSMALL).pack(anchor='w')
             row("Radius:", str(inf_r))
             if free_tiles is not None:
                 if free_tiles >= needed:
@@ -898,5 +911,21 @@ class BuildingInfoPanel(tk.Frame):
             btn_upgrade_row = tk.Frame(f, bg=BG_SECTION)
             btn_upgrade_row.pack(fill=tk.X, pady=(2, 4))
             MenuButton(btn_upgrade_row, text=f"→ {upgrade_name}", command=_do_upgrade, wraplength=170).pack(fill=tk.X, padx=(8, 4))
+
+        # Riverbank / normal variant switch (Aegyptus farms and warehouses)
+        other_guid = EMBANKMENT_VARIANTS.get(bd.guid) or EMBANKMENT_NORMAL_OF.get(bd.guid)
+        if other_guid and placed_building:
+            to_bank = bd.guid in EMBANKMENT_VARIANTS
+            def _do_swap(piid=placed_building.instance_id):
+                cw2 = getattr(self.app, 'canvas_widget', None)
+                if cw2:
+                    cw2.swap_embankment_variant(piid)
+            tk.Frame(f, height=1, bg=BORDER_GOLD).pack(fill=tk.X, pady=(6, 2))
+            tk.Label(f, text="Variant", bg=BG_SECTION, fg=FG_GOLD, font=FONT_XSMALL).pack(anchor='w')
+            btn_swap_row = tk.Frame(f, bg=BG_SECTION)
+            btn_swap_row.pack(fill=tk.X, pady=(2, 4))
+            MenuButton(btn_swap_row,
+                       text="→ Riverbank version" if to_bank else "→ Normal land version",
+                       command=_do_swap, wraplength=170).pack(fill=tk.X, padx=(8, 4))
 
         self.after(1, self._fit_height)

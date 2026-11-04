@@ -22,6 +22,7 @@ Critical facts confirmed from reference C# implementation:
   - Building GUID attribute name in FileDB is "Guid" (capital G, may appear either case in XML)
 """
 
+import base64
 import math
 import re
 import shutil
@@ -30,7 +31,9 @@ import subprocess
 import tempfile
 import zlib
 from dataclasses import dataclass, field
-from data_manager import _snap_to_half_sqrt2_count, _get_45_grid_counts, _snap_45_anchor, _ROAD_LIKE_INFRA_NAMES
+from data_manager import (_snap_to_half_sqrt2_count, _get_45_grid_counts, _snap_45_anchor,
+                          _ROAD_LIKE_INFRA_NAMES, DRY_FIELD_BASE, _is_linear_piece)
+from data_manager import SLOT_ASSETS, SLOT_REFERENCE_BUILDING
 from pathlib import Path
 from typing import Optional
 
@@ -48,10 +51,16 @@ GUID_PROFILE_HUMAN = 41
 # Blueprint / ghost-building bitmask (from Anno117.cs: (state & 102) != 0)
 BLUEPRINT_MASK = 102
 
-# GUID remapping: savegame uses alternate GUIDs for some road types
-# 81354 (Aqueduct MaxGround variant) → 19723 (Aqueduct Segment)
-# 82038 (road variant)               → 29525
-GUID_REMAP: dict[int, int] = {81354: 19723, 82038: 29525}
+# GUID remapping: raised aqueduct arches (MaxGround) are stored under their own
+# GUIDs; the layout tool only knows the ground-level (MinGround) segment.
+# 81354 → 19723   Roman aqueduct
+# 82038 → 29525   Celtic aqueduct
+# 149793 → 149792 Aegyptian aqueduct
+GUID_REMAP: dict[int, int] = {81354: 19723, 82038: 29525, 149793: 149792,
+                              153009: 153008}   # inactive (dry) water channel → Water Channel
+# Aegyptus farm fields on dry (non-irrigated) soil use a "Dry" module variant;
+# the layout tool treats them as the farm's regular field module.
+GUID_REMAP.update(DRY_FIELD_BASE)
 
 # Exact island sizes extracted from .a7minfo files (Anno117.cs IslandSizes dict).
 # Keys are map-file stems; values are (width, height) in tiles.
@@ -134,6 +143,9 @@ class IslandImport:
     world_z:    float    # island tile origin Z
     rotation90: int = 0
     buildings:  list[BuildingImport] = field(default_factory=list)
+    # The slots this game really has, as (kind, reference building placed on the
+    # slot).  Occupied slots stay in the list.  None = not read.
+    slots:      Optional[list] = None
 
 
 class ParseError(Exception):
@@ -168,8 +180,80 @@ def _hex_to_utf16(hex_str: str) -> str:
     except Exception:
         return ''
 
+_ISLAND_DATA_SIZES: Optional[dict] = None
+_ISLAND_TERRITORIES: dict = {}
+
+
+def _load_island_data_meta() -> None:
+    global _ISLAND_DATA_SIZES
+    if _ISLAND_DATA_SIZES is not None:
+        return
+    import json
+    from config import resource_path
+    _ISLAND_DATA_SIZES = {}
+    try:
+        with open(resource_path('data/island_data.json'), encoding='utf-8') as f:
+            islands = json.load(f).get('islands', {})
+    except (OSError, ValueError):
+        return
+    for k, v in islands.items():
+        try:
+            _ISLAND_DATA_SIZES[k.lower()] = (v['width'], v['height'])
+        except KeyError:
+            continue
+        rect = v.get('active_rect')
+        if rect:
+            grid = v.get('active_grid')
+            if grid:
+                grid = dict(grid, bits=base64.b64decode(grid['bits']),
+                            stride=(grid['w'] + 31) // 32 * 4)
+            _ISLAND_TERRITORIES[k.lower()] = (rect, grid)
+
+
 def _get_island_size(name: str) -> Optional[tuple[int, int]]:
-    return ISLAND_SIZES.get(name.lower())
+    """Table first, then the width/height stored in island_data.json (identical for
+    every island in the table), so islands extracted later - e.g. Aegyptus - work
+    without hand-adding them to ISLAND_SIZES."""
+    key = name.lower()
+    if key in ISLAND_SIZES:
+        return ISLAND_SIZES[key]
+    _load_island_data_meta()
+    return _ISLAND_DATA_SIZES.get(key)
+
+
+def _importer_rot(rot: int, island_name: str) -> int:
+    """Convert a savegame Rotation90 into the rotation _convert_to_grid expects.
+
+    The game turns islands opposite to the importer's rotation steps, and the
+    two conventions are 180° apart at Rotation90 = 0 for grids stored without
+    the Aegyptus rotation (see extract_islands._rotate_180).  Rotations 1 and 3
+    coincide for Roman/Celtic, which is why only 0 and 2 ever looked wrong.
+    Verified on savegames: 99.9% of buildings on buildable terrain for every
+    Roman/Celtic rotation and for Aegyptus (which only occurs at 0)."""
+    return (-rot) % 4 if island_name.startswith('egypt') else (2 - rot) % 4
+
+
+def _in_territory(tmpl: dict, wx: float, wz: float) -> Optional[bool]:
+    """Whether a world point lies in the template's active territory
+    (.a7minfo ActiveMapRect/Grid, in the stored island_data frame:
+    u = Position.x + w - X, v = Position.z + h - Z).  None when the territory is
+    unknown or the template is rotated."""
+    if tmpl.get('rot', 0):
+        return None
+    _load_island_data_meta()
+    terr = _ISLAND_TERRITORIES.get(tmpl['name'].lower())
+    if terr is None:
+        return None
+    (x0, y0, x1, y1), grid = terr
+    lx, ly = tmpl['x'] + tmpl['w'] - wx, tmpl['z'] + tmpl['h'] - wz
+    if not (x0 <= lx < x1 and y0 <= ly < y1):
+        return False
+    if grid is None:
+        return True
+    cx, cy = int(lx // grid['cell']), int(ly // grid['cell'])
+    if not (0 <= cx < grid['w'] and 0 <= cy < grid['h']):
+        return False
+    return bool(grid['bits'][cy * grid['stride'] + cx // 8] >> (cx % 8) & 1)
 
 
 # ── Tool wrappers ─────────────────────────────────────────────────────────────
@@ -179,6 +263,7 @@ def _rda_extract(rda_exe: Path, a8s_path: Path, out_dir: Path) -> None:
     result = subprocess.run(
         [str(rda_exe), 'extract', '-f', str(a8s_path), '-o', str(out_dir), '-y', '-n'],
         capture_output=True, text=True, timeout=90,
+        creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),   # no console window from the windowed exe
     )
     if result.returncode != 0:
         raise ParseError(f"RdaConsole failed (exit {result.returncode}):\n{result.stderr[:500]}")
@@ -188,6 +273,7 @@ def _filedb_to_xml(fdb_exe: Path, input_path: Path, timeout: int = 300) -> Path:
     result = subprocess.run(
         [str(fdb_exe), 'decompress', '-f', input_path.name, '-y'],
         capture_output=True, text=True, timeout=timeout,
+        creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),   # no console window from the windowed exe
         cwd=str(input_path.parent),
     )
     xml_path = input_path.with_suffix('.xml')
@@ -418,7 +504,7 @@ def _parse_session_xml(session_xml_path: Path, progress_cb):
                             try:
                                 px, pz = _le_uint32_pair(t_pos)
                                 island_name = Path(_hex_to_utf16(t_path)).stem.lower()
-                                rot = int(t_rot, 16) if t_rot else 0
+                                rot = _importer_rot(int(t_rot, 16) if t_rot else 0, island_name)
                                 sz = _get_island_size(island_name)
                                 if sz:
                                     island_templates.append({
@@ -799,16 +885,24 @@ def _parse_session_xml(session_xml_path: Path, progress_cb):
 # ── Island template matching ──────────────────────────────────────────────────
 
 def _match_template(buildings: list, templates: list[dict]) -> Optional[dict]:
-    """Return the template whose bounding box contains the most buildings."""
+    """Return the template whose territory contains the most buildings.
+
+    Aegyptus pieces are jigsaw parts whose square bounding boxes overlap, so the
+    active territory from the .a7minfo decides first; the bounding box only
+    breaks ties and covers templates without territory data."""
     if not buildings or not templates:
         return None
-    best, best_score = None, -1
+    best, best_score = None, (-1, -1)
     for tmpl in templates:
         tx, tz, tw, th = tmpl['x'], tmpl['z'], tmpl['w'], tmpl['h']
-        score = sum(
-            1 for (_, wx, _wy, wz, *_rest) in buildings
-            if tx <= wx <= tx + tw and tz <= wz <= tz + th
-        )
+        in_box = in_terr = 0
+        for (_, wx, _wy, wz, *_rest) in buildings:
+            if not (tx <= wx <= tx + tw and tz <= wz <= tz + th):
+                continue
+            in_box += 1
+            t = _in_territory(tmpl, wx, wz)
+            in_terr += 1 if t is None else t
+        score = (in_terr, in_box)
         if score > best_score:
             best_score, best = score, tmpl
     return best
@@ -876,17 +970,17 @@ def _convert_to_grid(buildings: list,
             # Roads and road-like infra (Aqueduct, Drainage Channel) always use
             # nw=nh=2 (bbox_half=1.0) and bypass the buildBlocker formula so
             # their anchor matches the road-graph formula (tl_x - wx - 1.0).
-            _road_like = ('Road' in bd.get_category_english() or
-                          (bd.get_category_english() == 'Infrastructure Building' and
-                           bd.get_name('english') in _ROAD_LIKE_INFRA_NAMES))
+            _road_like = _is_linear_piece(bd)
             if _road_like:
                 _bbox_half = 1.0
             else:
                 _snw = _snap_to_half_sqrt2_count(bd.width)
                 _snh = _snap_to_half_sqrt2_count(bd.height)
                 _bbox_half = (_snw + _snh) * 0.25
-            if bb is not None and not _road_like:
+            if bb is not None and not _road_like and (bd.water_building or bd.river_building):
                 # Water/river building: anchor is the buildBlocker pivot.
+                # (Land buildings are stored at their footprint centre, which the
+                # bbox formula below maps exactly onto the 45° lattice.)
                 # Rotate the canonical anchor into the 45°-grid frame.
                 # C = anchor-to-NW on the water/river-facing side (large)
                 # D = anchor-to-NW on the land-facing side         (small)
@@ -928,8 +1022,18 @@ def _convert_to_grid(buildings: list,
                     col: float = _raw_col
                     row: float = _raw_row
             else:
-                col: float = tl_x - world_x - _bbox_half
-                row: float = tl_z - world_z - _bbox_half
+                # Land buildings are stored at their buildBlocker pivot; for
+                # an off-centre pivot (e.g. Depot x0=1 of 11) shift to the
+                # footprint centre by the pivot offset rotated with the building
+                # (same offset the orthogonal branch below applies at 0°).
+                _cx, _cz = world_x, world_z
+                if bb is not None and not _road_like:
+                    _ox, _oz = bd.width / 2 - bb['x0'], bd.height / 2 - bb['z0']
+                    _a = step8 * math.pi / 4
+                    _cx += _ox * math.cos(_a) - _oz * math.sin(_a)
+                    _cz += _ox * math.sin(_a) + _oz * math.cos(_a)
+                col: float = tl_x - _cx - _bbox_half
+                row: float = tl_z - _cz - _bbox_half
         else:
             if bb is not None:
                 # bb_w/bb_h are the PRE-ROTATION dimensions.
@@ -971,14 +1075,17 @@ def _convert_to_grid(buildings: list,
                     # Regular land buildings: game stores x0 from East edge, z0 from South edge.
                     # NW-corner offsets: rc_x = bb_w-x0 (from West), rc_y = bb_h-z0 (from North).
                     # For symmetric buildings (x0=bb_w/2, z0=bb_h/2) this equals the center.
+                    # 90°/270° are rotations of the 0° offsets (exactly one side
+                    # complemented): an off-centre z0 (Theatre: 5 of 11) lands on
+                    # the correct side; x0 was verified with the Depot (1 of 11).
                     if step8 == 0:
                         rc_x, rc_y = bb_w - x0,   bb_h - z0
                     elif step8 == 2:
-                        rc_x, rc_y = bb_h - z0,   bb_w - x0
+                        rc_x, rc_y = z0,           bb_w - x0
                     elif step8 == 4:
                         rc_x, rc_y = x0,           z0
                     elif step8 == 6:
-                        rc_x, rc_y = z0,           x0
+                        rc_x, rc_y = bb_h - z0,   x0
                     else:
                         rc_x, rc_y = w / 2,        h / 2
                 _dbg_rc_x, _dbg_rc_y = rc_x, rc_y
@@ -1097,6 +1204,10 @@ def _build_footprint_set(building_imports: list[BuildingImport],
         bd = data_manager.get_building(b.guid)
         if bd is None:
             continue
+        if bd.get_name('english') == 'Aqueduct':
+            continue  # aqueduct arches stand over streets: keep the road beneath
+        if bd.get_category_english() == 'Defensive Building' and bd.width == 1 and bd.height > 1:
+            continue  # streets run through gates
         rot = b.direction
         w = bd.width  if rot in (0, 180) else bd.height
         h = bd.height if rot in (0, 180) else bd.width
@@ -1125,21 +1236,74 @@ def _convert_roads_to_grid(road_edges: list,
 
     # Build set of grid cells occupied by buildings to filter road tile overlap
     occupied = _build_footprint_set(building_imports or [], data_manager)
+    gate_objects = {(b.guid, round(b.col * 4), round(b.row * 4)) for b in building_imports or []
+                    if not b.nibble}
 
     seen: set = set()
     out:  list[BuildingImport] = []
+
+    # Nodes (world ×2, per network) covered by diagonal edges.  The game joins
+    # two diagonal runs with a 1-step orthogonal edge; its end tiles are
+    # already drawn as 45° diamonds, so no orthogonal square is emitted there.
+    #
+    # Staircase steps: a 1-step diagonal edge whose two ends both continue as
+    # straight runs of the same network (and touch no other diagonal edge) is
+    # drawn as the two straight end squares meeting at a corner - two 45°
+    # diamonds there would stick out of the line on both sides.
+    ortho_nodes: set = set()
+    diag_count: dict = {}
+    for (guid, wx1, wz1, wx2, wz2) in road_edges:
+        g = GUID_REMAP.get(guid, guid)
+        a, b = (g, round(wx1 * 2), round(wz1 * 2)), (g, round(wx2 * 2), round(wz2 * 2))
+        if abs(b[1] - a[1]) == abs(b[2] - a[2]) and b[1] != a[1]:
+            diag_count[a] = diag_count.get(a, 0) + 1
+            diag_count[b] = diag_count.get(b, 0) + 1
+        else:
+            ortho_nodes.update((a, b))
+
+    def _stair_step(guid, wx1, wz1, wx2, wz2) -> bool:
+        g = GUID_REMAP.get(guid, guid)
+        a, b = (g, round(wx1 * 2), round(wz1 * 2)), (g, round(wx2 * 2), round(wz2 * 2))
+        return (abs(b[1] - a[1]) == 2 and abs(b[2] - a[2]) == 2
+                and a in ortho_nodes and b in ortho_nodes
+                and diag_count.get(a) == 1 and diag_count.get(b) == 1)
+
+    diag_nodes: set = set()
+    for (guid, wx1, wz1, wx2, wz2) in road_edges:
+        dx, dz = round(wx2 * 2) - round(wx1 * 2), round(wz2 * 2) - round(wz1 * 2)
+        if abs(dx) == abs(dz) and dx and not _stair_step(guid, wx1, wz1, wx2, wz2):
+            sx, sz = (1 if dx > 0 else -1), (1 if dz > 0 else -1)
+            g = GUID_REMAP.get(guid, guid)
+            for k in range(abs(dx) // 2 + 1):
+                diag_nodes.add((g, round(wx1 * 2) + 2 * k * sx, round(wz1 * 2) + 2 * k * sz))
 
     for (guid, wx1, wz1, wx2, wz2) in road_edges:
         guid = GUID_REMAP.get(guid, guid)
         if data_manager is not None:
             bd = data_manager.get_building(guid)
-            if bd is None or bd.width != 1 or bd.height != 1:
+            if bd is None:
+                continue
+            if bd.width != 1 or bd.height != 1:
+                # Gates are 1×N edges of the wall network: the building sits at
+                # the edge midpoint with its long side along the edge.
+                if bd.width == 1 and bd.get_category_english() == 'Defensive Building':
+                    dx, dz = wx2 - wx1, wz2 - wz1
+                    ang = math.atan2(-dx, dz) % (2 * math.pi)   # local +Z onto the edge
+                    gate = _convert_to_grid(
+                        [(guid, (wx1 + wx2) / 2, 0.0, (wz1 + wz2) / 2, ang, False)],
+                        tmpl, data_manager)
+                    # Savegames also store the gate as a building object (turned
+                    # 180°, same footprint): keep that one, don't add a second gate.
+                    out.extend(g for g in gate
+                               if (g.guid, round(g.col * 4), round(g.row * 4)) not in gate_objects)
                 continue
 
         # Determine edge orientation from raw (×2) integer values to avoid float error
         raw_dx = abs(round(wx2 * 2) - round(wx1 * 2))
         raw_dz = abs(round(wz2 * 2) - round(wz1 * 2))
         is_diagonal = (raw_dx == raw_dz and raw_dx > 0)
+        if is_diagonal and _stair_step(guid, wx1, wz1, wx2, wz2):
+            continue        # both ends are drawn as squares by their straight runs
 
         if is_diagonal:
             # Diagonal edge: each step is 1 unit in both x and z.
@@ -1155,15 +1319,17 @@ def _convert_roads_to_grid(road_edges: list,
                 wz = wz1 + k * sz
                 gx = tl_x - wx - 1.0
                 gy = tl_z - wz - 1.0
+                # The 45° tile's bounding box is 2×2, so every flip uses an
+                # extent of 2 (as _convert_to_grid does with 2*bbox_half).
                 if rot90 == 1:
-                    gx, gy = ih - 1 - gy, gx
+                    gx, gy = ih - 2 - gy, gx
                 elif rot90 == 2:
-                    gx, gy = iw - 1 - gx, ih - 1 - gy
+                    gx, gy = iw - 2 - gx, ih - 2 - gy
                 elif rot90 == 3:
-                    gx, gy = gy, iw - 1 - gx
+                    gx, gy = gy, iw - 2 - gx
                 # Left-right mirror (see _convert_to_grid for explanation)
-                gx = _col_size_d - 1.0 - gx
-                key = (gx, gy)
+                gx = _col_size_d - 2.0 - gx
+                key = (guid, gx, gy)
                 if key in seen:
                     continue
                 seen.add(key)
@@ -1180,6 +1346,8 @@ def _convert_roads_to_grid(road_edges: list,
             _col_size_o: int = iw if rot90 in (0, 2) else ih
 
             for (col, row) in _road_tiles_between(col1, row1, col2, row2):
+                if (guid, 2 * (tl_x - col) - 1, 2 * (tl_z - row) - 1) in diag_nodes:
+                    continue
                 if rot90 == 1:
                     col, row = ih - 1 - row, col
                 elif rot90 == 2:
@@ -1190,7 +1358,7 @@ def _convert_roads_to_grid(road_edges: list,
                 col = _col_size_o - 1 - col
                 if (col, row) in occupied:
                     continue  # suppress road tiles inside building footprints
-                key = (col, row)
+                key = (guid, col, row)
                 if key in seen:
                     continue
                 seen.add(key)
@@ -1202,20 +1370,26 @@ def _convert_roads_to_grid(road_edges: list,
 
 
 def _transform_nibble(n: int, rot90: int) -> int:
-    """Remap nibble direction bits (T/R/B/L = N/E/S/W) to canvas directions.
+    """Remap nibble direction bits to canvas bits (bit3=T, bit2=R, bit1=B, bit0=L).
 
-    The parser always applies rot90 + LR mirror when placing island tiles.
-    Nibble bits: bit3=T, bit2=R, bit1=B, bit0=L (world N/E/S/W).
-    After the combined transform the canvas directions differ:
-      rot90=0 + LR: East↔West  → swap bit0↔bit2
-      rot90=1 + LR: N→E,E→S,S→W,W→N → 90° CW bit rotation
-      rot90=2 + LR: North↔South → swap bit1↔bit3
-      rot90=3 + LR: N↔E, S↔W   → swap adjacent bit pairs
+    The SubTileGrid stores rows in world-Z order (row 0 = south), and the nibble's
+    "top" bit points at row 0 as well - so in the importer's pre-mirror frame
+    (col = tl_x - x, row = tl_z - z) the stored T/B bits are flipped.  This was
+    verified on the 45° lattice: every diamond cell straddles two tiles, so a
+    tile's R must equal its right neighbour's L and its B the lower tile's T
+    (96-100% consistent with the T/B flip, ~55% without).
+
+    After that flip, the same position transform as the tiles is applied:
+      rot90=0 + LR: plain mirror  → swap L↔R      (bit0↔bit2)
+      rot90=1 + LR: transpose     → T↔L, R↔B      (bit3↔bit0, bit2↔bit1)
+      rot90=2 + LR: vertical flip → swap T↔B      (bit1↔bit3)
+      rot90=3 + LR: anti-transpose→ T↔R, B↔L      (bit3↔bit2, bit1↔bit0)
     """
+    n = (n & 0x5) | ((n & 0x8) >> 2) | ((n & 0x2) << 2)     # stored T/B → pre-mirror frame
     if rot90 == 0:
         return (n & 0xA) | ((n & 0x1) << 2) | ((n & 0x4) >> 2)
     if rot90 == 1:
-        return ((n >> 1) | (n << 3)) & 0xF
+        return ((n & 0x8) >> 3) | ((n & 0x1) << 3) | ((n & 0x4) >> 1) | ((n & 0x2) << 1)
     if rot90 == 2:
         return (n & 0x5) | ((n & 0x8) >> 2) | ((n & 0x2) << 2)
     # rot90 == 3
@@ -1251,6 +1425,7 @@ def _convert_polygon_tiles(polygons: list,
 
     # Build lookup: module_guid → list of (col, row) for farm buildings in bldg_imports.
     # Includes additional_module_guid so secondary field types are also matched.
+    # Each farm also carries its footprint rectangle (x0, y0, x1, y1) in tiles.
     farm_by_module_guid: dict[int, list] = {}
     if bldg_imports and data_manager:
         for _b in bldg_imports:
@@ -1258,15 +1433,21 @@ def _convert_polygon_tiles(polygons: list,
                 continue
             _bbd = data_manager.get_building(_b.guid)
             if _bbd:
+                _w, _h = _bbd.width, _bbd.height
+                if _b.direction % 180 == 90:
+                    _w, _h = _h, _w
+                farm = (_b.col, _b.row, (_b.col, _b.row, _b.col + _w, _b.row + _h))
                 if _bbd.module_guid:
-                    farm_by_module_guid.setdefault(_bbd.module_guid, []).append((_b.col, _b.row))
+                    farm_by_module_guid.setdefault(_bbd.module_guid, []).append(farm)
                 if _bbd.additional_module_guid:
-                    farm_by_module_guid.setdefault(_bbd.additional_module_guid, []).append((_b.col, _b.row))
+                    farm_by_module_guid.setdefault(_bbd.additional_module_guid, []).append(farm)
 
-    out: list[BuildingImport] = []
+    entries: list = []      # (guid, raw guid, entry_tiles) per polygon entry
 
     for entry in polygons:
         guid, origin_x, origin_y, bits_bytes, rows = entry[0], entry[1], entry[2], entry[3], entry[4]
+        raw_guid = guid
+        guid = GUID_REMAP.get(guid, guid)
         cols = entry[5] if len(entry) > 5 else 0   # nibble columns (0 = use full stride)
         if not bits_bytes or rows <= 0:
             continue
@@ -1320,24 +1501,42 @@ def _convert_polygon_tiles(polygons: list,
 
                 entry_tiles.append((col, row, _transform_nibble(nibble, rot90)))
 
-        if not entry_tiles:
-            continue
+        if entry_tiles:
+            entries.append((guid, raw_guid, entry_tiles))
 
-        # Match this polygon entry to the nearest farm building by centroid distance.
-        # All nibble tiles from one entry belong to ONE farm, so we match at entry
-        # level rather than per-tile to get correct boundaries.
+    # Match each polygon entry to a farm.  All nibble tiles from one entry
+    # belong to ONE farm, so we match at entry level.  Distance is from the
+    # entry's closest tile to the farm's footprint (fields touch their farm);
+    # closest pairs first, each farm taking one entry per field variant (a
+    # farm can have a dry and an irrigated polygon), so two neighbouring farms
+    # don't both claim the same farm.  Entries left over go to their nearest farm.
+    def _gap(tiles, rect):
+        x0, y0, x1, y1 = rect
+        return min(max(x0 - (c + 0.5), 0, (c + 0.5) - x1) + max(y0 - (r + 0.5), 0, (r + 0.5) - y1)
+                   for c, r, _ in tiles)
+
+    pairs = sorted((_gap(tiles, f[2]), i, fi)
+                   for i, (guid, _raw, tiles) in enumerate(entries)
+                   for fi, f in enumerate(farm_by_module_guid.get(guid, [])))
+    owner: dict = {}
+    taken: set = set()
+    for _d, i, fi in pairs:
+        key = (entries[i][1], fi)
+        if i not in owner and key not in taken:
+            owner[i] = fi
+            taken.add(key)
+    for _d, i, fi in pairs:
+        owner.setdefault(i, fi)
+
+    # Emit one BuildingImport per nibble tile — NO OR-merge with other entries.
+    # Tiles at a shared boundary between two farms get two separate objects with
+    # complementary nibble bitmasks and different parent_col/parent_row values.
+    out: list[BuildingImport] = []
+    for i, (guid, _raw, entry_tiles) in enumerate(entries):
         parent_col: Optional[float] = None
         parent_row: Optional[float] = None
-        farms = farm_by_module_guid.get(guid, [])
-        if farms:
-            c_col = sum(t[0] for t in entry_tiles) / len(entry_tiles)
-            c_row = sum(t[1] for t in entry_tiles) / len(entry_tiles)
-            nearest = min(farms, key=lambda f: abs(f[0] - c_col) + abs(f[1] - c_row))
-            parent_col, parent_row = nearest
-
-        # Emit one BuildingImport per nibble tile — NO OR-merge with other entries.
-        # Tiles at a shared boundary between two farms get two separate objects with
-        # complementary nibble bitmasks and different parent_col/parent_row values.
+        if i in owner:
+            parent_col, parent_row = farm_by_module_guid[guid][owner[i]][:2]
         for (col, row, transformed) in entry_tiles:
             out.append(BuildingImport(
                 guid=guid, col=col, row=row,
@@ -1472,6 +1671,23 @@ def parse_savegame(a8s_path: Path,
             bldg_imports = _convert_to_grid(blist, tmpl, data_manager, samples)
             if not bldg_imports:
                 continue
+            # The slot objects as if a building stood on them, so they compare
+            # directly with the island's slots.
+            slot_imports = [
+                (SLOT_ASSETS[b[0]][0],
+                 _convert_to_grid([(SLOT_REFERENCE_BUILDING[SLOT_ASSETS[b[0]][0]], *b[1:])], tmpl, data_manager)[0])
+                for b in blist if b[0] in SLOT_ASSETS]
+            # Some diagonal wall pieces are also stored as objects halfway
+            # between two nodes of a diagonal wall edge (whole-number canvas
+            # anchors; network pieces sit on nodes at .5).  The wall network
+            # already has that edge: drop the off-node duplicates.
+            if area_road_edges.get(area_id):
+                def _off_node_piece(b):
+                    bd = data_manager.get_building(b.guid) if data_manager else None
+                    return (bd is not None and b.direction % 90 and bd.width == 1 and bd.height == 1
+                            and _is_linear_piece(bd)
+                            and abs(b.col - round(b.col)) < 1e-6 and abs(b.row - round(b.row)) < 1e-6)
+                bldg_imports = [b for b in bldg_imports if not _off_node_piece(b)]
 
             road_imports = _convert_roads_to_grid(
                 area_road_edges.get(area_id, []), tmpl, data_manager,
@@ -1504,6 +1720,7 @@ def parse_savegame(a8s_path: Path,
                 world_z=float(tmpl['z']),
                 rotation90=tmpl.get('rot', 0),
                 buildings=bldg_imports + road_imports + poly_imports,
+                slots=slot_imports,
             ))
 
         # Write diagnostics to %TEMP% for debugging

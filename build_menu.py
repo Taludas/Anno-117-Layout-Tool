@@ -13,9 +13,14 @@ from config import (
     BG_MAIN, BG_SECTION, BG_HOVER, BG_SELECTED, FG_MAIN, FG_DIM, FG_GOLD,
     FG_SEPARATOR, BORDER_COLOR, BORDER_GOLD,
     FONT_BOLD_SMALL, FONT_SMALL, FONT_XSMALL,
-    get_category_color, resource_path, REGION_DISPLAY,
+    get_category_color, resource_path, REGION_DISPLAY, REGION_ICONS,
 )
 from data_manager import get_data_manager, BuildingData
+from ui_common import (QUICK_ACCESS, parse_chain_tree, leaf_count, assign_rows,
+                       home_region as _home_region, pil_icon_from_path, pil_building_icon,
+                       pil_foreign_building_icon)
+from stamps import (STAMP_ENTRY_GUIDS, STAMP_ICON, STAMP_ADD_ICON, STAMP_FOLDER_ICON,
+                    StampFolder)
 
 try:
     from PIL import Image, ImageTk
@@ -63,59 +68,41 @@ def _first_icon_in_items(items: list, dm, size: int):
             icon = _first_icon_in_items(it.get('items', []), dm, size)
             if icon:
                 return icon
+        elif t == 'stamp':
+            return _stamp_icon(it['stamp'].icon_guid, dm, size)
     return None
 
 
-def _hex_to_rgb(h: str) -> tuple:
-    h = h.lstrip('#')
-    return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
+def _stamp_icon(icon_guid: int, dm, size: int):
+    """Icon of a stamp/stamp folder: its IconGUID building, else the stamp glyph."""
+    bd = dm.get_building(icon_guid) if icon_guid else None
+    return (_load_building_icon(bd, size) if bd else None) or _load_icon_from_path(STAMP_ICON, size)
+
+
+def _photo(key, pil_img):
+    """Cache a PhotoImage for a PIL image (None stays None)."""
+    if pil_img is None:
+        return None
+    if key not in _icon_cache:
+        _icon_cache[key] = ImageTk.PhotoImage(pil_img)
+    return _icon_cache[key]
 
 
 def _load_icon_from_path(icon_path: str, size: int):
     """Load and cache a PIL PhotoImage from a relative file path."""
-    if not PIL_AVAILABLE or not icon_path:
-        return None
-    key = (icon_path, size)
-    if key in _icon_cache:
-        return _icon_cache[key]
-    full = resource_path(icon_path)
-    try:
-        if os.path.exists(full):
-            img = Image.open(full).convert('RGBA').resize((size, size), Image.LANCZOS)
-            photo = ImageTk.PhotoImage(img)
-            _icon_cache[key] = photo
-            return photo
-    except Exception:
-        pass
-    return None
+    return _photo((icon_path, size), pil_icon_from_path(icon_path, size))
 
 
 def _load_building_icon(bd: BuildingData, size: int):
     """Load and cache icon for a BuildingData, with coloured-abbrev fallback."""
-    if not PIL_AVAILABLE:
-        return None
-    if bd.icon_path:
-        img = _load_icon_from_path(bd.icon_path, size)
-        if img:
-            return img
-    # Fallback: category-coloured tile with 2-letter abbreviation
-    key = (f'_fallback_{bd.guid}', size)
-    if key in _icon_cache:
-        return _icon_cache[key]
-    from PIL import ImageDraw
-    pil_img = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(pil_img)
-    cat_color = get_category_color(bd.get_category_english())
-    r, g, b = _hex_to_rgb(cat_color)
-    draw.rectangle([1, 1, size - 2, size - 2], fill=(r, g, b, 200), outline=(200, 200, 200, 120), width=1)
-    abbrev = bd.get_name('english')[:2].upper()
-    try:
-        draw.text((size // 2, size // 2), abbrev, fill=(255, 255, 255, 220), anchor='mm')
-    except Exception:
-        pass
-    photo = ImageTk.PhotoImage(pil_img)
-    _icon_cache[key] = photo
-    return photo
+    return _photo((f'_bld_{bd.guid}', size), pil_building_icon(bd, size))
+
+
+def _load_foreign_building_icon(bd: BuildingData, size: int, home_region: str):
+    """Greyed-out building icon with the home region's glyph in the lower-right
+    corner, for buildings in a chain that must be built in another region."""
+    return _photo((f'_foreign_{bd.guid}_{home_region}', size),
+                  pil_foreign_building_icon(bd, size, home_region))
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -124,29 +111,6 @@ def _load_building_icon(bd: BuildingData, size: int):
 NAV_ICON_SIZE  = 22   # icon size inside nav-bar tier buttons
 QUICK_BTN_SIZE = 24   # quick-access / materials icon buttons in the nav bar
 FIXED_BTN_SIZE = 28   # infrastructure / ornaments icon buttons (match tier-button height)
-
-# Quick-access entries keyed by region.
-# Building entries: {'guid': int, 'label': str}
-# Infrastructure-category entries: {'infra_cat_guid': int, 'label': str} - opens a popup.
-QUICK_ACCESS = {
-    'Roman':  [
-        {'guid': 8541,  'label': 'Road'},
-        {'guid': 23996, 'label': 'Paved Road'},
-        {'guid': 77947, 'label': 'Marble Road'},
-        {'guid': 3087,  'label': 'Res.'},
-        {'guid': 3310,  'label': 'WH'},
-        {'infra_cat_guid': 41370, 'label': 'Watch'},   # City Watch category
-    ],
-    'Celtic': [
-        {'guid': 24355, 'label': 'Road'},
-        {'guid': 24357, 'label': 'Paved Road'},
-        {'guid': 77948, 'label': 'Marble Road'},
-        {'guid': 6414,  'label': 'Res.'},
-        {'guid': 7055,  'label': 'WH'},
-        {'infra_cat_guid': 41341, 'label': 'Watch'},   # City Watch category
-    ],
-}
-
 
 class IconButton(tk.Canvas):
     """Square canvas button with icon image or text abbreviation."""
@@ -246,11 +210,14 @@ class MenuButton(tk.Frame):
             self._icon_lbl.image = icon   # prevent GC
             self._icon_lbl.pack(side=tk.LEFT, padx=(4, 0))
 
-        lbl_kw = dict(bg=BG_SECTION, fg=FG_MAIN, font=FONT_BOLD_SMALL, padx=8, pady=4, cursor='hand2', justify='left')
+        # Tabs with an icon get tighter padding so a full row of long tier
+        # names (Aegyptus: Gymnasiarchs) fits the default window width.
+        lbl_kw = dict(bg=BG_SECTION, fg=FG_MAIN, font=FONT_BOLD_SMALL, padx=3 if icon is not None else 8,
+                      pady=4, cursor='hand2', justify='left')
         if wraplength:
             lbl_kw['wraplength'] = wraplength
         self._lbl = tk.Label(self, text=text, **lbl_kw)
-        self._lbl.pack(side=tk.LEFT)
+        self._lbl.pack(side=tk.LEFT, padx=(0, 3) if icon is not None else 0)
 
         bindable = [self, self._lbl]
         if self._icon_lbl:
@@ -317,11 +284,12 @@ class DetailPopup(tk.Frame):
       • category         → category icon;    click drills into it   (on_open_item)
     """
 
-    def __init__(self, master, app, item: dict, lang: str, on_select_building: Callable, on_open_item: Optional[Callable] = None, **kwargs):
+    def __init__(self, master, app, item: dict, lang: str, on_select_building: Callable, on_open_item: Optional[Callable] = None, region: Optional[str] = None, **kwargs):
         super().__init__(master, bg=BG_SECTION, highlightbackground=BORDER_GOLD, highlightthickness=1, **kwargs)
         self.app               = app
         self.item              = item
         self.lang              = lang
+        self.region            = region   # active region tab: buildings from other regions are greyed out
         self.on_select_building = on_select_building
         self.on_open_item       = on_open_item
         self.dm                = get_data_manager()
@@ -386,45 +354,9 @@ class DetailPopup(tk.Frame):
 
     # ── chain tree parsing (post-order JSON → tree of input connections) ──────
 
-    @staticmethod
-    def _parse_chain_tree(buildings):
-        """
-        The buildings list is a post-order traversal of the production tree
-        (leaves before parents, higher tier = deeper leaf).
-        Recover the tree by stacking: when a node at tier T is processed,
-        pop all stack nodes whose tier > T - those are its direct inputs.
-        Returns a list of root nodes (typically just the tier-0 building).
-        Each node is a dict with 'guid', 'tier', 'inputs', and 'parent' keys.
-        """
-        stack = []
-        for b in buildings:
-            node = {'guid': b.get('guid'), 'tier': b.get('tier', 0),
-                    'inputs': [], 'parent': None}
-            inputs = []
-            while stack and stack[-1]['tier'] > node['tier']:
-                child = stack.pop()
-                child['parent'] = node
-                inputs.insert(0, child)   # preserve JSON order
-            node['inputs'] = inputs
-            stack.append(node)
-        return stack   # remaining nodes are roots (usually just the tier-0 building)
-
-    @staticmethod
-    def _leaf_count(node):
-        """Number of leaves in this subtree (= grid rows it occupies)."""
-        if not node['inputs']:
-            return 1
-        return sum(DetailPopup._leaf_count(c) for c in node['inputs'])
-
-    @staticmethod
-    def _assign_rows(node, start, out):
-        """DFS row assignment: node occupies [start, start+leaf_count)."""
-        lc = DetailPopup._leaf_count(node)
-        out[id(node)] = (start, start + lc)
-        cur = start
-        for child in node['inputs']:
-            DetailPopup._assign_rows(child, cur, out)
-            cur += DetailPopup._leaf_count(child)
+    _parse_chain_tree = staticmethod(parse_chain_tree)
+    _leaf_count = staticmethod(leaf_count)
+    _assign_rows = staticmethod(assign_rows)
 
     # ── chain layout (tree-aware multi-row grid) ───────────────────────────
 
@@ -517,6 +449,12 @@ class DetailPopup(tk.Frame):
         for sub in items:
             sub_type  = sub.get('type', 'building')
             has_popup = sub_type in ('production_chain', 'category')
+            if sub_type in ('stamp', 'stamp_action'):
+                cell = tk.Frame(parent, bg=BG_SECTION)
+                cell.pack(side=tk.LEFT, padx=3, pady=(4, 8))
+                tk.Label(cell, text='', bg=BG_SECTION, font=_IND_FONT).pack(side=tk.TOP)
+                self._stamp_button(cell, sub).pack()
+                continue
 
             cell = tk.Frame(parent, bg=BG_SECTION)
             cell.pack(side=tk.LEFT, padx=3, pady=(4, 8))
@@ -528,12 +466,7 @@ class DetailPopup(tk.Frame):
                 bd = self.dm.get_building(sub.get('guid'))
                 if not bd:
                     continue
-                name = bd.get_name(self.lang)
-                icon = _load_building_icon(bd, DETAIL_ICON_SIZE)
-                guid = bd.guid
-                cmd  = (lambda g=guid: self.on_select_building(g)) if bd.is_placeable() else lambda: None
-                btn  = IconButton(cell, size=DETAIL_ICON_SIZE, icon=icon, tooltip=name, color=BG_SECTION, command=cmd)
-                btn.pack()
+                self._building_button(cell, bd).pack()
 
             elif sub_type == 'production_chain':
                 buildings = sub.get('buildings', [])
@@ -553,6 +486,8 @@ class DetailPopup(tk.Frame):
             elif sub_type == 'category':
                 icon_path = sub.get('icon', '')
                 icon      = _load_icon_from_path(icon_path, DETAIL_ICON_SIZE)
+                if icon is None and sub.get('icon_guid'):
+                    icon = _stamp_icon(sub['icon_guid'], self.dm, DETAIL_ICON_SIZE)
                 if icon is None:
                     icon = _first_icon_in_items(sub.get('items', []), self.dm, DETAIL_ICON_SIZE)
                 name      = self._loc(sub.get('name', {}))
@@ -563,16 +498,43 @@ class DetailPopup(tk.Frame):
 
     # ── helpers ───────────────────────────────────────────────────────────
 
-    def _building_cell(self, cell: tk.Frame, bd: BuildingData, select_on_click: bool, rely: float = 0.5):
+    def _stamp_button(self, master, sub: dict) -> 'IconButton':
+        """A game stamp (click: attach it to the cursor) or a stamp action."""
+        if sub['type'] == 'stamp':
+            st = sub['stamp']
+            icon = _stamp_icon(st.icon_guid, self.dm, DETAIL_ICON_SIZE)
+            cmd = lambda e=st: self.app.place_stamp(e)
+            tip = st.name
+        else:
+            icon = _load_icon_from_path(sub.get('icon', ''), DETAIL_ICON_SIZE)
+            act = sub['action']
+            cmd = lambda a=act: self.app.stamp_action(a)
+            tip = self._loc(sub.get('name', ''))
+        return IconButton(master, size=DETAIL_ICON_SIZE, icon=icon, tooltip=tip,
+                          color=BG_SECTION, command=cmd)
+
+    def _building_button(self, master, bd: BuildingData, select_on_click: bool = True) -> 'IconButton':
+        """Icon button for one building. Buildings native to another region than the
+        active tab are greyed out with that region's badge and can't be selected."""
         name = bd.get_name(self.lang)
+        home = _home_region(bd, self.region)
+        if home:
+            icon = _load_foreign_building_icon(bd, DETAIL_ICON_SIZE, home)
+            tip = f"{name} — build in {REGION_DISPLAY.get(home, home)}"
+            return IconButton(master, size=DETAIL_ICON_SIZE, icon=icon, tooltip=tip,
+                              color=BG_MAIN, command=None)
         icon = _load_building_icon(bd, DETAIL_ICON_SIZE)
-        guid = bd.guid
+        cmd = ((lambda g=bd.guid: self.on_select_building(g))
+               if select_on_click and bd.is_placeable() else lambda: None)
+        return IconButton(master, size=DETAIL_ICON_SIZE, icon=icon, tooltip=name,
+                          color=BG_SECTION, command=cmd)
+
+    def _building_cell(self, cell: tk.Frame, bd: BuildingData, select_on_click: bool, rely: float = 0.5):
         # Place btn and label directly - no inner frame, so cell reqwidth is
         # determined by grid_columnconfigure(minsize=90) rather than children.
         # rely=0.5 for leaves (icon centre = N×ROW_H/2 = arrow centre with pady=0).
         # rely<0.5 for non-leaf nodes shifts the icon to the mean of its inputs.
-        placeable = bd.is_placeable()
-        btn = IconButton(cell, size=DETAIL_ICON_SIZE, icon=icon, tooltip=name, color=BG_SECTION, command=(lambda g=guid: self.on_select_building(g)) if select_on_click and placeable else lambda: None)
+        btn = self._building_button(cell, bd, select_on_click)
         btn.place(relx=0.5, rely=rely, anchor='center')
 
     def _drill(self, item: dict):
@@ -687,10 +649,12 @@ class BuildMenu(tk.Frame):
 
         # Region tabs
         rf = tk.Frame(row2, bg=BG_SECTION)
-        rf.pack(side=tk.LEFT, padx=4, pady=4)
+        rf.pack(side=tk.LEFT, padx=(2, 1), pady=4)
         for region in self.dm.get_regions():
             display = REGION_DISPLAY.get(region, region)
-            btn = MenuButton(rf, text=display, command=lambda r=region: self._select_region(r))
+            icon = _load_icon_from_path(REGION_ICONS.get(region, ''), NAV_ICON_SIZE - 4)
+            btn = MenuButton(rf, text=display, icon=icon,
+                             command=lambda r=region: self._select_region(r))
             btn.pack(side=tk.LEFT, padx=2)
             self._region_btns[region] = btn
 
@@ -718,7 +682,7 @@ class BuildMenu(tk.Frame):
                 'data/ui/fhd/base/icon_content/building/'
                 'icon_3d_construction_main_group_construction.png', FIXED_BTN_SIZE),
             tooltip="Infrastructure", color=BG_SECTION, command=self._show_infrastructure)
-        self._infra_btn.pack(side=tk.LEFT, padx=2, pady=4)
+        self._infra_btn.pack(side=tk.LEFT, padx=1, pady=4)
 
         # Ornaments icon button
         self._ornaments_btn = IconButton(
@@ -727,15 +691,23 @@ class BuildMenu(tk.Frame):
                 'data/ui/fhd/base/icon_content/building/'
                 'icon_3d_construction_main_group_ornaments.png', FIXED_BTN_SIZE),
             tooltip="Ornaments", color=BG_SECTION, command=self._show_ornaments)
-        self._ornaments_btn.pack(side=tk.LEFT, padx=2, pady=4)
+        self._ornaments_btn.pack(side=tk.LEFT, padx=1, pady=4)
+
+        # Stamps icon button - the game's stamp folders for the active region
+        self._stamps_btn = IconButton(
+            row2, size=FIXED_BTN_SIZE,
+            icon=_load_icon_from_path(STAMP_ICON, FIXED_BTN_SIZE),
+            tooltip="Stamps", color=BG_SECTION, command=self._show_stamps)
+        self._stamps_btn.pack(side=tk.LEFT, padx=1, pady=4)
 
         tk.Frame(row2, width=1, bg=BORDER_COLOR).pack(side=tk.LEFT, fill=tk.Y, pady=4)
 
         # Tier tabs (rebuilt per region)
         self._tier_frame = tk.Frame(row2, bg=BG_SECTION)
-        self._tier_frame.pack(side=tk.LEFT, padx=4, pady=4)
+        self._tier_frame.pack(side=tk.LEFT, padx=(2, 0), pady=4)
 
-        self._fixed_btns = [self._materials_btn, self._infra_btn, self._ornaments_btn]
+        self._fixed_btns = [self._materials_btn, self._infra_btn, self._ornaments_btn,
+                            self._stamps_btn]
 
         # Boot with first region
         regions = self.dm.get_regions()
@@ -809,7 +781,7 @@ class BuildMenu(tk.Frame):
                 self._show_tier(t, n)
 
             btn = MenuButton(self._tier_frame, text=name, icon=icon, command=_cmd)
-            btn.pack(side=tk.LEFT, padx=2)
+            btn.pack(side=tk.LEFT, padx=1)
             self._tier_btns[name] = btn
             if first is None:
                 first = (tier, name)
@@ -830,7 +802,36 @@ class BuildMenu(tk.Frame):
     def _show_infrastructure(self):
         self._activate_fixed(self._infra_btn)
         section = self.dm.get_menu_section(self._current_region or '', 'infrastructure')
-        self._fill_strip(section.get('items', []))
+        self._fill_strip([self._stamps_category(it)
+                          if it.get('type') == 'building' and it.get('guid') in STAMP_ENTRY_GUIDS
+                          else it for it in section.get('items', [])])
+
+    def _stamps_category(self, entry: dict) -> dict:
+        """Build the Stamps category from the game's stamp folder: one
+        sub-category per stamp folder, top-level stamps, then the actions."""
+        region = STAMP_ENTRY_GUIDS[entry['guid']]
+        items: list = []
+        for it in self.app.get_stamp_library().get(region, []):
+            if isinstance(it, StampFolder):
+                items.append({'type': 'category', 'name': it.name, 'icon_guid': it.icon_guid,
+                              'items': [{'type': 'stamp', 'stamp': st} for st in it.stamps]})
+            else:
+                items.append({'type': 'stamp', 'stamp': it})
+        items.append({'type': 'stamp_action', 'action': 'export', 'icon': STAMP_ADD_ICON,
+                      'name': {'english': 'Save selection as stamp…',
+                               'german': 'Auswahl als Stempel speichern…'}})
+        items.append({'type': 'stamp_action', 'action': 'reload', 'icon': STAMP_FOLDER_ICON,
+                      'name': {'english': 'Reload stamps from the game folder',
+                               'german': 'Stempel aus dem Spielordner neu laden'}})
+        return {'type': 'category', 'guid': entry['guid'], 'icon': STAMP_ICON,
+                'name': entry.get('name', 'Stamps'), 'items': items}
+
+    def refresh_stamps(self):
+        """Re-show the Infrastructure/Stamps strip if it is open (after stamp changes)."""
+        if getattr(self._stamps_btn, '_selected', False):
+            self._show_stamps()
+        elif getattr(self._infra_btn, '_selected', False):
+            self._show_infrastructure()
 
     def _show_materials(self):
         self._activate_fixed(self._materials_btn)
@@ -841,6 +842,18 @@ class BuildMenu(tk.Frame):
         self._activate_fixed(self._ornaments_btn)
         section = self.dm.get_menu_section(self._current_region or '', 'ornaments')
         self._fill_strip(section.get('items', []))
+
+    def _show_stamps(self):
+        self._activate_fixed(self._stamps_btn)
+        region = self._current_region or ''
+        guid = next((g for g, r in STAMP_ENTRY_GUIDS.items() if r == region), None)
+        if guid is None:
+            self._fill_strip([])
+            return
+        section = self.dm.get_menu_section(region, 'infrastructure')
+        entry = next((it for it in section.get('items', []) if it.get('guid') == guid),
+                     {'guid': guid, 'name': {'english': 'Stamps', 'german': 'Stempel'}})
+        self._fill_strip(self._stamps_category(entry)['items'])
 
     def _activate_fixed(self, active: MenuButton):
         for btn in self._tier_btns.values():
@@ -863,6 +876,8 @@ class BuildMenu(tk.Frame):
                 self._add_chain_icon(item)
             elif t == 'category':
                 self._add_category_icon(item)
+            elif t in ('stamp', 'stamp_action'):
+                self._add_stamp_icon(item)
         # Cancel any pending check and schedule a fresh one after geometry settles
         if self._scrollbar_check_id is not None:
             self.after_cancel(self._scrollbar_check_id)
@@ -920,6 +935,20 @@ class BuildMenu(tk.Frame):
             btn = IconButton(wrapper, size=ICON_STRIP_SIZE, icon=icon, tooltip=name, color=BG_MAIN, command=None)
         btn.pack(side=tk.TOP)
 
+    def _add_stamp_icon(self, item: dict):
+        """A game stamp (click: attach to the cursor) or a stamp action in the strip."""
+        wrapper, _ = self._make_strip_wrapper(has_indicator=False)
+        if item['type'] == 'stamp':
+            st = item['stamp']
+            icon, tip = _stamp_icon(st.icon_guid, self.dm, ICON_STRIP_SIZE), st.name
+            cmd = lambda e=st: self.app.place_stamp(e)
+        else:
+            icon = _load_icon_from_path(item.get('icon', ''), ICON_STRIP_SIZE)
+            tip = self._loc(item.get('name', ''))
+            cmd = lambda a=item['action']: self.app.stamp_action(a)
+        IconButton(wrapper, size=ICON_STRIP_SIZE, icon=icon, tooltip=tip,
+                   color=BG_SECTION, command=cmd).pack(side=tk.TOP)
+
     def _add_chain_icon(self, item: dict):
         """Show the end-product (tier-0) icon for a production chain."""
         buildings = item.get('buildings', [])
@@ -973,6 +1002,7 @@ class BuildMenu(tk.Frame):
             lang=self.app.language,
             on_select_building=self._on_building_selected,
             on_open_item=self._on_open_item_from_popup,
+            region=self._current_region,
         )
 
         # Height - chain uses per-row constant; categories use fixed content height

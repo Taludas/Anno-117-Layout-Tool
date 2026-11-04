@@ -53,6 +53,9 @@ CATEGORY_COLORS = {
     "Amenity":               "#ff0000",
     "Roman Residence":       "#A1EAEA",
     "Celtic Residence":      "#A1EAEA",
+    "Romano-Celtic Residence": "#A1EAEA",
+    "Aegyptian Residence":   "#A1EAEA",
+    "Graeco-Roman Residence": "#A1EAEA",
     "Arable Farm":           "#FFA500",
     "Cultivation Area":      "#FFA500",
     "Livestock Farm":        "#ADFF2F",
@@ -79,13 +82,18 @@ CATEGORY_COLORS = {
     "Marvel":                "#FFDAB9",
     "Marvellous Mosaics":    "#c0b828",
     "Monument— Marvel":      "#FFDAB9",  # raw game data uses an em dash here, not a space
+    "Monument":              "#FFDAB9",
+    "Pyramid Project":       "#FFDAB9",
     "City Watch":            "#ff0000",
     "Recruitment Building":  "#8B4513",
     "Defensive Building":    "#8B4513",
     "Harbour Building":      "#2060a0",
     "Specialist Building":   "#FF1493",
+    "Emperor Representative": "#FF1493",
+    "Free Trader":           "#FF1493",
     "Building Module":       "#8FBC8F",
     "Ground Patterns":       "#404040",
+    "Landscaping Patterns":  "#706040",
     "Ornament":              "#706040",
 }
 CATEGORY_COLOR_DEFAULT = "#456080"
@@ -94,12 +102,21 @@ CATEGORY_COLOR_DEFAULT = "#456080"
 REGION_DISPLAY = {
     "Roman": "Latium",
     "Celtic": "Albion",
+    "Egyptian": "Aegyptus",
+}
+
+# Region glyph icons (white on transparent), from the game's UI
+REGION_ICONS = {
+    "Roman":    "data/ui/fhd/base/icon_content/generic/icon_2d_region_heartlands.png",
+    "Celtic":   "data/ui/fhd/base/icon_content/generic/icon_2d_region_wetlands.png",
+    "Egyptian": "data/ui/fhd/dlc03/icon_content/generic/icon_2d_region_egypt.png",
 }
 
 # Tier order
 TIER_ORDER = {
     "Roman": ["Liberti", "Plebeians", "Equites", "Patricians"],
     "Celtic": ["Waders", "Smiths", "Aldermen", "Mercators", "Nobles"],
+    "Egyptian": ["Threshers", "Potters", "Chanters", "Scribes", "Gymnasiarchs"],
 }
 
 # App settings

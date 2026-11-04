@@ -1,18 +1,19 @@
 # ─── Anno 117 Layout Tool – build targets ────────────────────────────────────
 #
 # Requirements (install once):
-#   pip install pyinstaller
+#   pip install pyinstaller PySide6-Essentials Pillow
 #
 # Usage:
 #   make exe      – build dist/Anno117LayoutTool.exe  (Windows)
 #   make clean    – remove build artefacts
 # ─────────────────────────────────────────────────────────────────────────────
 
-APP_NAME  := Anno 117 Layout Tool
-MAIN      := main.py
-ICON      := data/ui/app_icon.ico
-DIST_DIR  := dist
-BUILD_DIR := build
+APP_NAME  = Anno 117 Layout Tool
+# Qt user interface (main.py is the old Tk version)
+MAIN      = main_qt.py
+ICON      = data/ui/app_icon.ico
+DIST_DIR  = dist
+BUILD_DIR = build
 
 # PyInstaller --add-data separator: ';' on Windows (cmd / Git-Bash + GNU make),
 # ':' on Linux / macOS.

@@ -7,6 +7,7 @@ from tkinter import filedialog
 import json
 import os
 
+from ui_common import load_settings, save_settings   # noqa: F401 (re-exported)
 from config import (
     BG_MAIN, BG_SECTION, BG_HOVER, FG_MAIN, FG_DIM, FG_GOLD, FG_SEPARATOR,
     BORDER_GOLD, BORDER_COLOR,
@@ -46,39 +47,6 @@ def make_checkbox(parent, text: str, variable: tk.BooleanVar, bg=BG_SECTION, fon
         w.bind('<Button-1>', _toggle)
     _refresh()
     return f
-
-
-def load_settings() -> dict:
-    """Load application settings from disk."""
-    defaults = {
-        'language': 'english',
-        'first_run': True,
-        'export_include_info': False,
-        'building_color_overrides': {},
-        'category_color_overrides': {},
-        'light_mode': False,
-        'show_45_grid': True,
-        'road_show_outline': True,
-        'road_show_icon': True,
-        'module_show_icon': True,
-        'line_mode': False,
-        'module_rect_mode': False,
-    }
-    if os.path.exists(SETTINGS_FILE):
-        try:
-            with open(SETTINGS_FILE, encoding='utf-8') as f:
-                data = json.load(f)
-            defaults.update(data)
-        except Exception:
-            pass
-    return defaults
-
-
-def save_settings(settings: dict):
-    """Persist application settings to disk."""
-    os.makedirs(SETTINGS_DIR, exist_ok=True)
-    with open(SETTINGS_FILE, 'w', encoding='utf-8') as f:
-        json.dump(settings, f, indent=2)
 
 
 class LanguageDialog(tk.Toplevel):

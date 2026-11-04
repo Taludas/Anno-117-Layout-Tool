@@ -2,6 +2,7 @@
 Anno 117 Layout Tool - Data Manager
 Loads and provides access to building-data.json and construction-menu.json
 """
+import re
 import json
 import os
 import math
@@ -29,6 +30,90 @@ ATTRIBUTE_DISPLAY_NAMES: dict = {
 ITEM_RARITY_ORDER: dict = {
     'Common': 0, 'Rare': 1, 'Epic': 2, 'Legendary': 3, 'Unique': 4,
 }
+
+# ── Aegyptus riverbank (Nile embankment) rules ───────────────────────────────
+# Taken from the game's asset templates (ProductionEmbankment*, EmbankmentReplacement,
+# FreeAreaType/TerrainType2 = Embankment). building-data.json leaves the riverbank
+# farm variants out, so they are synthesised from their normal farm at load time.
+# normal farm guid: (riverbank farm guid, riverbank field module guid, riverbank module limit)
+EMBANKMENT_FARMS: dict[int, tuple[int, int, int]] = {
+    151993: (155404, 155577, 80),    # Barley
+    152142: (155405, 155578, 80),    # Flax
+    151994: (155406, 155579, 70),    # Sesame
+    152143: (155407, 155576, 100),   # Wheat
+    152144: (155408, 155575, 60),    # Hemp
+    152151: (155409, 155413, 60),    # Oats
+}
+# Warehouses have a riverbank twin as well (template WarehouseEmbankment).
+EMBANKMENT_WAREHOUSES: dict[int, int] = {149842: 182646, 149848: 182647, 149849: 182648}
+# Everything with the game's normal/riverbank switch: normal guid -> riverbank guid
+EMBANKMENT_VARIANTS: dict[int, int] = {**{n: rb for n, (rb, _m, _l) in EMBANKMENT_FARMS.items()},
+                                       **EMBANKMENT_WAREHOUSES}
+EMBANKMENT_NORMAL_OF: dict[int, int] = {rb: n for n, rb in EMBANKMENT_VARIANTS.items()}
+# Field modules that may only be placed on riverbank tiles (incl. the Reed Patch)
+EMBANKMENT_MODULES = frozenset({152002} | {m for _rb, m, _l in EMBANKMENT_FARMS.values()})
+# Buildings whose footprint must sit on riverbank tiles (templates ProductionEmbankment*
+# without a normal twin): Mud Drier, Reed Gatherer, Beadmaker, Wild Goose Chaser, Big Game Hunter
+EMBANKMENT_BUILDINGS = frozenset({151998, 151997, 152064, 151999, 152000})
+# Free-area buildings whose needed area counts riverbank tiles only:
+# Beadmaker, Wild Goose Chaser, Big Game Hunter
+EMBANKMENT_FREE_AREA = frozenset({152064, 151999, 152000})
+
+# Aegyptus "Dry" field module variants (fields on non-irrigated soil, template
+# <ModuleIrrigation><IrrigationRequirement>Dry) -> the regular field module.
+DRY_FIELD_BASE: dict[int, int] = {
+    154068: 151995,   # Barley
+    154069: 152148,   # Flax
+    154070: 151996,   # Sesame
+    154056: 152146,   # Wheat
+    154039: 152147,   # Grapes
+    154057: 152149,   # Hemp
+    153555: 152154,   # Oats
+    154040: 152157,   # Lavender
+    154058: 152158,   # Olives
+    154041: 152150,   # Pomegranates
+}
+
+_RIVERBANK_SUFFIX = {'english': 'Riverbank', 'german': 'Flussufer'}
+
+# Slot asset GUID -> (kind, fixed).  Fixed slots exist in every game; of the random
+# ones the map generator activates only some (assets.xml: ActivateAll /
+# MapGeneratorSlotCount).  M = mountain, R = river, S = Albion marsh.
+SLOT_ASSETS: dict[int, tuple[str, bool]] = {
+    2882:   ('M', False),   # Slot Roman Mountain
+    37926:  ('M', True),    # Fixed Slot Roman Mountain
+    5281:   ('M', False),   # Slot Celtic Mountain
+    38473:  ('M', True),    # Fixed Slot Celtic Mountain
+    150580: ('M', False),   # Slot Egyptian Mountain Random
+    150581: ('M', True),    # Slot Egyptian Mountain Fixed
+    2969:   ('R', False),   # Slot Roman River
+    38471:  ('R', True),    # FixedSlot Roman River
+    5282:   ('S', False),   # Slot Celtic Marsh
+}
+SLUICE_GATE = 9035          # the Albion building that goes on marsh slots
+
+# assets.xml/templates.xml TerrainType "Water;Coast" or "Coast": may stand on coast and
+# harbour tiles only.
+COASTAL_BUILDINGS = frozenset({
+    2796, 2955, 2956, 2957, 2958, 3402, 3403, 3406, 4115, 5278, 6054, 7037, 7038, 7039, 8431, 8580,
+    8586, 10929, 29340, 29663, 31608, 31611, 33047, 33048, 37203, 37204, 38383, 41342, 41581, 42436,
+    145104, 149683, 149791, 150642, 150645, 152204, 152205, 153010, 153121, 153332, 154552, 154720,
+    155936, 159123, 174715, 174716, 179570, 179571})
+QUAYS = frozenset({41342, 42436, 152205})
+# Depots: with the right tech they no longer need to touch the shore.
+DEPOTS = frozenset([4115, 29663, 159123])
+# TerrainType Water;Coast;NormalLand: towers that can also stand out on the water.
+WATER_TOWERS = frozenset({27890, 29546, 50972, 50974, 54955, 54990, 55002})
+# TerrainType containing both Coast and NormalLand: fine on either.
+COAST_OR_LAND_BUILDINGS = frozenset({27890, 29546, 50972, 50974, 54955, 54990, 55002, 149792, 153008,
+                                     153397, 153398, 153399, 156001, 156008, 156009, 156010})
+# A typical building per slot kind: all buildings of a kind share one footprint.
+SLOT_REFERENCE_BUILDING = {'M': 2918, 'R': 2970, 'S': SLUICE_GATE}
+
+# Island files nobody can settle: decoration, campaign and third-party islands,
+# and the Aegyptus quadrants (the containers the valley islands are cut from).
+_NOT_SETTABLE_ISLAND = re.compile(
+    r'deco|campaign|3rdparty|trader|pirate|sectorproject|vill?age|quadrant', re.IGNORECASE)
 
 
 class BuildingData:
@@ -160,7 +245,22 @@ def _snap_45_anchor(gx_raw: float, gy_raw: float, nw: int, nh: int) -> tuple:
     return cx_snap - bbox_half, cy_snap - bbox_half
 
 
-_ROAD_LIKE_INFRA_NAMES = frozenset({'Aqueduct', 'Drainage Channel'})
+_ROAD_LIKE_INFRA_NAMES = frozenset({'Aqueduct', 'Drainage Channel', 'Water Channel'})
+
+_LINEAR_PIECE_WORDS = ('Wall', 'Palisade', 'Hedge')
+
+
+def _is_linear_piece(bd: 'BuildingData') -> bool:
+    """Pieces of a drawn network (roads, aqueducts, channels, walls, hedges).
+    On the 45° grid each one is a 2×2 diamond centred on a network node."""
+    cat = bd.get_category_english()
+    if 'Road' in cat:
+        return True
+    if cat == 'Infrastructure Building' and bd.get_name('english') in _ROAD_LIKE_INFRA_NAMES:
+        return True
+    return (bd.width == 1 and bd.height == 1
+            and any(w in bd.get_name('english') for w in _LINEAR_PIECE_WORDS))
+
 
 def _get_45_grid_counts(bd: 'BuildingData', rotation: int) -> tuple:
     """
@@ -169,10 +269,7 @@ def _get_45_grid_counts(bd: 'BuildingData', rotation: int) -> tuple:
     2×2 in the 45° grid so consecutive diagonal tiles share an edge.
     For other buildings: 45°/225° uses (width, height); 135°/315° swaps them.
     """
-    cat = bd.get_category_english()
-    if 'Road' in cat:
-        return (2, 2)
-    if cat == 'Infrastructure Building' and bd.get_name('english') in _ROAD_LIKE_INFRA_NAMES:
+    if _is_linear_piece(bd):
         return (2, 2)
     rot = rotation % 360
     if rot in (45, 225):
@@ -245,6 +342,28 @@ class DataManager:
         for guid_str, data in raw.items():
             bd = BuildingData(data)
             self.buildings[bd.guid] = bd
+        self._synthesise_embankment_farms(raw)
+
+    def _synthesise_embankment_farms(self, raw: dict):
+        """Add the riverbank variant of each embankment farm and its field module,
+        cloned from the normal farm/module with the riverbank guids and module limit."""
+        def _suffixed(names: dict) -> dict:
+            en = _RIVERBANK_SUFFIX['english']
+            return {lang: f"{n} ({_RIVERBANK_SUFFIX.get(lang, en)})"
+                    for lang, n in (names or {}).items()}
+
+        for normal, (rb_guid, rb_module, rb_limit) in EMBANKMENT_FARMS.items():
+            farm = raw.get(str(normal))
+            if not farm or rb_guid in self.buildings:
+                continue
+            module = raw.get(str(farm.get('moduleGUID')))
+            if module and rb_module not in self.buildings:
+                m = dict(module, guid=rb_module, name=_suffixed(module.get('name')))
+                self.buildings[rb_module] = BuildingData(m)
+            f = dict(farm, guid=rb_guid, name=_suffixed(farm.get('name')),
+                     moduleGUID=rb_module, moduleLimit=rb_limit,
+                     additionalModuleGUID=None)
+            self.buildings[rb_guid] = BuildingData(f)
 
     def _load_construction_menu(self):
         path = resource_path('data/construction-menu.json')
@@ -256,10 +375,48 @@ class DataManager:
 
     def _apply_menu_overrides(self):
         """Inject tool-specific menu entries not present in the generated JSON."""
+        # The game's "Tools" category (Demolish, Relocate, Upgrade, Cosmetic
+        # Tool, Notae, ...) has no meaning in the layout tool.
+        def _drop_tools(items: list) -> list:
+            kept = []
+            for it in items:
+                name = it.get('name')
+                eng = name.get('english') if isinstance(name, dict) else name
+                if it.get('type') == 'category' and eng == 'Tools':
+                    continue
+                if isinstance(it.get('items'), list):
+                    it['items'] = _drop_tools(it['items'])
+                kept.append(it)
+            return kept
+        for region_data in self.construction_menu.values():
+            if isinstance(region_data, dict):
+                for section in region_data.values():
+                    if isinstance(section, dict) and isinstance(section.get('items'), list):
+                        section['items'] = _drop_tools(section['items'])
+
+        # Some ornaments come without a building category in the extracted
+        # data (e.g. Trimmed Hedge), which makes them unplaceable.  Anything
+        # listed under Ornaments gets the Ornament category.
+        ornament_cat = next((b.building_category for b in self.buildings.values()
+                             if b.get_category_english() == 'Ornament'), None)
+        def _menu_guids(items: list):
+            for it in items:
+                if it.get('type') == 'building' and it.get('guid') is not None:
+                    yield it['guid']
+                if isinstance(it.get('items'), list):
+                    yield from _menu_guids(it['items'])
+        if ornament_cat is not None:
+            for region_data in self.construction_menu.values():
+                orn = region_data.get('ornaments', {}) if isinstance(region_data, dict) else {}
+                for guid in _menu_guids(orn.get('items', [])):
+                    bd = self.buildings.get(guid)
+                    if bd is not None and not bd.is_placeable():
+                        bd.building_category = ornament_cat
         overrides = [
             # (region, guid_to_insert)
-            ('Roman',  3402),   # Trading Post → Roman  Harbour Buildings
-            ('Celtic', 7037),   # Trading Post → Celtic Harbour Buildings
+            ('Roman',    3402),    # Trading Post → Roman    Harbour Buildings
+            ('Celtic',   7037),    # Trading Post → Celtic   Harbour Buildings
+            ('Egyptian', 149683),  # Riverside Trading Post → Egyptian Harbour Buildings
         ]
         for region, guid in overrides:
             try:
@@ -283,6 +440,11 @@ class DataManager:
         tier_residences = {
             'Roman':  {'Liberti': 3087, 'Plebeians': 3141, 'Equites': 3142, 'Patricians': 3145},
             'Celtic': {'Waders': 6414, 'Smiths': 6471, 'Aldermen': 6472, 'Mercators': 6475, 'Nobles': 6514},
+            # Note: the "Priest Residence" building (150585) sits under the
+            # "Chanters" tier tab, not a "Priests" tab - confirmed against the
+            # live construction-menu.json tier list.
+            'Egyptian': {'Threshers': 149684, 'Potters': 150584, 'Chanters': 150585,
+                        'Scribes': 150586, 'Gymnasiarchs': 150587},
         }
         for region, by_tier in tier_residences.items():
             try:
@@ -301,6 +463,21 @@ class DataManager:
                         items.insert(0, entry)
             except (KeyError, TypeError, AttributeError):
                 pass
+
+        # Aegyptus tier icons: the menu references construction-menu portraits that the
+        # extraction doesn't ship; use the matching workforce icons instead.
+        _wf = 'data/ui/fhd/dlc03/icon_content/workforce/icon_2d_{}_workforce.png'
+        tier_icon_fallback = {
+            'Threshers': _wf.format('thresher'), 'Potters': _wf.format('potter'),
+            'Chanters': _wf.format('priestress'), 'Scribes': _wf.format('scribe'),
+            'Gymnasiarchs': _wf.format('gymnasiarch'),
+        }
+        for region_menu in self.construction_menu.values():
+            for tier in region_menu.get('tiers', []) if isinstance(region_menu, dict) else []:
+                icon = tier.get('icon')
+                fallback = tier_icon_fallback.get((tier.get('name') or {}).get('english'))
+                if fallback and (not icon or not os.path.exists(resource_path(icon))):
+                    tier['icon'] = fallback
 
     def _load_products(self):
         path = resource_path('data/product-data.json')
@@ -377,6 +554,11 @@ class DataManager:
 
     def get_island_names(self) -> list:
         return sorted(self._island_data.keys())
+
+    def get_settable_island_names(self) -> list:
+        """Islands a player can settle (what the Load Island list offers).  Savegames
+        and layouts may still refer to the others through get_island_names."""
+        return [n for n in self.get_island_names() if not _NOT_SETTABLE_ISLAND.search(n)]
 
     def get_island(self, name: str) -> dict | None:
         return self._island_data.get(name)
@@ -662,7 +844,8 @@ class DataManager:
     def compute_radius_bonuses(self, building_guid: int, in_range_guids: list,
                                active_tech_guids: set = None,
                                active_item_guids: set = None,
-                               boosted_item_guids: set = None) -> list:
+                               boosted_item_guids: set = None,
+                               in_range_by_scope: dict = None) -> list:
         """Compute summed AdditionalAttributes bonuses from functional effects, activated tech
         effects, and activated item effects (AdditionalFunctionalEffect items) - this building's
         own outgoing contribution to the buildings in its radius, for the single-building info
@@ -691,18 +874,27 @@ class DataManager:
             elif contribution < 0:
                 neg[attr] = neg.get(attr, 0.0) + contribution
 
+        def _scoped(effect) -> list:
+            """Buildings in range of this effect's own scope: a street-distance
+            building (Aegyptian Villa) still reaches by radius with Radius-scoped
+            effects such as its items (see CanvasCore.get_in_range_guids_by_scope)."""
+            if in_range_by_scope:
+                return in_range_by_scope.get(effect.get('effectScope'), in_range_set)
+            return in_range_set
+
         for effect_guid in effect_guids:
             effect = self.effects.get(str(effect_guid))
             if not effect or effect.get('effectScope') not in ('Radius', 'StreetDistance'):
                 continue
             target_set = self.resolve_targets(effect.get('targets', []))
+            in_range_eff = _scoped(effect)
             # Split by whether the target shares the source's own GUID: a positive
             # buff never applies between buildings of the same type (e.g. two
             # Bakeries don't boost each other's money), but a negative debuff
             # does still apply between them (three Bakeries in range of each
             # other all still take each other's -2 fire safety).
-            matching_diff = sum(1 for g in in_range_set if g in target_set and g != building_guid)
-            matching_same = sum(1 for g in in_range_set if g in target_set and g == building_guid)
+            matching_diff = sum(1 for g in in_range_eff if g in target_set and g != building_guid)
+            matching_same = sum(1 for g in in_range_eff if g in target_set and g == building_guid)
             if matching_diff == 0 and matching_same == 0:
                 continue
             for buff_guid in effect.get('buffs', []):
@@ -726,9 +918,9 @@ class DataManager:
             pse = self.effects.get(str(bd.public_service_effect))
             if pse and pse.get('effectScope') in ('Radius', 'StreetDistance'):
                 pse_targets = self.resolve_targets(pse.get('targets', []))
-                pse_matching_diff = sum(1 for g in in_range_set
+                pse_matching_diff = sum(1 for g in _scoped(pse)
                                         if g in pse_targets and g != building_guid)
-                pse_matching_same = sum(1 for g in in_range_set
+                pse_matching_same = sum(1 for g in _scoped(pse)
                                         if g in pse_targets and g == building_guid)
                 if pse_matching_diff > 0 or pse_matching_same > 0:
                     for buff_guid in pse.get('buffs', []):
@@ -765,7 +957,8 @@ class DataManager:
                                              in_range_instances: list,
                                              active_tech_guids: set = None,
                                              active_item_guids: set = None,
-                                             boosted_item_guids: set = None) -> dict:
+                                             boosted_item_guids: set = None,
+                                             in_range_by_scope: dict = None) -> dict:
         """Like compute_radius_bonuses, but keyed per individual target instance instead of
         pre-summed across all matching targets. Callers aggregating contributions from MULTIPLE
         overlapping source buildings (e.g. a colony-wide total) need per-target amounts so they
@@ -774,6 +967,7 @@ class DataManager:
         double-counts positive overlaps.
 
         in_range_instances: list of (instance_id, guid) for buildings in this source's radius.
+        in_range_by_scope: optional {effectScope: in_range_instances} per effect scope.
         Returns {instance_id: [(attr, amount, icon, display), ...]}."""
         bd = self.buildings.get(building_guid)
         if not bd:
@@ -792,7 +986,8 @@ class DataManager:
             if not effect or effect.get('effectScope') not in ('Radius', 'StreetDistance'):
                 continue
             target_set = self.resolve_targets(effect.get('targets', []))
-            matching_instances = [(iid, g) for iid, g in in_range_instances if g in target_set]
+            scoped = (in_range_by_scope or {}).get(effect.get('effectScope'), in_range_instances)
+            matching_instances = [(iid, g) for iid, g in scoped if g in target_set]
             if not matching_instances:
                 continue
             for buff_guid in effect.get('buffs', []):
@@ -819,7 +1014,8 @@ class DataManager:
             pse = self.effects.get(str(bd.public_service_effect))
             if pse and pse.get('effectScope') in ('Radius', 'StreetDistance'):
                 pse_targets = self.resolve_targets(pse.get('targets', []))
-                pse_matching_instances = [(iid, g) for iid, g in in_range_instances
+                pse_matching_instances = [(iid, g) for iid, g in
+                                          (in_range_by_scope or {}).get(pse.get('effectScope'), in_range_instances)
                                           if g in pse_targets]
                 if pse_matching_instances:
                     for buff_guid in pse.get('buffs', []):

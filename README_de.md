@@ -1,6 +1,6 @@
 # Anno 117 Layout Tool
 
-Ein kachelbasierter Layout-Planer für **Anno 117: Pax Romana**. Plane deine Stadtbezirke und Produktionsketten offline, visualisiere Wirkungsradien und Straßenreichweiten und exportiere dein fertiges Layout als PNG.
+Ein kachelbasierter Layout-Planer für **Anno 117: Pax Romana**. Plane deine Stadtbezirke und Produktionsketten offline, visualisiere Wirkungsradien und Straßenreichweiten und exportiere dein fertiges Layout als PNG - oder als **Stempel**, den du direkt in Anno 117 platzieren kannst.
 
 ![Thumbnail](thumbnail_de.jpg)
 
@@ -21,6 +21,10 @@ pip install -r requirements.txt
 python main.py
 ```
 
+**Spieldaten nach einem Spiel-Update aktualisieren** (beim Start aus dem Quellcode):
+- `python extract_icons.py` - extrahiert alle von der App genutzten Icons neu aus dem installierten Spiel (DDS → PNG, 128×128). Benötigt RdaConsole; der Spielordner mit `--game-dir` geändert werden.
+- `python extract_islands.py --info-dir <Ordner mit .a7minfo-Dateien>` - erzeugt `data/island_data.json` neu aus den Inseldateien in `island_files/`.
+
 ---
 
 ## Features
@@ -40,6 +44,7 @@ python main.py
   - Grade-Straßen-Werkzeug aktivieren
   - Villa/Offizium-Radius - zeigt den Radius jeder platzierten Gouverneursvilla/jedes Offiziums dauerhaft an
   - Reichweiten-Hervorhebung - hebt Gebäude innerhalb eines Villa-/Offizium-Radius neonblau hervor
+  - Ceres: +50% Farm Fields - plant mit aktivem Effekt *Ceres‘ Segen: Vervactors Pflug*: Farmen und Plantagen erlauben 50 % mehr Modulfläche
 
 ---
 
@@ -60,14 +65,27 @@ Klicke ein Gebäude im Baumenü an, um den Baumodus zu aktivieren (Gebäude hän
 
 Alle acht Orientierungen (0°–315°, in 45°-Schritte) werden unterstützt. Gebäude rasten automatisch in die korrekte Grid-Familie ein.
 
+- **1×1-Farmfelder** drehen nur in 90°-Schritten - das Spiel schneidet 45°-Felder ab, die mit 90°-Feldern gemischt werden, und 90°-Felder mit automatischen Halb-/Viertelkacheln füllen jede Fläche. Weiden und größere Felder (z. B. Lotus) behalten alle acht Ausrichtungen.
+- **Diagonale Straßen, Aquädukte, Kanäle, Mauern, Hecken und Tore** rasten auf Kachelmitten ein - die einzigen Positionen, an denen das Spiel sie bauen kann.
+
 #### Komfort-Baumodi
 
 | Modus | Aktivierung | Verhalten |
 |-------|------------|-----------|
-| Straßen-Werkzeug | Straße oder Kanal auswählen, dann ziehen | Platziert Kacheln entlang des Ziehpfades; höherwertige Straßen verdrängen niederwertige automatisch (Dirt < Paved < Marble) |
+| Netz-Werkzeug | Straße, Aquädukt, Kanal, Mauer, Palisade oder Hecke auswählen, dann ziehen | Platziert Kacheln entlang des Ziehpfades; höherwertige Straßen verdrängen niederwertige automatisch (Dirt < Paved < Marble) |
 | Wohnblock-Werkzeug | Wohngebäude auswählen, dann ziehen | Füllt einen max. 2 Gebäude breiten, beliebig langen Block entlang der Zugrichtung |
-| Modul-Rechteckfüllung | Checkbox *Modul-Rechteckfüllung* aktivieren | Anker → Ecke ziehen, um ein Rechteck mit Feldern oder Modulen zu füllen |
-| Grade-Straßen-Werkzeug | Checkbox *Grade-Straßen-Werkzeug* aktivieren | Erster Klick setzt Startpunkt; zweiter Klick verlegt eine gerade Reihe bis zum Endpunkt |
+| Modul-Rechteckfüllung | Checkbox *Modul-Rechteckfüllung* aktivieren | Anker → Ecke ziehen, um ein Rechteck mit Feldern oder Modulen zu füllen; wächst von der Farm aus nach außen |
+| Gerade-Linie-Werkzeug | Checkbox *Grade-Straßen-Werkzeug* aktivieren | Erster Klick setzt Startpunkt; zweiter Klick verlegt eine gerade Reihe bis zum Endpunkt (Straßen, Aquädukte, Kanäle, Mauern, Hecken) |
+
+#### Farmfelder
+
+Farmfelder folgen den Regeln des Spiels - ein Layout, das im Tool stimmt, kommt auch im Spiel so heraus:
+
+- **Halbe und Viertelkacheln** - wo eine Feldkachel mit einem 45°-Gebäude, einer Straße oder einem Aquädukt kollidieren würde, werden nur die freien Dreiecke gesetzt, damit Felder sauber an diagonale Straßen und Häuser grenzen. Aquäduktbögen dürfen Felder überspannen.
+- **Nur kantenverbundene Felder** - das Spiel behält nur den Teil eines Feldes, der über Kanten mit der Farm verbunden ist. Teile, die nur an einer Ecke anliegen, werden nicht platziert; bestehende werden im Gebäudepanel als *Cut off* angezeigt.
+- **Modullimit nach Fläche** - das Limit zählt die bedeckte Fläche (eine halbe Kachel zählt 0,5). Die Platzierung stoppt am Limit; das Panel zeigt zusätzlich den (abgerundeten) Wert, den das Spiel anzeigt.
+- **Flussufer-Farmen (Aegyptus)** - Hafer-, Weizen-, Gersten-, Flachs-, Sesam- und Hanffarmen werden automatisch zur Flussufer-Variante, wenn sie überwiegend auf Flussufer-Kacheln stehen; das Gebäudepanel hat einen Schalter zum Wechseln der Variante. Reine Flussufer-Gebäude (z. B. Schlammtrockner, Schilffelder) lassen sich nur auf Flussufer-Kacheln platzieren, und Perlenmacher, Wildgansjäger und Großwildjäger zählen nur Flussufer-Kacheln als freie Fläche.
+- **Modulradius** - Module mit Bauradius (z. B. Weiden) müssen mit ihrer Mitte im Radius der Farm liegen.
 
 ---
 
@@ -94,8 +112,8 @@ Alle acht Orientierungen (0°–315°, in 45°-Schritte) werden unterstützt. Ge
 
 Mehrgebäude-Gruppen bewahren Typ, Rotation und relativen Abstand jedes Gebäudes. Vor dem Platzieren kann die Gruppe rotiert werden:
 
-- **Ohne Straßen in der Auswahl** - Rotation in 45°-Schritten
-- **Mit Straßen in der Auswahl** - Rotation in 90°-Schritten (siehe *Bekannte Probleme*)
+- **Ohne Straßen oder 1×1-Felder in der Auswahl** - Rotation in 45°-Schritten
+- **Mit Straßen oder 1×1-Feldern in der Auswahl** - Rotation in 90°-Schritten (siehe *Bekannte Probleme*)
 
 Beim Ziehen einer Mehrfachauswahl bewegt sich die gesamte Gruppe **starr als Block**: Wenn ein Gebäude kollidieren würde, bleibt die ganze Gruppe stehen.
 
@@ -134,15 +152,48 @@ Gouverneursvillen und Offizien haben eigene Overlay-Werkzeuge, da sich ihre Wirk
 
 Beim Platzieren eines Gebäudes mit freien Kacheln im Radius (Forstwirtschaft, Anbau) wird ebenso der Einflussradius aller anderen solchen Gebäude auf der Karte gleichzeitig angezeigt, unabhängig vom Gebäudetyp, um Überschneidungen zu vermeiden.
 
+#### Villa- & Offizien-Planer
+
+**Island ▸ Villa & Officia Planner…** sucht Positionen für Villa und Offizien, die möglichst viele Landkacheln der Insel abdecken:
+
+1. Position der Villa wählen: die bereits platzierte Villa, eine auf der Karte gewählte Position oder ein Vorschlag (beste Gesamtabdeckung, meiste Bergslots, meiste Flussslots, meiste Küsten- und Hafenkacheln, meiste Marschkacheln auf Albion, meiste Uferkacheln auf Aegyptus). Die Checkbox **45° grid** schaltet den ganzen Plan zwischen den beiden Rastern um.
+2. **Calculate Officia** platziert nach den Blockierregeln des Spiels so viele Offizien wie möglich um sie herum. Das Ergebnis bleibt eine Vorschau, bis du auf **Apply to Layout** klickst (ein Rückgängig-Schritt). Eine erneute Berechnung verbessert dasselbe Layout weiter.
+
+Auf Aegyptus und Albion legt die Einstellung **Cover** fest, was zählt: alle Landkacheln, Uferkacheln oder Marschkacheln.
+
+Radien dürfen sich berühren, aber nicht überschneiden. Villen bleiben von Marsch und Flussufer fern, Offizien vom Flussufer, beide von Küstenkacheln außer der Reihe direkt am normalen Land. Offizien dürfen auf Albions Marsch stehen, das Spiel verlangt aber, dass sie vorher mit Kanälen trockengelegt wird (der Planer zeigt an, wie viele das betrifft). Küsten- und Hafenkacheln zählen nicht zur Abdeckung. Bestehende Gebäude blockieren Positionen, der Planer eignet sich also am besten für eine leere Insel, die du danach als Stempel speicherst.
+
+---
+
+#### Depot-Planer
+
+**Island ▸ Depot Planner…** (Latium und Albion) bringt so viele Depots wie möglich in jedem Hafenbereich der Insel unter oder legt zuerst eine Reihe Handelsstege an der Seeseite an, mit den Depots dahinter. Gebäude auf der Karte bleiben stehen, Kais dürfen darunter liegen. Das Ergebnis bleibt eine Vorschau, bis du es übernimmst; jedes Depot braucht im Spiel eine Depot-Genehmigung, und der Planer warnt, wenn ein Plan ein Hafengebäude vom offenen Meer abschneidet.
+
+---
+
+### Gebäudeslots
+
+Die Berg-, Fluss- und Marschslots der Insel werden aus den Inseldateien des Spiels gelesen und auf der Insel angezeigt: **M** / **R** / **S**, durchgezogener Rahmen für feste Slots, gestrichelt für zufällige Slots, die der Kartengenerator aktivieren kann oder nicht. Eine aus einem Spielstand importierte Insel zeigt nur die Slots, die es in diesem Spiel wirklich gibt. Mit geladener Insel lassen sich Minen, Steinbrüche, Flussgebäude und Albions Schleusentor nur auf einem Slot ihrer Art platzieren; sie rasten an einem freien Slot in Cursornähe ein, mit dessen exakter Position und Ausrichtung. Die Checkbox **Building Slots** blendet nur die Markierungen aus.
+
+### Küstenkacheln
+
+Küstenkacheln werden sandfarben dargestellt. Küstengebäude (Handelskontor, Fischerhütte, Kai usw.) stehen nur auf Küsten- und Hafenkacheln; auf Aegyptus müssen sie eine Küstenkachel berühren, auch Depots und Handelsstege. Normale Gebäude bleiben von Küstenkacheln fern, außer der Reihe direkt am normalen Land; Straßen, Mauern, Türme, Aquädukte und Ornamente dürfen beides nutzen. Die Inseldateien enthalten kein Küstenraster, daher werden die Kacheln aus dem Gelände abgeleitet: niedriges Land bis 5 Kacheln vom Hafen entfernt. Das passt zu etwa 99 % der Gebäude in den getesteten Spielständen, eine Kachel am Rand kann also vom Spiel abweichen.
+
+Spielstand-Importe werden so übernommen, wie sie sind. Stempel aus dem Spiel überspringen die Küsten- und Uferregeln, alles andere gilt weiter: Gelände, Slots und Überschneidungen mit anderen Gebäuden, auch den eigenen Teilen des Stempels.
+
+### Aegyptus-Flussufer
+
+Ufergebäude müssen mit allen Kacheln auf dem Flussufer stehen, alle anderen Gebäude dürfen keine Uferkacheln belegen. Farmen und Lagerhäuser mit dem Normal-/Ufer-Umschalter stehen ganz auf dem einen oder dem anderen und werden beim Platzieren zur passenden Variante. Straßen und Mauern dürfen das Ufer queren.
+
 ---
 
 ### Baumenü
 
-- **Regions-Tabs** - Römisch (Latium) / Keltisch (Albion); wechselt den gesamten Gebäudesatz
-- **Klassen-Tabs** - Liberti, Plebejer, Equites, Patrizier (Römisch) / Wanderer, Schmiede, Älteste, Merkatoren, Adlige (Keltisch)
-- **Feste Tabs** - Materialien, Infrastruktur, Ornamente
+- **Regions-Tabs** - Latium / Albion / Aegyptus, jeweils mit Regions-Icon; wechselt den gesamten Gebäudesatz
+- **Klassen-Tabs** - Liberti, Plebejer, Equites, Patrizier (Latium) / Wanderer, Schmiede, Älteste, Merkatoren, Adlige (Albion) / Kornleser, Töpfer, Priester, Schreiber, Gymnasiarchen (Aegyptus)
+- **Feste Tabs** - Materialien, Infrastruktur, Ornamente, **Stempel** (siehe *Stempel* unten)
 - **Schnellzugriff-Leiste** (je Region) - Straße, Gepflasterte Straße, Marmorstraße, Wohngebäude, Lagerhaus, Stadtwachen
-- **Produktionsketten-Popups** - zeigt den vollständigen Produktions-Baum; Klick auf ein Produkt wählt es zur Platzierung aus
+- **Produktionsketten-Popups** - zeigt den vollständigen Produktions-Baum; Klick auf ein Produkt wählt es zur Platzierung aus. Gebäude, die in einer anderen Region gebaut werden müssen, sind ausgegraut und tragen das Abzeichen dieser Region.
 - **Kategorie-Popups** - verschachtelte Popups für Unterkategorien, z.B. bei Ornamenten
 
 Popups bleiben offen, während Gebäude platziert werden. Sie schließen sich bei Rechtsklick oder Klick auf die leere Benutzeroberfläche.
@@ -158,6 +209,8 @@ Sichtbar oben rechts auf der Benutzeroberfläche, wenn ein Gebäude ausgewählt 
 - Freie Kacheln im Einflussradius (Gebäude mit freien Kacheln im Radius)
 - **Upgrade-Schaltfläche** - ersetzt das Gebäude direkt durch die nächste Stufe (Wohnhäuser, Monumente, Infrastruktur)
 - **Modul bauen-Schaltfläche** - Wechselt in den Modulplatzierungsmodus für dieses Gebäude. Die Module werden dann dem ausgewählten Gebäude zugeordnet und auf dessen erforderliche Modulanzahl für die Basisproduktivität von 100 % angerechnet. Wenn zwei oder mehr Gebäude mit Modulen eine gemeinsame Grenze haben, ändern sich ihre Farben automatisch, sodass man besser erkennen kann, welche Module zu welchem Gebäude gehören.
+- **Modullimit** - bedeckte Feldfläche / Limit (halbe Kacheln zählen 0,5, zusätzlich der abgerundete Wert, den das Spiel zeigt); rot bei Überschreitung. Eine Zeile *Cut off* erscheint, wenn Teile des Feldes nicht über Kanten mit der Farm verbunden sind. Die Checkbox *Ceres: +50% Farm Fields* erhöht das Limit von Farmen und Plantagen um 50 %.
+- **Variante-Schaltfläche** (Farmen in Aegyptus) - wechselt zwischen normaler und Flussufer-Variante der Farm, samt ihrer Felder
 - **Tech-Effekte-Schaltfläche** (wird angezeigt, sofern verfügbar) – öffnet ein Popup-Fenster mit einer Liste der verfügbaren Forschungs-Upgrades für dieses Gebäude. Hier können einzelne Effekte ein- oder ausgeschaltet werden; aktive Effekte werden sofort in der Radius-Einschlagskarte, der Anzahl der Ziele im Wirkungsbereich und den Bonussummen angezeigt.
 - **Itemeffekte-Schaltfläche** (wird angezeigt, sofern verfügbar) – öffnet ein Popup-Fenster mit einer Liste der verfügbaren Item-Upgrades für dieses Gebäude. Hier können einzelne Effekte ein- oder ausgeschaltet werden; aktive Effekte werden sofort im Informationsfeld des Gebäudes und in den Gesamtwerten angezeigt. Itemeffekte sind copy/paste beständig.
 - Aufschlüsselung der Bau- und Unterhaltskosten
@@ -204,6 +257,38 @@ Jede größere Aktion - Platzieren, Löschen, Verschieben, Straßentausch, Einf�
 
 ---
 
+### Stempel
+
+Das Tool liest und schreibt die **Stempel** des Spiels - Layouts wandern so in beide Richtungen zwischen Planer und Anno 117.
+
+#### Stempel aus dem Spiel verwenden
+
+Klicke auf die Schaltfläche **Stempel** neben *Ornamente* (oder auf den Eintrag *Stempel* unter *Infrastruktur*). Die Leiste zeigt deine Stempelordner und Stempel der aktiven Region aus `Dokumente\Anno 117 - Pax Romana\stamps`. Ein Klick auf einen Stempel hängt ihn als Vorschau an den Cursor - er lässt sich wie eine eingefügte Gruppe drehen und per Klick platzieren. Übernommen werden Gebäude, Straßen, Aquädukte, Wasserkanäle, Mauern mit Toren, Hecken und Farmfelder (inklusive halber und Viertelkacheln); Felder bleiben ihrer Farm zugeordnet.
+
+*Reload stamps from the game folder* (in derselben Leiste) lädt Stempel nach, die im Spiel erstellt wurden, während das Tool lief.
+
+#### Auswahl als Stempel speichern
+
+Gebäude auf der Benutzeroberfläche auswählen und **Datei → Save Selection as Stamp…** wählen (oder *Save selection as stamp…* in der Stempel-Leiste). Name, Region, Ordner (vorhanden, neu oder keiner) und Icon festlegen. Die Felder ausgewählter Farmen werden automatisch mitgenommen.
+
+Du kannst auch eine Insel aus einem deiner Spielstände importieren und alle Gebäude mit *Strg + A* auswählen, um anschließend die gesamte Insel als Stempel zu exportieren. Auf diese Weise kannst du deine Insellayouts zwischen verschiedenen Spielständen hin- und herkopieren. Hinweis: Die Performance des Spiels verschlechtert sich erheblich, wenn diese „Inselstempel“ im Spiel verwendet werden.
+
+- **Anno 117 vor dem Speichern schließen.** Das Spiel überschreibt seinen Stempelordner, während es läuft; neue Stempel erscheinen nach dem nächsten Spielstart.
+- Beim Speichern in einen vorhandenen Ordner wird der Stempel an dessen Datei angehängt; eine Sicherung der Originaldatei liegt in `%APPDATA%\Anno 117 Layout Tool\stamp_backups`.
+- Das Tool warnt vor dem Speichern, wenn eine Farm mehr Feldfläche hat, als das Spiel erlaubt, oder Felder nicht kantenverbunden sind - das Spiel würde diese Kacheln beim Platzieren entfernen.
+
+Der Export schreibt Stempel genau so wie das Spiel und passt einige Dinge an, die das Spiel sonst ablehnen würde:
+
+- diagonale Netzteile und Tore werden auf Kachelmitten verschoben, Felddreiecke unter einer solchen Straße entfallen;
+- Aquädukte, Kanäle, Mauern und Hecken knicken an einer Kachel nie um mehr als 90° ab - schärfere Kurven werden wie im Spiel über die benachbarte gerade Kachel geführt;
+- Aquäduktbögen werden als erhöhte Aquädukte geschrieben.
+
+Beim Platzieren eines Stempels im Spiel werden Wohnhäuser in ihrer ersten Stufe gebaut, ausgebaute Gebäude (z. B. *Geräumiger Kornspeicher*) in ihrer Grundversion, und Felder auf trockenem Boden wechseln zur *trockenen* Feldvariante - das ist normales Spielverhalten.
+
+> Stempel benötigen **FileDBReader**, dasselbe Tool wie der Spielstand-Import (wird beim ersten Gebrauch automatisch heruntergeladen).
+
+---
+
 ### Insel- & Spielstand-Import
 
 Das Tool kann eine Anno-117-Insel als Planungshintergrund auf die Benutzeroberfläche legen und optional alle Gebäude, die im Spielstand bereits vorhanden sind, übernehmen.
@@ -218,15 +303,17 @@ Das Tool kann eine Anno-117-Insel als Planungshintergrund auf die Benutzeroberfl
 
 #### Kachelfarben der Insel
 
-Der Hintergrund nutzt fünf verschiedene Farben, um anzuzeigen, wie die jeweilige Kachel genutzt werden kann:
+Der Hintergrund nutzt verschiedene Farben, um anzuzeigen, wie die jeweilige Kachel genutzt werden kann:
 
 | Farbe (Dunkel / Hell) | Kacheltyp | Bedeutung |
 |-----------------------|-----------|-----------|
 | Dunkles Marineblau / Sattblau | Meer | Offenes Meer - keine Bebauung möglich |
 | Dunkelbraun / Sandstein | Gelände | Nicht bebaubares Terrain (Klippen, Berge, Flüsse) |
-| Waldgrün / Grasgrün | Bebaubar | Normales bebaubares Land |
+| Waldgrün / Grasgrün | Bebaubar | Normales bebaubares Land (trockenes Land auf Inseln in Aegyptus) |
 | Tiefblau / Küstenblau | Hafen | Bebaubarer Küstenbereich (Hafen) |
-| Olivgelb / Gelbgrün | Sumpf | Sumpffläche (bebaubar) |
+| Olivgelb / Gelbgrün | Sumpf | Sumpffläche (bebaubar, Albion) |
+| Dunkles Petrol / Petrol | Flussufer | Nilufer / Uferböschung (bebaubar, Aegyptus) |
+| Sattgrün / Dunkelgrün | Fruchtbarer Boden | Natürlich fruchtbarer Boden (bebaubar, Aegyptus) |
 
 Das Tool erzwingt diese Grenzen: Gebäude, die außerhalb von bebaubareren Kacheln platziert werden, erhalten eine rote Kollisionsfarbe und können nicht gesetzt werden.
 
@@ -249,7 +336,9 @@ Auf dem Rechner muss **.NET 6 oder neuer** installiert sein. Werden die Tools be
 4. Ein Fortschrittsdialog lädt den Spielstand im Hintergrund und listet alle spielereigenen Inseln auf.
 5. Die gewünschte Insel auswählen und auf **Import to Canvas** klicken.
 
-Nach einem Import lässt sich über *Datei → Spielstand-Insel wechseln…* ohne erneute Dateiauswahl zu einer anderen Insel desselben Spielstands wechseln.
+Nach einem Import lässt sich über *Datei → Spielstand-Insel wechseln…* ohne erneute Dateiauswahl zu einer anderen Insel desselben Spielstands wechseln. Oben links auf der Benutzeroberfläche wird angezeigt, welche Insel geladen ist und ob sie aus der Inselauswahl oder einem Spielstand stammt.
+
+Alle drei Regionen werden unterstützt, auch **Aegyptus**: Seine Inseln sind Teile einer großen Tal-Karte, deren Bereiche sich überlappen; das Tool ordnet jede Stadt dem Inselteil zu, dessen spielbares Gebiet sie enthält. Aquäduktbögen, Wasserkanäle, Mauern mit Toren, Brücken und Farmfelder (inklusive *trockener* Feldvarianten und halber/Viertelkacheln auf 45°-Feldern) werden importiert.
 
 > **Hinweis:** Gebäude im Blaupausenzustand (noch nicht fertig gebaut) werden beim Import ausgelassen.
 
@@ -294,8 +383,11 @@ Nach einem Import lässt sich über *Datei → Spielstand-Insel wechseln…* ohn
 
 ## Bekannte Probleme
 
-**Rotation mit Straßen in der Auswahl ist auf 90°-Schritte begrenzt.**
-Das Rotieren einer gemischten Gruppe aus Wohngebäuden und Straßenkacheln in 45°-Schritten würde die 90°/45°-Gitterfamiliengrenze überschreiten, was die Straßengeometrie nicht korrekt auflösen kann. Das Tool wandelt den Tastendrück automatisch in einen 90°-Schritt um, wenn Straßenkacheln in der Auswahl vorhanden sind. Auswahlen ohne Straßen rotieren weiterhin in 45°-Schritten.
+**Rotation mit Straßen oder 1×1-Feldern in der Auswahl ist auf 90°-Schritte begrenzt.**
+Das Rotieren einer gemischten Gruppe aus Wohngebäuden und Straßenkacheln in 45°-Schritten würde die 90°/45°-Gitterfamiliengrenze überschreiten, was die Straßengeometrie nicht korrekt auflösen kann, und 1×1-Farmfelder müssen im 90°-Raster bleiben. Das Tool wandelt den Tastendruck automatisch in einen 90°-Schritt um, wenn Straßenkacheln oder Felder in der Auswahl vorhanden sind. Andere Auswahlen rotieren weiterhin in 45°-Schritten.
+
+**Mit älteren Versionen erstellte Layouts können 45°-Farmfelder oder diagonale Straßen auf Kachelecken enthalten.**
+45°-Feldkacheln werden vom Spiel abgeschnitten, wenn das Layout als Stempel verwendet wird - ersetze sie durch 90°-Felder. Diagonale Straßen auf Kachelecken werden beim Speichern eines Stempels automatisch auf Kachelmitten verschoben; zeichne sie neu, um genau zu sehen, was das Spiel baut.
 
 **Gruppenverschieben kann sich in der Nähe von Hindernissen unresponsiv anfühlen.**
 Beim Ziehen mehrerer Gebäude bewegt sich die gesamte Gruppe nur, wenn alle Gebäude an der neuen Position kollisionsfrei platziert werden können. Blockiert ein Gebäude am Rand der Gruppe, bleibt die gesamte Gruppe stehen. In diesem Fall das blockierende Gebäude aus der Auswahl entfernen und den Rest separat verschieben.

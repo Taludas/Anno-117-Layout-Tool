@@ -282,14 +282,18 @@
   },
   "108697": {
     "assets": [
-      80710,
+      82495,
       82494,
       82493,
       82496,
       82497,
       82498,
       82499,
-      144814
+      144814,
+      153592,
+      153777,
+      153776,
+      153591
     ],
     "guid": 108697,
     "name": {
@@ -879,7 +883,6 @@
       82419,
       82777,
       88062,
-      90573,
       149281,
       91415,
       91417,
@@ -1068,7 +1071,70 @@
       160525,
       160528,
       160531,
-      160534
+      160534,
+      185142,
+      185162,
+      185129,
+      185136,
+      185170,
+      181026,
+      166417,
+      156274,
+      166421,
+      184828,
+      179653,
+      184821,
+      156201,
+      184824,
+      179649,
+      181055,
+      181067,
+      184812,
+      173061,
+      173073,
+      153695,
+      173071,
+      179652,
+      173077,
+      181070,
+      155786,
+      181048,
+      159507,
+      184805,
+      179655,
+      179659,
+      179657,
+      174657,
+      174661,
+      181017,
+      181031,
+      179663,
+      179665,
+      181028,
+      184834,
+      181024,
+      184794,
+      183256,
+      183259,
+      180888,
+      155088,
+      175090,
+      175089,
+      155327,
+      155788,
+      155956,
+      155948,
+      155778,
+      160148,
+      159505,
+      155766,
+      166523,
+      172289,
+      140460,
+      159509,
+      157067,
+      183253,
+      183250
     ],
     "guid": 113059,
     "name": null,
@@ -1082,20 +1148,7 @@
       44483
     ],
     "guid": 113815,
-    "name": {
-      "brazilian": null,
-      "english": "Caeso's Warships\n",
-      "french": null,
-      "german": null,
-      "italian": null,
-      "japanese": null,
-      "korean": null,
-      "polish": null,
-      "russian": null,
-      "simplified_chinese": null,
-      "spanish": null,
-      "traditional_chinese": null
-    },
+    "name": null,
     "template": "AssetPool"
   },
   "114477": {
@@ -1103,7 +1156,9 @@
       37224,
       37223,
       39570,
-      39571
+      39571,
+      150442,
+      150443
     ],
     "guid": 114477,
     "name": {
@@ -1158,7 +1213,6 @@
       95645,
       87384,
       93358,
-      95593,
       93381,
       42198,
       42197,
@@ -1172,7 +1226,24 @@
       88307,
       88308,
       88309,
-      91234
+      91234,
+      135321,
+      88249,
+      149829,
+      149831,
+      149836,
+      149837,
+      149859,
+      149860,
+      149861,
+      149870,
+      149869,
+      151958,
+      174502,
+      172255,
+      172256,
+      172257,
+      93381
     ],
     "guid": 116820,
     "name": {
@@ -1421,7 +1492,8 @@
   "121318": {
     "assets": [
       6431,
-      71188
+      71188,
+      151717
     ],
     "guid": 121318,
     "name": {
@@ -1469,7 +1541,17 @@
       94994,
       94991,
       94990,
-      94992
+      94992,
+      153410,
+      153411,
+      153412,
+      153413,
+      153414,
+      153416,
+      153417,
+      153418,
+      172237,
+      172234
     ],
     "guid": 121352,
     "name": {
@@ -1512,16 +1594,17 @@
   },
   "121354": {
     "assets": [
+      5473,
+      52121,
       37224,
       37222,
       37223,
-      5473,
-      52121,
+      39573,
+      52122,
       39570,
       39572,
-      39573,
       39571,
-      52122
+      184638
     ],
     "guid": 121354,
     "name": {
@@ -1551,25 +1634,8 @@
   },
   "121525": {
     "assets": [
-      43094,
-      44483,
-      90561,
-      90562,
-      68556,
-      68535,
-      68536,
-      91320,
-      91321,
-      37224,
-      37222,
-      37223,
-      39570,
-      39572,
-      39571,
-      5473,
-      52121,
-      52122,
-      39573,
+      121354,
+      81274,
       77570,
       77568
     ],
@@ -1627,8 +1693,12 @@
       92813,
       92805,
       92829,
+      92815,
       92827,
-      92815
+      175178,
+      144984,
+      144986,
+      152981
     ],
     "guid": 126145,
     "name": {
@@ -1821,8 +1891,8 @@
   },
   "135461": {
     "assets": [
-      64554,
-      44032
+      184689,
+      184688
     ],
     "guid": 135461,
     "name": null,
@@ -1830,8 +1900,8 @@
   },
   "135462": {
     "assets": [
-      44034,
-      64554
+      184690,
+      184689
     ],
     "guid": 135462,
     "name": null,
@@ -1988,75 +2058,14 @@
     "name": null,
     "template": "AssetPool"
   },
-  "140425": {
-    "assets": [
-      2671
-    ],
-    "guid": 140425,
-    "name": {
-      "brazilian": "Mercado",
-      "english": "Market",
-      "french": "Marché",
-      "german": "Markt",
-      "italian": "Mercato",
-      "japanese": "​市場",
-      "korean": "​시장",
-      "polish": "Targowisko",
-      "russian": "Рынок",
-      "simplified_chinese": "​市场",
-      "spanish": "Mercado",
-      "traditional_chinese": "​市場"
-    },
-    "template": "AssetPool"
-  },
-  "140426": {
-    "assets": [
-      2685
-    ],
-    "guid": 140426,
-    "name": {
-      "brazilian": "Banhos",
-      "english": "Baths",
-      "french": "Bains",
-      "german": "Bäder",
-      "italian": "Bagni",
-      "japanese": "​浴場",
-      "korean": "​목욕탕",
-      "polish": "Łaźnie",
-      "russian": "Термы",
-      "simplified_chinese": "​浴场",
-      "spanish": "Termas",
-      "traditional_chinese": "​浴場"
-    },
-    "template": "AssetPool"
-  },
-  "140451": {
-    "assets": [
-      2683
-    ],
-    "guid": 140451,
-    "name": {
-      "brazilian": "Teatro",
-      "english": "Theatre",
-      "french": "Théâtre",
-      "german": "Theater",
-      "italian": "Teatro",
-      "japanese": "​劇場",
-      "korean": "​극장",
-      "polish": "Teatr",
-      "russian": "Театр",
-      "simplified_chinese": "​剧场",
-      "spanish": "Teatro",
-      "traditional_chinese": "​劇場"
-    },
-    "template": "AssetPool"
-  },
   "140478": {
     "assets": [
       54989,
       27888,
       55000,
-      29545
+      29545,
+      153386,
+      153393
     ],
     "guid": 140478,
     "name": {
@@ -2101,7 +2110,8 @@
   "140886": {
     "assets": [
       3619,
-      6729
+      6729,
+      152070
     ],
     "guid": 140886,
     "name": {
@@ -2191,12 +2201,9 @@
   },
   "144403": {
     "assets": [
-      71264,
-      71267,
-      71265,
-      71268,
-      71266,
-      71269
+      71276,
+      71277,
+      71278
     ],
     "guid": 144403,
     "name": {
@@ -2221,7 +2228,9 @@
       50608,
       31753,
       2880,
-      5977
+      5977,
+      152271,
+      152204
     ],
     "guid": 144801,
     "name": {
@@ -2265,7 +2274,8 @@
   "144815": {
     "assets": [
       144810,
-      144811
+      144811,
+      152245
     ],
     "guid": 144815,
     "name": {
@@ -2509,7 +2519,9 @@
     "assets": [
       1498,
       1504,
-      1502
+      1502,
+      150511,
+      150542
     ],
     "guid": 145441,
     "name": null,
@@ -2529,7 +2541,8 @@
       2154,
       31768,
       2153,
-      2088
+      2088,
+      185413
     ],
     "guid": 145467,
     "name": {
@@ -2744,7 +2757,7 @@
   "147983": {
     "assets": [
       145229,
-      3138
+      2954
     ],
     "guid": 147983,
     "name": {
@@ -2816,7 +2829,18 @@
       50594,
       50598,
       50631,
-      50572
+      50572,
+      182370,
+      179646,
+      179648,
+      179647,
+      182373,
+      155100,
+      181065,
+      182371,
+      181074,
+      182372,
+      182374
     ],
     "guid": 147989,
     "name": {
@@ -2843,7 +2867,9 @@
       50630,
       50632,
       50633,
-      50626
+      50626,
+      182289,
+      182290
     ],
     "guid": 147990,
     "name": {
@@ -2867,10 +2893,9 @@
       50568,
       50590,
       50620,
-      50621,
-      81423,
-      81424,
-      50567
+      182367,
+      50567,
+      182297
     ],
     "guid": 147991,
     "name": {
@@ -3022,19 +3047,21 @@
   },
   "149304": {
     "assets": [
-      2063,
       2068,
+      2063,
       2069,
-      2070,
       2071,
       2072,
-      2103,
+      2070,
       31694,
+      7985,
       31701,
       2093,
       2094,
-      7985,
-      31695
+      2103,
+      151678,
+      151679,
+      151713
     ],
     "guid": 149304,
     "name": {
@@ -3263,6 +3290,34 @@
     "name": null,
     "template": "AssetPool"
   },
+  "151461": {
+    "assets": [
+      151462,
+      153945,
+      151475,
+      153947,
+      154490,
+      151474,
+      153944,
+      153950
+    ],
+    "guid": 151461,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "151494": {
+    "assets": [
+      151495,
+      151520,
+      153955,
+      154482,
+      154494,
+      154502
+    ],
+    "guid": 151494,
+    "name": null,
+    "template": "AssetPool"
+  },
   "151611": {
     "assets": [
       151550,
@@ -3321,7 +3376,10 @@
       3141,
       6471,
       6475,
-      6514
+      6514,
+      149684,
+      150584,
+      150586
     ],
     "guid": 151902,
     "name": {
@@ -3357,7 +3415,10 @@
       3141,
       6471,
       6475,
-      6472
+      6472,
+      149684,
+      150584,
+      150586
     ],
     "guid": 151903,
     "name": {
@@ -3391,7 +3452,8 @@
       3087,
       6414,
       6475,
-      6514
+      6514,
+      149684
     ],
     "guid": 151904,
     "name": {
@@ -3425,7 +3487,8 @@
       3087,
       6414,
       6471,
-      6472
+      6472,
+      149684
     ],
     "guid": 151905,
     "name": {
@@ -3450,7 +3513,11 @@
       6471,
       3142,
       6472,
-      3145
+      3145,
+      150587,
+      150584,
+      150585,
+      150586
     ],
     "guid": 151912,
     "name": {
@@ -3475,7 +3542,11 @@
       6475,
       3142,
       6514,
-      3145
+      3145,
+      150587,
+      150584,
+      150585,
+      150586
     ],
     "guid": 151913,
     "name": {
@@ -3498,7 +3569,9 @@
     "assets": [
       3142,
       6472,
-      3145
+      3145,
+      150585,
+      150587
     ],
     "guid": 151915,
     "name": {
@@ -3521,7 +3594,9 @@
     "assets": [
       3142,
       6514,
-      3145
+      3145,
+      150585,
+      150587
     ],
     "guid": 151916,
     "name": {
@@ -3540,12 +3615,1483 @@
     },
     "template": "AssetPool"
   },
+  "151968": {
+    "assets": [
+      149684,
+      150584,
+      150585
+    ],
+    "guid": 151968,
+    "name": {
+      "brazilian": "Residências aegypcias",
+      "english": "Aegyptian Residences",
+      "french": "Résidences d'Égypte",
+      "german": "Aegyptische Wohnhäuser",
+      "italian": "Residenze dell'Aegyptus",
+      "japanese": "​アイギュプト​の​住居",
+      "korean": "​아이깁투스식 ​주거지",
+      "polish": "Egipskie domostwa",
+      "russian": "Эгиптские жилые дома",
+      "simplified_chinese": "​埃及​人​住所",
+      "spanish": "Residencias egipcianas",
+      "traditional_chinese": "​埃及​人​住所"
+    },
+    "template": "AssetPool"
+  },
+  "151969": {
+    "assets": [
+      150586,
+      150587
+    ],
+    "guid": 151969,
+    "name": {
+      "brazilian": "Residências greco-romanas",
+      "english": "Graeco-Roman Residences",
+      "french": "Résidences gréco-romaines",
+      "german": "Griechisch-römische Wohnhäuser",
+      "italian": "Residenze greco-romane",
+      "japanese": "​ギリシャ・​ローマ​の​住居",
+      "korean": "​그리스-​로마식 ​주거지",
+      "polish": "Grecko-rzymskie domostwa",
+      "russian": "Греко-римские жилые дома",
+      "simplified_chinese": "​希腊-​罗马​人​住所",
+      "spanish": "Residencias grecorromanas",
+      "traditional_chinese": "​希臘​羅馬​人​住所"
+    },
+    "template": "AssetPool"
+  },
+  "151971": {
+    "assets": [
+      152058,
+      152105,
+      154393,
+      154398,
+      154399,
+      154400,
+      154402,
+      154403,
+      152041
+    ],
+    "guid": 151971,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "151972": {
+    "assets": [
+      154407
+    ],
+    "guid": 151972,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "151973": {
+    "assets": [
+      154407,
+      149684
+    ],
+    "guid": 151973,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "151974": {
+    "assets": [
+      154407,
+      149684,
+      150586,
+      150587
+    ],
+    "guid": 151974,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "151975": {
+    "assets": [
+      154407,
+      149684,
+      150584,
+      150585
+    ],
+    "guid": 151975,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "151976": {
+    "assets": [
+      154407,
+      149684,
+      150584,
+      150586
+    ],
+    "guid": 151976,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "151978": {
+    "assets": [
+      154407,
+      149684,
+      150584,
+      150586,
+      150587
+    ],
+    "guid": 151978,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "151979": {
+    "assets": [
+      154407,
+      149684,
+      150584,
+      150586,
+      150585
+    ],
+    "guid": 151979,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "151981": {
+    "assets": [
+      152041
+    ],
+    "guid": 151981,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "151982": {
+    "assets": [
+      150584,
+      150585,
+      150586,
+      150587
+    ],
+    "guid": 151982,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "151983": {
+    "assets": [
+      150584,
+      150585
+    ],
+    "guid": 151983,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "151984": {
+    "assets": [
+      150586,
+      150587
+    ],
+    "guid": 151984,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "151985": {
+    "assets": [
+      150585,
+      150587
+    ],
+    "guid": 151985,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "151986": {
+    "assets": [
+      150585
+    ],
+    "guid": 151986,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "151987": {
+    "assets": [
+      150587
+    ],
+    "guid": 151987,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "152041": {
+    "assets": [
+      151968,
+      151969
+    ],
+    "guid": 152041,
+    "name": {
+      "brazilian": "Todas as residências da província Aegyptus",
+      "english": "All Aegyptus Province Residences",
+      "french": "Toutes les résidences de la province d'Égypte",
+      "german": "Alle Provinzwohnhäuser in Aegyptus",
+      "italian": "Tutte le residenze provinciali dell'Aegyptus",
+      "japanese": "​すべて​の​アイギュプト​属​州​の​住居",
+      "korean": "​모든 ​아이깁투스 ​속주 ​주거지",
+      "polish": "Wszystkie domostwa w prowincji Egipt",
+      "russian": "Все жилые дома провинции Эгипт",
+      "simplified_chinese": "​所有​埃​古​普​托​斯​行​省​住所",
+      "spanish": "Todas las residencias de la provincia de Egipto",
+      "traditional_chinese": "​所有​埃及​省​分​住所"
+    },
+    "template": "AssetPool"
+  },
+  "152058": {
+    "assets": [
+      150573,
+      151967,
+      152065,
+      152068,
+      152067,
+      152066,
+      149794,
+      179636,
+      185598
+    ],
+    "guid": 152058,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "152105": {
+    "assets": [
+      152070,
+      152069,
+      152072,
+      152071
+    ],
+    "guid": 152105,
+    "name": null,
+    "template": "AssetPool"
+  },
   "152306": {
     "assets": [
       50605,
       50608
     ],
     "guid": 152306,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "152603": {
+    "assets": [
+      2077,
+      2174,
+      2088,
+      2068,
+      2136,
+      31694,
+      2141,
+      2073,
+      2142,
+      2086,
+      2085,
+      2176,
+      2069,
+      2119,
+      2137,
+      2089,
+      2090,
+      2139,
+      2074,
+      2132,
+      2071,
+      2143,
+      2110,
+      2144,
+      2172,
+      2171,
+      2080,
+      2115,
+      2173,
+      31695,
+      31700,
+      2072,
+      2149,
+      2078,
+      2091,
+      2178,
+      2070,
+      2076,
+      2138,
+      2063,
+      2121,
+      3158,
+      2180,
+      2145,
+      2084,
+      2179,
+      2075,
+      13810,
+      8561,
+      2150,
+      2117,
+      8563,
+      2124,
+      2151,
+      2152,
+      2112,
+      2087,
+      8558,
+      2140,
+      31697,
+      31698,
+      2146,
+      8562,
+      2147,
+      2135,
+      2123,
+      2166,
+      2097,
+      2108,
+      2103,
+      2159,
+      2102,
+      2169,
+      2105,
+      2153,
+      2093,
+      2131,
+      2154,
+      2094,
+      2158,
+      2099,
+      2100,
+      2127,
+      2157,
+      55954,
+      31706,
+      2101,
+      31709,
+      7985,
+      31768,
+      2126,
+      2161,
+      31702,
+      31703,
+      31707,
+      8404,
+      2128,
+      2163,
+      31701,
+      8405,
+      2079,
+      2129,
+      2156,
+      2106,
+      2133,
+      2155,
+      31704,
+      31708,
+      8420,
+      2162,
+      145102,
+      145220,
+      145221,
+      151678,
+      151679,
+      151680,
+      151683,
+      151684,
+      151706,
+      151712,
+      151713,
+      151714,
+      151685,
+      151687,
+      151688,
+      151686,
+      151689,
+      151690,
+      151691,
+      151692,
+      151693,
+      151695,
+      151694,
+      151696,
+      151697,
+      151698,
+      151699,
+      151700,
+      151701,
+      151702,
+      151703,
+      151704,
+      151705
+    ],
+    "guid": 152603,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "152608": {
+    "assets": [
+      2077,
+      2174,
+      2088,
+      2068,
+      2136,
+      31694,
+      2141,
+      2073,
+      2142,
+      2086,
+      2085,
+      2176,
+      2069,
+      2119,
+      2137,
+      2089,
+      2090,
+      2139,
+      2074,
+      2132,
+      2071,
+      2143,
+      2110,
+      2144,
+      2172,
+      2171,
+      2080,
+      2115,
+      2173,
+      31695,
+      31700,
+      2072,
+      2149,
+      2078,
+      2091,
+      2178,
+      2070,
+      2076,
+      2138,
+      2063,
+      2121,
+      3158,
+      2180,
+      2145,
+      2084,
+      2179,
+      2075,
+      13810,
+      8561,
+      2150,
+      2117,
+      8563,
+      2124,
+      2151,
+      2152,
+      2112,
+      2087,
+      8558,
+      2140,
+      31697,
+      31698,
+      2146,
+      8562,
+      2147,
+      2135,
+      2123,
+      2166
+    ],
+    "guid": 152608,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "152638": {
+    "assets": [
+      2097,
+      2108,
+      2103,
+      2159,
+      2102,
+      2169,
+      2105,
+      2153,
+      2093,
+      2131,
+      2154,
+      2094,
+      2158,
+      2099,
+      2100,
+      2127,
+      2157,
+      55954,
+      31706,
+      2101,
+      31709,
+      7985,
+      31768,
+      2126,
+      2161,
+      31702,
+      31703,
+      31707,
+      8404,
+      2128,
+      2163,
+      31701,
+      8405,
+      2079,
+      2129,
+      2156,
+      2106,
+      2133,
+      2155,
+      31704,
+      31708,
+      8420,
+      2162
+    ],
+    "guid": 152638,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "152643": {
+    "assets": [
+      145102,
+      145220,
+      145221
+    ],
+    "guid": 152643,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153174": {
+    "assets": [
+      149683
+    ],
+    "guid": 153174,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153181": {
+    "assets": [
+      150549,
+      153327,
+      153328
+    ],
+    "guid": 153181,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153182": {
+    "assets": [
+      152783,
+      151704,
+      152788,
+      2103,
+      151997,
+      2102,
+      151998
+    ],
+    "guid": 153182,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153183": {
+    "assets": [
+      149842,
+      182646
+    ],
+    "guid": 153183,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153184": {
+    "assets": [
+      152857,
+      2136,
+      152375,
+      2068,
+      152151,
+      155409
+    ],
+    "guid": 153184,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153185": {
+    "assets": [
+      2671,
+      150573
+    ],
+    "guid": 153185,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153190": {
+    "assets": [
+      152897,
+      2141,
+      152671,
+      31694,
+      152144,
+      155408
+    ],
+    "guid": 153190,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153194": {
+    "assets": [
+      150534,
+      150545
+    ],
+    "guid": 153194,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153195": {
+    "assets": [
+      152780,
+      2176,
+      152795,
+      2085,
+      152271
+    ],
+    "guid": 153195,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153197": {
+    "assets": [
+      150642
+    ],
+    "guid": 153197,
+    "name": {
+      "brazilian": "Posto Comercial Melhorado",
+      "english": "Improved Trading Post",
+      "french": "Comptoir amélioré",
+      "german": "Verbessertes Kontor",
+      "italian": "Avamposto commerciale migliorato",
+      "japanese": "​改良​型​交易所",
+      "korean": "​개선된 ​교역소",
+      "polish": "Rozbudowana faktoria handlowa",
+      "russian": "Улучшенный торговый пост",
+      "simplified_chinese": "​改良​的​贸易​站",
+      "spanish": "Puesto comercial mejorado",
+      "traditional_chinese": "​改良​貿易​站"
+    },
+    "template": "AssetPool"
+  },
+  "153198": {
+    "assets": [
+      152205
+    ],
+    "guid": 153198,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153199": {
+    "assets": [
+      152859,
+      2137,
+      152383,
+      2069,
+      152143,
+      2119,
+      152351
+    ],
+    "guid": 153199,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153200": {
+    "assets": [
+      152860,
+      2153,
+      152388,
+      151683,
+      152257
+    ],
+    "guid": 153200,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153223": {
+    "assets": [
+      2680,
+      152067
+    ],
+    "guid": 153223,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153230": {
+    "assets": [
+      2679,
+      152066
+    ],
+    "guid": 153230,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153238": {
+    "assets": [
+      153332,
+      150441,
+      150440
+    ],
+    "guid": 153238,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153244": {
+    "assets": [
+      152771,
+      2171,
+      152792
+    ],
+    "guid": 153244,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153246": {
+    "assets": [
+      152772,
+      2073,
+      152256,
+      2172,
+      152791
+    ],
+    "guid": 153246,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153247": {
+    "assets": [
+      152774,
+      2080,
+      152243,
+      2115,
+      152353,
+      2173,
+      152793
+    ],
+    "guid": 153247,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153248": {
+    "assets": [
+      152899,
+      2144,
+      152685,
+      2110,
+      152334,
+      151683,
+      152257,
+      2077,
+      152270
+    ],
+    "guid": 153248,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153251": {
+    "assets": [
+      152898,
+      2071,
+      2132,
+      2143,
+      151712
+    ],
+    "guid": 153251,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153253": {
+    "assets": [
+      152949,
+      151702,
+      152733,
+      2124,
+      152356,
+      8563,
+      152247,
+      151688,
+      152371
+    ],
+    "guid": 153253,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153254": {
+    "assets": [
+      152951,
+      2072,
+      152153,
+      2149,
+      152729
+    ],
+    "guid": 153254,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153256": {
+    "assets": [
+      153382,
+      153411
+    ],
+    "guid": 153256,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153257": {
+    "assets": [
+      150542,
+      150546
+    ],
+    "guid": 153257,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153258": {
+    "assets": [
+      152781,
+      2078,
+      152210,
+      2091,
+      152203,
+      2178,
+      152796
+    ],
+    "guid": 153258,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153260": {
+    "assets": [
+      150645
+    ],
+    "guid": 153260,
+    "name": {
+      "brazilian": "Posto Comercial Grande",
+      "english": "Large Trading Post",
+      "french": "Grand comptoir",
+      "german": "Großes Kontor",
+      "italian": "Avamposto commerciale grande",
+      "japanese": "​交易所​（大）",
+      "korean": "​대형 ​교역소",
+      "polish": "Duża faktoria handlowa",
+      "russian": "Большой торговый пост",
+      "simplified_chinese": "​大型​贸易​站",
+      "spanish": "Puesto comercial grande",
+      "traditional_chinese": "​大型​貿易​站"
+    },
+    "template": "AssetPool"
+  },
+  "153261": {
+    "assets": [
+      149845,
+      149791,
+      149792,
+      149793,
+      149794
+    ],
+    "guid": 153261,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153265": {
+    "assets": [
+      152864,
+      151692,
+      152391,
+      151714,
+      152000,
+      151679,
+      152145
+    ],
+    "guid": 153265,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153267": {
+    "assets": [
+      152861,
+      2070,
+      2076,
+      2138
+    ],
+    "guid": 153267,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153281": {
+    "assets": [
+      2683,
+      179636
+    ],
+    "guid": 153281,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153282": {
+    "assets": [
+      152906,
+      151698,
+      152688,
+      151679,
+      152145,
+      151686,
+      152338,
+      151683,
+      152257,
+      2076,
+      152279
+    ],
+    "guid": 153282,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153283": {
+    "assets": [
+      152900,
+      2146,
+      152686,
+      31697,
+      152204,
+      31698,
+      152358
+    ],
+    "guid": 153283,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153284": {
+    "assets": [
+      152259,
+      2075
+    ],
+    "guid": 153284,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153285": {
+    "assets": [
+      153381,
+      153413
+    ],
+    "guid": 153285,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153290": {
+    "assets": [
+      152950,
+      151703,
+      152734
+    ],
+    "guid": 153290,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153292": {
+    "assets": [
+      152782,
+      2152,
+      152797,
+      2124,
+      152356,
+      8563,
+      152247
+    ],
+    "guid": 153292,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153295": {
+    "assets": [
+      2678,
+      152071
+    ],
+    "guid": 153295,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153296": {
+    "assets": [
+      2685,
+      152072
+    ],
+    "guid": 153296,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153297": {
+    "assets": [
+      153383,
+      153386,
+      153397,
+      153387,
+      153389
+    ],
+    "guid": 153297,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153298": {
+    "assets": [
+      149681,
+      149685
+    ],
+    "guid": 153298,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153299": {
+    "assets": [
+      152862,
+      151680,
+      152272
+    ],
+    "guid": 153299,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153300": {
+    "assets": [
+      151674,
+      151967
+    ],
+    "guid": 153300,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153304": {
+    "assets": [
+      152901,
+      151693,
+      152647,
+      151706,
+      152064
+    ],
+    "guid": 153304,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153305": {
+    "assets": [
+      150510,
+      150543
+    ],
+    "guid": 153305,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153306": {
+    "assets": [
+      152784,
+      151705,
+      152789,
+      2078,
+      152210
+    ],
+    "guid": 153306,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153307": {
+    "assets": [
+      152863,
+      151689,
+      152390,
+      151712,
+      151999,
+      2069,
+      152143
+    ],
+    "guid": 153307,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153308": {
+    "assets": [
+      152858,
+      2093,
+      151993,
+      2131,
+      152352,
+      2154,
+      152389
+    ],
+    "guid": 153308,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153309": {
+    "assets": [
+      151675,
+      152065
+    ],
+    "guid": 153309,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153310": {
+    "assets": [
+      152902,
+      151695,
+      152648,
+      2121,
+      152361,
+      2063,
+      152142,
+      155405
+    ],
+    "guid": 153310,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153311": {
+    "assets": [
+      152903,
+      151694,
+      152649,
+      2132,
+      152333
+    ],
+    "guid": 153311,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153312": {
+    "assets": [
+      152946,
+      151699,
+      152730,
+      151685,
+      152332,
+      2099,
+      152006,
+      2091,
+      152203
+    ],
+    "guid": 153312,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153313": {
+    "assets": [
+      152947,
+      151700,
+      152731,
+      151678,
+      151994,
+      151687,
+      152370
+    ],
+    "guid": 153313,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153314": {
+    "assets": [
+      150511,
+      150544
+    ],
+    "guid": 153314,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153315": {
+    "assets": [
+      152778,
+      2101,
+      31709,
+      152007,
+      152790
+    ],
+    "guid": 153315,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153316": {
+    "assets": [
+      152866,
+      151690,
+      152437,
+      151713,
+      152107
+    ],
+    "guid": 153316,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153317": {
+    "assets": [
+      152861,
+      2070,
+      2076,
+      2138
+    ],
+    "guid": 153317,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153318": {
+    "assets": [
+      151676,
+      152068
+    ],
+    "guid": 153318,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153319": {
+    "assets": [
+      152904,
+      151696,
+      152650,
+      2121,
+      152361,
+      2063,
+      152142,
+      151685,
+      152332,
+      2099,
+      152006,
+      2091,
+      152203
+    ],
+    "guid": 153319,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153320": {
+    "assets": [
+      152905,
+      151697,
+      152651,
+      151713,
+      152107,
+      151687,
+      152370,
+      151678,
+      151994
+    ],
+    "guid": 153320,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153321": {
+    "assets": [
+      152948,
+      151701,
+      152732,
+      151706,
+      152064,
+      2127,
+      152359,
+      2099,
+      152006,
+      2100,
+      152005
+    ],
+    "guid": 153321,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153322": {
+    "assets": [
+      2684,
+      152070
+    ],
+    "guid": 153322,
     "name": null,
     "template": "AssetPool"
   },
@@ -3596,7 +5142,8 @@
   "153473": {
     "assets": [
       2994,
-      80612
+      80612,
+      152334
     ],
     "guid": 153473,
     "name": {
@@ -3615,10 +5162,197 @@
     },
     "template": "AssetPool"
   },
+  "153579": {
+    "assets": [
+      151994,
+      155406,
+      152370,
+      152107,
+      152279,
+      2795,
+      8427,
+      152651,
+      152437,
+      2693,
+      5972,
+      152143,
+      155407,
+      3075,
+      5967,
+      152351,
+      3174,
+      5960,
+      152383,
+      152400,
+      152272,
+      2698,
+      152152
+    ],
+    "guid": 153579,
+    "name": {
+      "brazilian": "Todas as correntes abençoadas por Ísis-Bastet",
+      "english": "All Chains blessed by Isis-Bastet",
+      "french": "Toutes les chaînes bénies par Isis-Bastet",
+      "german": "Alle von Isis-Bastet gesegneten Ketten",
+      "italian": "Tutte le catene benedette da Iside-Bastet",
+      "japanese": "​イシス・​バステト​の​祝福​を​受け​た​全て​の​チェーン",
+      "korean": "​이시스-​바스테트의 ​축복을 ​받은 ​모든 ​연계",
+      "polish": "Wszystkie łańcuchy produkcyjne pobłogosławione przez Izydę-Bastet",
+      "russian": "Все цепочки, благословленные Исидой-Баст",
+      "simplified_chinese": "​所有​受​伊​西斯​·​芭​丝​特​祝福​的​生产​链",
+      "spanish": "Todas las cadenas bendecidas por Isis-Bastet",
+      "traditional_chinese": "​所有​生產​鏈​都​受到​伊​西斯​芭​絲​特​的​祝福"
+    },
+    "template": "AssetPool"
+  },
+  "153804": {
+    "assets": [
+      152143,
+      5972,
+      2693,
+      155407,
+      152000,
+      152145,
+      152391,
+      152388,
+      6586,
+      152257,
+      5847,
+      2796,
+      31767,
+      2793,
+      5974,
+      31764,
+      5959,
+      151999,
+      152390,
+      2799,
+      151993,
+      155404,
+      5474,
+      152352,
+      5570,
+      152389
+    ],
+    "guid": 153804,
+    "name": {
+      "brazilian": "Todas as correntes abençoadas por Sobek.",
+      "english": "All Chains blessed by Sobek.",
+      "french": "Toutes les chaînes bénies par Sobek.",
+      "german": "Alle von Sobek gesegneten Ketten.",
+      "italian": "Tutte le catene benedette da Sobek",
+      "japanese": "​セベク​の​祝福​を​受け​た​すべて​の​チェーン",
+      "korean": "​세베크의 ​축복을 ​받은 ​모든 ​연계",
+      "polish": "Wszystkie łańcuchy produkcyjne pobłogosławione przez Sobka.",
+      "russian": "Все цепочки, благословленные Себеком.",
+      "simplified_chinese": "​所有​受​索​贝克​祝福​的​生产​链。",
+      "spanish": "Todas las cadenas bendecidas por Sobek.",
+      "traditional_chinese": "​所有​生產​鏈​都​受到​索​貝克​的​祝福。"
+    },
+    "template": "AssetPool"
+  },
+  "153809": {
+    "assets": [
+      151997,
+      5849,
+      152371,
+      152733,
+      152247,
+      2920,
+      3082,
+      152356,
+      2958,
+      10929,
+      152203,
+      3074,
+      3202,
+      8579,
+      152279,
+      2795,
+      8427,
+      3201,
+      2694,
+      23723,
+      152141,
+      3177,
+      23753,
+      152387,
+      5980,
+      5472,
+      5605
+    ],
+    "guid": 153809,
+    "name": {
+      "brazilian": "Todas as correntes abençoadas por Thoth Trismegisto",
+      "english": "All Chains blessed by Thoth Trismegistus",
+      "french": "Toutes les chaînes bénies par Thot Trismégiste",
+      "german": "Alle von Thoth Trismegistos gesegneten Ketten",
+      "italian": "Tutte le catene benedette da Thoth Trismegisto",
+      "japanese": "​トト・​トリスメギストス​の​祝福​を​受け​た​全て​の​チェーン",
+      "korean": "​토트 ​트리스메기스투스의 ​축복을 ​받은 ​모든 ​생산 ​체인",
+      "polish": "Wszystkie łańcuchy produkcyjne pobłogosławione przez Thota Po Trzykroć Wielkiego",
+      "russian": "Все цепочки, благословленные Тотом-Трисмегистом",
+      "simplified_chinese": "​所有​受​三重​伟大​者​托​特​祝福​的​生产​链",
+      "spanish": "Todas las cadenas bendecidas por Thot Trismegisto",
+      "traditional_chinese": "​所有​生產​鏈​都​受到​托​特．​崔​斯​墨​圖​的​祝福"
+    },
+    "template": "AssetPool"
+  },
+  "153819": {
+    "assets": [
+      152256,
+      152259,
+      152257,
+      152012
+    ],
+    "guid": 153819,
+    "name": {
+      "brazilian": "Pastagens Aegypcias",
+      "english": "Aegyptian Pastures",
+      "french": "Pâturages égyptiens",
+      "german": "Aegyptische Weiden",
+      "italian": "Prati dell'Aegyptus",
+      "japanese": "​アイギュプト​の​牧草地",
+      "korean": "​아이깁투스 ​목초지",
+      "polish": "Egipskie pastwiska",
+      "russian": "Эгиптские пастбища",
+      "simplified_chinese": "​埃及​牧场",
+      "spanish": "Pastos egipcianos",
+      "traditional_chinese": "​埃及​牧場"
+    },
+    "template": "AssetPool"
+  },
+  "153820": {
+    "assets": [
+      152152,
+      152153,
+      152107,
+      152145,
+      152141,
+      152272
+    ],
+    "guid": 153820,
+    "name": {
+      "brazilian": "Fazendas Aegypcias",
+      "english": "Aegyptian Farms",
+      "french": "Exploitations égyptiennes",
+      "german": "Aegyptische Höfe und Farmen",
+      "italian": "Fattorie dell'Aegyptus",
+      "japanese": "​アイギュプト​の​農場",
+      "korean": "​아이깁투스 ​농장",
+      "polish": "Egipskie uprawy",
+      "russian": "Эгиптские хозяйства",
+      "simplified_chinese": "​埃及​农场",
+      "spanish": "Granjas egipcianas",
+      "traditional_chinese": "​埃及​農場"
+    },
+    "template": "AssetPool"
+  },
   "153869": {
     "assets": [
       13808,
-      55945
+      55945,
+      152794
     ],
     "guid": 153869,
     "name": {
@@ -3668,6 +5402,353 @@
       2154
     ],
     "guid": 153907,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153937": {
+    "assets": [
+      149840,
+      149838
+    ],
+    "guid": 153937,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153938": {
+    "assets": [
+      152865,
+      151691,
+      152400,
+      2119,
+      152351,
+      2076,
+      152279
+    ],
+    "guid": 153938,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153939": {
+    "assets": [
+      153941,
+      2117,
+      8563,
+      2124,
+      2151
+    ],
+    "guid": 153939,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153942": {
+    "assets": [
+      153380,
+      153410,
+      153416
+    ],
+    "guid": 153942,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153954": {
+    "assets": [
+      153951,
+      153952,
+      153953,
+      154471
+    ],
+    "guid": 153954,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153966": {
+    "assets": [
+      153957,
+      153963,
+      153964,
+      153965,
+      185362
+    ],
+    "guid": 153966,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153967": {
+    "assets": [
+      153960,
+      153962,
+      154493,
+      153961
+    ],
+    "guid": 153967,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153993": {
+    "assets": [
+      153996,
+      8420,
+      2079,
+      2129,
+      2162
+    ],
+    "guid": 153993,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "153994": {
+    "assets": [
+      153995,
+      8561,
+      8562,
+      3158,
+      2180,
+      2147
+    ],
+    "guid": 153994,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "154393": {
+    "assets": [
+      151993,
+      152142,
+      151994,
+      151997,
+      151998,
+      152064,
+      151999,
+      152005,
+      152006,
+      152007,
+      152210,
+      152012,
+      152107,
+      152272,
+      152332,
+      152361,
+      152370,
+      152359,
+      152352,
+      152389,
+      152390,
+      152400,
+      152437,
+      152647,
+      152648,
+      152649,
+      152650,
+      152651,
+      152730,
+      152731,
+      152732,
+      152788,
+      152789,
+      152790,
+      152141,
+      152143,
+      152144,
+      152151,
+      152152,
+      152153,
+      152145,
+      152000,
+      152203,
+      152204,
+      152256,
+      152257,
+      152259,
+      152243,
+      152245,
+      152247,
+      152249,
+      152270,
+      152271,
+      152279,
+      152333,
+      152334,
+      152338,
+      152351,
+      152353,
+      152356,
+      152358,
+      152371,
+      152375,
+      152383,
+      152388,
+      152391,
+      152387,
+      152671,
+      152685,
+      152683,
+      152686,
+      152688,
+      152803,
+      152795,
+      152796,
+      152797,
+      152791,
+      152792,
+      152793,
+      152794,
+      175207
+    ],
+    "guid": 154393,
+    "name": {
+      "brazilian": "Todas as construções de produção do Aegyptus",
+      "english": "All Aegyptus Production Buildings",
+      "french": "Tous les bâtiments de production d'Égypte",
+      "german": "Alle Produktionsgebäude in Aegyptus",
+      "italian": "Tutti gli edifici produttivi dell'Aegyptus",
+      "japanese": "​すべて​の​アイギュプト​の​生産​施設",
+      "korean": "​모든 ​아이깁투스 ​생산 ​건물",
+      "polish": "Wszystkie egipskie budynki produkcyjne",
+      "russian": "Все эгиптские производственные постройки",
+      "simplified_chinese": "​所有​埃​古​普​托​斯​生产​建筑",
+      "spanish": "Todos los edificios de producción de Egipto",
+      "traditional_chinese": "​所有​埃及​生產​建築"
+    },
+    "template": "AssetPool"
+  },
+  "154398": {
+    "assets": [
+      153380,
+      153381,
+      153382
+    ],
+    "guid": 154398,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "154399": {
+    "assets": [
+      149838,
+      149839
+    ],
+    "guid": 154399,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "154400": {
+    "assets": [
+      149683,
+      150642,
+      150645,
+      153332,
+      154720,
+      179570,
+      159123,
+      179571
+    ],
+    "guid": 154400,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "154402": {
+    "assets": [
+      180795,
+      160476
+    ],
+    "guid": 154402,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "154403": {
+    "assets": [
+      152990,
+      152991,
+      152992
+    ],
+    "guid": 154403,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "154407": {
+    "assets": [
+      152058,
+      152105,
+      154393,
+      154398,
+      154399,
+      154400,
+      154402,
+      154403
+    ],
+    "guid": 154407,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "154408": {
+    "assets": [
+      152012,
+      151684
+    ],
+    "guid": 154408,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "154409": {
+    "assets": [
+      152779,
+      2077,
+      152270,
+      2174,
+      152803
+    ],
+    "guid": 154409,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "154492": {
+    "assets": [
+      154472,
+      154473,
+      154474,
+      154477
+    ],
+    "guid": 154492,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "154500": {
+    "assets": [
+      154501,
+      154498,
+      154499,
+      154497
+    ],
+    "guid": 154500,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "154513": {
+    "assets": [
+      150534,
+      150510
+    ],
+    "guid": 154513,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "154514": {
+    "assets": [
+      150542,
+      150511
+    ],
+    "guid": 154514,
     "name": null,
     "template": "AssetPool"
   },
@@ -3757,6 +5838,28 @@
     "name": null,
     "template": "AssetPool"
   },
+  "155100": {
+    "assets": [
+      152064,
+      152647
+    ],
+    "guid": 155100,
+    "name": {
+      "brazilian": "Cadeia de Colares Wesekh",
+      "english": "Wesekh Collars Chain",
+      "french": "Chaîne de colliers wesekh",
+      "german": "Kette: Zierkragen",
+      "italian": "Catena di collari di Wesekh",
+      "japanese": "​ウェセク​の​首輪​の​生産​チェーン",
+      "korean": "​웨세크 ​목걸이 ​생산 ​체인",
+      "polish": "Łańcuch kołnierzy wesekh",
+      "russian": "Цепочка (ожерелья-усехи)",
+      "simplified_chinese": "​宽​项​饰​生产​链",
+      "spanish": "Cadena de collares usej",
+      "traditional_chinese": "​寬​帶領​飾​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
   "15511": {
     "assets": [
       15510,
@@ -3775,6 +5878,58 @@
     ],
     "guid": 15516,
     "name": null,
+    "template": "AssetPool"
+  },
+  "155333": {
+    "assets": [
+      155404,
+      155405,
+      155406,
+      155407,
+      155408,
+      155409
+    ],
+    "guid": 155333,
+    "name": {
+      "brazilian": "Fazendas de planície aluvial",
+      "english": "Floodplain Farms",
+      "french": "Fermes des plaines inondables",
+      "german": "Farmen und Höfe im Schwemmland",
+      "italian": "Fattorie della pianura alluvionale",
+      "japanese": "​氾濫​原​の​農場",
+      "korean": "​범람원 ​농장",
+      "polish": "Uprawy na terenach zalewowych",
+      "russian": "Хозяйства в пойме",
+      "simplified_chinese": "​泛滥​平原​农场",
+      "spanish": "Granjas de llanura aluvial",
+      "traditional_chinese": "​氾濫​平原​農場"
+    },
+    "template": "AssetPool"
+  },
+  "155619": {
+    "assets": [
+      151997,
+      151998,
+      152064,
+      151999,
+      152000,
+      155333
+    ],
+    "guid": 155619,
+    "name": {
+      "brazilian": "Todas as Construções de Produção de Planície Aluvial",
+      "english": "All Floodplain Production Buildings",
+      "french": "Tous les bâtiments de production de la plaine inondable",
+      "german": "Alle Produktionsgebäude im Schwemmland",
+      "italian": "Tutti gli edifici produttivi della pianura alluvionale",
+      "japanese": "​すべて​の​氾濫​原​の​生産​施設",
+      "korean": "​모든 ​범람원 ​생산 ​건물",
+      "polish": "Wszystkie budynki wytwarzające towary na terenach zalewowych",
+      "russian": "Все производственные постройки поймы",
+      "simplified_chinese": "​所有​泛滥​平原​生产​建筑",
+      "spanish": "Todos los edificios de producción en llanuras aluviales",
+      "traditional_chinese": "​所有​氾濫​平原​生產​建築"
+    },
     "template": "AssetPool"
   },
   "156755": {
@@ -3807,6 +5962,66 @@
     "name": null,
     "template": "AssetPool"
   },
+  "156982": {
+    "assets": [
+      152007,
+      152790,
+      152210,
+      151849,
+      152671,
+      152144,
+      155408,
+      152243,
+      152353,
+      152383,
+      152351,
+      152143,
+      155407,
+      152247,
+      152356,
+      151997,
+      152371,
+      151702
+    ],
+    "guid": 156982,
+    "name": {
+      "brazilian": "Produção de Granito, Calcário, Túnicas, Ferro, Pão e Conjuntos de Escrita",
+      "english": "Production of Granite, Limestone, Tunics, Iron, Bread and Scribing Sets\n",
+      "french": "Production de Granite, Calcaire, Tuniques, Fer, Pain et Nécessaires de scribe\n",
+      "german": "Produktion von Granit, Kalkstein, Tuniken, Eisen, Brot und Schreibgarnituren\n",
+      "italian": "Produzione di granito, calcare, tuniche, ferro, pane e attrezzatura per scrivere",
+      "japanese": "​花崗岩、​石灰岩、​チュニック、​鉄、​パン、​書記​道具​一式​の​生産",
+      "korean": "​화강암, ​석회석, ​튜닉, ​철, ​빵, ​필기구 ​생산",
+      "polish": "Produkcja granitu, piaskowca, tunik, żelaza, chleba i zestawów skrybów",
+      "russian": "Производство гранита, известняка, туник, железа, хлеба и наборов для письма",
+      "simplified_chinese": "​生产​花岗岩、​石灰石、​丘​尼​卡​外衣、​铁、​面包​和​抄写​用具",
+      "spanish": "Producción de granito, caliza, túnicas, hierro, pan y utillaje de escriba",
+      "traditional_chinese": "​生產​花崗岩、​石灰岩、​丘​尼​卡、​鐵、​麵包​與​抄寫​套​組"
+    },
+    "template": "AssetPool"
+  },
+  "157080": {
+    "assets": [
+      31048,
+      151969
+    ],
+    "guid": 157080,
+    "name": {
+      "brazilian": "Todas as Residências Romanizadas",
+      "english": "All Romanised Residences",
+      "french": "Toutes les résidences romanisées",
+      "german": "Alle romanisierten Wohnhäuser",
+      "italian": "Tutte le residenze romanizzate",
+      "japanese": "​すべて​の​ローマ​化​さ​れ​た​住居",
+      "korean": "​전체 ​로마식 ​주거지",
+      "polish": "Wszystkie zromanizowane domostwa",
+      "russian": "Все романизированные жилые дома",
+      "simplified_chinese": "​所有​罗马​化​住宅",
+      "spanish": "Todas las residencias romanizadas",
+      "traditional_chinese": "​所有​羅馬​化​住所"
+    },
+    "template": "AssetPool"
+  },
   "157082": {
     "assets": [
       40562,
@@ -3814,6 +6029,293 @@
       40564
     ],
     "guid": 157082,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "157181": {
+    "assets": [
+      157118,
+      55954,
+      2105,
+      2100
+    ],
+    "guid": 157181,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "157182": {
+    "assets": [
+      157116,
+      2094,
+      2126,
+      2161
+    ],
+    "guid": 157182,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "157183": {
+    "assets": [
+      157117,
+      151753
+    ],
+    "guid": 157183,
+    "name": {
+      "brazilian": "Exportação de estatuetas",
+      "english": "Statuettes Export",
+      "french": "Exportation de statuettes",
+      "german": "Export von Figuren",
+      "italian": "Esportazione di statuette",
+      "japanese": "​小​像​の​輸出",
+      "korean": "​조각상 ​수출",
+      "polish": "Eksport posążków",
+      "russian": "Экспорт (статуэтки)",
+      "simplified_chinese": "​小​雕像​出口",
+      "spanish": "Exportación de estatuillas",
+      "traditional_chinese": "​小​雕像​出口"
+    },
+    "template": "AssetPool"
+  },
+  "157184": {
+    "assets": [
+      157125,
+      151737
+    ],
+    "guid": 157184,
+    "name": {
+      "brazilian": "Exportação de conjuntos de latrunculi",
+      "english": "Latrunculi Set Export",
+      "french": "Exportation de plateaux de Latrunculi",
+      "german": "Export von Latrunculi-Sets",
+      "italian": "Esportazione di componenti di Latrunculi",
+      "japanese": "​ラ​トル​ン​クリ​一式​の​輸出",
+      "korean": "​라트룬쿨리 ​세트 ​수출",
+      "polish": "Eksport zestawów Latrunculi",
+      "russian": "Экспорт (наборы для латрункули)",
+      "simplified_chinese": "​强盗​棋​棋​具​出口",
+      "spanish": "Exportación de juegos de latrunculi",
+      "traditional_chinese": "​兵​棋​套​組​出口"
+    },
+    "template": "AssetPool"
+  },
+  "157185": {
+    "assets": [
+      2143,
+      152683,
+      152152,
+      151999,
+      152333,
+      2071,
+      151712,
+      2132
+    ],
+    "guid": 157185,
+    "name": {
+      "brazilian": "Produção de Sabão no Aegyptus",
+      "english": "Soap production in Aegyptus",
+      "french": "Production de savon en Égypte",
+      "german": "Seifenproduktion in Aegyptus",
+      "italian": "Produzione di sapone in Aegyptus.",
+      "japanese": "​アイギュプト​で​の​石鹸​生産",
+      "korean": "​아이깁투스의 ​비누 ​생산",
+      "polish": "Produkcja mydła w Egipcie",
+      "russian": "Производство мыла в Эгипте.",
+      "simplified_chinese": "​埃​古​普​托​斯​的​肥皂​生产",
+      "spanish": "Producción de jabón en Egipto",
+      "traditional_chinese": "​埃及​肥皂​生產"
+    },
+    "template": "AssetPool"
+  },
+  "157186": {
+    "assets": [
+      2070,
+      152141,
+      152147,
+      152279,
+      152387,
+      2076,
+      2138
+    ],
+    "guid": 157186,
+    "name": {
+      "brazilian": "Produção de Vinho no Aegyptus.",
+      "english": "Wine production in Aegyptus.",
+      "french": "Production de vin en Égypte.",
+      "german": "Weinproduktion in Aegyptus",
+      "italian": "Produzione di vino in Aegyptus.",
+      "japanese": "​アイギュプト​で​の​ワイン​生産。",
+      "korean": "​아이깁투스의 ​포도주 ​생산",
+      "polish": "Produkcja wina w Egipcie.",
+      "russian": "Производство вина в Эгипте.",
+      "simplified_chinese": "​埃​古​普​托​斯​的​葡萄酒​生产。",
+      "spanish": "Producción de vino en Egipto",
+      "traditional_chinese": "​埃及​葡萄酒​生產。"
+    },
+    "template": "AssetPool"
+  },
+  "157189": {
+    "assets": [
+      157130,
+      151680
+    ],
+    "guid": 157189,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "157190": {
+    "assets": [
+      157191,
+      2153,
+      151683
+    ],
+    "guid": 157190,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "157192": {
+    "assets": [
+      157132,
+      151694,
+      2132,
+      151712,
+      2085
+    ],
+    "guid": 157192,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "157194": {
+    "assets": [
+      157134,
+      151702,
+      2124,
+      8563,
+      151688,
+      2103
+    ],
+    "guid": 157194,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "157195": {
+    "assets": [
+      157131,
+      151691,
+      2076,
+      2119,
+      2069
+    ],
+    "guid": 157195,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "157196": {
+    "assets": [
+      157133,
+      151698,
+      151679,
+      151686,
+      151683,
+      2076
+    ],
+    "guid": 157196,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "157197": {
+    "assets": [
+      157135,
+      151703,
+      151714,
+      31698,
+      31697
+    ],
+    "guid": 157197,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "157198": {
+    "assets": [
+      157136,
+      151701,
+      151706,
+      2127,
+      2099,
+      2100
+    ],
+    "guid": 157198,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "157212": {
+    "assets": [
+      157139,
+      151692,
+      151714,
+      151679
+    ],
+    "guid": 157212,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "157213": {
+    "assets": [
+      157140,
+      151697,
+      151713,
+      151687,
+      151678
+    ],
+    "guid": 157213,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "157214": {
+    "assets": [
+      157141,
+      151702,
+      2124,
+      8563,
+      151688,
+      2103
+    ],
+    "guid": 157214,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "157220": {
+    "assets": [
+      157145,
+      151690,
+      151713,
+      2076
+    ],
+    "guid": 157220,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "157221": {
+    "assets": [
+      157146,
+      151694,
+      2132,
+      2074,
+      2085
+    ],
+    "guid": 157221,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "157222": {
+    "assets": [
+      157147,
+      151699,
+      151685,
+      2099,
+      2091,
+      2085
+    ],
+    "guid": 157222,
     "name": null,
     "template": "AssetPool"
   },
@@ -3829,6 +6331,18 @@
       155327
     ],
     "guid": 157414,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "157426": {
+    "assets": [
+      154495,
+      154504,
+      154505,
+      154506,
+      185359
+    ],
+    "guid": 157426,
     "name": null,
     "template": "AssetPool"
   },
@@ -4175,6 +6689,39 @@
     "name": null,
     "template": "AssetPool"
   },
+  "157680": {
+    "assets": [
+      155333,
+      151993,
+      152142,
+      151994,
+      152272,
+      151997,
+      152144,
+      152141,
+      152152,
+      152151,
+      152153,
+      152145,
+      152143
+    ],
+    "guid": 157680,
+    "name": {
+      "brazilian": "Fazendas do Aegyptus",
+      "english": "Aegyptus Farms",
+      "french": "Fermes d'Égypte",
+      "german": "Farmen und Höfe in Aegyptus",
+      "italian": "Fattorie dell'Aegyptus",
+      "japanese": "​アイギュプト​の​農場",
+      "korean": "​아이깁투스 ​농장",
+      "polish": "Egipskie uprawy",
+      "russian": "Хозяйства в Эгипте",
+      "simplified_chinese": "​埃​古​普​托​斯​农场",
+      "spanish": "Granjas egipcianas",
+      "traditional_chinese": "​埃及​農場"
+    },
+    "template": "AssetPool"
+  },
   "157950": {
     "assets": [
       157954,
@@ -4205,6 +6752,67 @@
     "name": null,
     "template": "AssetPool"
   },
+  "158340": {
+    "assets": [
+      153010,
+      153008,
+      153009,
+      182854
+    ],
+    "guid": 158340,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "158362": {
+    "assets": [
+      30987,
+      31850,
+      31851,
+      31852,
+      31853,
+      31849,
+      31858,
+      31854,
+      31859,
+      31855,
+      64425,
+      31856,
+      31857,
+      31881,
+      31883,
+      31890,
+      31886,
+      31884,
+      31882,
+      31885,
+      31888,
+      31891,
+      31889,
+      64432,
+      64437,
+      31887,
+      31892,
+      64433,
+      172510,
+      172511,
+      172512,
+      172513,
+      172514,
+      172515,
+      172516,
+      172517,
+      172518,
+      172519,
+      172520,
+      172521,
+      172522,
+      172523,
+      172524
+    ],
+    "guid": 158362,
+    "name": null,
+    "template": "AssetPool"
+  },
   "158508": {
     "assets": [
       159796,
@@ -4212,6 +6820,172 @@
     ],
     "guid": 158508,
     "name": null,
+    "template": "AssetPool"
+  },
+  "158969": {
+    "assets": [
+      175197,
+      157040,
+      157043,
+      157041,
+      157044,
+      157042,
+      157045,
+      157046
+    ],
+    "guid": 158969,
+    "name": {
+      "brazilian": "Exporte mercadorias greco-romanas para Latium.",
+      "english": "Export Graeco-Roman goods to Latium.",
+      "french": "Exporter des marchandises gréco-romaines vers le Latium.",
+      "german": "Exportiere griechisch-römische Waren nach Latium.",
+      "italian": "Esporta merci greco-romane nel Latium.",
+      "japanese": "​ラティウム​に​ギリシャ・​ローマ​の​品物​を​輸出​する。",
+      "korean": "​라티움에 ​그리스-​로마 ​상품을 ​수출합니다.",
+      "polish": "Eksportuj towary grecko-rzymskie do Lacjum.",
+      "russian": "Экспорт греко-римских товаров в Лаций.",
+      "simplified_chinese": "​向​拉丁​姆​出口​希腊-​罗马​商品。",
+      "spanish": "Exporta productos grecorromanos al Latium.",
+      "traditional_chinese": "​將​希臘​羅馬​的​貨物​運送​到​拉丁​姆。"
+    },
+    "template": "AssetPool"
+  },
+  "158971": {
+    "assets": [
+      179616,
+      157053,
+      157052,
+      157050,
+      157049,
+      157047,
+      157048
+    ],
+    "guid": 158971,
+    "name": {
+      "brazilian": "Exporte mercadorias kumati (aegypcias) para Albion.",
+      "english": "Export Kumatic (Aegyptian) goods to Albion.",
+      "french": "Exporter des marchandises kumatiques (égyptiennes) vers Albion.",
+      "german": "Kumatische (aegyptische) Waren nach Albion exportieren.",
+      "italian": "Esporta merci cumane (Aegyptus) ad Albion.",
+      "japanese": "​ク​マト​（アイギュプト）​の​品物​を​アルビオン​に​輸出​する。",
+      "korean": "​알비온에 ​쿠마트​(아이깁투스) ​상품을 ​수출합니다.",
+      "polish": "Eksportuj towary kumackie (egipskie) do Albionu.",
+      "russian": "Экспорт куматских (эгиптских) товаров в Альбион.",
+      "simplified_chinese": "​向​阿​尔​比​恩​出口​库​马​特​（埃​古​普​托​斯）​商品。",
+      "spanish": "Exporta productos kumáticos (egipcianos) a Albion.",
+      "traditional_chinese": "​將​庫​馬​特​（埃及）​的​貨物​出口​到​阿​爾​比​恩。"
+    },
+    "template": "AssetPool"
+  },
+  "159015": {
+    "assets": [
+      5849,
+      151997
+    ],
+    "guid": 159015,
+    "name": {
+      "brazilian": "Todas as Fazendas de Junco",
+      "english": "All Reed Farms",
+      "french": "Toutes les roselières",
+      "german": "Alle Schilffarmen",
+      "italian": "Tutte le fattorie di canne",
+      "japanese": "​すべて​の​葦​農場",
+      "korean": "​모든 ​갈대 ​농장",
+      "polish": "Wszystkie farmy trzcinowe",
+      "russian": "Все тростниковые хозяйства",
+      "simplified_chinese": "​所有​芦苇​农场",
+      "spanish": "Todas las granjas de junco",
+      "traditional_chinese": "​所有​蘆葦​農場"
+    },
+    "template": "AssetPool"
+  },
+  "159041": {
+    "assets": [
+      150573,
+      151967
+    ],
+    "guid": 159041,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "159289": {
+    "assets": [
+      2138,
+      2146,
+      2151,
+      2162,
+      2147,
+      151697,
+      151698,
+      151701,
+      151703,
+      2166,
+      151704
+    ],
+    "guid": 159289,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "159313": {
+    "assets": [
+      149683,
+      150642,
+      150645
+    ],
+    "guid": 159313,
+    "name": {
+      "brazilian": "Posto Comercial Ribeirinho",
+      "english": "Riverside Trading Post",
+      "french": "Comptoir riverain",
+      "german": "Kontor am Fluss",
+      "italian": "Avamposto commerciale sul lungofiume",
+      "japanese": "​川岸​の​交易所",
+      "korean": "​강변 ​교역소",
+      "polish": "Nadrzeczna faktoria handlowa",
+      "russian": "Приречный торговый пост",
+      "simplified_chinese": "​河畔​贸易​站",
+      "spanish": "Puesto comercial fluvial",
+      "traditional_chinese": "​河畔​貿易​站"
+    },
+    "template": "AssetPool"
+  },
+  "159394": {
+    "assets": [
+      80579,
+      80574,
+      152339,
+      152340,
+      152341,
+      152342,
+      152343,
+      152344,
+      152345
+    ],
+    "guid": 159394,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "159493": {
+    "assets": [
+      154038,
+      157051,
+      178644
+    ],
+    "guid": 159493,
+    "name": {
+      "brazilian": "Todos os navios fluviais",
+      "english": "All River Ships",
+      "french": "Tous les navires fluviaux",
+      "german": "Alle Flussschiffe",
+      "italian": "Tutte le navi fluviali",
+      "japanese": "​すべて​の​川​の​船",
+      "korean": "​모든 ​강 ​함선",
+      "polish": "Wszystkie statki rzeczne",
+      "russian": "Все речные суда",
+      "simplified_chinese": "​所有​河上​船只",
+      "spanish": "Todos los barcos fluviales",
+      "traditional_chinese": "​所有​河船"
+    },
     "template": "AssetPool"
   },
   "159632": {
@@ -4245,7 +7019,7 @@
       "brazilian": "Cadeia de estatuetas",
       "english": "Statuettes Chain",
       "french": "Chaîne des statuettes",
-      "german": "Figuren-Kette",
+      "german": "Kette: Figuren",
       "italian": "Catena di statuette",
       "japanese": "​小​像​の​生産​チェーン",
       "korean": "​조각상 ​체인",
@@ -4271,7 +7045,7 @@
       "brazilian": "Cadeia de Conjuntos de Latrunculi",
       "english": "Latrunculi Sets Chain",
       "french": "Chaîne des plateaux de Latrunculi",
-      "german": "Latrunculi-Sets-Kette",
+      "german": "Kette: Latrunculi",
       "italian": "Catena di componenti di Latrunculi",
       "japanese": "​ラ​トル​ン​クリ​一式​の​生産​チェーン",
       "korean": "​라트룬쿨리 ​세트 ​체인",
@@ -4313,6 +7087,16 @@
       "spanish": "Cortaderos de granito",
       "traditional_chinese": "​花崗岩​切割​場"
     },
+    "template": "AssetPool"
+  },
+  "159805": {
+    "assets": [
+      153578,
+      153802,
+      153803
+    ],
+    "guid": 159805,
+    "name": null,
     "template": "AssetPool"
   },
   "159864": {
@@ -4395,6 +7179,78 @@
     "name": null,
     "template": "AssetPool"
   },
+  "160288": {
+    "assets": [
+      80819,
+      80819,
+      80632,
+      80629,
+      83772,
+      149859,
+      149861,
+      88285
+    ],
+    "guid": 160288,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "160329": {
+    "assets": [
+      157124,
+      31708,
+      31704,
+      31695,
+      155405
+    ],
+    "guid": 160329,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "160476": {
+    "assets": [
+      152969,
+      153059,
+      153060
+    ],
+    "guid": 160476,
+    "name": {
+      "brazilian": "Todos os celeiros",
+      "english": "All Granaries",
+      "french": "Tous les greniers",
+      "german": "Alle Kornspeicher",
+      "italian": "Tutti i granai",
+      "japanese": "​すべて​の​穀物​庫",
+      "korean": "​모든 ​곡물 ​창고",
+      "polish": "Wszystkie spichlerze",
+      "russian": "Все зернохранилища",
+      "simplified_chinese": "​所有​粮仓",
+      "spanish": "Todos los graneros",
+      "traditional_chinese": "​所有​糧倉"
+    },
+    "template": "AssetPool"
+  },
+  "166423": {
+    "assets": [
+      157123,
+      2079,
+      2129,
+      2156
+    ],
+    "guid": 166423,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "166424": {
+    "assets": [
+      157122,
+      2106,
+      2133,
+      2155
+    ],
+    "guid": 166424,
+    "name": null,
+    "template": "AssetPool"
+  },
   "172138": {
     "assets": [
       154437,
@@ -4402,6 +7258,290 @@
       154439
     ],
     "guid": 172138,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "172242": {
+    "assets": [
+      175196,
+      172234,
+      172237
+    ],
+    "guid": 172242,
+    "name": {
+      "brazilian": "Legião Estrangeira",
+      "english": "Foreign Legion",
+      "french": "Légion étrangère",
+      "german": "Fremdenlegion",
+      "italian": "Legione straniera",
+      "japanese": "​外人​部隊",
+      "korean": "​외인 ​군단",
+      "polish": "Legion zamorski",
+      "russian": "Чужестранный легион",
+      "simplified_chinese": "​外籍​军团",
+      "spanish": "Legión extranjera",
+      "traditional_chinese": "​外籍​軍團"
+    },
+    "template": "AssetPool"
+  },
+  "172302": {
+    "assets": [
+      151993,
+      152142,
+      151994,
+      151997,
+      151998,
+      152064,
+      151999,
+      155404,
+      155405,
+      155406,
+      152005,
+      152006,
+      152007,
+      152210,
+      152012,
+      152107,
+      152272,
+      152332,
+      152361,
+      152370,
+      152359,
+      152352,
+      152389,
+      152390,
+      152400,
+      152437,
+      152647,
+      152648,
+      152649,
+      152650,
+      152651,
+      152730,
+      152731,
+      152732,
+      152788,
+      152789,
+      152790,
+      150573,
+      151967,
+      152065,
+      152068,
+      152069,
+      149684,
+      150584,
+      150585,
+      149842,
+      149848,
+      149849,
+      182646,
+      182647,
+      182648,
+      152969,
+      153059,
+      153060,
+      152070,
+      152072,
+      152071,
+      153380,
+      153381,
+      153382,
+      152141,
+      152143,
+      152144,
+      152151,
+      152152,
+      152153,
+      152145,
+      152000,
+      155409,
+      155408,
+      155407,
+      152203,
+      152204,
+      152256,
+      152257,
+      152259,
+      152243,
+      152245,
+      152247,
+      152249,
+      152270,
+      152271,
+      152279,
+      152333,
+      152334,
+      152338,
+      152351,
+      152353,
+      152356,
+      152358,
+      152371,
+      152375,
+      152383,
+      152388,
+      152391,
+      152387,
+      152671,
+      152685,
+      152683,
+      152686,
+      152688,
+      152733,
+      152729,
+      152734,
+      152803,
+      152795,
+      152796,
+      152797,
+      152791,
+      152792,
+      152793,
+      152794,
+      152067,
+      152066,
+      150586,
+      150587
+    ],
+    "guid": 172302,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "172303": {
+    "assets": [
+      149684,
+      150584,
+      150585,
+      150586,
+      150587
+    ],
+    "guid": 172303,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "172304": {
+    "assets": [
+      153382,
+      151993,
+      152142,
+      151994,
+      155404,
+      155405,
+      155406,
+      152648,
+      152649,
+      152650,
+      152731,
+      152788,
+      152143,
+      152144,
+      152151,
+      152152,
+      155409,
+      155408,
+      155407,
+      152270,
+      152271,
+      152279,
+      152333,
+      152671,
+      152685,
+      152803,
+      152795,
+      152791,
+      152792,
+      152793,
+      152794
+    ],
+    "guid": 172304,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "172305": {
+    "assets": [
+      153380,
+      152064,
+      152005,
+      152006,
+      152007,
+      152210,
+      152361,
+      152359,
+      152647,
+      152730,
+      152732,
+      152789,
+      152790,
+      152203,
+      152204,
+      152243,
+      152245,
+      152247,
+      152249,
+      152351,
+      152353,
+      152356,
+      152358,
+      152371,
+      152683,
+      152686,
+      152733,
+      152734,
+      152796,
+      152797
+    ],
+    "guid": 172305,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "172306": {
+    "assets": [
+      153381,
+      151997,
+      151998,
+      151999,
+      152012,
+      152107,
+      152272,
+      152332,
+      152370,
+      152352,
+      152389,
+      152390,
+      152400,
+      152437,
+      152651,
+      152969,
+      153059,
+      153060,
+      152141,
+      152153,
+      152145,
+      152000,
+      152256,
+      152257,
+      152259,
+      152334,
+      152338,
+      152375,
+      152383,
+      152388,
+      152391,
+      152387,
+      152688,
+      152729
+    ],
+    "guid": 172306,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "174646": {
+    "assets": [
+      152788,
+      151997,
+      151998
+    ],
+    "guid": 174646,
     "name": null,
     "template": "AssetPool"
   },
@@ -4432,6 +7572,668 @@
     "name": null,
     "template": "AssetPool"
   },
+  "175107": {
+    "assets": [
+      152732,
+      152064,
+      152359,
+      5470,
+      152006,
+      5290,
+      152005,
+      5291
+    ],
+    "guid": 175107,
+    "name": {
+      "brazilian": "Cadeia de sistros",
+      "english": "Sistrums Chain",
+      "french": "Chaîne de sistres",
+      "german": "Kette: Sistren",
+      "italian": "Catena di sistrum",
+      "japanese": "​シ​スト​ラム​の​生産​チェーン",
+      "korean": "​시스트럼 ​생산 ​체인",
+      "polish": "Łańcuch sistrum",
+      "russian": "Цепочка (систры)",
+      "simplified_chinese": "​叉​铃​生产​链",
+      "spanish": "Cadena de sistro",
+      "traditional_chinese": "​叉​鈴​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "175172": {
+    "assets": [
+      152734,
+      152000,
+      152358,
+      50280,
+      31755,
+      152204
+    ],
+    "guid": 175172,
+    "name": {
+      "brazilian": "Cadeia de caixões de marfim",
+      "english": "Ivory Caskets Chain",
+      "french": "Chaîne de coffrets en ivoire",
+      "german": "Kette: Elfenbeinschatullen",
+      "italian": "Catena di scrigni d'avorio",
+      "japanese": "​象牙​の​小箱​の​生産​チェーン",
+      "korean": "​상아 ​바구니 ​생산 ​체인",
+      "polish": "Łańcuch kościanych szkatułek",
+      "russian": "Цепочка (ларцы из слоновой кости)",
+      "simplified_chinese": "​象牙​匣​生产​链",
+      "spanish": "Cadena de ataúdes de marfil",
+      "traditional_chinese": "​象牙​寶​匣​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "175194": {
+    "assets": [
+      155333,
+      151993,
+      152142,
+      151994,
+      152272,
+      151997,
+      152144,
+      152141,
+      152152,
+      152151,
+      152153,
+      152145,
+      152143
+    ],
+    "guid": 175194,
+    "name": {
+      "brazilian": "Todas as fazendas do Aegyptus",
+      "english": "All Aegyptus Farms",
+      "french": "Toutes les fermes d'Égypte",
+      "german": "Alle Farmen und Höfe in Aegyptus",
+      "italian": "Tutte le fattorie dell'Aegyptus",
+      "japanese": "​すべて​の​アイギュプト​の​農場",
+      "korean": "​모든 ​아이깁투스 ​농장",
+      "polish": "Wszystkie uprawy w Egipcie",
+      "russian": "Все хозяйства в Эгипте",
+      "simplified_chinese": "​所有​埃​古​普​托​斯​农场",
+      "spanish": "Todas las granjas egipcianas",
+      "traditional_chinese": "​所有​埃及​農場"
+    },
+    "template": "AssetPool"
+  },
+  "175206": {
+    "assets": [
+      175207,
+      151993,
+      152142,
+      151994,
+      152272,
+      151997
+    ],
+    "guid": 175206,
+    "name": {
+      "brazilian": "Fazendas kumati",
+      "english": "Kumatic Farms",
+      "french": "Fermes kumatiques",
+      "german": "Kumatische Farmen und Höfe",
+      "italian": "Agricoltura kumatica",
+      "japanese": "​ク​マト​の​農場",
+      "korean": "​쿠마트 ​농장",
+      "polish": "Kumackie uprawy",
+      "russian": "Куматские хозяйства",
+      "simplified_chinese": "​库​马​特​农场",
+      "spanish": "Granjas kumáticas",
+      "traditional_chinese": "​庫​馬​特​農場"
+    },
+    "template": "AssetPool"
+  },
+  "175207": {
+    "assets": [
+      155404,
+      155405,
+      155406,
+      155407,
+      155409,
+      155408
+    ],
+    "guid": 175207,
+    "name": {
+      "brazilian": "Fazendas de planície aluvial kumati",
+      "english": "Kumatic Floodplain Farms",
+      "french": "Fermes kumatiques des plaines inondables",
+      "german": "Kumatische Farmen und Höfe im Schwemmland",
+      "italian": "Fattorie della piana alluvionale kumatica",
+      "japanese": "​ク​マト​の​氾濫​原​の​農場",
+      "korean": "​쿠마트 ​범람원 ​농장",
+      "polish": "Kumackie uprawy na terenach zalewowych",
+      "russian": "Куматские хозяйства в пойме",
+      "simplified_chinese": "​库​马​特​泛滥​平原​农场",
+      "spanish": "Granjas kumáticas de llanura aluvial",
+      "traditional_chinese": "​庫​馬​特​氾濫​平原​農場"
+    },
+    "template": "AssetPool"
+  },
+  "178537": {
+    "assets": [
+      152390,
+      152437,
+      152400,
+      152389,
+      152272,
+      152391,
+      152383,
+      152388,
+      152387,
+      152375
+    ],
+    "guid": 178537,
+    "name": {
+      "brazilian": "Construções que produzem necessidades alimentares",
+      "english": "Buildings which produce Food Needs",
+      "french": "Bâtiments produisant des besoins alimentaires",
+      "german": "Gebäude, die Nahrungsmittel herstellen",
+      "italian": "Edifici che producono bisogni alimentari",
+      "japanese": "​食料​の​需要​を​生み出す​建物",
+      "korean": "​식량 ​요구를 ​생산하는 ​건물",
+      "polish": "Budynki produkujące żywność zaspokajającą potrzeby",
+      "russian": "Постройки, удовлетворяющие потребности (еда)",
+      "simplified_chinese": "​生产​食物​需求​的​建筑",
+      "spanish": "Edificios que producen necesidades de comida",
+      "traditional_chinese": "​生產​食物​需求​的​建築"
+    },
+    "template": "AssetPool"
+  },
+  "178538": {
+    "assets": [
+      152067,
+      152733,
+      152069,
+      152065,
+      152071
+    ],
+    "guid": 178538,
+    "name": {
+      "brazilian": "Construções relacionadas a Conhecimento",
+      "english": "Knowledge-related buildings",
+      "french": "Bâtiments liés à la Connaissance",
+      "german": "Wissensstiftende Gebäude",
+      "italian": "Edifici legati alla Conoscenza",
+      "japanese": "​知識​関連​の​建物",
+      "korean": "​지식 ​관련 ​건물",
+      "polish": "Budynki związane z Wiedzą",
+      "russian": "Постройки, связанные со знаниями",
+      "simplified_chinese": "​知识​相关​建筑",
+      "spanish": "Edificios de conocimiento",
+      "traditional_chinese": "​知識​相關​建築"
+    },
+    "template": "AssetPool"
+  },
+  "178539": {
+    "assets": [
+      152730,
+      152068,
+      152734,
+      152066,
+      152070
+    ],
+    "guid": 178539,
+    "name": {
+      "brazilian": "Construções relacionadas a Crença",
+      "english": "Belief-related buildings",
+      "french": "Bâtiments liés à la Foi",
+      "german": "Orte des Glaubens",
+      "italian": "Edifici legati alla Credenza",
+      "japanese": "​信仰​関連​の​建物",
+      "korean": "​신념 ​관련 ​건물",
+      "polish": "Budynki związane z Wiarą",
+      "russian": "Постройки, связанные со верованиями",
+      "simplified_chinese": "​信仰​相关​建筑",
+      "spanish": "Edificios de fe",
+      "traditional_chinese": "​信仰​相關​建築"
+    },
+    "template": "AssetPool"
+  },
+  "179641": {
+    "assets": [
+      151677,
+      152069
+    ],
+    "guid": 179641,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "179646": {
+    "assets": [
+      152390,
+      151999,
+      152143,
+      155407,
+      5972,
+      2693
+    ],
+    "guid": 179646,
+    "name": {
+      "brazilian": "Cadeia de ganso recheado",
+      "english": "Stuffed Goose Chain",
+      "french": "Chaîne d'oies farcies",
+      "german": "Kette: Gänsebraten",
+      "italian": "Catena di oca ripiena",
+      "japanese": "​詰め​物入り​ガチョウ​の​生産​チェーン",
+      "korean": "​속을 ​채운 ​거위 ​생산 ​체인",
+      "polish": "Łańcuch nadziewanych gęsi",
+      "russian": "Цепочка (нашпигованные гуси)",
+      "simplified_chinese": "​填​鹅​生产​链",
+      "spanish": "Cadena de oca rellena",
+      "traditional_chinese": "​填​餡​鵝​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "179647": {
+    "assets": [
+      152400,
+      152279,
+      2795,
+      8427,
+      152143,
+      5972,
+      2693,
+      152351,
+      3075,
+      5967,
+      155407
+    ],
+    "guid": 179647,
+    "name": {
+      "brazilian": "Cadeia de kayk",
+      "english": "Kayk Chain",
+      "french": "Chaîne de kayks",
+      "german": "Kette: Kayk",
+      "italian": "Catena di kayk",
+      "japanese": "​カフク​の​生産​チェーン",
+      "korean": "​카이크 ​생산 ​체인",
+      "polish": "Łańcuch kahk",
+      "russian": "Цепочка (каахк)",
+      "simplified_chinese": "​糕点​生产​链",
+      "spanish": "Cadena de <i>kajtas</i>",
+      "traditional_chinese": "​凱​克​餅乾​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "179648": {
+    "assets": [
+      152437,
+      152107,
+      152279,
+      8427,
+      2795
+    ],
+    "guid": 179648,
+    "name": {
+      "brazilian": "Cadeia de chá de lótus",
+      "english": "Lotus Tea Chain",
+      "french": "Chaîne de thé au lotus",
+      "german": "Kette: Lotusblütentee",
+      "italian": "Catena di tè di loto",
+      "japanese": "​ハス​の​茶​の​生産​チェーン",
+      "korean": "​연꽃 ​차 ​생산 ​체인",
+      "polish": "Łańcuch herbaty z lotosu",
+      "russian": "Цепочка (лотосовый чай)",
+      "simplified_chinese": "​莲花​茶​生产​链",
+      "spanish": "Cadena de té de loto",
+      "traditional_chinese": "​蓮花​茶​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "180728": {
+    "assets": [
+      2699,
+      152153
+    ],
+    "guid": 180728,
+    "name": {
+      "brazilian": "Olivicultores",
+      "english": "Olive Growers",
+      "french": "Oléiculteurs",
+      "german": "Olivenzüchter",
+      "italian": "Olivicoltori",
+      "japanese": "​オリーブ​農家",
+      "korean": "​올리브 ​재배지",
+      "polish": "Hodowcy oliwek",
+      "russian": "Хозяйства (оливки)",
+      "simplified_chinese": "​橄榄树​种植​园",
+      "spanish": "Viveros de aceitunas",
+      "traditional_chinese": "​橄欖​種植園"
+    },
+    "template": "AssetPool"
+  },
+  "180729": {
+    "assets": [
+      2698,
+      152152
+    ],
+    "guid": 180729,
+    "name": {
+      "brazilian": "Fazendas de linho",
+      "english": "Flax Farms",
+      "french": "Fermes de lin",
+      "german": "Flachshöfe",
+      "italian": "Fattorie di lino",
+      "japanese": "​亜麻​農場",
+      "korean": "​아마 ​농장",
+      "polish": "Uprawy lnu",
+      "russian": "Хозяйства (лен)",
+      "simplified_chinese": "​亚麻​农场",
+      "spanish": "Granjas de lino",
+      "traditional_chinese": "​亞麻​農場"
+    },
+    "template": "AssetPool"
+  },
+  "180730": {
+    "assets": [
+      2920,
+      152247
+    ],
+    "guid": 180730,
+    "name": {
+      "brazilian": "Fazendas de linho",
+      "english": "Flax Farms",
+      "french": "Fermes de lin",
+      "german": "Flachshöfe",
+      "italian": "Fattorie di lino",
+      "japanese": "​亜麻​農場",
+      "korean": "​아마 ​농장",
+      "polish": "Uprawy lnu",
+      "russian": "Хозяйства (лен)",
+      "simplified_chinese": "​亚麻​农场",
+      "spanish": "Granjas de lino",
+      "traditional_chinese": "​亞麻​農場"
+    },
+    "template": "AssetPool"
+  },
+  "180731": {
+    "assets": [
+      2799,
+      151993,
+      155404
+    ],
+    "guid": 180731,
+    "name": {
+      "brazilian": "Fazendas de linho",
+      "english": "Flax Farms",
+      "french": "Fermes de lin",
+      "german": "Flachshöfe",
+      "italian": "Fattorie di lino",
+      "japanese": "​亜麻​農場",
+      "korean": "​아마 ​농장",
+      "polish": "Uprawy lnu",
+      "russian": "Хозяйства (лен)",
+      "simplified_chinese": "​亚麻​农场",
+      "spanish": "Granjas de lino",
+      "traditional_chinese": "​亞麻​農場"
+    },
+    "template": "AssetPool"
+  },
+  "180732": {
+    "assets": [
+      5290,
+      152006
+    ],
+    "guid": 180732,
+    "name": {
+      "brazilian": "Fazendas de linho",
+      "english": "Flax Farms",
+      "french": "Fermes de lin",
+      "german": "Flachshöfe",
+      "italian": "Fattorie di lino",
+      "japanese": "​亜麻​農場",
+      "korean": "​아마 ​농장",
+      "polish": "Uprawy lnu",
+      "russian": "Хозяйства (лен)",
+      "simplified_chinese": "​亚麻​农场",
+      "spanish": "Granjas de lino",
+      "traditional_chinese": "​亞麻​農場"
+    },
+    "template": "AssetPool"
+  },
+  "180733": {
+    "assets": [
+      5295,
+      152007
+    ],
+    "guid": 180733,
+    "name": {
+      "brazilian": "Pedreiras de Granito",
+      "english": "Granite Quarries",
+      "french": "Carrières de granite",
+      "german": "Granitsteinbrüche",
+      "italian": "Cave di granito",
+      "japanese": "​花崗岩​の​採石場",
+      "korean": "​화강암 ​채석장",
+      "polish": "Kamieniołomy granitu",
+      "russian": "Гранитные карьеры",
+      "simplified_chinese": "​花岗岩​采石场",
+      "spanish": "Canteras de granito",
+      "traditional_chinese": "​花崗岩​採石場"
+    },
+    "template": "AssetPool"
+  },
+  "180795": {
+    "assets": [
+      149842,
+      149848,
+      149849,
+      182646,
+      182647,
+      182648
+    ],
+    "guid": 180795,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "180799": {
+    "assets": [
+      31368,
+      152071
+    ],
+    "guid": 180799,
+    "name": {
+      "brazilian": "Bibliotecas",
+      "english": "Libraries",
+      "french": "Bibliothèques",
+      "german": "Bibliotheken",
+      "italian": "Biblioteche",
+      "japanese": "​図書館",
+      "korean": "​도서관",
+      "polish": "Biblioteki",
+      "russian": "Библиотеки",
+      "simplified_chinese": "​图书​馆",
+      "spanish": "Bibliotecas",
+      "traditional_chinese": "​圖書館"
+    },
+    "template": "AssetPool"
+  },
+  "180939": {
+    "assets": [
+      180735,
+      180736,
+      180737,
+      180738,
+      180739
+    ],
+    "guid": 180939,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "180979": {
+    "assets": [
+      2068,
+      2069,
+      2093
+    ],
+    "guid": 180979,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "181065": {
+    "assets": [
+      152142,
+      5971,
+      2669,
+      155405,
+      152361,
+      3079,
+      152648
+    ],
+    "guid": 181065,
+    "name": {
+      "brazilian": "Cadeia de shenti",
+      "english": "Shenti Chain",
+      "french": "Chaîne de shentis",
+      "german": "Kette: Shenti",
+      "italian": "Catena di shenti",
+      "japanese": "​シェンティ​の​生産​チェーン",
+      "korean": "​쉔티 ​생산 ​체인",
+      "polish": "Łańcuch szenti",
+      "russian": "Цепочка (схенти)",
+      "simplified_chinese": "​缠​腰布​生产​链",
+      "spanish": "Cadena de <i>shenti</i>",
+      "traditional_chinese": "​腰布​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "181069": {
+    "assets": [
+      152247,
+      152356,
+      152371,
+      151997,
+      5849
+    ],
+    "guid": 181069,
+    "name": {
+      "brazilian": "Cadeia de conjuntos de escrita",
+      "english": "Scribing Sets Chain",
+      "french": "Chaîne de nécessaires de scribe",
+      "german": "Kette: Schreibgarnituren",
+      "italian": "Catena di set da scrittura",
+      "japanese": "​書記​道具​一式​の​生産​チェーン",
+      "korean": "​필기구 ​생산 ​체인",
+      "polish": "Łańcuch przyborów skryby",
+      "russian": "Цепочка (наборы для письма)",
+      "simplified_chinese": "​抄写​用具​生产​链",
+      "spanish": "Cadena de utillajes de escriba",
+      "traditional_chinese": "​抄寫​套​組​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "181074": {
+    "assets": [
+      152142,
+      155405,
+      2669,
+      5971,
+      152361,
+      3079,
+      152648,
+      152006,
+      5290,
+      152332,
+      152203,
+      2958,
+      10929
+    ],
+    "guid": 181074,
+    "name": {
+      "brazilian": "Cadeia de kalasirises",
+      "english": "Kalasiris Chain",
+      "french": "Chaîne de kalasiris",
+      "german": "Kette: Kalasiris",
+      "italian": "Catena di kalasiris",
+      "japanese": "​カラシ​リス​の​生産​チェーン",
+      "korean": "​칼라시리스 ​생산 ​체인",
+      "polish": "Łańcuch kalasaris",
+      "russian": "Цепочка (калазирисы)",
+      "simplified_chinese": "​卡拉​西​里斯​长​裙​生产​链",
+      "spanish": "Cadena de <i>kalasiris</i>",
+      "traditional_chinese": "​卡拉​西​里斯​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "181884": {
+    "assets": [
+      2070,
+      23723,
+      23743,
+      2076,
+      8427,
+      2138,
+      23753
+    ],
+    "guid": 181884,
+    "name": {
+      "brazilian": "Produção de vinho em Albion",
+      "english": "Wine Production in Albion",
+      "french": "Production de vin en Albion",
+      "german": "Weinproduktion in Albion",
+      "italian": "Produzione vinicola di Albion",
+      "japanese": "​アルビオン​の​ワイン​生産",
+      "korean": "​알비온의 ​포도주 ​생산",
+      "polish": "Wino wytworzone w Albionie",
+      "russian": "Производство вина в Альбионе",
+      "simplified_chinese": "​阿​尔​比​恩​的​葡萄酒​生产",
+      "spanish": "Producción de vino en Albion",
+      "traditional_chinese": "​阿​爾​比​恩​葡萄酒​生產"
+    },
+    "template": "AssetPool"
+  },
+  "181919": {
+    "assets": [
+      68556,
+      68535,
+      68536
+    ],
+    "guid": 181919,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "181920": {
+    "assets": [
+      174563,
+      174565,
+      174566
+    ],
+    "guid": 181920,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "181921": {
+    "assets": [
+      178639
+    ],
+    "guid": 181921,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "182096": {
+    "assets": [
+      5570,
+      152389
+    ],
+    "guid": 182096,
+    "name": {
+      "brazilian": "Cervejarias",
+      "english": "Breweries",
+      "french": "Brasseries",
+      "german": "Brauereien",
+      "italian": "Birrifici",
+      "japanese": "​醸造​所",
+      "korean": "​양조장",
+      "polish": "Browary",
+      "russian": "Пивоварни",
+      "simplified_chinese": "​酿​酒​工​坊",
+      "spanish": "Cervecerías",
+      "traditional_chinese": "​釀造​廠"
+    },
+    "template": "AssetPool"
+  },
   "182268": {
     "assets": [
       174703,
@@ -4455,6 +8257,2283 @@
     ],
     "guid": 182268,
     "name": null,
+    "template": "AssetPool"
+  },
+  "182270": {
+    "assets": [
+      80610,
+      80602,
+      80603,
+      80604,
+      80605,
+      80573,
+      80575,
+      80614,
+      80574,
+      92734,
+      92735,
+      92744,
+      149870,
+      152321,
+      152322,
+      152323,
+      152324,
+      152325,
+      152326
+    ],
+    "guid": 182270,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "182274": {
+    "assets": [
+      42197,
+      93381,
+      90960,
+      93613,
+      80620,
+      135321,
+      88249,
+      149831,
+      88307,
+      88308,
+      91234,
+      152311,
+      80621,
+      80830,
+      93614,
+      160617,
+      174706,
+      180455,
+      180457,
+      180459,
+      180461,
+      174716,
+      174715
+    ],
+    "guid": 182274,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "182277": {
+    "assets": [
+      80625,
+      80826,
+      80827,
+      80828,
+      149861,
+      149860,
+      149859,
+      149837,
+      149836,
+      110126,
+      110125,
+      110127,
+      174502,
+      149869,
+      95645
+    ],
+    "guid": 182277,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "182289": {
+    "assets": [
+      151998,
+      151997,
+      5849,
+      152788
+    ],
+    "guid": 182289,
+    "name": {
+      "brazilian": "Cadeia de tijolos de barro",
+      "english": "Mudbrick Chain",
+      "french": "Chaîne de briques de terre crue",
+      "german": "Kette: Lehmziegel",
+      "italian": "Catena di mattoni di fango",
+      "japanese": "​日干し​レンガ​の​生産​チェーン",
+      "korean": "​진흙 ​벽돌 ​생산 ​체인",
+      "polish": "Łańcuch cegieł z mułu",
+      "russian": "Цепочка (кирпичи из глинозема)",
+      "simplified_chinese": "​泥砖​生产​链",
+      "spanish": "Cadena de barro cocido",
+      "traditional_chinese": "​泥磚​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "182290": {
+    "assets": [
+      152210,
+      152789
+    ],
+    "guid": 182290,
+    "name": {
+      "brazilian": "Cadeia de tijolos de calcário",
+      "english": "Limestone Brick Chain",
+      "french": "Chaîne de briques calcaires",
+      "german": "Kette: Kalksteinziegel",
+      "italian": "Catena di mattoni di calcare",
+      "japanese": "​石灰岩​レンガ​の​生産​チェーン",
+      "korean": "​석회석 ​벽돌 ​생산 ​체인",
+      "polish": "Łańcuch cegieł z wapienia",
+      "russian": "Цепочка (блоки известняка)",
+      "simplified_chinese": "​石灰岩​砖​生产​链",
+      "spanish": "Cadena de ladrillos de caliza",
+      "traditional_chinese": "​石灰岩​磚塊​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "182291": {
+    "assets": [
+      182292,
+      182293,
+      182294,
+      182295,
+      182297,
+      182298
+    ],
+    "guid": 182291,
+    "name": {
+      "brazilian": "Produção de mercadorias militares",
+      "english": "Military Goods Production",
+      "french": "Production de marchandises militaires",
+      "german": "Produktion von Militärwaren",
+      "italian": "Produzione di merci militari",
+      "japanese": "​軍​用品​生産",
+      "korean": "​군수 ​물품 ​생산",
+      "polish": "Produkcja towarów wojskowych",
+      "russian": "Производство (военные товары)",
+      "simplified_chinese": "​军用物资​生产",
+      "spanish": "Producción de productos militares",
+      "traditional_chinese": "​軍用​物品​生產"
+    },
+    "template": "AssetPool"
+  },
+  "182292": {
+    "assets": [
+      152144,
+      155408,
+      152792
+    ],
+    "guid": 182292,
+    "name": {
+      "brazilian": "Cadeia de cordas",
+      "english": "Ropes Chain",
+      "french": "Chaîne de cordes",
+      "german": "Kette: Seile",
+      "italian": "Catena di corde",
+      "japanese": "​縄​の​生産​チェーン",
+      "korean": "​밧줄 ​생산 ​체인",
+      "polish": "Łańcuch lin",
+      "russian": "Цепочка (веревки)",
+      "simplified_chinese": "​绳索​生产​链",
+      "spanish": "Cadena de cuerdas",
+      "traditional_chinese": "​繩索​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "182293": {
+    "assets": [
+      152791,
+      152256
+    ],
+    "guid": 182293,
+    "name": {
+      "brazilian": "Cadeia de velas",
+      "english": "Sails Chain",
+      "french": "Chaîne de voiles",
+      "german": "Kette: Segel",
+      "italian": "Catena di vele",
+      "japanese": "​帆​の​生産​チェーン",
+      "korean": "​돛 ​생산 ​체인",
+      "polish": "Łańcuch żagli",
+      "russian": "Цепочка (паруса)",
+      "simplified_chinese": "​船​帆​生产​链",
+      "spanish": "Cadena de velas",
+      "traditional_chinese": "​船​帆​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "182294": {
+    "assets": [
+      152793,
+      152353,
+      152243
+    ],
+    "guid": 182294,
+    "name": {
+      "brazilian": "Cadeia de armas",
+      "english": "Weapons Chain",
+      "french": "Chaîne d'armes",
+      "german": "Kette: Waffen",
+      "italian": "Catena di armi",
+      "japanese": "​武器​の​生産​チェーン",
+      "korean": "​무기 ​생산 ​체인",
+      "polish": "Łańcuch uzbrojenia",
+      "russian": "Цепочка (оружие)",
+      "simplified_chinese": "​武器​生产​链",
+      "spanish": "Cadena de armas",
+      "traditional_chinese": "​武器​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "182295": {
+    "assets": [
+      152794,
+      152334,
+      152257,
+      152270,
+      152353,
+      152243
+    ],
+    "guid": 182295,
+    "name": {
+      "brazilian": "Cadeia de armadura",
+      "english": "Armour Chain",
+      "french": "Chaîne d'armures",
+      "german": "Kette: Rüstung",
+      "italian": "Catena di armature",
+      "japanese": "​防具​の​生産​チェーン",
+      "korean": "​갑옷 ​생산 ​체인",
+      "polish": "Kolczuga",
+      "russian": "Цепочка (доспехи)",
+      "simplified_chinese": "​护​甲​生产​链",
+      "spanish": "Cotas de malla",
+      "traditional_chinese": "​盔甲​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "182297": {
+    "assets": [
+      152012
+    ],
+    "guid": 182297,
+    "name": {
+      "brazilian": "Cadeia de camelos",
+      "english": "Kamels Chain",
+      "french": "Chaîne de chameaux",
+      "german": "Kette: Kamele",
+      "italian": "Catena di cammelli",
+      "japanese": "​ラクダ​の​生産​チェーン",
+      "korean": "​낙타 ​생산 ​체인",
+      "polish": "Łańcuch wielbłądów",
+      "russian": "Цепочка (верблюды)",
+      "simplified_chinese": "​骆驼​生产​链",
+      "spanish": "Cadena de camellos",
+      "traditional_chinese": "​駱駝​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "182298": {
+    "assets": [
+      152259
+    ],
+    "guid": 182298,
+    "name": {
+      "brazilian": "Cadeia de cavalos",
+      "english": "Horses Chain",
+      "french": "Chaîne de chevaux",
+      "german": "Kette: Pferde",
+      "italian": "Catena di cavalli",
+      "japanese": "​馬​の​生産​チェーン",
+      "korean": "​말 ​생산 ​체인",
+      "polish": "Łańcuch koni",
+      "russian": "Цепочка (лошади)",
+      "simplified_chinese": "​马​生产​链",
+      "spanish": "Cadena de caballos",
+      "traditional_chinese": "​馬匹​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "182344": {
+    "assets": [
+      3171,
+      152375
+    ],
+    "guid": 182344,
+    "name": {
+      "brazilian": "Barraca de Mingau",
+      "english": "Porridge Stand",
+      "french": "Étal de gruau",
+      "german": "Breistand",
+      "italian": "Bancarella di zuppa d'avena",
+      "japanese": "​お​粥​の​屋台",
+      "korean": "​죽 ​가게",
+      "polish": "Stoisko z owsianką",
+      "russian": "Лавка кашевара",
+      "simplified_chinese": "​粥​铺",
+      "spanish": "Puesto de gachas",
+      "traditional_chinese": "​清​粥​攤販"
+    },
+    "template": "AssetPool"
+  },
+  "182367": {
+    "assets": [
+      81423,
+      81424,
+      182295
+    ],
+    "guid": 182367,
+    "name": {
+      "brazilian": "Cadeia de armadura",
+      "english": "Armour Chain",
+      "french": "Chaîne d'armures",
+      "german": "Kette: Rüstung",
+      "italian": "Catena di armature",
+      "japanese": "​防具​の​生産​チェーン",
+      "korean": "​갑옷 ​생산 ​체인",
+      "polish": "Kolczuga",
+      "russian": "Цепочка (доспехи)",
+      "simplified_chinese": "​护​甲​生产​链",
+      "spanish": "Cotas de malla",
+      "traditional_chinese": "​盔甲​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "182370": {
+    "assets": [
+      152272
+    ],
+    "guid": 182370,
+    "name": {
+      "brazilian": "Cadeia de tâmaras",
+      "english": "Dates Chain",
+      "french": "Chaîne de dattes",
+      "german": "Kette: Datteln",
+      "italian": "Catena di datteri",
+      "japanese": "​デーツ​の​生産​チェーン",
+      "korean": "​대추야자 ​생산 ​체인",
+      "polish": "Łańcuch daktyli",
+      "russian": "Цепочка (финики)",
+      "simplified_chinese": "​椰​枣​生产​链",
+      "spanish": "Cadena de dátiles",
+      "traditional_chinese": "​椰棗​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "182371": {
+    "assets": [
+      151999,
+      152333,
+      31756,
+      152649
+    ],
+    "guid": 182371,
+    "name": {
+      "brazilian": "Cadeia de kollurion",
+      "english": "Kollurion Chain",
+      "french": "Chaîne de kollurion",
+      "german": "Kette: Kollurion",
+      "italian": "Catena di kollurion",
+      "japanese": "​コール​の​生産​チェーン",
+      "korean": "​콜루리온 ​생산 ​체인",
+      "polish": "Łańcuch kolluriona",
+      "russian": "Цепочка (коллурий)",
+      "simplified_chinese": "​眼影​墨​生产​链",
+      "spanish": "Cadena de colirio",
+      "traditional_chinese": "​眼​膏​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "182372": {
+    "assets": [
+      152107,
+      151994,
+      152370,
+      152651
+    ],
+    "guid": 182372,
+    "name": {
+      "brazilian": "Cadeia de kalasirises",
+      "english": "Kalasiris Chain",
+      "french": "Chaîne de kalasiris",
+      "german": "Kette: Kalasiris",
+      "italian": "Catena di kalasiris",
+      "japanese": "​カラシ​リス​の​生産​チェーン",
+      "korean": "​칼라시리스 ​생산 ​체인",
+      "polish": "Łańcuch kalasaris",
+      "russian": "Цепочка (калазирисы)",
+      "simplified_chinese": "​卡拉​西​里斯​长​裙​生产​链",
+      "spanish": "Cadena de <i>kalasiris</i>",
+      "traditional_chinese": "​卡拉​西​里斯​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "182373": {
+    "assets": [
+      152000,
+      152145,
+      152391
+    ],
+    "guid": 182373,
+    "name": {
+      "brazilian": "Cadeia de travessas de carne vermelha",
+      "english": "Rare Meat Platters Chain",
+      "french": "Chaîne de plateaux de viandes rares",
+      "german": "Kette: Exquisite Fleischplatten",
+      "italian": "Catena di vassoi di carne al sangue",
+      "japanese": "​希少​な​肉​の​盛り合わせ​の​生産​チェーン",
+      "korean": "​희귀한 ​고기 ​요리 ​생산 ​체인",
+      "polish": "Łańcuch półmisków rzadkich mięs",
+      "russian": "Цепочка (мясные деликатесы)",
+      "simplified_chinese": "​珍​稀​肉​碟​生产​链",
+      "spanish": "Cadena de bandejas de carne singular",
+      "traditional_chinese": "​稀有​肉​盤​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "182374": {
+    "assets": [
+      152145,
+      152257,
+      152279,
+      2795,
+      8427,
+      152338,
+      152688
+    ],
+    "guid": 182374,
+    "name": {
+      "brazilian": "Cadeia de leite de Poppea",
+      "english": "Milk of Poppea Chain",
+      "french": "Chaîne de lait de Poppée",
+      "german": "Kette: Bademilch",
+      "italian": "Catena di latte di Poppea",
+      "japanese": "​ポッパエア​の​ミルク​の​生産​チェーン",
+      "korean": "​포페아의 ​목욕유 ​생산 ​체인",
+      "polish": "Łańcuch mleka Poppei",
+      "russian": "Цепочка (молоко для ванн)",
+      "simplified_chinese": "​波​佩​娅​牛奶​生产​链",
+      "spanish": "Cadena de leche de Popea",
+      "traditional_chinese": "​波​佩​亞​奶​浴​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "182411": {
+    "assets": [
+      152332,
+      152359,
+      152649,
+      152730,
+      152731,
+      152333,
+      152353,
+      152358,
+      152383,
+      152686,
+      152795,
+      152797,
+      152793,
+      152794
+    ],
+    "guid": 182411,
+    "name": {
+      "brazilian": "Construções dependentes de carvão",
+      "english": "Coal-dependent Buildings",
+      "french": "Bâtiments tributaires du charbon",
+      "german": "Von Kohle abhängige Gebäude",
+      "italian": "Edifici che dipendono dal carbone",
+      "japanese": "​石炭​に​依存​する​施設",
+      "korean": "​탄이 ​필요한 ​건물",
+      "polish": "Budynki uzależnione od węgla",
+      "russian": "Постройки, требующие угля",
+      "simplified_chinese": "​需要​煤炭​的​建筑",
+      "spanish": "Edificios dependientes de carbón",
+      "traditional_chinese": "​需要​煤礦​的​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182417": {
+    "assets": [
+      151993,
+      152142,
+      151994,
+      152005,
+      152006,
+      152141,
+      152143,
+      152144,
+      152151,
+      152152,
+      152153,
+      152145,
+      152243,
+      152245,
+      152249
+    ],
+    "guid": 182417,
+    "name": {
+      "brazilian": "Construções de produção melhoradas com água",
+      "english": "Water-improved Production Buildings",
+      "french": "Bâtiments de production améliorés par l'eau",
+      "german": "Mit Wasser verbesserte Produktionsgebäude",
+      "italian": "Edifici di produzione migliorati dall'acqua",
+      "japanese": "​水​に​依存​する​生産​施設",
+      "korean": "​물로 ​개선된 ​생산 ​건물",
+      "polish": "Budynki produkcyjne zasilane wodą",
+      "russian": "Произв. постройки, требующие воды для улучшения",
+      "simplified_chinese": "​受​水利​加成​的​生产​建筑",
+      "spanish": "Edificios de producción mejorables con agua",
+      "traditional_chinese": "​受​水利​加成​的​生產​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182418": {
+    "assets": [
+      182439,
+      53356,
+      106662,
+      182435,
+      43098,
+      94612,
+      53354,
+      182436,
+      19753,
+      31045
+    ],
+    "guid": 182418,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182419": {
+    "assets": [
+      182439,
+      53356,
+      106662,
+      182435,
+      43098,
+      94612,
+      53354,
+      182436,
+      19753
+    ],
+    "guid": 182419,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182420": {
+    "assets": [
+      182439,
+      53356,
+      106662,
+      182435,
+      43098,
+      94612,
+      53354,
+      182436,
+      19753,
+      3087
+    ],
+    "guid": 182420,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182421": {
+    "assets": [
+      182451,
+      53357,
+      106664,
+      182455,
+      182452,
+      94616,
+      53355,
+      182459,
+      29526,
+      6414,
+      6475,
+      6514
+    ],
+    "guid": 182421,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182422": {
+    "assets": [
+      182451,
+      53357,
+      106664,
+      182455,
+      182452,
+      94616,
+      53355,
+      182459,
+      29526,
+      6414,
+      6471,
+      6472
+    ],
+    "guid": 182422,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182423": {
+    "assets": [
+      182439,
+      53356,
+      106662,
+      182435,
+      43098,
+      94612,
+      53354,
+      182436,
+      19753,
+      3087,
+      3141
+    ],
+    "guid": 182423,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182424": {
+    "assets": [
+      182451,
+      53357,
+      106664,
+      182455,
+      182452,
+      94616,
+      53355,
+      182459,
+      29526,
+      6414,
+      6471,
+      6475,
+      6514
+    ],
+    "guid": 182424,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182425": {
+    "assets": [
+      182451,
+      53357,
+      106664,
+      182455,
+      182452,
+      94616,
+      53355,
+      182459,
+      29526,
+      6414,
+      6471,
+      6472,
+      6475
+    ],
+    "guid": 182425,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182426": {
+    "assets": [
+      182439,
+      53356,
+      106662,
+      182435,
+      43098,
+      94612,
+      53354,
+      182436,
+      19753,
+      3087,
+      3141,
+      3142
+    ],
+    "guid": 182426,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182427": {
+    "assets": [
+      3087,
+      3141,
+      3142,
+      3145
+    ],
+    "guid": 182427,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182428": {
+    "assets": [
+      3141,
+      3142,
+      3145
+    ],
+    "guid": 182428,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182429": {
+    "assets": [
+      6471,
+      6472
+    ],
+    "guid": 182429,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182430": {
+    "assets": [
+      6475,
+      6514
+    ],
+    "guid": 182430,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182431": {
+    "assets": [
+      3142,
+      3145
+    ],
+    "guid": 182431,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182432": {
+    "assets": [
+      6472
+    ],
+    "guid": 182432,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182433": {
+    "assets": [
+      6514
+    ],
+    "guid": 182433,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182434": {
+    "assets": [
+      3145
+    ],
+    "guid": 182434,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182435": {
+    "assets": [
+      2955,
+      2956,
+      2957,
+      8580,
+      2958,
+      8586,
+      2200,
+      2693,
+      2694,
+      2698,
+      2699,
+      2669,
+      8579,
+      31750,
+      2878,
+      2880,
+      31752,
+      2795,
+      2918,
+      2954,
+      2920,
+      2916,
+      2786,
+      2794,
+      2793,
+      2970,
+      31753,
+      2971,
+      2994,
+      31756,
+      2999,
+      3079,
+      3081,
+      8887,
+      5481,
+      3070,
+      3074,
+      3082,
+      31755,
+      3075,
+      8893,
+      3171,
+      3174,
+      3185,
+      3177,
+      3186,
+      3187,
+      3188,
+      3189,
+      3190,
+      3191,
+      3192,
+      3199,
+      4831,
+      3201,
+      3202,
+      3198,
+      4832,
+      3089,
+      3091,
+      3129,
+      3138,
+      3203,
+      3168,
+      3169,
+      3170,
+      13808,
+      50280,
+      145229,
+      145230,
+      144810
+    ],
+    "guid": 182435,
+    "name": {
+      "brazilian": "Construtor de cidades",
+      "english": "Production Buildings",
+      "french": "Bâtiments de production",
+      "german": "Produktionsgebäude",
+      "italian": "Edifici produttivi",
+      "japanese": "​生産​施設",
+      "korean": "​생산 ​건물",
+      "polish": "Budynki produkcyjne",
+      "russian": "Производственные постройки",
+      "simplified_chinese": "​生产​建筑",
+      "spanish": "Edificios de producción",
+      "traditional_chinese": "​生產​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182436": {
+    "assets": [
+      3620,
+      3617,
+      3621,
+      152714
+    ],
+    "guid": 182436,
+    "name": {
+      "brazilian": "Maravilhas",
+      "english": "Marvels",
+      "french": "Merveilles",
+      "german": "Prachtbauten",
+      "italian": "Meraviglie",
+      "japanese": "​驚異",
+      "korean": "​경이로운 ​건축물",
+      "polish": "Cuda",
+      "russian": "Чудеса",
+      "simplified_chinese": "​奇观",
+      "spanish": "Maravillas",
+      "traditional_chinese": "​奇跡"
+    },
+    "template": "AssetPool"
+  },
+  "182439": {
+    "assets": [
+      31032,
+      87351
+    ],
+    "guid": 182439,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "182442": {
+    "assets": [
+      182451,
+      53357,
+      106664,
+      182455,
+      182452,
+      94616,
+      53355,
+      182459,
+      29526,
+      32502
+    ],
+    "guid": 182442,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182443": {
+    "assets": [
+      182451,
+      53357,
+      106664,
+      182455,
+      182452,
+      94616,
+      53355,
+      182459,
+      29526
+    ],
+    "guid": 182443,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182444": {
+    "assets": [
+      182451,
+      53357,
+      106664,
+      182455,
+      182452,
+      94616,
+      53355,
+      182459,
+      29526,
+      6414
+    ],
+    "guid": 182444,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182445": {
+    "assets": [
+      182451,
+      53357,
+      106664,
+      182455,
+      182452,
+      94616,
+      53355,
+      182459,
+      29526,
+      6414,
+      6471,
+      6475
+    ],
+    "guid": 182445,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182447": {
+    "assets": [
+      6414,
+      6471,
+      6472,
+      6475,
+      6514
+    ],
+    "guid": 182447,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182448": {
+    "assets": [
+      6471,
+      6472,
+      6475,
+      6514
+    ],
+    "guid": 182448,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182449": {
+    "assets": [
+      6472,
+      6514
+    ],
+    "guid": 182449,
+    "name": {
+      "brazilian": "Todas as construções",
+      "english": "All Buildings",
+      "french": "Tous les bâtiments",
+      "german": "Alle Gebäude",
+      "italian": "Tutti gli edifici",
+      "japanese": "​すべて​の​施設",
+      "korean": "​모든 ​건물",
+      "polish": "Wszystkie budynki",
+      "russian": "Все постройки",
+      "simplified_chinese": "​所有​建筑",
+      "spanish": "Todos los edificios",
+      "traditional_chinese": "​所有​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182451": {
+    "assets": [
+      31050,
+      87350
+    ],
+    "guid": 182451,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "182452": {
+    "assets": [
+      43100,
+      43101
+    ],
+    "guid": 182452,
+    "name": {
+      "brazilian": "Serviços públicos",
+      "english": "Public Services",
+      "french": "Services publics",
+      "german": "Öffentliche Dienste",
+      "italian": "Servizi pubblici",
+      "japanese": "​公共​サービス",
+      "korean": "​공공 ​서비스",
+      "polish": "Usługi publiczne",
+      "russian": "Общественные здания",
+      "simplified_chinese": "​公共​服务",
+      "spanish": "Servicios públicos",
+      "traditional_chinese": "​公共​服務"
+    },
+    "template": "AssetPool"
+  },
+  "182453": {
+    "assets": [
+      8431,
+      10929,
+      23723,
+      5972,
+      31762,
+      31764,
+      5971,
+      5976,
+      5977,
+      31761,
+      5299,
+      5851,
+      8427,
+      5978,
+      5982,
+      5980,
+      5974,
+      15514,
+      5475,
+      31766,
+      5969,
+      5472,
+      5967,
+      5477,
+      5960,
+      5959,
+      5604,
+      23753,
+      5958,
+      5605,
+      31769,
+      5615,
+      5945,
+      5947,
+      5946,
+      5955,
+      5956,
+      5954,
+      144811,
+      55962,
+      80612,
+      55945
+    ],
+    "guid": 182453,
+    "name": {
+      "brazilian": "Construtor de cidades",
+      "english": "Production Buildings",
+      "french": "Bâtiments de production",
+      "german": "Produktionsgebäude",
+      "italian": "Edifici produttivi",
+      "japanese": "​生産​施設",
+      "korean": "​생산 ​건물",
+      "polish": "Budynki produkcyjne",
+      "russian": "Производственные постройки",
+      "simplified_chinese": "​生产​建筑",
+      "spanish": "Edificios de producción",
+      "traditional_chinese": "​生產​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182454": {
+    "assets": [
+      2796,
+      5278,
+      2799,
+      2800,
+      5849,
+      5847,
+      31759,
+      5848,
+      5975,
+      5291,
+      5295,
+      5290,
+      5973,
+      5469,
+      31772,
+      5611,
+      5470,
+      5474,
+      6586,
+      5570,
+      31767,
+      5609,
+      5608,
+      5606,
+      5614,
+      31770,
+      55963,
+      31773,
+      5616,
+      5935,
+      41811
+    ],
+    "guid": 182454,
+    "name": {
+      "brazilian": "Construtor de cidades",
+      "english": "Production Buildings",
+      "french": "Bâtiments de production",
+      "german": "Produktionsgebäude",
+      "italian": "Edifici produttivi",
+      "japanese": "​生産​施設",
+      "korean": "​생산 ​건물",
+      "polish": "Budynki produkcyjne",
+      "russian": "Производственные постройки",
+      "simplified_chinese": "​生产​建筑",
+      "spanish": "Edificios de producción",
+      "traditional_chinese": "​生產​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182455": {
+    "assets": [
+      182454,
+      182453
+    ],
+    "guid": 182455,
+    "name": {
+      "brazilian": "Construtor de cidades",
+      "english": "Production Buildings",
+      "french": "Bâtiments de production",
+      "german": "Produktionsgebäude",
+      "italian": "Edifici produttivi",
+      "japanese": "​生産​施設",
+      "korean": "​생산 ​건물",
+      "polish": "Budynki produkcyjne",
+      "russian": "Производственные постройки",
+      "simplified_chinese": "​生产​建筑",
+      "spanish": "Edificios de producción",
+      "traditional_chinese": "​生產​建築"
+    },
+    "template": "AssetPool"
+  },
+  "182459": {
+    "assets": [
+      182479,
+      182480
+    ],
+    "guid": 182459,
+    "name": {
+      "brazilian": "Maravilhas",
+      "english": "Marvels",
+      "french": "Merveilles",
+      "german": "Prachtbauten",
+      "italian": "Meraviglie",
+      "japanese": "​驚異",
+      "korean": "​경이로운 ​건축물",
+      "polish": "Cuda",
+      "russian": "Чудеса",
+      "simplified_chinese": "​奇观",
+      "spanish": "Maravillas",
+      "traditional_chinese": "​奇跡"
+    },
+    "template": "AssetPool"
+  },
+  "182479": {
+    "assets": [
+      55980,
+      55981
+    ],
+    "guid": 182479,
+    "name": {
+      "brazilian": "Maravilhas",
+      "english": "Marvels",
+      "french": "Merveilles",
+      "german": "Prachtbauten",
+      "italian": "Meraviglie",
+      "japanese": "​驚異",
+      "korean": "​경이로운 ​건축물",
+      "polish": "Cuda",
+      "russian": "Чудеса",
+      "simplified_chinese": "​奇观",
+      "spanish": "Maravillas",
+      "traditional_chinese": "​奇跡"
+    },
+    "template": "AssetPool"
+  },
+  "182480": {
+    "assets": [
+      6729,
+      8062
+    ],
+    "guid": 182480,
+    "name": {
+      "brazilian": "Maravilhas",
+      "english": "Marvels",
+      "french": "Merveilles",
+      "german": "Prachtbauten",
+      "italian": "Meraviglie",
+      "japanese": "​驚異",
+      "korean": "​경이로운 ​건축물",
+      "polish": "Cuda",
+      "russian": "Чудеса",
+      "simplified_chinese": "​奇观",
+      "spanish": "Maravillas",
+      "traditional_chinese": "​奇跡"
+    },
+    "template": "AssetPool"
+  },
+  "182615": {
+    "assets": [
+      42625,
+      42049,
+      42050,
+      91415,
+      91417,
+      91419,
+      91421,
+      166523,
+      172289
+    ],
+    "guid": 182615,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "182997": {
+    "assets": [
+      80819,
+      81332,
+      81330,
+      81337,
+      81326,
+      81327,
+      80819,
+      80632,
+      80629,
+      83772,
+      80621
+    ],
+    "guid": 182997,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "182998": {
+    "assets": [
+      80610,
+      80573,
+      80599
+    ],
+    "guid": 182998,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "182999": {
+    "assets": [
+      80614,
+      80575,
+      80604,
+      92744,
+      92735
+    ],
+    "guid": 182999,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "183093": {
+    "assets": [
+      152151,
+      155409
+    ],
+    "guid": 183093,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "183220": {
+    "assets": [
+      81334,
+      81331,
+      81330,
+      81332,
+      80579,
+      81337,
+      81333,
+      92748,
+      92747,
+      92746,
+      82617
+    ],
+    "guid": 183220,
+    "name": {
+      "brazilian": "Exibições de horticultura",
+      "english": "Horticultural Displays",
+      "french": "Présentoirs horticoles",
+      "german": "Gartenbau",
+      "italian": "Esposizioni di orticoltura",
+      "japanese": "​園芸​展示",
+      "korean": "​정원 ​장식",
+      "polish": "Prezentacje ogrodnicze",
+      "russian": "Растения",
+      "simplified_chinese": "​园艺​展示",
+      "spanish": "Arreglos hortícolas",
+      "traditional_chinese": "​園藝​展示"
+    },
+    "template": "AssetPool"
+  },
+  "183263": {
+    "assets": [
+      152204,
+      152249
+    ],
+    "guid": 183263,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "183302": {
+    "assets": [
+      153410,
+      153411,
+      153412,
+      153413,
+      153414,
+      153416,
+      153417,
+      153418,
+      172237
+    ],
+    "guid": 183302,
+    "name": {
+      "brazilian": "Todas as tropas aegypcias",
+      "english": "All Egyptian Troops",
+      "french": "Toutes les troupes d'Égypte",
+      "german": "Alle aegyptischen Truppen",
+      "italian": "Tutte le truppe dell'Aegyptus",
+      "japanese": "​すべて​の​エジプト​軍​の​部隊",
+      "korean": "​모든 ​아이깁투스 ​병력",
+      "polish": "Wszyscy egipscy żołnierze",
+      "russian": "Все эгиптские войска",
+      "simplified_chinese": "​所有​埃及​部队",
+      "spanish": "Todas las tropas egipcianas",
+      "traditional_chinese": "​所有​埃及​部隊"
+    },
+    "template": "AssetPool"
+  },
+  "183349": {
+    "assets": [
+      1494,
+      1495,
+      149680
+    ],
+    "guid": 183349,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "183373": {
+    "assets": [
+      154872,
+      154877
+    ],
+    "guid": 183373,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "183375": {
+    "assets": [
+      154865,
+      64748,
+      42340
+    ],
+    "guid": 183375,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "183377": {
+    "assets": [
+      154854,
+      64749,
+      42343
+    ],
+    "guid": 183377,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "183700": {
+    "assets": [
+      152671,
+      152334,
+      152333,
+      152371,
+      152351,
+      152795,
+      152803,
+      152796,
+      152792,
+      152791,
+      152383,
+      152375,
+      152388,
+      152271,
+      152270,
+      152245,
+      152256,
+      152257,
+      152259,
+      155407,
+      155408,
+      155409,
+      152256,
+      152257,
+      152144,
+      152143,
+      152151
+    ],
+    "guid": 183700,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "183776": {
+    "assets": [
+      155409,
+      152151,
+      152141,
+      152144,
+      152143,
+      155407,
+      152152,
+      152204,
+      152249,
+      152243,
+      152247,
+      152145,
+      152000,
+      152005,
+      152107,
+      151993,
+      152007,
+      152006,
+      155406,
+      151994
+    ],
+    "guid": 183776,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "183780": {
+    "assets": [
+      98989,
+      99240,
+      180395
+    ],
+    "guid": 183780,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "184053": {
+    "assets": [
+      151994,
+      152142,
+      151993,
+      152144,
+      152141,
+      152151,
+      152152,
+      152153,
+      152145,
+      152143
+    ],
+    "guid": 184053,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "184112": {
+    "assets": [
+      149684,
+      149838,
+      151998,
+      151997,
+      152788,
+      155408,
+      152144,
+      152671,
+      152272,
+      152064,
+      152647,
+      155409,
+      152151,
+      152375
+    ],
+    "guid": 184112,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "184132": {
+    "assets": [
+      152256,
+      152259,
+      152012,
+      151683
+    ],
+    "guid": 184132,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "184284": {
+    "assets": [],
+    "guid": 184284,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "184383": {
+    "assets": [
+      157051,
+      178644
+    ],
+    "guid": 184383,
+    "name": {
+      "brazilian": "Aba (Galé do Nilo)",
+      "english": "Aba (Nile Galley)",
+      "french": "Aba (galère du Nil)",
+      "german": "Aba (Nilgaleere)",
+      "italian": "Aba (Galeone del Nilo)",
+      "japanese": "​アバ​（ナイル​の​ガレー​船）",
+      "korean": "​아바​(나일강 ​갤리선)",
+      "polish": "Aba (galera nilowa)",
+      "russian": "Аба (нильская галера)",
+      "simplified_chinese": "​阿巴​船​（尼罗​河​桨​帆船）",
+      "spanish": "Aba (galera del Nilo)",
+      "traditional_chinese": "​阿巴​（尼羅河​槳​帆船）"
+    },
+    "template": "AssetPool"
+  },
+  "184388": {
+    "assets": [
+      184292,
+      126566
+    ],
+    "guid": 184388,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "184404": {
+    "assets": [
+      184413,
+      184412
+    ],
+    "guid": 184404,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "184411": {
+    "assets": [
+      36912,
+      36911,
+      36908,
+      153793,
+      153792,
+      153791,
+      153790
+    ],
+    "guid": 184411,
+    "name": {
+      "brazilian": "Todos os Canteiros de Obras de Monumentos",
+      "english": "All Monument Construction Sites",
+      "french": "Tous les chantiers de monuments",
+      "german": "Alle Baustellen von Monumenten",
+      "italian": "Tutti i cantieri dei monumenti",
+      "japanese": "​すべて​の​モニュメント​の​建設​現場",
+      "korean": "​모든 ​기념물 ​건설 ​현장",
+      "polish": "Wszystkie miejsca budowy monumentów",
+      "russian": "Все зоны строительства монументов",
+      "simplified_chinese": "​所有​纪念​碑​建筑​工地",
+      "spanish": "Todas las zonas de construcción de monumentos",
+      "traditional_chinese": "​所有​紀念​建築​工地"
+    },
+    "template": "AssetPool"
+  },
+  "184412": {
+    "assets": [
+      7037,
+      7038,
+      7039
+    ],
+    "guid": 184412,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "184413": {
+    "assets": [
+      3402,
+      3403,
+      3406
+    ],
+    "guid": 184413,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "184428": {
+    "assets": [
+      152141,
+      152143,
+      152144,
+      152145,
+      152151,
+      152152,
+      152153,
+      151993,
+      151994,
+      152142
+    ],
+    "guid": 184428,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "184472": {
+    "assets": [
+      6472,
+      6514,
+      150585,
+      150587
+    ],
+    "guid": 184472,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "184638": {
+    "assets": [
+      150440,
+      150439,
+      150441,
+      150442,
+      150443,
+      159493
+    ],
+    "guid": 184638,
+    "name": {
+      "brazilian": "Navios",
+      "english": "Ships",
+      "french": "Navires",
+      "german": "Schiffe",
+      "italian": "Navi",
+      "japanese": "​船",
+      "korean": "​함선",
+      "polish": "Statki",
+      "russian": "Корабли",
+      "simplified_chinese": "​船只",
+      "spanish": "Barcos",
+      "traditional_chinese": "​船隻"
+    },
+    "template": "AssetPool"
+  },
+  "184684": {
+    "assets": [
+      184685,
+      184686,
+      184687
+    ],
+    "guid": 184684,
+    "name": {
+      "brazilian": "Toda a Mão de Obra",
+      "english": "All Workforce",
+      "french": "Toute la main-d'œuvre",
+      "german": "Alle Arbeitskräfte",
+      "italian": "Tutta la Manodopera",
+      "japanese": "​全​労働​力",
+      "korean": "​전체 ​노동력",
+      "polish": "Cała siła robocza",
+      "russian": "Вся рабочая сила",
+      "simplified_chinese": "​全部​劳动​力",
+      "spanish": "Toda la mano de obra",
+      "traditional_chinese": "​所有​勞動力"
+    },
+    "template": "AssetPool"
+  },
+  "184685": {
+    "assets": [
+      2181,
+      2184,
+      2185,
+      2186
+    ],
+    "guid": 184685,
+    "name": {
+      "brazilian": "Toda a Mão de Obra",
+      "english": "All Workforce",
+      "french": "Toute la main-d'œuvre",
+      "german": "Alle Arbeitskräfte",
+      "italian": "Tutta la Manodopera",
+      "japanese": "​全​労働​力",
+      "korean": "​전체 ​노동력",
+      "polish": "Cała siła robocza",
+      "russian": "Вся рабочая сила",
+      "simplified_chinese": "​全部​劳动​力",
+      "spanish": "Toda la mano de obra",
+      "traditional_chinese": "​所有​勞動力"
+    },
+    "template": "AssetPool"
+  },
+  "184686": {
+    "assets": [
+      2192,
+      2196,
+      2197,
+      2198,
+      2199
+    ],
+    "guid": 184686,
+    "name": {
+      "brazilian": "Toda a Mão de Obra",
+      "english": "All Workforce",
+      "french": "Toute la main-d'œuvre",
+      "german": "Alle Arbeitskräfte",
+      "italian": "Tutta la Manodopera",
+      "japanese": "​全​労働​力",
+      "korean": "​전체 ​노동력",
+      "polish": "Cała siła robocza",
+      "russian": "Вся рабочая сила",
+      "simplified_chinese": "​全部​劳动​力",
+      "spanish": "Toda la mano de obra",
+      "traditional_chinese": "​所有​勞動力"
+    },
+    "template": "AssetPool"
+  },
+  "184687": {
+    "assets": [
+      149685,
+      150543,
+      150544,
+      150545,
+      150546
+    ],
+    "guid": 184687,
+    "name": {
+      "brazilian": "Toda a Mão de Obra",
+      "english": "All Workforce",
+      "french": "Toute la main-d'œuvre",
+      "german": "Alle Arbeitskräfte",
+      "italian": "Tutta la Manodopera",
+      "japanese": "​全​労働​力",
+      "korean": "​전체 ​노동력",
+      "polish": "Cała siła robocza",
+      "russian": "Вся рабочая сила",
+      "simplified_chinese": "​全部​劳动​力",
+      "spanish": "Toda la mano de obra",
+      "traditional_chinese": "​所有​勞動力"
+    },
+    "template": "AssetPool"
+  },
+  "184830": {
+    "assets": [
+      151998,
+      152370,
+      151994
+    ],
+    "guid": 184830,
+    "name": {
+      "brazilian": "Cadeia de Lâmpadas a Óleo",
+      "english": "Oil Lamps Chain",
+      "french": "Chaîne de lampes à huile",
+      "german": "Kette: Öllampen",
+      "italian": "Catena di Lampade a olio",
+      "japanese": "​オイル​ランプ​の​生産​チェーン",
+      "korean": "​오일 ​램프 ​생산 ​체인",
+      "polish": "Łańcuch lamp oliwnych",
+      "russian": "Цепочка (масляные лампы)",
+      "simplified_chinese": "​油灯​生产​链",
+      "spanish": "Cadena de lucernas",
+      "traditional_chinese": "​油燈​生產​鏈"
+    },
+    "template": "AssetPool"
+  },
+  "184957": {
+    "assets": [
+      3168,
+      5956,
+      152792
+    ],
+    "guid": 184957,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "184958": {
+    "assets": [
+      3169,
+      5955,
+      152791
+    ],
+    "guid": 184958,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "185331": {
+    "assets": [
+      3171,
+      152375
+    ],
+    "guid": 185331,
+    "name": {
+      "brazilian": "Cozinhas de Mingau",
+      "english": "Porridge Kitchens",
+      "french": "Cuisines à gruau",
+      "german": "Breiküchen",
+      "italian": "Cucine di zuppa d'avena",
+      "japanese": "​お​粥​の​調理場",
+      "korean": "​죽 ​취사장",
+      "polish": "Kuchnie z owsianką",
+      "russian": "Кухни (каша)",
+      "simplified_chinese": "​煮​粥​厨房",
+      "spanish": "Cocinas de gachas",
+      "traditional_chinese": "​粥​品​廚房"
+    },
+    "template": "AssetPool"
+  },
+  "185332": {
+    "assets": [
+      152388,
+      6586
+    ],
+    "guid": 185332,
+    "name": {
+      "brazilian": "Laticínios",
+      "english": "Dairies",
+      "french": "Laiteries",
+      "german": "Käsereien",
+      "italian": "Caseifici",
+      "japanese": "​酪農場",
+      "korean": "​낙농장",
+      "polish": "Mleczarnie",
+      "russian": "Сыроварни",
+      "simplified_chinese": "​乳品​工​坊",
+      "spanish": "Queserías",
+      "traditional_chinese": "​乳酪​工​坊"
+    },
+    "template": "AssetPool"
+  },
+  "185413": {
+    "assets": [
+      151689,
+      151690,
+      151691,
+      151692
+    ],
+    "guid": 185413,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "185456": {
+    "assets": [
+      152249,
+      152204
+    ],
+    "guid": 185456,
+    "name": {
+      "brazilian": "Todas as Fontes de Ouro Aegypcias",
+      "english": "All Aegyptian Gold Sources",
+      "french": "Toutes les sources d'or égyptiennes",
+      "german": "Alle aegyptischen Goldquellen",
+      "italian": "Tutte le fonti d'oro dell'Aegyptus",
+      "japanese": "​すべて​の​アイギュプト​の​金​源",
+      "korean": "​모든 ​아이깁투스 ​금 ​자원",
+      "polish": "Wszystkie egipskie źródła złota",
+      "russian": "Все источники золота в Эгипте",
+      "simplified_chinese": "​所有​埃及​黄金​来源",
+      "spanish": "Todas las fuentes de oro egipcianas",
+      "traditional_chinese": "​所有​埃及​黃金​來源"
+    },
+    "template": "AssetPool"
+  },
+  "185480": {
+    "assets": [
+      153418,
+      153417
+    ],
+    "guid": 185480,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "185595": {
+    "assets": [
+      50280,
+      152249
+    ],
+    "guid": 185595,
+    "name": {
+      "brazilian": "Mina de Ouro",
+      "english": "Gold Mine",
+      "french": "Mine d'or",
+      "german": "Goldmine",
+      "italian": "Miniera d'oro",
+      "japanese": "​金鉱",
+      "korean": "​금 ​광산",
+      "polish": "Kopalnia złota",
+      "russian": "Золотой рудник",
+      "simplified_chinese": "​金​矿场",
+      "spanish": "Mina de oro",
+      "traditional_chinese": "​金礦"
+    },
+    "template": "AssetPool"
+  },
+  "185603": {
+    "assets": [
+      31757,
+      185598
+    ],
+    "guid": 185603,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "185707": {
+    "assets": [
+      151699,
+      31698,
+      151698
+    ],
+    "guid": 185707,
+    "name": null,
+    "template": "AssetPool"
+  },
+  "185914": {
+    "assets": [
+      2778,
+      55961,
+      151750
+    ],
+    "guid": 185914,
+    "name": {
+      "brazilian": "Azeite",
+      "english": "Olive Oil",
+      "french": "Huile d'olive",
+      "german": "Olivenöl",
+      "italian": "Olio d'oliva",
+      "japanese": "​オリーブ​オイル",
+      "korean": "​올리브유",
+      "polish": "Oliwa z oliwek",
+      "russian": "Оливковое масло",
+      "simplified_chinese": "​橄榄​油",
+      "spanish": "Aceite de oliva",
+      "traditional_chinese": "​橄欖油"
+    },
+    "template": "AssetPool"
+  },
+  "186095": {
+    "assets": [
+      4831,
+      152729
+    ],
+    "guid": 186095,
+    "name": {
+      "brazilian": "Azeite",
+      "english": "Olive Oil",
+      "french": "Huile d'olive",
+      "german": "Olivenöl",
+      "italian": "Olio d'oliva",
+      "japanese": "​オリーブ​オイル",
+      "korean": "​올리브유",
+      "polish": "Oliwa z oliwek",
+      "russian": "Оливковое масло",
+      "simplified_chinese": "​橄榄​油",
+      "spanish": "Aceite de oliva",
+      "traditional_chinese": "​橄欖油"
+    },
     "template": "AssetPool"
   },
   "25014": {
@@ -4487,7 +10566,15 @@
       54999,
       71448,
       42551,
-      71446
+      71446,
+      153383,
+      153390,
+      153384,
+      153391,
+      153387,
+      153394,
+      153396,
+      153389
     ],
     "guid": 26600,
     "name": {
@@ -4513,7 +10600,10 @@
       50972,
       55002,
       29546,
-      50974
+      50974,
+      153397,
+      153398,
+      153399
     ],
     "guid": 29318,
     "name": {
@@ -4591,7 +10681,13 @@
       154038,
       157051,
       150440,
-      150439
+      150439,
+      178644,
+      178639,
+      64552,
+      184508,
+      156290,
+      185255
     ],
     "guid": 30827,
     "name": null,
@@ -4604,7 +10700,10 @@
       3406,
       7037,
       7038,
-      7039
+      7039,
+      149683,
+      150642,
+      150645
     ],
     "guid": 30929,
     "name": null,
@@ -4673,7 +10772,21 @@
       2786,
       2800,
       5290,
-      5469
+      5469,
+      152144,
+      155408,
+      152671,
+      152142,
+      155405,
+      152361,
+      152256,
+      152006,
+      152332,
+      152203,
+      152648,
+      152650,
+      2958,
+      10929
     ],
     "guid": 30948,
     "name": {
@@ -4787,7 +10900,8 @@
   "31659": {
     "assets": [
       3527,
-      6724
+      6724,
+      150573
     ],
     "guid": 31659,
     "name": {
@@ -4809,7 +10923,8 @@
   "31666": {
     "assets": [
       31608,
-      31611
+      31611,
+      179570
     ],
     "guid": 31666,
     "name": {
@@ -5086,7 +11201,9 @@
   "32363": {
     "assets": [
       6054,
-      29340
+      29340,
+      154720,
+      153332
     ],
     "guid": 32363,
     "name": {
@@ -5303,12 +11420,9 @@
   },
   "37202": {
     "assets": [
-      3402,
-      3403,
-      3406,
-      7037,
-      7038,
-      7039
+      184413,
+      184412,
+      159313
     ],
     "guid": 37202,
     "name": {
@@ -5595,8 +11709,7 @@
       31768,
       31707,
       2157,
-      2155,
-      2156
+      2155
     ],
     "guid": 37365,
     "name": null,
@@ -5704,7 +11817,7 @@
       "russian": "Улучшенный торговый пост",
       "simplified_chinese": "​改良​的​贸易​站",
       "spanish": "Puesto comercial mejorado",
-      "traditional_chinese": "​升級​貿易​站"
+      "traditional_chinese": "​改良​貿易​站"
     },
     "template": "AssetPool"
   },
@@ -6030,6 +12143,7 @@
       5974,
       15514,
       5475,
+      80612,
       31766,
       5969,
       5472,
@@ -6042,6 +12156,7 @@
       5958,
       5605,
       31769,
+      55962,
       5615,
       5945,
       5947,
@@ -6049,6 +12164,7 @@
       5955,
       5956,
       5954,
+      55945,
       2796,
       5278,
       2799,
@@ -6087,7 +12203,8 @@
       144811,
       55962,
       80612,
-      55945
+      55945,
+      154393
     ],
     "guid": 38370,
     "name": {
@@ -6132,7 +12249,8 @@
   "38559": {
     "assets": [
       30754,
-      30769
+      30769,
+      152990
     ],
     "guid": 38559,
     "name": {
@@ -6154,7 +12272,8 @@
   "38560": {
     "assets": [
       30762,
-      30770
+      30770,
+      152991
     ],
     "guid": 38560,
     "name": {
@@ -6176,7 +12295,8 @@
   "38561": {
     "assets": [
       30765,
-      30771
+      30771,
+      152992
     ],
     "guid": 38561,
     "name": {
@@ -6206,7 +12326,10 @@
       7057,
       149842,
       149848,
-      149849
+      149849,
+      182646,
+      182647,
+      182648
     ],
     "guid": 38564,
     "name": {
@@ -6530,7 +12653,8 @@
     "assets": [
       38987,
       38988,
-      158260
+      158260,
+      182665
     ],
     "guid": 38991,
     "name": {
@@ -6559,9 +12683,7 @@
       28602,
       77927,
       153325,
-      153326,
-      153329,
-      153330
+      153329
     ],
     "guid": 38992,
     "name": {
@@ -6583,8 +12705,8 @@
   "38993": {
     "assets": [
       28602,
-      28602,
-      77927
+      77927,
+      153329
     ],
     "guid": 38993,
     "name": {
@@ -6640,7 +12762,21 @@
       94992,
       109628,
       109629,
-      109630
+      109630,
+      153410,
+      153411,
+      153412,
+      153413,
+      153414,
+      153415,
+      153416,
+      153417,
+      153418,
+      172237,
+      172234,
+      174563,
+      174565,
+      174566
     ],
     "guid": 38994,
     "name": {
@@ -6661,20 +12797,10 @@
   },
   "38995": {
     "assets": [
-      37224,
-      37222,
-      37223,
-      5473,
-      43094,
-      44483,
-      52121,
-      39570,
-      39572,
-      39573,
-      90561,
-      39571,
-      52122,
-      90562
+      121354,
+      81274,
+      77570,
+      77568
     ],
     "guid": 38995,
     "name": {
@@ -6874,8 +13000,6 @@
   },
   "40517": {
     "assets": [
-      8003,
-      8004,
       7037
     ],
     "guid": 40517,
@@ -6883,9 +13007,7 @@
     "template": "AssetPool"
   },
   "40518": {
-    "assets": [
-      8003
-    ],
+    "assets": [],
     "guid": 40518,
     "name": null,
     "template": "AssetPool"
@@ -6907,14 +13029,15 @@
       "russian": "Улучшенный торговый пост",
       "simplified_chinese": "​改良​的​贸易​站",
       "spanish": "Puesto comercial mejorado",
-      "traditional_chinese": "​升級​貿易​站"
+      "traditional_chinese": "​改良​貿易​站"
     },
     "template": "AssetPool"
   },
   "41582": {
     "assets": [
       38383,
-      41581
+      41581,
+      179571
     ],
     "guid": 41582,
     "name": {
@@ -6965,7 +13088,8 @@
   "42568": {
     "assets": [
       19691,
-      29524
+      29524,
+      149791
     ],
     "guid": 42568,
     "name": {
@@ -6989,7 +13113,9 @@
       19723,
       29525,
       81354,
-      82038
+      82038,
+      149792,
+      149793
     ],
     "guid": 42569,
     "name": {
@@ -7017,7 +13143,19 @@
       31750,
       31762,
       2200,
-      2799
+      2799,
+      152143,
+      155407,
+      152142,
+      155405,
+      152144,
+      155408,
+      152151,
+      155409,
+      151993,
+      155404,
+      151994,
+      155406
     ],
     "guid": 42602,
     "name": {
@@ -7039,7 +13177,8 @@
   "42605": {
     "assets": [
       3616,
-      6730
+      6730,
+      152067
     ],
     "guid": 42605,
     "name": {
@@ -7104,9 +13243,7 @@
   },
   "43077": {
     "assets": [
-      5703,
       31032,
-      8003,
       31050
     ],
     "guid": 43077,
@@ -7115,7 +13252,7 @@
   },
   "43097": {
     "assets": [
-      44584,
+      92731,
       53359,
       38564,
       31046,
@@ -7125,8 +13262,7 @@
       43102,
       50228,
       53358,
-      50226,
-      151971
+      50226
     ],
     "guid": 43097,
     "name": {
@@ -7154,8 +13290,7 @@
       3618,
       31367,
       3619,
-      31368,
-      152714
+      31368
     ],
     "guid": 43098,
     "name": {
@@ -7178,7 +13313,8 @@
     "assets": [
       43098,
       43101,
-      43100
+      43100,
+      152058
     ],
     "guid": 43099,
     "name": {
@@ -7205,18 +13341,18 @@
     ],
     "guid": 43100,
     "name": {
-      "brazilian": "Mercados",
-      "english": "Markets",
-      "french": "Marchés",
-      "german": "Marktplätze",
-      "italian": "Mercati",
-      "japanese": "​市場",
-      "korean": "​시장",
-      "polish": "Targowiska",
-      "russian": "Рынки",
-      "simplified_chinese": "​市场",
-      "spanish": "Mercados",
-      "traditional_chinese": "​市場"
+      "brazilian": "Serviços públicos",
+      "english": "Public Services",
+      "french": "Services publics",
+      "german": "Öffentliche Dienste",
+      "italian": "Servizi pubblici",
+      "japanese": "​公共​サービス",
+      "korean": "​공공 ​서비스",
+      "polish": "Usługi publiczne",
+      "russian": "Общественные здания",
+      "simplified_chinese": "​公共​服务",
+      "spanish": "Servicios públicos",
+      "traditional_chinese": "​公共​服務"
     },
     "template": "AssetPool"
   },
@@ -7230,29 +13366,26 @@
     ],
     "guid": 43101,
     "name": {
-      "brazilian": "Mercados",
-      "english": "Markets",
-      "french": "Marchés",
-      "german": "Marktplätze",
-      "italian": "Mercati",
-      "japanese": "​市場",
-      "korean": "​시장",
-      "polish": "Targowiska",
-      "russian": "Рынки",
-      "simplified_chinese": "​市场",
-      "spanish": "Mercados",
-      "traditional_chinese": "​市場"
+      "brazilian": "Serviços públicos",
+      "english": "Public Services",
+      "french": "Services publics",
+      "german": "Öffentliche Dienste",
+      "italian": "Servizi pubblici",
+      "japanese": "​公共​サービス",
+      "korean": "​공공 ​서비스",
+      "polish": "Usługi publiczne",
+      "russian": "Общественные здания",
+      "simplified_chinese": "​公共​服务",
+      "spanish": "Servicios públicos",
+      "traditional_chinese": "​公共​服務"
     },
     "template": "AssetPool"
   },
   "43102": {
     "assets": [
-      30754,
-      30769,
-      30762,
-      30770,
-      30765,
-      30771
+      38559,
+      38560,
+      38561
     ],
     "guid": 43102,
     "name": {
@@ -7291,7 +13424,23 @@
       23753,
       3177,
       2795,
-      8427
+      8427,
+      152151,
+      152143,
+      152141,
+      152153,
+      152729,
+      152351,
+      151993,
+      155404,
+      155409,
+      155407,
+      152352,
+      152389,
+      152383,
+      152375,
+      152387,
+      152279
     ],
     "guid": 43602,
     "name": {
@@ -7352,7 +13501,8 @@
   "44584": {
     "assets": [
       31086,
-      31085
+      31085,
+      149838
     ],
     "guid": 44584,
     "name": {
@@ -7384,7 +13534,8 @@
   "49877": {
     "assets": [
       37223,
-      39571
+      39571,
+      150442
     ],
     "guid": 49877,
     "name": {
@@ -7407,6 +13558,7 @@
     "assets": [
       37224,
       39570,
+      150443,
       90561,
       90562
     ],
@@ -7433,10 +13585,7 @@
       37728,
       37725,
       37726,
-      37727,
-      37729,
-      38716,
-      38715
+      37727
     ],
     "guid": 50159,
     "name": null,
@@ -7451,7 +13600,11 @@
       2794,
       2793,
       5974,
-      8580
+      8580,
+      152259,
+      152257,
+      152256,
+      152012
     ],
     "guid": 50224,
     "name": {
@@ -7479,7 +13632,12 @@
       5982,
       50280,
       144810,
-      144811
+      144811,
+      152249,
+      152243,
+      152006,
+      152005,
+      152245
     ],
     "guid": 50225,
     "name": {
@@ -7500,14 +13658,15 @@
   },
   "50226": {
     "assets": [
-      6729,
       3620,
       3621,
       3617,
+      6729,
       8062,
       55980,
       55981,
-      152714
+      152714,
+      152105
     ],
     "guid": 50226,
     "name": {
@@ -7529,7 +13688,8 @@
   "50228": {
     "assets": [
       19753,
-      29526
+      29526,
+      149794
     ],
     "guid": 50228,
     "name": {
@@ -7573,7 +13733,8 @@
   "50230": {
     "assets": [
       2794,
-      15514
+      15514,
+      152259
     ],
     "guid": 50230,
     "name": {
@@ -7618,7 +13779,8 @@
   "50232": {
     "assets": [
       3187,
-      5958
+      5958,
+      152671
     ],
     "guid": 50232,
     "name": {
@@ -7640,7 +13802,8 @@
   "50234": {
     "assets": [
       3177,
-      23753
+      23753,
+      152387
     ],
     "guid": 50234,
     "name": {
@@ -7662,7 +13825,8 @@
   "50235": {
     "assets": [
       3174,
-      5960
+      5960,
+      152383
     ],
     "guid": 50235,
     "name": {
@@ -7684,7 +13848,8 @@
   "50236": {
     "assets": [
       5977,
-      2880
+      2880,
+      152271
     ],
     "guid": 50236,
     "name": {
@@ -7706,7 +13871,8 @@
   "50237": {
     "assets": [
       2918,
-      5982
+      5982,
+      152243
     ],
     "guid": 50237,
     "name": {
@@ -7728,7 +13894,8 @@
   "50238": {
     "assets": [
       31756,
-      5475
+      5475,
+      152333
     ],
     "guid": 50238,
     "name": {
@@ -7738,7 +13905,7 @@
       "german": "Sülzsieder",
       "italian": "Saponificatrici",
       "japanese": "​アスピック​職人",
-      "korean": "​처리 ​가공소",
+      "korean": "​지방 ​가공소",
       "polish": "Mieszacze",
       "russian": "Салотопни",
       "simplified_chinese": "​炼​制​厂",
@@ -7750,7 +13917,8 @@
   "50239": {
     "assets": [
       3170,
-      5954
+      5954,
+      152793
     ],
     "guid": 50239,
     "name": {
@@ -7782,7 +13950,12 @@
       5848,
       31759,
       5945,
-      5935
+      5935,
+      151997,
+      151998,
+      152788,
+      152270,
+      152803
     ],
     "guid": 50243,
     "name": {
@@ -7808,7 +13981,10 @@
       31752,
       31761,
       2880,
-      5977
+      5977,
+      152270,
+      152271,
+      152272
     ],
     "guid": 50251,
     "name": {
@@ -7830,7 +14006,8 @@
   "50293": {
     "assets": [
       2786,
-      5973
+      5973,
+      152256
     ],
     "guid": 50293,
     "name": {
@@ -7898,7 +14075,10 @@
   "50565": {
     "assets": [
       3171,
-      2200
+      2200,
+      152375,
+      152151,
+      155409
     ],
     "guid": 50565,
     "name": {
@@ -7943,7 +14123,9 @@
       3169,
       2786,
       5955,
-      5973
+      5973,
+      152791,
+      152256
     ],
     "guid": 50567,
     "name": {
@@ -7967,7 +14149,10 @@
       3168,
       31750,
       5956,
-      31762
+      31762,
+      152792,
+      152144,
+      155408
     ],
     "guid": 50568,
     "name": {
@@ -7993,7 +14178,11 @@
       2693,
       5960,
       5967,
-      5972
+      5972,
+      152383,
+      152351,
+      152143,
+      155407
     ],
     "guid": 50569,
     "name": {
@@ -8038,7 +14227,9 @@
   "50571": {
     "assets": [
       6586,
-      5847
+      5847,
+      152388,
+      152257
     ],
     "guid": 50571,
     "name": {
@@ -8062,7 +14253,10 @@
       3187,
       31750,
       5958,
-      31762
+      31762,
+      152671,
+      152144,
+      155408
     ],
     "guid": 50572,
     "name": {
@@ -8110,7 +14304,14 @@
       2994,
       2793,
       2957,
-      2793
+      80612,
+      5974,
+      5976,
+      152685,
+      152334,
+      152257,
+      152270,
+      5974
     ],
     "guid": 50574,
     "name": {
@@ -8185,7 +14386,12 @@
       2920,
       31755,
       31753,
-      50280
+      50280,
+      152686,
+      152247,
+      152358,
+      152204,
+      152249
     ],
     "guid": 50577,
     "name": {
@@ -8211,7 +14417,10 @@
       2795,
       23753,
       23723,
-      8427
+      8427,
+      152387,
+      152141,
+      152279
     ],
     "guid": 50578,
     "name": {
@@ -8262,7 +14471,8 @@
       8579,
       50280,
       31753,
-      31755
+      31755,
+      5973
     ],
     "guid": 50580,
     "name": {
@@ -8285,7 +14495,8 @@
     "assets": [
       3201,
       8579,
-      2795
+      2795,
+      8427
     ],
     "guid": 50581,
     "name": {
@@ -8459,11 +14670,11 @@
     "assets": [
       5604,
       5477,
-      31756,
       5851,
-      2793,
       5475,
-      5974
+      5974,
+      31756,
+      2793
     ],
     "guid": 50588,
     "name": {
@@ -8511,7 +14722,8 @@
   "50590": {
     "assets": [
       2794,
-      15514
+      15514,
+      152259
     ],
     "guid": 50590,
     "name": {
@@ -8533,7 +14745,9 @@
   "50591": {
     "assets": [
       4831,
-      2699
+      2699,
+      152729,
+      152153
     ],
     "guid": 50591,
     "name": {
@@ -8559,7 +14773,11 @@
       31756,
       2793,
       5475,
-      5974
+      5974,
+      152683,
+      152152,
+      152333,
+      151999
     ],
     "guid": 50592,
     "name": {
@@ -8650,7 +14868,11 @@
     "assets": [
       5570,
       5474,
-      2799
+      2799,
+      152389,
+      152352,
+      151993,
+      155404
     ],
     "guid": 50596,
     "name": {
@@ -8776,7 +14998,9 @@
       5278,
       8431,
       8427,
-      2795
+      2795,
+      152279,
+      151997
     ],
     "guid": 50602,
     "name": {
@@ -8806,7 +15030,13 @@
       5615,
       3202,
       55963,
-      145229
+      145229,
+      152734,
+      152688,
+      152686,
+      152730,
+      152651,
+      152649
     ],
     "guid": 50604,
     "name": {
@@ -8831,7 +15061,11 @@
       10929,
       2958,
       2970,
-      5848
+      5848,
+      152204,
+      152203,
+      152064,
+      151998
     ],
     "guid": 50605,
     "name": {
@@ -8860,7 +15094,14 @@
       3189,
       5474,
       3199,
-      55962
+      55962,
+      152729,
+      152683,
+      152387,
+      152389,
+      152352,
+      152437,
+      152370
     ],
     "guid": 50606,
     "name": {
@@ -8891,7 +15132,12 @@
       31772,
       3082,
       3075,
-      5967
+      5967,
+      152356,
+      152351,
+      152338,
+      152333,
+      152332
     ],
     "guid": 50607,
     "name": {
@@ -8916,7 +15162,10 @@
       2916,
       5295,
       2954,
-      2920
+      2920,
+      152247,
+      152210,
+      152007
     ],
     "guid": 50608,
     "name": {
@@ -8942,7 +15191,10 @@
       5472,
       5969,
       3070,
-      3074
+      3074,
+      152358,
+      152353,
+      152359
     ],
     "guid": 50609,
     "name": {
@@ -8970,7 +15222,13 @@
       3174,
       5959,
       3171,
-      5604
+      5604,
+      152391,
+      152388,
+      152383,
+      152375,
+      152400,
+      152390
     ],
     "guid": 50610,
     "name": {
@@ -8997,7 +15255,12 @@
       5614,
       5608,
       3190,
-      5609
+      5609,
+      152685,
+      152671,
+      152650,
+      152648,
+      152647
     ],
     "guid": 50611,
     "name": {
@@ -9025,7 +15288,10 @@
       3198,
       4832,
       3201,
-      145230
+      145230,
+      152732,
+      152731,
+      152733
     ],
     "guid": 50612,
     "name": {
@@ -9055,7 +15321,15 @@
       3138,
       5935,
       3089,
-      5945
+      5945,
+      152797,
+      152796,
+      152795,
+      152803,
+      152788,
+      152371,
+      152790,
+      152789
     ],
     "guid": 50613,
     "name": {
@@ -9079,7 +15353,9 @@
       5954,
       3170,
       13808,
-      55945
+      55945,
+      152794,
+      152793
     ],
     "guid": 50614,
     "name": {
@@ -9105,7 +15381,10 @@
       2918,
       5954,
       5969,
-      5982
+      5982,
+      152793,
+      152353,
+      152243
     ],
     "guid": 50620,
     "name": {
@@ -9128,7 +15407,6 @@
     "assets": [
       13839,
       80613,
-      13810,
       2918,
       5982,
       3070,
@@ -9140,13 +15418,14 @@
       2994,
       80612,
       2957,
-      152794,
       152777,
+      152794,
       152334,
       152257,
       152270,
       152353,
-      152243
+      152243,
+      13810
     ],
     "guid": 50621,
     "name": {
@@ -9192,7 +15471,9 @@
       3089,
       2878,
       5945,
-      5976
+      5976,
+      152803,
+      152270
     ],
     "guid": 50626,
     "name": {
@@ -9218,7 +15499,10 @@
       2958,
       5946,
       5978,
-      10929
+      10929,
+      152796,
+      152789,
+      152203
     ],
     "guid": 50627,
     "name": {
@@ -9242,7 +15526,9 @@
       3091,
       2970,
       5947,
-      5848
+      5848,
+      152795,
+      151998
     ],
     "guid": 50628,
     "name": {
@@ -9289,8 +15575,10 @@
       2970,
       3082,
       2920,
-      3203,
-      2920
+      152797,
+      152788,
+      152356,
+      152247
     ],
     "guid": 50630,
     "name": {
@@ -9361,7 +15649,9 @@
   "50633": {
     "assets": [
       41811,
-      5295
+      5295,
+      152790,
+      152007
     ],
     "guid": 50633,
     "name": {
@@ -9398,7 +15688,12 @@
       23723,
       2694,
       2699,
-      8579
+      8579,
+      152152,
+      152141,
+      152153,
+      152145,
+      152107
     ],
     "guid": 51905,
     "name": {
@@ -9421,7 +15716,9 @@
     "assets": [
       31759,
       5975,
-      5851
+      5851,
+      152000,
+      151999
     ],
     "guid": 51906,
     "name": {
@@ -9451,7 +15748,11 @@
       3168,
       5955,
       3169,
-      80612
+      80612,
+      152792,
+      152791,
+      152334,
+      152361
     ],
     "guid": 51929,
     "name": {
@@ -9466,14 +15767,15 @@
       "russian": "Мастерские по обивке",
       "simplified_chinese": "​填​饰​工匠",
       "spanish": "Tapicerías",
-      "traditional_chinese": "​傢俱​工匠"
+      "traditional_chinese": "​家具​工匠"
     },
     "template": "AssetPool"
   },
   "51941": {
     "assets": [
       41342,
-      42436
+      42436,
+      152205
     ],
     "guid": 51941,
     "name": {
@@ -9495,7 +15797,8 @@
   "51976": {
     "assets": [
       5976,
-      2878
+      2878,
+      152270
     ],
     "guid": 51976,
     "name": {
@@ -9517,7 +15820,9 @@
   "51977": {
     "assets": [
       2669,
-      5971
+      5971,
+      152142,
+      155405
     ],
     "guid": 51977,
     "name": {
@@ -9605,7 +15910,8 @@
   "53358": {
     "assets": [
       53354,
-      53355
+      53355,
+      154398
     ],
     "guid": 53358,
     "name": {
@@ -9627,7 +15933,8 @@
   "53359": {
     "assets": [
       53356,
-      53357
+      53357,
+      154400
     ],
     "guid": 53359,
     "name": {
@@ -9656,7 +15963,8 @@
       77671,
       77670,
       90561,
-      90562
+      90562,
+      178639
     ],
     "guid": 54259,
     "name": null,
@@ -9710,7 +16018,20 @@
       54999,
       71448,
       42551,
-      71446
+      71446,
+      153383,
+      153384,
+      153386,
+      153387,
+      153389,
+      153390,
+      153391,
+      153393,
+      153394,
+      153396,
+      153397,
+      153398,
+      153399
     ],
     "guid": 54664,
     "name": {
@@ -9732,7 +16053,8 @@
   "55905": {
     "assets": [
       54990,
-      55002
+      55002,
+      153397
     ],
     "guid": 55905,
     "name": {
@@ -9754,7 +16076,8 @@
   "55906": {
     "assets": [
       27890,
-      29546
+      29546,
+      153398
     ],
     "guid": 55906,
     "name": {
@@ -9826,7 +16149,8 @@
   "58119": {
     "assets": [
       31649,
-      39576
+      39576,
+      157320
     ],
     "guid": 58119,
     "name": {
@@ -9848,7 +16172,8 @@
   "58120": {
     "assets": [
       31652,
-      39578
+      39578,
+      157322
     ],
     "guid": 58120,
     "name": {
@@ -9870,7 +16195,8 @@
   "58121": {
     "assets": [
       31653,
-      39579
+      39579,
+      157323
     ],
     "guid": 58121,
     "name": {
@@ -9936,14 +16262,15 @@
   "62768": {
     "assets": [
       15519,
-      15946
+      15946,
+      153380
     ],
     "guid": 62768,
     "name": {
       "brazilian": "Quartel",
       "english": "Barracks",
       "french": "Caserne",
-      "german": "Kaserne",
+      "german": "Kasernen",
       "italian": "Caserme",
       "japanese": "​兵舎",
       "korean": "​병영",
@@ -10881,8 +17208,10 @@
       31103,
       31104,
       31105,
+      180643,
       37494,
-      37495
+      37495,
+      153069
     ],
     "guid": 68016,
     "name": null,
@@ -10897,29 +17226,12 @@
     "name": null,
     "template": "AssetPool"
   },
-  "68020": {
-    "assets": [
-      5721,
-      32028,
-      32029,
-      32030,
-      32031,
-      32032,
-      8004,
-      32038,
-      51037,
-      51038,
-      51039,
-      51040
-    ],
-    "guid": 68020,
-    "name": null,
-    "template": "AssetPool"
-  },
   "68109": {
     "assets": [
       31753,
-      50280
+      50280,
+      152204,
+      152249
     ],
     "guid": 68109,
     "name": {
@@ -10938,32 +17250,11 @@
     },
     "template": "AssetPool"
   },
-  "68191": {
-    "assets": [
-      68188,
-      68190
-    ],
-    "guid": 68191,
-    "name": {
-      "brazilian": "Recrutamento de Fundeiros na Villa do governador",
-      "english": "Recruitment of Slingers in Governor's Villa",
-      "french": "Recrutement de frondeurs dans la villa du gouverneur",
-      "german": "Rekrutierung von Steinschleuderern in der Villa des Praetors",
-      "italian": "Reclutamento frombolieri nella Villa del governatore",
-      "japanese": "​総督​の​ヴィラ​の​投石​兵​を​募集",
-      "korean": "​총독의 ​빌라에서 ​슬링어를 ​모집할 ​수 ​있습니다.",
-      "polish": "Werbunek procarzy w willi namiestnika",
-      "russian": "Наем пращников на вилле наместника",
-      "simplified_chinese": "​可在​总督​别墅​招募​甩​石​兵",
-      "spanish": "Reclutamiento de honderos en la villa de gobernador",
-      "traditional_chinese": "​可在​總督​別墅​招募​甩​石​兵"
-    },
-    "template": "AssetPool"
-  },
   "68361": {
     "assets": [
       15834,
-      15948
+      15948,
+      153382
     ],
     "guid": 68361,
     "name": {
@@ -11031,7 +17322,17 @@
       6475,
       3142,
       6472,
-      6514
+      6514,
+      149684,
+      150584,
+      150585,
+      150586,
+      150587,
+      149684,
+      150584,
+      150585,
+      150586,
+      150587
     ],
     "guid": 68474,
     "name": {
@@ -11066,7 +17367,10 @@
       6414,
       3141,
       6471,
-      6475
+      6475,
+      149684,
+      150584,
+      150586
     ],
     "guid": 68475,
     "name": {
@@ -11098,7 +17402,8 @@
       53358,
       50226,
       3087,
-      6414
+      6414,
+      149684
     ],
     "guid": 68476,
     "name": {
@@ -11127,7 +17432,12 @@
       3142,
       6472,
       6514,
-      3145
+      3145,
+      149684,
+      150584,
+      150585,
+      150586,
+      150587
     ],
     "guid": 68477,
     "name": {
@@ -11154,7 +17464,11 @@
       3142,
       6472,
       6514,
-      3145
+      3145,
+      150584,
+      150585,
+      150586,
+      150587
     ],
     "guid": 68478,
     "name": {
@@ -11178,7 +17492,9 @@
       3142,
       6472,
       6514,
-      3145
+      3145,
+      150585,
+      150587
     ],
     "guid": 68479,
     "name": {
@@ -11221,7 +17537,8 @@
   "68720": {
     "assets": [
       2795,
-      8427
+      8427,
+      152279
     ],
     "guid": 68720,
     "name": {
@@ -11265,7 +17582,8 @@
   "70714": {
     "assets": [
       3620,
-      8062
+      8062,
+      152072
     ],
     "guid": 70714,
     "name": {
@@ -11289,7 +17607,8 @@
       37475,
       37553,
       90955,
-      109628
+      109628,
+      153410
     ],
     "guid": 70715,
     "name": {
@@ -11313,7 +17632,8 @@
       31818,
       37552,
       68188,
-      68190
+      68190,
+      153414
     ],
     "guid": 70716,
     "name": {
@@ -11343,7 +17663,12 @@
       42550,
       71453,
       42551,
-      71446
+      71446,
+      153390,
+      153393,
+      153391,
+      153394,
+      153396
     ],
     "guid": 71112,
     "name": {
@@ -11373,7 +17698,12 @@
       54988,
       71452,
       54999,
-      71448
+      71448,
+      153383,
+      153384,
+      153386,
+      153387,
+      153389
     ],
     "guid": 71113,
     "name": {
@@ -11395,7 +17725,8 @@
   "71114": {
     "assets": [
       50972,
-      50974
+      50974,
+      153399
     ],
     "guid": 71114,
     "name": {
@@ -11421,7 +17752,10 @@
       44021,
       87341,
       87342,
-      87343
+      87343,
+      153419,
+      153420,
+      153421
     ],
     "guid": 71161,
     "name": {
@@ -11467,7 +17801,13 @@
       94992,
       90955,
       109628,
-      109629
+      109629,
+      153410,
+      153414,
+      153416,
+      153418,
+      172237,
+      172234
     ],
     "guid": 71162,
     "name": {
@@ -11493,7 +17833,9 @@
       37556,
       37501,
       55120,
-      109630
+      109630,
+      153413,
+      153417
     ],
     "guid": 71163,
     "name": {
@@ -11517,7 +17859,9 @@
       31821,
       37481,
       37554,
-      37555
+      37555,
+      153411,
+      153412
     ],
     "guid": 71164,
     "name": {
@@ -11540,7 +17884,8 @@
     "assets": [
       37483,
       37556,
-      109630
+      109630,
+      153413
     ],
     "guid": 71165,
     "name": {
@@ -11562,7 +17907,8 @@
   "71166": {
     "assets": [
       31821,
-      37554
+      37554,
+      153411
     ],
     "guid": 71166,
     "name": {
@@ -11584,7 +17930,8 @@
   "71167": {
     "assets": [
       37481,
-      37555
+      37555,
+      153412
     ],
     "guid": 71167,
     "name": {
@@ -11606,7 +17953,8 @@
   "71182": {
     "assets": [
       5473,
-      39573
+      39573,
+      150440
     ],
     "guid": 71182,
     "name": {
@@ -11654,7 +18002,8 @@
       5470,
       5570,
       31767,
-      5606
+      5606,
+      182411
     ],
     "guid": 71197,
     "name": {
@@ -11700,8 +18049,8 @@
       3617,
       3621,
       3620,
-      6729,
-      8062
+      8062,
+      152072
     ],
     "guid": 71199,
     "name": {
@@ -11729,6 +18078,7 @@
       2698,
       2699,
       2669,
+      8579,
       2918,
       2916,
       2954,
@@ -11746,7 +18096,8 @@
       2800,
       5291,
       5290,
-      5295
+      5295,
+      182417
     ],
     "guid": 71200,
     "name": {
@@ -11789,7 +18140,8 @@
   "71276": {
     "assets": [
       71264,
-      71267
+      71267,
+      152993
     ],
     "guid": 71276,
     "name": {
@@ -11811,7 +18163,8 @@
   "71277": {
     "assets": [
       71265,
-      71268
+      71268,
+      152994
     ],
     "guid": 71277,
     "name": {
@@ -11833,7 +18186,8 @@
   "71278": {
     "assets": [
       71266,
-      71269
+      71269,
+      152995
     ],
     "guid": 71278,
     "name": {
@@ -11871,7 +18225,8 @@
   "71987": {
     "assets": [
       3070,
-      5969
+      5969,
+      152353
     ],
     "guid": 71987,
     "name": {
@@ -11893,7 +18248,8 @@
   "71988": {
     "assets": [
       2916,
-      5978
+      5978,
+      152210
     ],
     "guid": 71988,
     "name": {
@@ -11915,7 +18271,8 @@
   "77325": {
     "assets": [
       39476,
-      39478
+      39478,
+      153095
     ],
     "guid": 77325,
     "name": null,
@@ -11949,7 +18306,8 @@
   },
   "77675": {
     "assets": [
-      4831
+      4831,
+      152729
     ],
     "guid": 77675,
     "name": {
@@ -11971,7 +18329,8 @@
   "77680": {
     "assets": [
       27888,
-      29545
+      29545,
+      153393
     ],
     "guid": 77680,
     "name": {
@@ -11997,8 +18356,9 @@
       80172,
       81162,
       80148,
-      80148,
-      80167
+      80167,
+      153326,
+      153330
     ],
     "guid": 77949,
     "name": {
@@ -12295,7 +18655,7 @@
       "russian": "Улучшенный торговый пост",
       "simplified_chinese": "​改良​的​贸易​站",
       "spanish": "Puesto comercial mejorado",
-      "traditional_chinese": "​升級​貿易​站"
+      "traditional_chinese": "​改良​貿易​站"
     },
     "template": "AssetPool"
   },
@@ -12310,8 +18670,7 @@
   },
   "8048": {
     "assets": [
-      7039,
-      7044
+      7039
     ],
     "guid": 8048,
     "name": {
@@ -12368,12 +18727,8 @@
     "assets": [
       6668,
       2070,
-      23723,
-      23743,
       2076,
-      8427,
-      2138,
-      23753
+      2138
     ],
     "guid": 8052,
     "name": null,
@@ -12418,23 +18773,35 @@
   },
   "80564": {
     "assets": [
-      5974,
-      2793,
-      5982,
-      2918,
-      2957,
-      3070,
-      5969,
-      2994,
-      13808,
-      55945,
-      5954,
-      3170,
-      3190,
       2880,
       5977,
       144810,
-      144811
+      144811,
+      2918,
+      5982,
+      3070,
+      5969,
+      3170,
+      5954,
+      2793,
+      5974,
+      2957,
+      5976,
+      2994,
+      80612,
+      3190,
+      13808,
+      55945,
+      152271,
+      152245,
+      152243,
+      152353,
+      152793,
+      152257,
+      152270,
+      152334,
+      152685,
+      152794
     ],
     "guid": 80564,
     "name": {
@@ -12496,7 +18863,11 @@
       5974,
       15514,
       5975,
-      5847
+      5847,
+      152257,
+      152256,
+      152259,
+      152012
     ],
     "guid": 80862,
     "name": {
@@ -12519,7 +18890,7 @@
     "assets": [
       2794,
       15514,
-      0,
+      152259,
       5975
     ],
     "guid": 80869,
@@ -12542,8 +18913,8 @@
   "81125": {
     "assets": [
       80148,
-      80148,
-      80167
+      80167,
+      153330
     ],
     "guid": 81125,
     "name": {
@@ -12664,8 +19035,7 @@
   },
   "81273": {
     "assets": [
-      3617,
-      6729
+      3617
     ],
     "guid": 81273,
     "name": {
@@ -12702,8 +19072,6 @@
   },
   "81423": {
     "assets": [
-      13810,
-      13839,
       2918,
       3070,
       13808,
@@ -12730,13 +19098,12 @@
   },
   "81424": {
     "assets": [
-      13810,
-      80613,
       5982,
       5969,
       55945,
       5974,
-      80612
+      80612,
+      5976
     ],
     "guid": 81424,
     "name": {
@@ -12758,7 +19125,8 @@
   "81446": {
     "assets": [
       3618,
-      37178
+      37178,
+      179636
     ],
     "guid": 81446,
     "name": {
@@ -12800,8 +19168,8 @@
   },
   "81558": {
     "assets": [
-      44032,
-      64554
+      184688,
+      184689
     ],
     "guid": 81558,
     "name": null,
@@ -12840,7 +19208,8 @@
       2136,
       2137,
       8405,
-      2153
+      2153,
+      151680
     ],
     "guid": 81662,
     "name": null,
@@ -12871,7 +19240,8 @@
   "82157": {
     "assets": [
       15833,
-      15947
+      15947,
+      153381
     ],
     "guid": 82157,
     "name": {
@@ -12946,7 +19316,7 @@
       "german": "Vogelfänger",
       "italian": "Ammaliatore di uccelli",
       "japanese": "​鳥​使い",
-      "korean": "​새 ​조련사",
+      "korean": "​새 ​조련장",
       "polish": "Treser ptaków",
       "russian": "Заклинатели птиц",
       "simplified_chinese": "​鸟类​诱​捕​场",
@@ -13205,7 +19575,8 @@
   "82513": {
     "assets": [
       2694,
-      23723
+      23723,
+      152141
     ],
     "guid": 82513,
     "name": {
@@ -13229,7 +19600,9 @@
       37176,
       31758,
       31369,
-      37179
+      37179,
+      185597,
+      185603
     ],
     "guid": 82518,
     "name": {
@@ -13251,7 +19624,8 @@
   "82583": {
     "assets": [
       37494,
-      37495
+      37495,
+      153069
     ],
     "guid": 82583,
     "name": null,
@@ -13262,7 +19636,8 @@
       116827,
       116820,
       160145,
-      160144
+      160144,
+      182268
     ],
     "guid": 82585,
     "name": {
@@ -13284,7 +19659,7 @@
   "82615": {
     "assets": [
       82459,
-      0,
+      182270,
       80573,
       80602,
       80603,
@@ -13304,8 +19679,6 @@
       92746,
       92747,
       92748,
-      80576,
-      80573,
       80575,
       80614
     ],
@@ -13337,7 +19710,6 @@
   },
   "82617": {
     "assets": [
-      82460,
       87384,
       93358,
       80619,
@@ -13356,7 +19728,20 @@
       88305,
       88309,
       42198,
-      0
+      152320,
+      174703,
+      174708,
+      174709,
+      174710,
+      174711,
+      174712,
+      174713,
+      174714,
+      174718,
+      172255,
+      172256,
+      172257,
+      156796
     ],
     "guid": 82617,
     "name": null,
@@ -13373,7 +19758,8 @@
   "83609": {
     "assets": [
       77954,
-      77955
+      77955,
+      152268
     ],
     "guid": 83609,
     "name": {
@@ -13655,7 +20041,7 @@
       31103,
       31104,
       31105,
-      153066
+      180643
     ],
     "guid": 89071,
     "name": {
@@ -13679,7 +20065,8 @@
       2173,
       2075,
       13810,
-      2163
+      2163,
+      151684
     ],
     "guid": 89122,
     "name": null,
@@ -13820,7 +20207,7 @@
       "brazilian": "Canal de Drenagem e Comporta",
       "english": "Drainage Channel and Sluice Gate",
       "french": "Canal de drainage et vanne de régulation",
-      "german": "Entwässerungskanal & Schleusentor",
+      "german": "Entwässerungsgraben & Schleusentor",
       "italian": "Canale di drenaggio e chiusa",
       "japanese": "​排水溝​と​水門",
       "korean": "​배수로 ​및 ​수문",
@@ -13865,7 +20252,10 @@
       2153,
       31768,
       2155,
-      2140
+      2140,
+      151689,
+      151691,
+      151692
     ],
     "guid": 90838,
     "name": null,
@@ -14185,7 +20575,11 @@
       7038,
       7039,
       31032,
-      31050
+      31050,
+      149838,
+      149683,
+      150642,
+      150645
     ],
     "guid": 91346,
     "name": null,
@@ -14196,7 +20590,9 @@
       31032,
       31050,
       87351,
-      87350
+      87350,
+      149838,
+      149839
     ],
     "guid": 92731,
     "name": {
@@ -14218,7 +20614,8 @@
   "92732": {
     "assets": [
       3087,
-      6414
+      6414,
+      149684
     ],
     "guid": 92732,
     "name": {
@@ -14254,7 +20651,10 @@
       2149,
       2151,
       55954,
-      2147
+      2147,
+      151700,
+      151690,
+      151697
     ],
     "guid": 92964,
     "name": null,
@@ -14284,7 +20684,10 @@
       2153,
       2154,
       31768,
-      2155
+      2155,
+      151689,
+      151691,
+      151692
     ],
     "guid": 93131,
     "name": null,
@@ -14294,7 +20697,8 @@
     "assets": [
       2145,
       2161,
-      31708
+      31708,
+      151696
     ],
     "guid": 93197,
     "name": null,
@@ -14306,7 +20710,8 @@
       2156,
       2166,
       2157,
-      2162
+      2162,
+      151701
     ],
     "guid": 93198,
     "name": null,
@@ -14316,7 +20721,9 @@
     "assets": [
       2149,
       2143,
-      31700
+      31700,
+      151697,
+      151698
     ],
     "guid": 93429,
     "name": null,
@@ -14325,7 +20732,8 @@
   "93439": {
     "assets": [
       31700,
-      2150
+      2150,
+      151702
     ],
     "guid": 93439,
     "name": null,
@@ -14423,7 +20831,10 @@
       6730,
       3615,
       6725,
-      6728
+      6728,
+      152065,
+      152066,
+      152067
     ],
     "guid": 93896,
     "name": null,
@@ -14432,7 +20843,8 @@
   "94282": {
     "assets": [
       87351,
-      87350
+      87350,
+      149839
     ],
     "guid": 94282,
     "name": {
@@ -14500,7 +20912,9 @@
   "94977": {
     "assets": [
       31818,
-      37552
+      37552,
+      153414,
+      153414
     ],
     "guid": 94977,
     "name": {
@@ -14523,7 +20937,9 @@
     "assets": [
       92904,
       92911,
-      109629
+      109629,
+      153416,
+      153418
     ],
     "guid": 94982,
     "name": {
@@ -14586,28 +21002,6 @@
     },
     "template": "AssetPool"
   },
-  "95018": {
-    "assets": [
-      68188,
-      68190
-    ],
-    "guid": 95018,
-    "name": {
-      "brazilian": "Adicionar Cavalaria Equestre às guarnições da villa",
-      "english": "Adds Equestrian Cavalry to your Villa garrisons",
-      "french": "Ajoute des cavaliers équestres à vos garnisons de villa",
-      "german": "Fügt deinen Villenreserven Equites Legionis hinzu.",
-      "italian": "Aggiunge cavalleria equestre alle guarnigioni della tua Villa",
-      "japanese": "​ヴィラ​の​護衛​に​騎兵隊​を​追加​する",
-      "korean": "​빌라 ​수비대에 ​기병을 ​추가합니다.",
-      "polish": "Dodaje jazdę do garnizonu w twojej willi",
-      "russian": "Добавляет конницу эквитов в гарнизоны ваших вилл",
-      "simplified_chinese": "​添加​轻​骑兵​至​你的​别墅​驻军",
-      "spanish": "Añade a la caballería équite a la guarnición de tu villa",
-      "traditional_chinese": "​新增​輕騎兵​至​你的​別墅​駐軍"
-    },
-    "template": "AssetPool"
-  },
   "95420": {
     "assets": [
       2955,
@@ -14619,7 +21013,8 @@
       8431,
       10929,
       2796,
-      5278
+      5278,
+      152204
     ],
     "guid": 95420,
     "name": {
@@ -14732,20 +21127,7 @@
       3406
     ],
     "guid": 97655,
-    "name": {
-      "brazilian": null,
-      "english": "Harbours\n",
-      "french": null,
-      "german": null,
-      "italian": null,
-      "japanese": null,
-      "korean": null,
-      "polish": null,
-      "russian": null,
-      "simplified_chinese": null,
-      "spanish": null,
-      "traditional_chinese": null
-    },
+    "name": null,
     "template": "AssetPool"
   },
   "99540": {
