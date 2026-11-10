@@ -162,12 +162,14 @@ Placing any free-area building (forestry, cultivation) similarly previews the in
 
 **Island ▸ Villa & Officia Planner…** finds Villa and Officium positions with maximum coverage of the island's land tiles:
 
-1. Choose the Villa's position: the Villa already placed, a position picked on the map, or a suggestion (best total coverage, most mountain slots, most river slots, most coast + harbour tiles, most marsh tiles on Albion, most riverbank tiles on Aegyptus). The **45° grid** checkbox switches the whole plan between the two grids.
+1. Choose the Villa's position: the Villa already placed, a position picked on the map, or a suggestion. With **Keep placed Villa** (on by default) a Villa already on the island is the base and no suggestions are made. **Pick Position on Map…** hides the dialog until you click a position, or click a placed Villa to use it as it stands (Esc or right-click cancels). The suggestions: best total coverage, most mountain or river slots in the Villa's own circle, the whole plan (Villa and officia) reaching the most mountain or river slots, most coast + harbour tiles, most marsh tiles on Albion, most riverbank tiles on Aegyptus. The **45° grid** checkbox switches the whole plan between the two grids.
 2. **Calculate Officia** places as many Officia as fit around it under the game's blocking rules. The result is a preview until you click **Apply to Layout** (one undo step). Calculating again keeps improving the same layout.
 
 On Aegyptus and Albion, the **Cover** setting switches what counts: all land tiles, riverbank tiles or marsh tiles.
 
 Radii may touch but not overlap. Villas stay off marsh and riverbank, Officia off riverbank, both off coast tiles except the line next to normal land. Officia may stand on Albion marsh, but the game needs it drained with canals first (the planner tells you how many do). Coverage doesn't count coast or harbour tiles. Existing buildings block positions, so the planner works best on an empty island you then save as a stamp.
+
+Once a Villa or Officium stands on an island, the **Item Coverage** section of the Layout Info panel shows what they cover: land, coast + harbour, marsh (Albion) or riverbank (Aegyptus) tiles and mountain/river slots, with the Villa alone in brackets. The numbers are counted the same way as in the planner.
 
 ---
 

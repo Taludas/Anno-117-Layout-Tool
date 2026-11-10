@@ -283,6 +283,8 @@ class QtApp(QMainWindow):
             QMessageBox.information(self, "Villa & Officia Planner",
                                     "Load an island first (File ▸ Load Island or Import Savegame).")
             return
+        if cw._pick_callback is not None:
+            cw.cancel_build_mode()      # the planner hidden for a pick comes back
         if self._planner is None or not self._planner.isVisible():
             self._planner = VillaPlannerDialog(self, cw)
         self._planner.show()

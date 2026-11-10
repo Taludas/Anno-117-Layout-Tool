@@ -196,6 +196,22 @@ class LayoutInfoPanel(tk.Frame):
 
         _sep(inner)
 
+        # --- Item coverage of the Villas and officia (Villa alone in brackets) ---
+        gov = stats.get('governor')
+        if gov:
+            from villa_optimizer import COVERAGE_ROWS
+            _lbl(inner, "Item Coverage", fg=FG_GOLD, font=FONT_BOLD_SMALL).pack(anchor='w', **pad)
+            whole, villa, totals = gov['whole'], gov['villa'], gov['totals']
+            for title, key in COVERAGE_ROWS.get(gov['region'], COVERAGE_ROWS['roman']):
+                if key != 'land' and not totals[key]:
+                    continue
+                value = f"{whole[key]}" + (f" ({villa[key]})" if villa else "")
+                _lbl(inner, f"  {title}: {value}", fg=FG_MAIN, font=FONT_XSMALL).pack(anchor='w', **pad)
+            if totals['land']:
+                _lbl(inner, f"  {100 * whole['land'] / totals['land']:.0f}% of {totals['land']} land tiles",
+                     fg=FG_DIM, font=FONT_XSMALL).pack(anchor='w', **pad)
+            _sep(inner)
+
         # --- Buildings list ---
         _lbl(inner, "Buildings", fg=FG_GOLD, font=FONT_BOLD_SMALL).pack(anchor='w', **pad)
         counts = stats['building_counts']

@@ -227,10 +227,12 @@ class MenuButton(QFrame):
         self._selected = False
         self._disabled = False
         self._hover = False
+        self._compact = False
         self._command = command
         lay = QHBoxLayout(self)
-        lay.setContentsMargins(5 if icon is not None else 9, 4, 7 if icon is not None else 9, 4)
-        lay.setSpacing(4)
+        self._margins = (4 if icon is not None else 9, 4, 5 if icon is not None else 9, 4)
+        lay.setContentsMargins(*self._margins)
+        lay.setSpacing(3)
         self._icon_lbl = None
         if icon is not None:
             self._icon_lbl = QLabel()
@@ -267,6 +269,18 @@ class MenuButton(QFrame):
 
     def setText(self, text: str):
         self._lbl.setText(text)
+
+    def set_compact(self, on: bool):
+        """Icon only, the text as tooltip: for rows too narrow for every label."""
+        on = on and self._icon_lbl is not None
+        if on == self._compact:
+            return
+        self._compact = on
+        self._lbl.setVisible(not on)
+        self.setToolTip(self._lbl.text() if on else '')
+        self.layout().setContentsMargins(*((5, 4, 5, 4) if on else self._margins))
+        self.layout().invalidate()
+        self.updateGeometry()
 
     def enterEvent(self, ev):
         self._hover = True

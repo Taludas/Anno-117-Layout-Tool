@@ -15,6 +15,7 @@ from config import (BG_MAIN, BG_SECTION, FG_MAIN, FG_DIM, FG_GOLD, FG_SEPARATOR,
 from data_manager import (get_data_manager, BuildingData, EMBANKMENT_VARIANTS, EMBANKMENT_NORMAL_OF,
                           EMBANKMENT_FREE_AREA, _get_45_grid_counts)
 from ui_common import save_settings
+from villa_optimizer import COVERAGE_ROWS
 from qt_canvas import BoolVar
 from qt_widgets import (MenuButton, GoldCheckBox, qfont, char_width, icon_from_path, label, hline)
 
@@ -167,6 +168,11 @@ class LayoutInfoPanel(QFrame):
         lay.addLayout(wrap)
         sep()
 
+        gov = stats.get('governor')
+        if gov:
+            self._governor_rows(lay, head, gov)
+            sep()
+
         head("Buildings")
         counts = stats['building_counts']
         guids = stats.get('building_guids', {})
@@ -211,6 +217,29 @@ class LayoutInfoPanel(QFrame):
                                           label(_fmt_total(total), FG_GOLD if total >= 0 else '#e57373', FONT_XSMALL),
                                           label(b['attr'], FG_DIM, FONT_XSMALL)))
         lay.addStretch(1)
+
+    @staticmethod
+    def _governor_rows(lay, head, gov: dict):
+        """What the placed Villa and officia cover, with the Villa alone in brackets."""
+        head("Item Coverage")
+        lay.addWidget(label(f"  {gov['villas']} {'Villa' if gov['villas'] == 1 else 'Villas'}, "
+                            f"{gov['officia']} {'Officium' if gov['officia'] == 1 else 'Officia'}",
+                            FG_DIM, FONT_XSMALL))
+        whole, villa, totals = gov['whole'], gov['villa'], gov['totals']
+        for title, key in COVERAGE_ROWS.get(gov['region'], COVERAGE_ROWS['roman']):
+            if key != 'land' and not totals[key]:
+                continue        # nothing of this kind on the island
+            name = label(f"  {title}", FG_MAIN, FONT_XSMALL)
+            name.setFixedWidth(112)
+            value = label(f"{whole[key]}" + (f" ({villa[key]})" if villa else ""), FG_GOLD, FONT_XSMALL)
+            value.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
+            value.setFixedWidth(80)
+            lay.addWidget(_row_widget(name, value, spacing=0))
+        if totals['land']:
+            lay.addWidget(label(f"  {100 * whole['land'] / totals['land']:.0f}% of {totals['land']} land tiles",
+                                FG_DIM, FONT_XSMALL))
+        if villa:
+            lay.addWidget(label("  Villa alone in brackets", FG_DIM, FONT_XSMALL))
 
 
 # --------------------------------------------------------------------------- #

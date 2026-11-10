@@ -18,8 +18,8 @@ from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QDialog, QHBoxLayou
 
 from config import FG_DIM, FG_GOLD, FG_MAIN
 from qt_widgets import GoldCheckBox, label
-from villa_optimizer import (DEFAULT_MIN_COVER, VILLA_RADIUS, Suggestion, coverage_stats, plan_circles,
-                             plan_officia, slots_in_range, suggest_villas)
+from villa_optimizer import (COVERAGE_ROWS, DEFAULT_MIN_COVER, VILLA_RADIUS, Suggestion, coverage_stats,
+                             plan_circles, plan_officia, slots_covered, slots_in_range, suggest_villas)
 
 _LAND_PER_SECOND = 4000   # budgets scale with the island's land tiles
 _ROW_HEIGHT = 24
@@ -29,13 +29,6 @@ def _budget(land_tiles: int, least: float, most: float) -> float:
     return max(least, min(most, land_tiles / _LAND_PER_SECOND))
 
 _COLUMNS = ["Villa position", "Tile", "Total covered", "Officia"]
-# Whole plan (Villa alone) per region: column title, coverage_stats key
-_STATS = {
-    'roman': [("Land", 'land'), ("Coast + harbour", 'coast'), ("Mountain slots", 'M'), ("River slots", 'R')],
-    'celtic': [("Land", 'land'), ("Coast + harbour", 'coast'), ("Marsh", 'marsh'), ("Mountain slots", 'M')],
-    'egypt': [("Land", 'land'), ("Coast + harbour", 'coast'), ("Riverbank", 'riverbank'),
-              ("Mountain slots", 'M')],
-}
 
 
 class _Signals(QObject):
@@ -69,7 +62,8 @@ class VillaPlannerDialog(QDialog):
         v.addWidget(label(f"Island: {self.cw._island_name}", FG_DIM, ('Segoe UI', 9)))
 
         v.addWidget(label("1. Choose the position of the island's Villa", FG_MAIN, ('Segoe UI', 10, 'bold')))
-        self._stats = _STATS.get(self.cw._island_name.split('_')[0].lower(), _STATS['roman'])
+        # whole plan (Villa alone) per column
+        self._stats = COVERAGE_ROWS.get(self.cw._island_name.split('_')[0].lower(), COVERAGE_ROWS['roman'])
         columns = _COLUMNS + [title for title, _key in self._stats]
         v.addWidget(label("Coverage columns show the whole plan, with the Villa alone in brackets.",
                           FG_DIM, ('Segoe UI', 9)))
@@ -89,6 +83,12 @@ class VillaPlannerDialog(QDialog):
         self._pick_btn = QPushButton("Pick Position on Map…")
         self._pick_btn.clicked.connect(self._pick_position)
         row.addWidget(self._pick_btn)
+        self._keep_villa = GoldCheckBox("Keep placed Villa", color=FG_MAIN)
+        self._keep_villa.setToolTip("Plan the officia around the Villa already on the map, "
+                                    "without suggestions for other positions.")
+        self._keep_villa.setChecked(True)
+        self._keep_villa.toggled.connect(lambda _on: self._recalculate())
+        row.addWidget(self._keep_villa)
         self._keep_officia = GoldCheckBox("Keep officia already placed", color=FG_MAIN)
         self._keep_officia.setChecked(True)
         self._keep_officia.toggled.connect(lambda _on: self._recalculate())
@@ -172,9 +172,19 @@ class VillaPlannerDialog(QDialog):
         self.cw.set_plan_preview(None)
 
         placed = self._placed_villa()
+        self._keep_villa.setEnabled(placed is not None)
+        keep_villa = placed is not None and self._keep_villa.isChecked()
+        self._pick_btn.setEnabled(not keep_villa)
         if placed is not None:
             self._rows.append(self._manual_row("Placed Villa", placed.grid_x, placed.grid_y, placed.rotation))
         self._fill_table()
+        if keep_villa:
+            # The placed Villa is the base: no suggestions to wait for.
+            self._table.selectRow(0)
+            self._on_row_selected()
+            self._status.setText("The placed Villa is the base. Calculate the officia around it.")
+            self._bar.setValue(100)
+            return
 
         model = self._model
         min_cover = self._min_cover.value()
@@ -274,19 +284,41 @@ class VillaPlannerDialog(QDialog):
                                   'officia': [o[:3] for o in officia]})
 
     def _pick_position(self):
+        """Hide the dialog while the user picks a position or a placed Villa on the map."""
         self.cw.set_plan_preview(None)
-        self._status.setText("Click the Villa's position on the map (R rotates, Esc cancels).")
-        self.cw.start_villa_pick(self._on_picked)
+        self.hide()
+        self.cw.start_villa_pick(self._on_picked, self._on_pick_cancelled)
+
+    def _reshow(self):
+        self.show()
+        self.raise_()
+        self.activateWindow()
+
+    def _on_pick_cancelled(self):
+        self._reshow()
+        self._status.setText("No position picked.")
+        self._on_row_selected()     # back to the preview of the selected row
 
     def _on_picked(self, gx, gy, rotation):
+        self._reshow()
+        placed = next((i for i, r in enumerate(self._rows) if r.label == "Placed Villa"
+                       and (r.gx, r.gy, r.rotation % 360) == (gx, gy, rotation % 360)), None)
+        if placed is not None:
+            # The placed Villa was clicked: it is the base, as it stands.
+            self._table.selectRow(placed)
+            self._on_row_selected()
+            self._status.setText("The placed Villa is the base. Calculate the officia around it.")
+            return
         bd = self.cw.dm.get_building(self.cw.planner_guids()[0])
         cx, cy = self.cw._building_center(bd, gx, gy, rotation)
+        refusal = None
         if any(math.hypot(cx - ox, cy - oy) < VILLA_RADIUS + r for ox, oy, r in self._model.kept):
-            self._status.setText("That Villa's circle would overlap an officium that stays.")
-            return
-        if not self.cw.planner_villa_fits(self._model, gx, gy, rotation):
-            self._status.setText("A Villa can't stand there: too close to the coast, or on a slot, "
-                                 "marsh or riverbank.")
+            refusal = "That Villa's circle would overlap an officium that stays."
+        elif not self.cw.planner_villa_fits(self._model, gx, gy, rotation):
+            refusal = "A Villa can't stand there: too close to the coast, or on a slot, marsh or riverbank."
+        if refusal:
+            self._on_row_selected()     # back to the preview of the selected row
+            self._status.setText(refusal)
             return
         self._rows = [r for r in self._rows if r.label != "Picked position"]
         row = self._manual_row("Picked position", gx, gy, rotation)
@@ -294,7 +326,7 @@ class VillaPlannerDialog(QDialog):
         self._fill_table()
         self._table.selectRow(0)
         self._on_row_selected()     # row 0 may have been selected already: no signal then
-        self.raise_()
+        self._status.setText("Calculate the officia around the picked position.")
 
     # ── Officia ───────────────────────────────────────────────────────────────
 
@@ -315,7 +347,7 @@ class VillaPlannerDialog(QDialog):
 
         def work():
             plan = plan_officia(model, s.cx, s.cy, _budget(self._land_total, 4.0, 15.0), min_cover,
-                                seed=job, stop=cancel.is_set, start=s.plan)
+                                seed=job, stop=cancel.is_set, start=s.plan, slot_kind=s.slot_kind)
             self._signals.plan.emit(job, (s, plan))
         threading.Thread(target=work, daemon=True).start()
 
@@ -332,8 +364,12 @@ class VillaPlannerDialog(QDialog):
         self._apply_btn.setEnabled(True)
         kept = f", kept officia {plan.kept_cover}" if plan.kept_cover else ""
         on_marsh = self.cw.planner_officia_on_marsh(plan.officia)
+        slots = ""
+        if s.slot_kind:
+            name = {'M': 'mountain', 'R': 'river'}[s.slot_kind]
+            slots = f"{slots_covered(self._model, s.slot_kind, s.cx, s.cy, plan)} {name} slots reached. "
         self._result.setText(
-            f"{len(plan.officia)} new officia. Covered: {self._coverage_text(plan.total)} of "
+            f"{len(plan.officia)} new officia. {slots}Covered: {self._coverage_text(plan.total)} of "
             f"{self._land_total} {self._objective_key()} tiles "
             f"(Villa {plan.villa_cover}, new officia {plan.officia_cover}{kept})."
             + (f" {on_marsh} officia stand on marsh: drain it with canals first." if on_marsh else ""))

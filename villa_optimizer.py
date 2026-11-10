@@ -28,6 +28,14 @@ import numpy as np
 VILLA_RADIUS = 36
 OFFICIUM_RADIUS = 24
 DEFAULT_MIN_COVER = 25
+# What the statistics show per region: title, coverage_stats key
+COVERAGE_ROWS = {
+    'roman': [("Land", 'land'), ("Coast + harbour", 'coast'), ("Mountain slots", 'M'), ("River slots", 'R')],
+    'celtic': [("Land", 'land'), ("Coast + harbour", 'coast'), ("Marsh", 'marsh'), ("Mountain slots", 'M')],
+    'egypt': [("Land", 'land'), ("Coast + harbour", 'coast'), ("Riverbank", 'riverbank'),
+              ("Mountain slots", 'M')],
+}
+SLOT_BONUS = 4000       # weight of a slot when plans aim at slots: more than any Officium's tiles
 ELITE_COUNT = 3         # starting layouts plan_officia searches from
 SEED_SHARE = 0.25       # part of its time plan_officia spends finding them
 
@@ -92,6 +100,7 @@ class Suggestion:
     cy: float
     metrics: dict
     plan: Optional[Plan] = None
+    slot_kind: Optional[str] = None     # the plan aims at slots of this kind (plan_officia)
 
 
 # ── Coverage maps ─────────────────────────────────────────────────────────────
@@ -312,13 +321,37 @@ class _Packing:
         self.load(best)
 
 
+def _slot_bonus_map(model: IslandModel, kind: str, circles: list, shape: tuple, fx: float, fy: float) -> np.ndarray:
+    """For every Officium position: SLOT_BONUS per slot of this kind in its circle
+    that the given circles don't reach yet.  Circles never overlap, so a slot is in
+    at most one of them and slot coverage adds up like tile coverage; only the point
+    where two circles touch is in both, so the bonus needs the slot strictly inside."""
+    out = np.zeros(shape, dtype=np.int32)
+    ys, xs = np.ogrid[:shape[0], :shape[1]]
+    r2 = OFFICIUM_RADIUS * OFFICIUM_RADIUS
+    for slot_kind, _fixed, sx, sy in model.slots:
+        if slot_kind != kind or any(math.hypot(sx - x, sy - y) <= r for x, y, r in circles):
+            continue
+        out += SLOT_BONUS * ((xs + fx - sx) ** 2 + (ys + fy - sy) ** 2 < r2)
+    return out
+
+
+def slots_covered(model: IslandModel, kind: str, cx: float, cy: float, plan: Plan) -> int:
+    """Slots of a kind inside any circle of a plan (its Villa, kept and new officia)."""
+    circles = plan_circles(model, cx, cy, plan.officia)
+    return sum(1 for slot_kind, _fixed, sx, sy in model.slots
+               if slot_kind == kind and any(math.hypot(sx - x, sy - y) <= r for x, y, r in circles))
+
+
 def plan_officia(model: IslandModel, villa_cx: float, villa_cy: float, budget: float = 3.0,
                  min_cover: int = DEFAULT_MIN_COVER, seed: int = 117,
                  stop: Callable[[], bool] = None, cover_map=None, fit=None,
-                 start: Optional[Plan] = None) -> Plan:
+                 start: Optional[Plan] = None, slot_kind: Optional[str] = None) -> Plan:
     """Best found Officium positions around a Villa at the given centre, within
     budget seconds.  cover_map/fit let repeated calls reuse the coverage maps; start
-    continues from an earlier plan, so the result can't end up worse than it."""
+    continues from an earlier plan, so the result can't end up worse than it.
+    slot_kind ('M' or 'R') puts reaching the most slots of that kind first and
+    coverage second; an Officium that reaches a slot is never skipped for low cover."""
     begin = time.perf_counter()
     deadline = begin + budget
     shapes = model.officium_shapes
@@ -330,6 +363,8 @@ def plan_officia(model: IslandModel, villa_cx: float, villa_cy: float, budget: f
     allowed = _any_fit(fits) & _outside_circles(circles, OFFICIUM_RADIUS, fits[0].shape, fx, fy)
     weights = cover_map * allowed
     weights[weights < max(1, min_cover)] = 0
+    if slot_kind:
+        weights = weights + _slot_bonus_map(model, slot_kind, circles, weights.shape, fx, fy) * allowed
 
     rng = random.Random(seed)
     packing = _Packing(weights, rng)
@@ -380,7 +415,7 @@ def plan_officia(model: IslandModel, villa_cx: float, villa_cy: float, budget: f
     plan = Plan(kept_cover=model.kept_cover)
     plan.villa_cover = _villa_cover_at(model, villa_cx, villa_cy)
     for i, j in sorted(packing.discs, key=lambda d: -int(weights[d[1], d[0]])):
-        cover = int(weights[j, i])
+        cover = int(cover_map[j, i])
         s = _choose_shape(shapes, fits, i, j)
         plan.officia.append((i + s.ax, j + s.ay, s.rotation, i + fx, j + fy, cover))
     plan.officia_cover = _union_cover(model, circles, plan.officia) - plan.villa_cover - plan.kept_cover
@@ -521,8 +556,8 @@ def suggest_villas(model: IslandModel, budget: float = 8.0, min_cover: int = DEF
     land_tiebreak = land_map.astype(np.int64)
     out = []
     for key, label, score in [
-        ('mountain', "Most mountain slots", 'M'),
-        ('river', "Most river slots", 'R'),
+        ('mountain', "Most mountain slots (Villa)", 'M'),
+        ('river', "Most river slots (Villa)", 'R'),
         ('coast', "Most coast + harbour tiles", coast_map),
         ('marsh', "Most marsh tiles", marsh_map),
         ('riverbank', "Most riverbank tiles", riverbank_map),
@@ -576,9 +611,39 @@ def suggest_villas(model: IslandModel, budget: float = 8.0, min_cover: int = DEF
     for n, s in enumerate(remaining):
         if stop():
             return []
-        progress(f"Estimating officia… {n + 1} / {len(remaining)}", 0.8 + 0.2 * n / max(1, len(remaining)))
+        progress(f"Estimating officia… {n + 1} / {len(remaining)}", 0.8 + 0.1 * n / max(1, len(remaining)))
         s.plan = plan_officia(model, s.cx, s.cy, budget * 0.25 / max(1, len(remaining)), min_cover,
                               stop=stop, cover_map=cover_map, fit=officium_fit)
+
+    # Whole plans with the most slots: the officia reach slots too, so try Villas
+    # that cover well and Villas with many slots, each with officia aiming at slots.
+    slot_kinds = [(kind, name) for kind, name in (('M', 'mountain'), ('R', 'river')) if kind in slot_maps]
+    for k, (kind, name) in enumerate(slot_kinds):
+        key, label = f'{name}_plan', f"Most {name} slots (whole plan)"
+        villa_slots = slot_maps[kind][0].astype(np.int64) * 100_000 + land_tiebreak
+        positions = [(i, j) for _t, i, j in scored[:4]]
+        positions += [p for p in _spread_candidates(villa_slots * allowed, 4, 18, 0) if p not in positions]
+        best = None
+        for n, (i, j) in enumerate(positions):
+            if stop():
+                return []
+            progress(f"Planning for {name} slots… {n + 1} / {len(positions)}",
+                     0.9 + 0.1 * (k + n / len(positions)) / len(slot_kinds))
+            cx, cy = i + vfx, j + vfy
+            plan = plan_officia(model, cx, cy, budget * 0.1 / len(positions), min_cover, seed=200 + n,
+                                stop=stop, cover_map=cover_map, fit=officium_fit, slot_kind=kind)
+            score = (slots_covered(model, kind, cx, cy, plan), plan.total)
+            if best is None or score > best[0]:
+                best = (score, plan, i, j)
+        if best is None:
+            continue
+        _score, plan, i, j = best
+        plan = plan_officia(model, i + vfx, j + vfy, budget * 0.05, min_cover, seed=300, stop=stop,
+                            cover_map=cover_map, fit=officium_fit, start=plan, slot_kind=kind)
+        s = make(key, label, i, j)
+        s.plan, s.slot_kind = plan, kind
+        after = next((n for n, o in enumerate(out) if o.key == name), len(out) - 1)
+        out.insert(after + 1, s)
     # A criterion's Villa can turn out to allow the best layout of all.
     if out and out[0].key == 'coverage':
         winner = max(out, key=lambda s: s.plan.total)

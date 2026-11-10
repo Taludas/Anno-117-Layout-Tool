@@ -156,12 +156,14 @@ Beim Platzieren eines Gebäudes mit freien Kacheln im Radius (Forstwirtschaft, A
 
 **Island ▸ Villa & Officia Planner…** sucht Positionen für Villa und Offizien, die möglichst viele Landkacheln der Insel abdecken:
 
-1. Position der Villa wählen: die bereits platzierte Villa, eine auf der Karte gewählte Position oder ein Vorschlag (beste Gesamtabdeckung, meiste Bergslots, meiste Flussslots, meiste Küsten- und Hafenkacheln, meiste Marschkacheln auf Albion, meiste Uferkacheln auf Aegyptus). Die Checkbox **45° grid** schaltet den ganzen Plan zwischen den beiden Rastern um.
+1. Position der Villa wählen: die bereits platzierte Villa, eine auf der Karte gewählte Position oder ein Vorschlag. Mit **Keep placed Villa** (standardmäßig an) ist eine bereits platzierte Villa die Basis, Vorschläge entfallen. **Pick Position on Map…** blendet den Dialog aus, bis du eine Position anklickst; ein Klick auf eine platzierte Villa übernimmt diese so, wie sie steht (Esc oder Rechtsklick bricht ab). Die Vorschläge: beste Gesamtabdeckung, meiste Berg- oder Flussslots im eigenen Kreis der Villa, der ganze Plan (Villa und Offizien) mit den meisten Berg- oder Flussslots, meiste Küsten- und Hafenkacheln, meiste Marschkacheln auf Albion, meiste Uferkacheln auf Aegyptus. Die Checkbox **45° grid** schaltet den ganzen Plan zwischen den beiden Rastern um.
 2. **Calculate Officia** platziert nach den Blockierregeln des Spiels so viele Offizien wie möglich um sie herum. Das Ergebnis bleibt eine Vorschau, bis du auf **Apply to Layout** klickst (ein Rückgängig-Schritt). Eine erneute Berechnung verbessert dasselbe Layout weiter.
 
 Auf Aegyptus und Albion legt die Einstellung **Cover** fest, was zählt: alle Landkacheln, Uferkacheln oder Marschkacheln.
 
 Radien dürfen sich berühren, aber nicht überschneiden. Villen bleiben von Marsch und Flussufer fern, Offizien vom Flussufer, beide von Küstenkacheln außer der Reihe direkt am normalen Land. Offizien dürfen auf Albions Marsch stehen, das Spiel verlangt aber, dass sie vorher mit Kanälen trockengelegt wird (der Planer zeigt an, wie viele das betrifft). Küsten- und Hafenkacheln zählen nicht zur Abdeckung. Bestehende Gebäude blockieren Positionen, der Planer eignet sich also am besten für eine leere Insel, die du danach als Stempel speicherst.
+
+Sobald eine Villa oder ein Offizium auf einer Insel steht, zeigt der Abschnitt **Item Coverage** im Layout-Info-Panel, was sie abdecken: Land-, Küsten- und Hafen-, Marsch- (Albion) bzw. Uferkacheln (Aegyptus) sowie Berg- und Flussslots, die Villa allein in Klammern. Gezählt wird genauso wie im Planer.
 
 ---
 

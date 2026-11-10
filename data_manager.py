@@ -464,20 +464,19 @@ class DataManager:
             except (KeyError, TypeError, AttributeError):
                 pass
 
-        # Aegyptus tier icons: the menu references construction-menu portraits that the
-        # extraction doesn't ship; use the matching workforce icons instead.
+        # Aegyptus tier icons: the menu references construction-menu portraits; show the
+        # workforce icons instead, like the Latium and Albion tabs.
         _wf = 'data/ui/fhd/dlc03/icon_content/workforce/icon_2d_{}_workforce.png'
-        tier_icon_fallback = {
+        tier_workforce_icons = {
             'Threshers': _wf.format('thresher'), 'Potters': _wf.format('potter'),
             'Chanters': _wf.format('priestress'), 'Scribes': _wf.format('scribe'),
             'Gymnasiarchs': _wf.format('gymnasiarch'),
         }
         for region_menu in self.construction_menu.values():
             for tier in region_menu.get('tiers', []) if isinstance(region_menu, dict) else []:
-                icon = tier.get('icon')
-                fallback = tier_icon_fallback.get((tier.get('name') or {}).get('english'))
-                if fallback and (not icon or not os.path.exists(resource_path(icon))):
-                    tier['icon'] = fallback
+                icon = tier_workforce_icons.get((tier.get('name') or {}).get('english'))
+                if icon and os.path.exists(resource_path(icon)):
+                    tier['icon'] = icon
 
     def _load_products(self):
         path = resource_path('data/product-data.json')

@@ -296,6 +296,7 @@ class BuildMenu(QWidget):
         self._popup_stack: list = []        # (DetailPopup, item_id, (x, y, w, h))
         self._region_btns: dict = {}
         self._tier_btns: dict = {}
+        self._tier_widths: dict = {}        # (region, language) -> tier row width with names
         self._fixed_btns: list = []
         self.setFixedHeight(MENU_STRIP_H + MENU_NAV_H + 2)
         self.setStyleSheet(f"background: {BG_SECTION};")
@@ -329,7 +330,7 @@ class BuildMenu(QWidget):
         v.addWidget(hline(BORDER_COLOR))
 
         # Row 2: navigation
-        nav = QWidget()
+        nav = self._nav = QWidget()
         nav.setFixedHeight(MENU_NAV_H)
         nav.setStyleSheet(f"background: {BG_SECTION};")
         h = QHBoxLayout(nav)
@@ -370,6 +371,50 @@ class BuildMenu(QWidget):
         v.addWidget(nav)
         self._fixed_btns = [self._materials_btn, self._infra_btn, self._ornaments_btn, self._stamps_btn]
 
+    def resizeEvent(self, ev):
+        super().resizeEvent(ev)
+        if hasattr(self, '_nav'):
+            self._fit_nav()
+
+    def _fit_nav(self):
+        """Shorten the navigation row until it fits: first the region tabs show only
+        their icons (names as tooltips) - in every region alike, if any region's tier
+        row needs it, so they don't change when switching - then the tier tabs other
+        than the selected one."""
+        for btn in [*self._region_btns.values(), *self._tier_btns.values()]:
+            btn.set_compact(False)
+        lay = self._nav.layout()
+        lay.invalidate()
+        current = self._tier_row.sizeHint().width()
+        widest = max([current] + [self._tier_row_width(r) for r in self._region_btns])
+        if lay.sizeHint().width() - current + widest <= self.width():
+            return
+        for btn in self._region_btns.values():
+            btn.set_compact(True)
+        lay.invalidate()
+        if lay.sizeHint().width() <= self.width():
+            return
+        for btn in self._tier_btns.values():
+            btn.set_compact(not btn._selected)
+
+    def _tier_row_width(self, region: str) -> int:
+        """Width of a region's tier tabs with their names, measured once on hidden tabs."""
+        key = (region, self.app.language)
+        if key not in self._tier_widths:
+            spacing = self._tier_row.spacing()
+            margins = self._tier_row.contentsMargins()
+            width = margins.left() + margins.right()
+            for n, tier in enumerate(self.dm.get_tiers_for_region(region)):
+                icon_path = tier.get('icon', '')
+                btn = MenuButton(self._nav, text=self._loc(tier.get('name', {})),
+                                 icon=icon_from_path(icon_path, NAV_ICON_SIZE) if icon_path else None)
+                btn.hide()
+                btn.ensurePolished()
+                width += btn.sizeHint().width() + (spacing if n else 0)
+                btn.deleteLater()
+            self._tier_widths[key] = width
+        return self._tier_widths[key]
+
     def _strip_wheel(self, ev):
         sb = self._strip_area.horizontalScrollBar()
         sb.setValue(sb.value() - ev.angleDelta().y())
@@ -380,6 +425,7 @@ class BuildMenu(QWidget):
             it = lay.takeAt(0)
             w = it.widget()
             if w is not None:
+                w.hide()        # gone at once, not only when the deletion runs
                 w.deleteLater()
             elif it.layout() is not None:
                 BuildMenu._clear_layout(it.layout())
@@ -439,6 +485,8 @@ class BuildMenu(QWidget):
             btn.set_selected(n == tier_name)
         for btn in self._fixed_btns:
             btn.set_selected(False)
+        # the selected tier keeps its name; new tabs only have their real size once styled
+        QTimer.singleShot(0, self._fit_nav)
         self._close_all_popups()
         self._fill_strip(tier.get('items', []))
 

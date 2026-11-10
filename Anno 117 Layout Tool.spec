@@ -2,7 +2,7 @@
 
 
 a = Analysis(
-    ['main.py'],
+    ['main_qt.py'],          # Qt user interface (main.py is the old Tk one)
     pathex=[],
     binaries=[],
     datas=[('data', 'data')],
@@ -10,7 +10,10 @@ a = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=[],
+    # Qt modules the app doesn't use (keeps the exe smaller)
+    excludes=['PySide6.QtNetwork', 'PySide6.QtQml', 'PySide6.QtQuick', 'PySide6.QtQuickWidgets',
+              'PySide6.QtPdf', 'PySide6.QtOpenGL', 'PySide6.QtOpenGLWidgets', 'PySide6.QtSql',
+              'PySide6.QtDBus', 'PySide6.QtConcurrent', 'PySide6.QtXml', 'PySide6.QtTest'],
     noarchive=False,
     optimize=0,
 )

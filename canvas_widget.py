@@ -11,6 +11,7 @@ import copy
 import json
 import os
 import heapq
+from types import SimpleNamespace
 from typing import Optional, Callable
 
 from config import (
@@ -245,6 +246,7 @@ _VILLA_CIRCLE_RADIUS = {31032: 36, 31050: 36, 149838: 36, 87350: 24, 87351: 24, 
 # Villa and Officium of each region, by island name prefix.
 _REGION_VILLA_OFFICIUM = {'roman': (31032, 87351), 'celtic': (31050, 87350), 'egypt': (149838, 149839)}
 _VILLA_GUIDS = frozenset(v for v, _o in _REGION_VILLA_OFFICIUM.values())
+_OFFICIUM_GUIDS = frozenset(o for _v, o in _REGION_VILLA_OFFICIUM.values())
 _REGION_DEPOT = {'roman': 4115, 'celtic': 29663, 'egypt': 159123}
 _REGION_PIER = {'roman': 31608, 'celtic': 31611, 'egypt': 179570}
 # Aegyptus is left out for now: its Depots and Piers belong on the coast, not in the harbour.
@@ -687,6 +689,7 @@ class CanvasCore:
         self._slot_cache: dict = {}         # (guid, slot index) -> (gx, gy, rotation)
         self._slot_free_rotation = None     # build rotation to restore when leaving a slot
         self._pick_callback = None          # next placement reports its position instead
+        self._pick_cancel = None            # called when that pick ends without a position
         self._plan_preview = None           # planner result shown on the canvas
 
         # Road drag-placement state
@@ -2693,6 +2696,16 @@ class CanvasCore:
                 # block / line / rectangle drag), which also ends the move.
                 self._place_building(event)
                 return
+            if self._pick_callback is not None:
+                # The planner asked for a position: a click on a placed Villa picks that one.
+                hit_iid = self._find_building_at(event.x, event.y)
+                hit_pb = next((p for p in self.planner_buildings()[0] if p.instance_id == hit_iid), None)
+                if hit_pb is not None:
+                    callback = self._pick_callback
+                    self._pick_cancel = None
+                    self.cancel_build_mode()
+                    callback(hit_pb.grid_x, hit_pb.grid_y, hit_pb.rotation)
+                    return
             bd = self.dm.get_building(self.build_mode_guid)
             if bd and _is_house(bd):
                 # Residence block: drag out a max-2-wide, custom-length block of houses
@@ -3113,6 +3126,7 @@ class CanvasCore:
         if self._pick_callback is not None:
             # The planner asked for a position: report it, don't build.
             callback, rotation = self._pick_callback, self.build_rotation
+            self._pick_cancel = None
             self.cancel_build_mode()
             callback(gx, gy, rotation)
             return
@@ -3573,7 +3587,7 @@ class CanvasCore:
         bd = self.dm.get_building(guid)
         if not bd or not bd.is_placeable():
             return
-        self._pick_callback = None
+        self._end_pick()
         self._leave_slot_rotation()
         self.build_mode_guid = guid
         self._module_parent_id = module_parent_id
@@ -3592,7 +3606,6 @@ class CanvasCore:
             self._slot_free_rotation = None
 
     def cancel_build_mode(self):
-        self._pick_callback = None
         self._leave_slot_rotation()
         self.build_mode_guid = None
         self._module_parent_id = None
@@ -3600,6 +3613,15 @@ class CanvasCore:
         self._reset_placement_modes()
         self.canvas.config(cursor='arrow')
         self._redraw()
+        self._end_pick()
+
+    def _end_pick(self):
+        """Leave the planner's position pick; a pick that ends without a position
+        reports that it was cancelled."""
+        on_cancel = self._pick_cancel
+        self._pick_callback = self._pick_cancel = None
+        if on_cancel is not None:
+            on_cancel()
 
     # ------------------------------------------------------------------ #
     #  Collision
@@ -5563,6 +5585,7 @@ class CanvasCore:
         self._island_coast = None
         self._island_coast_core = None
         self._set_island_slots(None)
+        self._schedule_deferred_stats_update()      # the Item Coverage section needs an island
 
     def _set_island_coast(self, data: dict):
         """Unpack the coast tiles; stored mirrored like the tiles (_unpack_island_tiles)."""
@@ -5794,6 +5817,81 @@ class CanvasCore:
                    if any(self._island_tiles[ty * iw + tx] == _ISLE_MARSH
                           for tx, ty in _get_occupied_tiles(bd, gx, gy, rot)))
 
+    def _planner_terrain(self):
+        """The island's terrain as the planner counts it, in the current canvas frame:
+        land, harbour, coast, marsh and riverbank masks (read-only) and the slots as
+        (kind, fixed, centre x, centre y, tiles of their building).  Cached until the
+        island, its frame or its slots change."""
+        import numpy as np
+        key =(self._island_name, self._island_rot_steps, id(self._island_tiles), id(self._island_coast),
+               id(self._island_slots), len(self._island_slots))
+        cached = getattr(self, '_planner_terrain_cache', None)
+        if cached is not None and cached[0] == key:
+            return cached[1]
+        iw, ih = self._island_w, self._island_h
+        tiles = np.frombuffer(self._island_tiles, dtype=np.uint8).reshape(ih, iw)
+        territory = self._territory_mask()
+        coast = core = np.zeros((ih, iw), dtype=bool)
+        if self._island_coast is not None:
+            coast = np.frombuffer(self._island_coast, dtype=np.uint8).reshape(ih, iw).astype(bool) & territory
+            core = np.frombuffer(self._island_coast_core, dtype=np.uint8).reshape(ih, iw).astype(bool)
+        slots = []
+        for i, slot in enumerate(self._island_slots):
+            bd = self._slot_building(slot['kind'])
+            if bd is None:
+                continue
+            gx, gy, rot = self._slot_placement(bd, i)
+            cx, cy = self._building_center(bd, gx, gy, rot)
+            slots.append((slot['kind'], slot['fixed'], cx, cy, _get_occupied_tiles(bd, gx, gy, rot)))
+        terrain = SimpleNamespace(
+            h=ih, w=iw,
+            # The coast core isn't normal building land: like harbour tiles it doesn't count.
+            land=np.isin(tiles, list(_ISLE_BUILDABLE_TILES)) & territory & ~core,
+            harbour=(tiles == _ISLE_HARBOUR) & territory, coast=coast,
+            marsh=(tiles == _ISLE_MARSH) & territory, riverbank=(tiles == _ISLE_RIVERBANK) & territory,
+            slots=slots)
+        for mask in (terrain.land, terrain.harbour, terrain.coast, terrain.marsh, terrain.riverbank):
+            mask.flags.writeable = False
+        self._planner_terrain_cache = (key, terrain)
+        return terrain
+
+    def governor_coverage(self) -> Optional[dict]:
+        """What the placed Villas and officia reach, for the side panel: None unless an
+        island is loaded and one of them stands on it.  Any region's Villa or Officium
+        counts, not just the island's own.  'whole' counts all circles, 'villa' the
+        Villas' alone (None without a Villa), 'totals' the whole island."""
+        if self.planner_guids() is None:
+            return None
+        villas = [p for p in self.placed_buildings if p.guid in _VILLA_GUIDS]
+        officia = [p for p in self.placed_buildings if p.guid in _OFFICIUM_GUIDS]
+        if not villas and not officia:
+            return None
+        from villa_optimizer import OFFICIUM_RADIUS, VILLA_RADIUS, coverage_stats
+        terrain = self._planner_terrain()
+        stats_model = SimpleNamespace(h=terrain.h, w=terrain.w, land=terrain.land, harbour=terrain.harbour,
+                                      coast=terrain.coast, marsh=terrain.marsh, riverbank=terrain.riverbank,
+                                      slots=[s[:4] for s in terrain.slots])
+
+        def circles(pbs, radius):
+            out = []
+            for pb in pbs:
+                bd = self.dm.get_building(pb.guid)
+                if bd is not None:
+                    out.append((*self._building_center(bd, pb.grid_x, pb.grid_y, pb.rotation), radius))
+            return out
+
+        villa_circles = circles(villas, VILLA_RADIUS)
+        totals = {'land': int(terrain.land.sum()), 'coast': int((terrain.coast | terrain.harbour).sum()),
+                  'marsh': int(terrain.marsh.sum()), 'riverbank': int(terrain.riverbank.sum()),
+                  'M': 0, 'R': 0, 'S': 0}
+        for s in terrain.slots:
+            totals[s[0]] += 1
+        return {'region': self._island_name.split('_')[0].lower(),
+                'villas': len(villas), 'officia': len(officia),
+                'whole': coverage_stats(stats_model, villa_circles + circles(officia, OFFICIUM_RADIUS)),
+                'villa': coverage_stats(stats_model, villa_circles) if villa_circles else None,
+                'totals': totals}
+
     def build_island_model(self, keep_villa: bool, keep_officia: bool, diagonal: bool = False,
                            objective: str = 'land'):
         """Terrain, free space and slots for villa_optimizer.  A Villa/Officium that
@@ -5802,14 +5900,8 @@ class CanvasCore:
         import numpy as np
         from villa_optimizer import IslandModel, OFFICIUM_RADIUS, VILLA_RADIUS
         iw, ih = self._island_w, self._island_h
-        tiles = np.frombuffer(self._island_tiles, dtype=np.uint8).reshape(ih, iw)
-        territory = self._territory_mask()
-        coast = core = np.zeros((ih, iw), dtype=bool)
-        if self._island_coast is not None:
-            coast = np.frombuffer(self._island_coast, dtype=np.uint8).reshape(ih, iw).astype(bool) & territory
-            core = np.frombuffer(self._island_coast_core, dtype=np.uint8).reshape(ih, iw).astype(bool)
-        # The coast core isn't normal building land: like harbour tiles it doesn't count.
-        land = np.isin(tiles, list(_ISLE_BUILDABLE_TILES)) & territory & ~core
+        terrain = self._planner_terrain()
+        land, coast, harbour = terrain.land, terrain.coast, terrain.harbour
 
         buildable = land.copy()
         villas, officia = self.planner_buildings()
@@ -5830,24 +5922,16 @@ class CanvasCore:
                 if 0 <= tx < iw and 0 <= ty < ih:
                     buildable[ty, tx] = False
 
-        harbour = tiles == _ISLE_HARBOUR
-
         slots = []
-        for i, slot in enumerate(self._island_slots):
-            bd = self._slot_building(slot['kind'])
-            if bd is None:
-                continue
-            gx, gy, rot = self._slot_placement(bd, i)
-            cx, cy = self._building_center(bd, gx, gy, rot)
+        for kind, fixed, cx, cy, slot_tiles in terrain.slots:
             # The land a slot building will need stays free.
-            for tx, ty in _get_occupied_tiles(bd, gx, gy, rot):
+            for tx, ty in slot_tiles:
                 if 0 <= tx < iw and 0 <= ty < ih:
                     buildable[ty, tx] = False
-            slots.append((slot['kind'], slot['fixed'], cx, cy))
+            slots.append((kind, fixed, cx, cy))
 
         villa_guid, officium_guid = self.planner_guids()
-        riverbank = (tiles == _ISLE_RIVERBANK) & territory
-        marsh = (tiles == _ISLE_MARSH) & territory
+        riverbank, marsh = terrain.riverbank, terrain.marsh
         target = {'riverbank': riverbank, 'marsh': marsh}.get(objective, land)
 
         kept = []
@@ -5867,7 +5951,7 @@ class CanvasCore:
                            officium_ok=buildable & ~riverbank,
                            villa_shapes=self._planner_shapes(villa_guid, diagonal),
                            officium_shapes=self._planner_shapes(officium_guid, diagonal),
-                           harbour=harbour & territory, coast=coast, marsh=marsh, riverbank=riverbank,
+                           harbour=harbour, coast=coast, marsh=marsh, riverbank=riverbank,
                            slots=slots, kept=kept, kept_cover=int(np.count_nonzero(target & covered)))
 
     # ------------------------------------------------------------------ #
@@ -6018,13 +6102,15 @@ class CanvasCore:
         self._redraw()
         return placed, refused
 
-    def start_villa_pick(self, callback):
-        """Let the user position the Villa with the normal ghost; the next valid click
-        calls callback(gx, gy, rotation) instead of building."""
+    def start_villa_pick(self, callback, on_cancel=None):
+        """Let the user position the Villa with the normal ghost; the next valid click,
+        or a click on a placed Villa, calls callback(gx, gy, rotation) instead of
+        building.  on_cancel() runs if the pick ends without a position."""
         guids = self.planner_guids()
         if guids:
             self.set_build_mode(guids[0])
             self._pick_callback = callback
+            self._pick_cancel = on_cancel
 
     def set_plan_preview(self, preview: Optional[dict]):
         """preview = {'villa': (gx, gy, rot) or None, 'officia': [(gx, gy, rot), …]}."""
@@ -6539,6 +6625,7 @@ class CanvasCore:
                 {'attr': k, 'total': v, 'icon': effect_attr_icons[k]}
                 for k, v in sorted(effect_attr_totals.items())
             ],
+            'governor': self.governor_coverage(),
         }
 
     # ------------------------------------------------------------------ #
