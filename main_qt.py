@@ -64,6 +64,8 @@ class QtApp(QMainWindow):
 
         self._planner = None
         self._depot_dialog = None
+        self._public_dialog = None
+        self._water_dialog = None
         self.dirty = False
         self._current_path = ''
         self._build_ui()
@@ -191,6 +193,7 @@ class QtApp(QMainWindow):
         self._check(m, "Light Mode", cw.light_mode, cw._redraw)
         self._check(m, "Show 45° Grid", cw.show_45_grid, cw._redraw)
         self._check(m, "Show Building Slots", cw.show_slots, cw._redraw)
+        self._check(m, "Show Watered/Drained Area", cw.show_water_area, cw._redraw)
         m.addSeparator()
         self._check(m, "Roads/Channels: Show Outline", cw.road_show_outline, cw._redraw)
         self._check(m, "Roads/Channels: Show Icons", cw.road_show_icon, cw._redraw)
@@ -205,6 +208,9 @@ class QtApp(QMainWindow):
         m = mb.addMenu("Island")
         self._action(m, "Villa && Officia Planner…", self._villa_planner)
         self._action(m, "Depot Planner…", self._depot_planner)
+        self._action(m, "Public Building Planner…", self._public_planner)
+        self._action(m, "Marsh Drainage Planner…", lambda: self._water_planner('drainage'))
+        self._action(m, "Watering Planner…", lambda: self._water_planner('watering'))
 
         m = mb.addMenu("Settings")
         self._action(m, "Change Language…", self._change_language)
@@ -304,6 +310,36 @@ class QtApp(QMainWindow):
             self._depot_dialog = DepotPlannerDialog(self, cw)
         self._depot_dialog.show()
         self._depot_dialog.raise_()
+
+    def _public_planner(self):
+        from qt_planner import PublicPlannerDialog
+        cw = self.canvas_widget
+        if not cw.planner_guids():
+            QMessageBox.information(self, "Public Building Planner",
+                                    "Load an island first (File ▸ Load Island or Import Savegame).")
+            return
+        if self._public_dialog is None or not self._public_dialog.isVisible():
+            self._public_dialog = PublicPlannerDialog(self, cw)
+        self._public_dialog.show()
+        self._public_dialog.raise_()
+
+    def _water_planner(self, kind: str):
+        from qt_planner import WaterPlannerDialog
+        cw = self.canvas_widget
+        title = "Marsh Drainage Planner" if kind == 'drainage' else "Watering Planner"
+        if cw.water_planner_kind() is None:
+            QMessageBox.information(self, title, "Load an island first (File ▸ Load Island or Import Savegame).")
+            return
+        if cw.water_planner_kind() != kind:
+            QMessageBox.information(self, title, "The Marsh Drainage Planner works on Albion islands, "
+                                                 "the Watering Planner on Aegyptus islands.")
+            return
+        if self._water_dialog is None or not self._water_dialog.isVisible() or self._water_dialog.kind != kind:
+            if self._water_dialog is not None:
+                self._water_dialog.close()
+            self._water_dialog = WaterPlannerDialog(self, cw, kind)
+        self._water_dialog.show()
+        self._water_dialog.raise_()
 
     def _export_png(self):
         path = ask_export_png(self)

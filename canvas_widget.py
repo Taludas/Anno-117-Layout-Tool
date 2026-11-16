@@ -247,6 +247,16 @@ _VILLA_CIRCLE_RADIUS = {31032: 36, 31050: 36, 149838: 36, 87350: 24, 87351: 24, 
 _REGION_VILLA_OFFICIUM = {'roman': (31032, 87351), 'celtic': (31050, 87350), 'egypt': (149838, 149839)}
 _VILLA_GUIDS = frozenset(v for v, _o in _REGION_VILLA_OFFICIUM.values())
 _OFFICIUM_GUIDS = frozenset(o for _v, o in _REGION_VILLA_OFFICIUM.values())
+_ISLAND_REGION = {'roman': 'Roman', 'celtic': 'Celtic', 'egypt': 'Egyptian'}   # island prefix -> building region
+_PUBLIC_PLANNER_MAX_RANGE = 200   # street range from which a building reaches a whole island
+# Water: channels, their sources and the Aegyptian cistern system (see water_optimizer.py)
+DRAINAGE_CHANNEL = 31120      # Albion: drains marsh
+WATER_CHANNEL = 153008        # Aegyptus: waters dry land
+WATER_BASIN = 153010          # Aegyptus: channel source on the coast ("Egypt Canal Water Source")
+NORIA = 149791                # Aegyptus: aqueduct water source on the coast
+AEG_CISTERN = 149794          # Aegyptus: Greco-Roman cistern, waters by its footprint
+AEG_AQUEDUCT = 149792
+CHANNEL_CAPACITY_BASE = 75    # PipeFillCapacity of the Sluice Gate and the Water Basin
 _REGION_DEPOT = {'roman': 4115, 'celtic': 29663, 'egypt': 159123}
 _REGION_PIER = {'roman': 31608, 'celtic': 31611, 'egypt': 179570}
 # Aegyptus is left out for now: its Depots and Piers belong on the coast, not in the harbour.
@@ -661,6 +671,7 @@ class CanvasCore:
         self.show_villa_radius   = self._bool_var(self._setting('show_villa_radius', False))   # always-on Villa/Officium radius rings
         self.show_villa_in_range = self._bool_var(self._setting('show_villa_in_range', False)) # light-blue highlight inside Villa/Officium radius
         self.show_slots = self._bool_var(self._setting('show_slots', True))   # mountain/river/marsh slots drawn on the island
+        self.show_water_area = self._bool_var(self._setting('show_water_area', True))   # watered/drained tiles of channels and cisterns
         # Ceres' "Vervactor's Plough" religion effect: farms and plantations
         # support +50% modules (for +50% base productivity)
         self.ceres_modules = self._bool_var(self._setting('ceres_modules', False))
@@ -677,6 +688,7 @@ class CanvasCore:
             ('show_villa_radius', self.show_villa_radius),
             ('show_villa_in_range', self.show_villa_in_range),
             ('show_slots', self.show_slots),
+            ('show_water_area', self.show_water_area),
             ('ceres_modules', self.ceres_modules),
         ]:
             _var.trace_add('write', lambda *_a, k=_key, v=_var: self._persist_setting(k, v))
@@ -920,6 +932,7 @@ class CanvasCore:
             self._draw_island_bg()
         self._draw_grid(w, h)
         self._draw_island_slots()
+        self._draw_water_area()
         in_range = self._draw_buildings()
         self._draw_radius_overlay()
         villa_in_range = self._get_villa_in_range()
@@ -1760,6 +1773,9 @@ class CanvasCore:
         within budget."""
         if max_hops <= 0:
             return {}
+        # Paved tiles cost 2/3: summed in floating point, 42 of them come out just
+        # above a range of 28, so the exact 1.5x reach needs a small tolerance.
+        max_hops += 1e-6
         dist: dict = {}
         heap = []
         for rid in start_road_ids:
@@ -6102,6 +6118,692 @@ class CanvasCore:
         self._redraw()
         return placed, refused
 
+    # ------------------------------------------------------------------ #
+    #  Public building planner (see pb_optimizer.py)
+    # ------------------------------------------------------------------ #
+    def public_planner_buildings(self) -> list:
+        """The island region's public buildings and shrines that reach by street range,
+        longest range first: [(guid, range)].  Only what the region's build menu offers;
+        monuments reaching the whole island (Amphitheatre, Hippodrome) need no planning."""
+        if not self._island_name or self._island_tiles is None:
+            return []
+        region = _ISLAND_REGION.get(self._island_name.split('_')[0].lower())
+        menu = set()
+
+        def walk(node):
+            if isinstance(node, dict):
+                for v in node.values():
+                    walk(v)
+            elif isinstance(node, list):
+                for v in node:
+                    walk(v)
+            elif isinstance(node, int):
+                menu.add(node)
+        walk(self.dm.construction_menu.get(region, {}))
+        out = []
+        for guid in menu:
+            bd = self.dm.get_building(guid)
+            r = bd.radius if bd is not None else None
+            if (not isinstance(r, dict) or r.get('type') != 'StreetDistance' or bd.guid in _VILLA_GUIDS
+                    or r.get('value', 0) >= _PUBLIC_PLANNER_MAX_RANGE):
+                continue
+            out.append((bd.guid, r.get('value', 0)))
+        out.sort(key=lambda g: (-g[1], self.dm.get_building_name(g[0])))
+        return out
+
+    def _cell_tiles(self, h: int, w: int, s0: int, d0: int):
+        """45° planner cells: the two map tiles each diamond cell lies on, as arrays
+        (ax, ay, bx, by).  Cell (i, j) spans s = x + y in [s0 + i, +1] and d = x - y in
+        [d0 + j, +1] (see pb_optimizer)."""
+        import numpy as np
+        j, i = np.mgrid[:h, :w]
+        s = s0 + i
+        d = d0 + j
+        even = (s + d) % 2 == 0
+        cx2 = s + d + 1            # 2 × centre x
+        cy2 = s - d                # 2 × centre y
+        # even: the centre lies on a horizontal tile edge -> the tiles above and below;
+        # odd: on a vertical edge -> the tiles left and right
+        ax = np.where(even, (cx2 - 1) // 2, cx2 // 2 - 1)
+        ay = np.where(even, cy2 // 2 - 1, (cy2 - 1) // 2)
+        bx = np.where(even, ax, ax + 1)
+        by = np.where(even, ay + 1, ay)
+        return ax, ay, bx, by
+
+    def _cells_of_45(self, bd, pb, s0: int, d0: int) -> list:
+        """The planner cells of a 45° building (exact: its edges lie on cell lines)."""
+        nw, nh = _get_45_grid_counts(bd, pb.rotation)
+        cx, cy = self._building_center(bd, pb.grid_x, pb.grid_y, pb.rotation)
+        i0 = int(round(cx + cy - nw / 2)) - s0
+        j0 = int(round(cx - cy - nh / 2)) - d0
+        return [(i0 + di, j0 + dj) for dj in range(nh) for di in range(nw)]
+
+    def build_street_model(self, guid: int, street_range: float, diagonal: bool = False):
+        """Free land, streets on the map and the same buildings already placed, for
+        pb_optimizer, on the 90° tiles or the 45° cells.  Every other building blocks.
+        On the 45° grid only 45° streets join the network; 90° ones block like buildings."""
+        import numpy as np
+        from pb_optimizer import DIRT_COST, PAVED_COST, StreetModel
+        iw, ih = self._island_w, self._island_h
+        terrain = self._planner_terrain()
+        free_t = terrain.land.copy()
+        for _kind, _fixed, _cx, _cy, slot_tiles in terrain.slots:
+            for tx, ty in slot_tiles:
+                if 0 <= tx < iw and 0 <= ty < ih:
+                    free_t[ty, tx] = False
+        if diagonal:
+            s0, d0 = 0, -ih
+            h = w = iw + ih
+            ax, ay, bx, by = self._cell_tiles(h, w, s0, d0)
+            inside = (ax >= 0) & (bx >= 0) & (ax < iw) & (bx < iw) & (ay >= 0) & (by >= 0) & (ay < ih) & (by < ih)
+
+            def to_cells(mask_t, both=True):
+                out = np.zeros((h, w), dtype=bool)
+                a, b = mask_t[ay[inside], ax[inside]], mask_t[by[inside], bx[inside]]
+                out[inside] = (a & b) if both else (a | b)
+                return out
+        else:
+            s0 = d0 = 0
+            h, w = ih, iw
+        streets = np.full((h, w), -1, dtype=np.int32)
+        street_cost = {}
+        blocked = np.zeros((h, w), dtype=bool)
+        occupied_t = np.zeros((ih, iw), dtype=bool)
+        sources = []
+        for pb in self.placed_buildings:
+            bd = self.dm.get_building(pb.guid)
+            street = bd is not None and not pb.nibble and 'Road' in bd.get_category_english()
+            cost = PAVED_COST if street and _road_street_distance_cost(bd) < 1 else DIRT_COST
+            if diagonal and bd is not None and not pb.nibble and pb.rotation % 90 != 0:
+                cells = [(i, j) for i, j in self._cells_of_45(bd, pb, s0, d0) if 0 <= i < w and 0 <= j < h]
+            else:
+                if pb.nibble or bd is None:
+                    tiles_used = ((int(pb.grid_x), int(pb.grid_y)),)
+                else:
+                    tiles_used = _get_occupied_tiles(bd, pb.grid_x, pb.grid_y, pb.rotation)
+                tiles_in = [(tx, ty) for tx, ty in tiles_used if 0 <= tx < iw and 0 <= ty < ih]
+                if diagonal:
+                    occ = np.zeros((ih, iw), dtype=bool)
+                    for tx, ty in tiles_in:
+                        occ[ty, tx] = True
+                    occupied_t |= occ
+                    street = False      # 90° streets don't join a 45° network
+                    if pb.guid == guid and tiles_in:
+                        jj, ii = np.nonzero(to_cells(occ, both=False))
+                        sources.append(list(zip(ii.tolist(), jj.tolist())))
+                    continue
+                cells = tiles_in
+            for i, j in cells:
+                blocked[j, i] = True
+                if street:
+                    streets[j, i] = len(street_cost)
+            if street and cells:
+                street_cost[len(street_cost)] = cost
+            if pb.guid == guid and cells:
+                sources.append(cells)
+        if diagonal:
+            clear = ~to_cells(occupied_t, both=False) & ~blocked
+            housing = to_cells(free_t & ~terrain.riverbank & ~terrain.marsh) & clear
+            road_ok = to_cells(free_t & ~terrain.marsh) & clear
+        else:
+            free = free_t & ~blocked
+            housing = free & ~terrain.riverbank & ~terrain.marsh
+            road_ok = free & ~terrain.marsh
+        bd = self.dm.get_building(guid)
+        shapes = []
+        for rot in ((45, 135) if diagonal else (0, 90)):
+            if diagonal:
+                fw, fh = _get_45_grid_counts(bd, rot)
+            else:
+                tiles = _get_occupied_tiles(bd, 0, 0, rot)
+                fw = max(t[0] for t in tiles) + 1
+                fh = max(t[1] for t in tiles) + 1
+            if all((sh[1], sh[2]) != (fw, fh) for sh in shapes):
+                shapes.append((rot, fw, fh))
+        return StreetModel(pb_ok=housing, road_ok=road_ok, house_ok=housing, streets=streets,
+                           street_cost=street_cost, shapes=shapes, street_range=street_range,
+                           sources=sources, diagonal=diagonal, s0=s0, d0=d0)
+
+    def apply_public_plan(self, guid: int, model, buildings: list) -> tuple:
+        """Build the planned public buildings (not the helper streets) as one undo step,
+        through the normal placement checks.  Returns (placed, refused)."""
+        from pb_optimizer import building_anchor
+        bd = self.dm.get_building(guid)
+        if bd is None:
+            return 0, 0
+        self._push_undo()
+        placed = refused = 0
+        for rot, i, j, fw, fh in buildings:
+            x, y = building_anchor(model, i, j, fw, fh)
+            if self._check_collision(bd, x, y, rot):
+                refused += 1
+                continue
+            self.placed_buildings.append(PlacedBuilding(guid, x, y, rot))
+            self._rebuild_collision()
+            placed += 1
+        self._plan_preview = None
+        self._notify_layout_change()
+        if hasattr(self.app, 'mark_dirty'):
+            self.app.mark_dirty()
+        self._redraw()
+        return placed, refused
+
+    @staticmethod
+    def _mask_rects(mask) -> list:
+        """A bool tile mask as few rectangles (x0, y0, x1, y1): row runs, merged downwards."""
+        import numpy as np
+        rects, open_runs = [], {}
+        h = mask.shape[0]
+        for y in range(h + 1):
+            runs = {}
+            if y < h:
+                row = np.concatenate(([False], mask[y], [False])).astype(np.int8)
+                edges = np.flatnonzero(np.diff(row))
+                runs = {(int(a), int(b)): None for a, b in zip(edges[::2], edges[1::2])}
+            for run, y0 in list(open_runs.items()):
+                if run not in runs:
+                    rects.append((run[0], y0, run[1], y))
+                    del open_runs[run]
+            for run in runs:
+                open_runs.setdefault(run, y)
+        return rects
+
+    # ------------------------------------------------------------------ #
+    #  Drainage (Albion) and watering (Aegyptus) planners (water_optimizer.py)
+    # ------------------------------------------------------------------ #
+    def _draw_water_area(self):
+        """Shade the tiles the Water Channels and Aegyptian Cisterns water and the Drainage
+        Channels drain (on top of the usual radius/street range).  Cached per placement."""
+        if not self.show_water_area.get() or self._island_tiles is None:
+            return
+        guids = (WATER_CHANNEL, AEG_CISTERN, DRAINAGE_CHANNEL)
+        key = (self._island_name, self._island_rot_steps,
+               tuple((p.guid, p.grid_x, p.grid_y, p.rotation) for p in self.placed_buildings if p.guid in guids))
+        cached = getattr(self, '_water_area_cache', None)
+        if cached is None or cached[0] != key:
+            rects = ([], [])
+            if key[2]:
+                for k, mask in enumerate(self.water_area()):
+                    rects[k].extend(self._mask_rects(mask))
+            cached = self._water_area_cache = (key, rects)
+        light = self.light_mode.get()
+        c = self.canvas
+        for rects, color in zip(cached[1], ('#0277bd' if light else '#4fc3f7', '#2e7d32' if light else '#9ccc65')):
+            for x0, y0, x1, y1 in rects:
+                ax, ay = self.grid_to_canvas(x0, y0)
+                bx, by = self.grid_to_canvas(x1, y1)
+                c.create_rectangle(ax, ay, bx, by, outline='', fill=color, stipple='gray25', tags=('water_area',))
+
+    def water_planner_kind(self) -> Optional[str]:
+        """'drainage' on an Albion island, 'watering' on Aegyptus, else None."""
+        if not self._island_name or self._island_tiles is None:
+            return None
+        return {'celtic': 'drainage', 'egypt': 'watering'}.get(self._island_name.split('_')[0].lower())
+
+    def water_space(self, diagonal: bool):
+        """The unit grid of a water plan: map tiles (90°), or the 45° diamond cells with the
+        two tiles each lies on (see pb_optimizer for the cell frame)."""
+        import numpy as np
+        iw, ih = self._island_w, self._island_h
+        if not diagonal:
+            return SimpleNamespace(diagonal=False, shape=(ih, iw), s0=0, d0=0)
+        key = (iw, ih)
+        cached = getattr(self, '_water_space_cache', None)
+        if cached is not None and cached[0] == key:
+            return cached[1]
+        s0, d0 = 0, -ih
+        hc = wc = iw + ih
+        ax, ay, bx, by = self._cell_tiles(hc, wc, s0, d0)
+        inside = (ax >= 0) & (bx >= 0) & (ax < iw) & (bx < iw) & (ay >= 0) & (by >= 0) & (ay < ih) & (by < ih)
+        ta = np.where(inside, ay * iw + ax, -1).ravel()
+        tb = np.where(inside, by * iw + bx, -1).ravel()
+        space = SimpleNamespace(diagonal=True, shape=(hc, wc), s0=s0, d0=d0,
+                                unit_tiles=np.stack([ta, tb], axis=-1).astype(np.int64))
+        self._water_space_cache = (key, space)
+        return space
+
+    def _tiles_to_units(self, space, tile_mask, both: bool = False):
+        """Units on the tiles of the mask (any of a cell's two tiles, or both)."""
+        import numpy as np
+        if not space.diagonal:
+            return tile_mask
+        flat = np.concatenate([tile_mask.ravel(), [False]])
+        part = flat[space.unit_tiles]
+        return (part.all(axis=-1) if both else part.any(axis=-1)).reshape(space.shape)
+
+    def building_units(self, space, bd, gx, gy, rot):
+        """The units a building takes: its tiles (90°); on the 45° grid exactly its cells if
+        it stands at 45°, every cell on its tiles otherwise."""
+        import numpy as np
+        if space.diagonal and rot % 90:
+            mask = np.zeros(space.shape, dtype=bool)
+            pb = SimpleNamespace(grid_x=gx, grid_y=gy, rotation=rot)
+            for i, j in self._cells_of_45(bd, pb, space.s0, space.d0):
+                if 0 <= i < space.shape[1] and 0 <= j < space.shape[0]:
+                    mask[j, i] = True
+            return mask
+        return self._tiles_to_units(space, self._footprint_mask(bd, gx, gy, rot))
+
+    def _unit_ids_of_tiles(self, space, tile_ids):
+        """Unit ids on these map tiles: the tiles themselves (90°) or every 45° cell on them."""
+        import numpy as np
+        tile_ids = np.asarray(tile_ids, dtype=np.int64)
+        if not space.diagonal:
+            return tile_ids
+        if getattr(space, 'tile_csr', None) is None:
+            ut = space.unit_tiles
+            ids = ut.ravel()
+            cells = np.repeat(np.arange(ut.shape[0]), 2)
+            keep = ids >= 0
+            order = np.argsort(ids[keep], kind='stable')
+            space.tile_csr = (ids[keep][order], cells[keep][order])
+        ids, cells = space.tile_csr
+        lo = np.searchsorted(ids, tile_ids, 'left')
+        hi = np.searchsorted(ids, tile_ids, 'right')
+        parts = [cells[x:y] for x, y in zip(lo, hi)]
+        return np.unique(np.concatenate(parts)) if parts else np.zeros(0, dtype=np.int64)
+
+    def building_unit_ids(self, space, bd, gx, gy, rot):
+        """building_units as a list of unit ids."""
+        import numpy as np
+        if space.diagonal and rot % 90:
+            wc = space.shape[1]
+            pb = SimpleNamespace(grid_x=gx, grid_y=gy, rotation=rot)
+            return np.array([j * wc + i for i, j in self._cells_of_45(bd, pb, space.s0, space.d0)
+                             if 0 <= i < wc and 0 <= j < space.shape[0]], dtype=np.int64)
+        iw, ih = self._island_w, self._island_h
+        tiles = [ty * iw + tx for tx, ty in _get_occupied_tiles(bd, gx, gy, rot) if 0 <= tx < iw and 0 <= ty < ih]
+        return self._unit_ids_of_tiles(space, tiles)
+
+    def exit_unit_ids(self, space, bd, gx, gy, rot):
+        """The units just outside the middle of each short (3-tile) side of a building, on
+        its real outline (user rule: a channel leaves at the middle tile of the short side).
+        A 90° building on the 45° grid: every cell on its exit tiles (those straddling its
+        edge belong to the building and drop out in NodeGrid.access_ids)."""
+        import numpy as np
+        pts = self._get_poly_pts(bd, gx, gy, rot)
+        corners = [(pts[k], pts[k + 1]) for k in range(0, len(pts), 2)]
+        cx = sum(p[0] for p in corners) / len(corners)
+        cy = sum(p[1] for p in corners) / len(corners)
+        sides = []
+        for k in range(len(corners)):
+            (x0, y0), (x1, y1) = corners[k], corners[(k + 1) % len(corners)]
+            sides.append((math.hypot(x1 - x0, y1 - y0), x0, y0, x1, y1))
+        shortest = min(sd[0] for sd in sides)
+        by_cell = space.diagonal and rot % 90 != 0
+        iw, ih = self._island_w, self._island_h
+        out = set()
+        for length, x0, y0, x1, y1 in sides:
+            if length > shortest + 0.05:
+                continue
+            mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+            tx, ty = (x1 - x0) / length, (y1 - y0) / length
+            nx, ny = -ty, tx
+            if nx * (mx - cx) + ny * (my - cy) < 0:
+                nx, ny = -nx, -ny
+            for side in (-0.2, 0.2):
+                px, py = mx + nx * 0.25 + tx * side, my + ny * 0.25 + ty * side
+                if by_cell:
+                    i, j = math.floor(px + py) - space.s0, math.floor(px - py) - space.d0
+                    if 0 <= i < space.shape[1] and 0 <= j < space.shape[0]:
+                        out.add(j * space.shape[1] + i)
+                else:
+                    i, j = math.floor(px), math.floor(py)
+                    if 0 <= i < iw and 0 <= j < ih:
+                        out.add(j * iw + i)
+        if by_cell:
+            return np.array(sorted(out), dtype=np.int64)
+        return self._unit_ids_of_tiles(space, sorted(out))
+
+    def _water_occupancy(self, space, exact: list = ()):
+        """(units taken, tiles taken): placed buildings, slot buildings and the extra
+        buildings in exact [(bd, gx, gy, rot)] (the planned sources).  Marsh slots count only
+        through the Sluice Gate standing or planned on them."""
+        import numpy as np
+        iw, ih = self._island_w, self._island_h
+        units = np.zeros(space.shape, dtype=bool)
+        tiles = np.zeros((ih, iw), dtype=bool)
+        plain = np.zeros((ih, iw), dtype=bool)
+        todo = [(self.dm.get_building(p.guid), p.grid_x, p.grid_y, p.rotation, p.nibble) for p in self.placed_buildings]
+        todo += [(bd, gx, gy, rot, 0) for bd, gx, gy, rot in exact]
+        for bd, gx, gy, rot, nibble in todo:
+            if nibble or bd is None:
+                tx, ty = int(gx), int(gy)
+                if 0 <= tx < iw and 0 <= ty < ih:
+                    plain[ty, tx] = True
+                continue
+            fp = self._footprint_mask(bd, gx, gy, rot)
+            tiles |= fp
+            if space.diagonal and rot % 90:
+                units |= self.building_units(space, bd, gx, gy, rot)
+            else:
+                plain |= fp
+        for i, slot in enumerate(self._island_slots):
+            if slot['kind'] == 'S':
+                continue
+            bd = self._slot_building(slot['kind'])
+            if bd is None:
+                continue
+            gx, gy, rot = self._slot_placement(bd, i)
+            plain |= self._footprint_mask(bd, gx, gy, rot)
+        tiles |= plain
+        units |= self._tiles_to_units(space, plain)
+        return units, tiles
+
+    def water_node_grid(self, space, allowed_tiles, occupied_units):
+        """Pieces for channels/aqueducts on allowed, free land: one per tile on the 90°
+        grid, 2 × 2-cell 45° pieces otherwise, all four piece classes stacked as layers
+        (see water_optimizer.NodeGrid)."""
+        import numpy as np
+        from water_optimizer import LAYER_CLASSES, NodeGrid
+        ih, iw = allowed_tiles.shape
+        if not space.diagonal:
+            ys, xs = np.mgrid[:ih, :iw]
+            return NodeGrid(ok=allowed_tiles & ~occupied_units, units=(ys * iw + xs)[:, :, None].astype(np.int32),
+                            ref_x=xs.astype(np.int32), ref_y=ys.astype(np.int32),
+                            corner=np.zeros((ih, iw), dtype=bool), tile_shape=(ih, iw), unit_shape=(ih, iw))
+        hc, wc = space.shape
+        free_cells = (self._tiles_to_units(space, allowed_tiles, both=True) & ~occupied_units).ravel()
+        na, nb = (wc - 1) // 2, (hc - 1) // 2          # every class fits this many
+        layers = []
+        for pi, pj in LAYER_CLASSES:
+            i0 = pi + 2 * np.arange(na)
+            j0 = pj + 2 * np.arange(nb)
+            jj, ii = np.meshgrid(j0, i0, indexing='ij')
+            units = np.stack([(jj + dj) * wc + (ii + di) for dj in (0, 1) for di in (0, 1)], axis=-1).astype(np.int32)
+            s = space.s0 + ii + 1
+            d = space.d0 + jj + 1
+            corner = (s + d) % 2 == 0
+            cx2, cy2 = s + d, s - d             # 2 × piece centre
+            layers.append((free_cells[units].all(axis=-1), units, np.where(corner, cx2 // 2, (cx2 - 1) // 2),
+                           np.where(corner, cy2 // 2, (cy2 - 1) // 2), corner))
+        stack = [np.concatenate([layer[k] for layer in layers]) for k in range(5)]
+        return NodeGrid(ok=stack[0], units=stack[1], ref_x=stack[2].astype(np.int32), ref_y=stack[3].astype(np.int32),
+                        corner=stack[4], tile_shape=(ih, iw), unit_shape=(hc, wc), unit_tiles=space.unit_tiles,
+                        diagonal=True, frame=(space.s0, space.d0), layer_ny=nb)
+
+    @staticmethod
+    def water_node_anchor(grid, n: int) -> tuple:
+        """(gx, gy, rotation) of piece n on the canvas."""
+        a, b = n % grid.nx, n // grid.nx
+        if not grid.diagonal:
+            return a, b, 0
+        from pb_optimizer import building_anchor
+        from water_optimizer import LAYER_CLASSES
+        s0, d0 = grid.frame
+        pi, pj = LAYER_CLASSES[b // grid.layer_ny]
+        b %= grid.layer_ny
+        frame = SimpleNamespace(diagonal=True, s0=s0, d0=d0)
+        gx, gy = building_anchor(frame, 2 * a + pi, 2 * b + pj, 2, 2)
+        return gx, gy, 45
+
+    def _footprint_mask(self, bd, gx, gy, rot):
+        import numpy as np
+        iw, ih = self._island_w, self._island_h
+        m = np.zeros((ih, iw), dtype=bool)
+        for tx, ty in _get_occupied_tiles(bd, gx, gy, rot):
+            if 0 <= tx < iw and 0 <= ty < ih:
+                m[ty, tx] = True
+        return m
+
+    def existing_channel_pieces(self, grid, guid: int) -> set:
+        """Pieces of the grid that channels of this kind on the map stand on (90° channels
+        on the 90° grid, 45° ones on the 45° grid; the others only block)."""
+        from water_optimizer import LAYER_CLASSES
+        out = set()
+        bd = self.dm.get_building(guid)
+        for pb in self.placed_buildings:
+            if pb.guid != guid or bd is None:
+                continue
+            if not grid.diagonal:
+                if pb.rotation % 90 == 0:
+                    x, y = int(pb.grid_x), int(pb.grid_y)
+                    if 0 <= x < grid.nx and 0 <= y < grid.ny:
+                        out.add(y * grid.nx + x)
+                continue
+            if pb.rotation % 90 == 0:
+                continue
+            s0, d0 = grid.frame
+            cells = self._cells_of_45(bd, pb, s0, d0)
+            i, j = min(c[0] for c in cells), min(c[1] for c in cells)
+            pi, pj = i % 2, j % 2
+            a, b = (i - pi) // 2, (j - pj) // 2
+            if 0 <= a < grid.nx and 0 <= b < grid.layer_ny:
+                out.add((LAYER_CLASSES.index((pi, pj)) * grid.layer_ny + b) * grid.nx + a)
+        return out
+
+    def prebuilt_networks(self, grid, sources: list, pieces: set):
+        """The channels on the map joined to the given (placed) sources, as a start plan
+        for water_optimizer.grow_channels: they keep their pieces and continue from there."""
+        from water_optimizer import ChannelPlan
+        owner, nets = {}, []
+        for i, src in enumerate(sources):
+            if src.building is not None:
+                continue
+            stack = [e for e in src.existing_exits if e in pieces and e not in owner]
+            if not stack:
+                continue
+            members = {i}
+            for e in stack:
+                owner[e] = i
+            while stack:
+                n = stack.pop()
+                for m in grid.neighbours(n):
+                    if m in pieces and m not in owner:
+                        owner[m] = i
+                        stack.append(m)
+            # another placed source on the same channels joins this network
+            for k, other in enumerate(sources):
+                if k != i and other.building is None and any(owner.get(e) == i for e in other.existing_exits):
+                    members.add(k)
+            nets.append(sorted(members))
+        merged = []
+        for members in nets:
+            for group in merged:
+                if set(group) & set(members):
+                    group[:] = sorted(set(group) | set(members))
+                    break
+            else:
+                merged.append(list(members))
+        nodes = list(owner)
+        return ChannelPlan(nodes=nodes, sources=list(sources), used=[0] * len(sources), networks=merged,
+                           covered=0, total=0, owner=owner)
+
+    def _exit_sources(self, space, grid, placements: list, capacity: int, guid: int, existing: set = frozenset()) -> list:
+        """Source per placement (gx, gy, rot, build?) with its exit pieces (and, for placed
+        sources, the exits a channel on the map already uses: existing_exits)."""
+        import numpy as np
+        from water_optimizer import Source
+        bd = self.dm.get_building(guid)
+        out = []
+        iw, ih = self._island_w, self._island_h
+        for gx, gy, rot, build in placements:
+            fp_units = self.building_unit_ids(space, bd, gx, gy, rot)
+            at_units = self.exit_unit_ids(space, bd, gx, gy, rot)
+            exits = grid.access_ids(fp_units, at_units)
+            tiles = np.array([ty * iw + tx for tx, ty in _get_occupied_tiles(bd, gx, gy, rot)
+                              if 0 <= tx < iw and 0 <= ty < ih], dtype=np.int64)
+            src = Source(capacity, exits, f"{gx:g}, {gy:g}", (guid, gx, gy, rot) if build else None, tiles)
+            src.existing_exits = []
+            if existing and not build:
+                cand = grid.pieces_on(at_units)
+                units = grid.units.reshape(-1, grid.units.shape[-1])[cand]
+                clash = np.isin(units, np.asarray(fp_units)).any(axis=-1)
+                src.existing_exits = [int(n) for n in cand[~clash] if int(n) in existing]
+            out.append(src)
+        return out
+
+    def water_area(self):
+        """(watered, drained) tile masks of the island from the channels and cisterns on
+        the map (see water_optimizer: canal tiles reach 8, Aegyptian Cisterns 15)."""
+        import numpy as np
+        from water_optimizer import CANAL_SPREAD, CISTERN_SPREAD, spread_from
+        iw, ih = self._island_w, self._island_h
+        out = []
+        for group in ((({WATER_CHANNEL}, CANAL_SPREAD), ({AEG_CISTERN}, CISTERN_SPREAD)),
+                      (({DRAINAGE_CHANNEL}, CANAL_SPREAD),)):
+            mask = np.zeros((ih, iw), dtype=bool)
+            for gset, r in group:
+                tile_seeds = np.zeros((ih, iw), dtype=bool)
+                corner_seeds = np.zeros((ih + 1, iw + 1), dtype=bool)
+                for pb in self.placed_buildings:
+                    if pb.guid not in gset:
+                        continue
+                    bd = self.dm.get_building(pb.guid)
+                    if bd is None:
+                        continue
+                    if pb.rotation % 90 and _is_linear_piece(bd):
+                        cx, cy = self._building_center(bd, pb.grid_x, pb.grid_y, pb.rotation)
+                        if abs(cx - round(cx)) < 0.01:
+                            X, Y = int(round(cx)), int(round(cy))
+                            if 0 <= X <= iw and 0 <= Y <= ih:
+                                corner_seeds[Y, X] = True
+                        else:
+                            X, Y = int(math.floor(cx)), int(math.floor(cy))
+                            if 0 <= X < iw and 0 <= Y < ih:
+                                tile_seeds[Y, X] = True
+                    else:
+                        for tx, ty in _get_occupied_tiles(bd, pb.grid_x, pb.grid_y, pb.rotation):
+                            if 0 <= tx < iw and 0 <= ty < ih:
+                                tile_seeds[ty, tx] = True
+                if tile_seeds.any() or corner_seeds.any():
+                    mask |= spread_from((ih, iw), tile_seeds, corner_seeds, r)
+            out.append(mask)
+        return out[0], out[1]
+
+    def _water_targets(self, kind: str, occupied=None):
+        """Tiles the plan should reach: the island's marsh (drainage) or dry land (watering),
+        built over or not: fields and buildings on them are what needs the water."""
+        import numpy as np
+        terrain = self._planner_terrain()
+        iw, ih = self._island_w, self._island_h
+        if kind == 'drainage':
+            return terrain.marsh.copy()
+        tiles = np.frombuffer(self._island_tiles, dtype=np.uint8).reshape(ih, iw)
+        return terrain.land & (tiles == _ISLE_BUILDABLE)
+
+    def _best_class(self, space, allowed, occupied_units, make_sources):
+        """The node grid and the sources' exits on it."""
+        grid = self.water_node_grid(space, allowed, occupied_units)
+        return grid, make_sources(grid)
+
+    def drainage_problem(self, bonus: int, diagonal: bool):
+        """(grid, sources, targets, covered) for the marsh drainage: a Sluice Gate on every
+        marsh slot of the island, channels on free marsh."""
+        terrain = self._planner_terrain()
+        space = self.water_space(diagonal)
+        bd = self.dm.get_building(SLUICE_GATE)
+        gates_placed = {(p.grid_x, p.grid_y, p.rotation % 360) for p in self.placed_buildings if p.guid == SLUICE_GATE}
+        placements = []
+        for i, slot in enumerate(self._island_slots):
+            if slot['kind'] != 'S':      # all marsh slots (island files mark none as fixed;
+                continue                 # a savegame island keeps only its real ones)
+            gx, gy, rot = self._slot_placement(bd, i)
+            placements.append((gx, gy, rot, (gx, gy, rot % 360) not in gates_placed))
+        planned = [(bd, gx, gy, rot) for gx, gy, rot, build in placements if build]
+        occ_units, occ_tiles = self._water_occupancy(space, planned)
+        # The tiles under a gate (on the cliff edge) are fine for the channel beside it;
+        # the gate's own cells stay taken.
+        allowed = terrain.marsh.copy()
+        for gx, gy, rot, _build in placements:
+            allowed |= self._footprint_mask(bd, gx, gy, rot)
+        grid = self.water_node_grid(space, allowed, occ_units)
+        existing = self.existing_channel_pieces(grid, DRAINAGE_CHANNEL)
+        sources = self._exit_sources(space, grid, placements, CHANNEL_CAPACITY_BASE + bonus, SLUICE_GATE, existing)
+        start = self.prebuilt_networks(grid, sources, existing)
+        _watered, drained = self.water_area()
+        return grid, sources, self._water_targets('drainage'), drained, start
+
+    def basin_sites(self, guid: int) -> list:
+        """Every position (gx, gy, rot) a coast building (Water Basin, Noria) may take,
+        by the normal placement checks.  Cached per island state."""
+        import numpy as np
+        key = (guid, self._island_name, self._island_rot_steps,
+               tuple((p.guid, p.grid_x, p.grid_y, p.rotation) for p in self.placed_buildings))
+        cache = getattr(self, '_basin_site_cache', {})
+        if key in cache:
+            return cache[key]
+        terrain = self._planner_terrain()
+        bd = self.dm.get_building(guid)
+        near = terrain.coast.copy()
+        for _ in range(max(bd.width, bd.height)):
+            grown = near.copy()
+            grown[1:, :] |= near[:-1, :]
+            grown[:-1, :] |= near[1:, :]
+            grown[:, 1:] |= near[:, :-1]
+            grown[:, :-1] |= near[:, 1:]
+            near = grown
+        sites = []
+        for ty, tx in zip(*np.nonzero(near)):
+            for rot in (0, 90, 180, 270):
+                if not self._check_collision(bd, int(tx), int(ty), rot):
+                    sites.append((int(tx), int(ty), rot))
+        cache = {k: v for k, v in cache.items() if k[0] != guid}
+        cache[key] = sites
+        self._basin_site_cache = cache
+        return sites
+
+    def _dry_allowed(self):
+        """Tiles Aegyptian channels and aqueducts may use (terrain only): land, coast and
+        riverbank (the placement rules allow both there)."""
+        terrain = self._planner_terrain()
+        return (terrain.land | terrain.coast | terrain.riverbank) & ~terrain.marsh
+
+    def watering_channel_problem(self, bonus: int, diagonal: bool):
+        """(grid, candidate basin Sources, placed basin Sources, targets, covered) for
+        watering with Water Channels from Water Basins on the coast."""
+        space = self.water_space(diagonal)
+        occ_units, occ_tiles = self._water_occupancy(space)
+        placed = [(p.grid_x, p.grid_y, p.rotation, False) for p in self.placed_buildings if p.guid == WATER_BASIN]
+        sites = [(gx, gy, rot, True) for gx, gy, rot in self.basin_sites(WATER_BASIN)]
+        capacity = CHANNEL_CAPACITY_BASE + bonus
+        grid = self.water_node_grid(space, self._dry_allowed(), occ_units)
+        cands = [c for c in self._exit_sources(space, grid, sites, capacity, WATER_BASIN) if c.exits]
+        existing = self.existing_channel_pieces(grid, WATER_CHANNEL)
+        fixed = self._exit_sources(space, grid, placed, capacity, WATER_BASIN, existing)
+        start = self.prebuilt_networks(grid, fixed, existing)
+        watered, _drained = self.water_area()
+        return grid, cands, fixed, self._water_targets('watering'), watered, start
+
+    def watering_cistern_problem(self, diagonal: bool):
+        """(targets, cistern_ok, aqueduct grid, Noria sites, placed Noria tile ids, covered)."""
+        import numpy as np
+        terrain = self._planner_terrain()
+        space = self.water_space(diagonal)
+        occ_units, occ_tiles = self._water_occupancy(space)
+        land = terrain.land & ~terrain.riverbank & ~terrain.marsh & ~occ_tiles
+        grid = self.water_node_grid(space, self._dry_allowed(), occ_units)
+        bd = self.dm.get_building(NORIA)
+        iw, ih = self._island_w, self._island_h
+
+        def ids(gx, gy, rot):
+            return np.array([ty * iw + tx for tx, ty in _get_occupied_tiles(bd, gx, gy, rot)
+                             if 0 <= tx < iw and 0 <= ty < ih], dtype=np.int64)
+        sites = [(gx, gy, rot, ids(gx, gy, rot)) for gx, gy, rot in self.basin_sites(NORIA)]
+        existing = [ids(p.grid_x, p.grid_y, p.rotation) for p in self.placed_buildings if p.guid == NORIA]
+        watered, _drained = self.water_area()
+        return self._water_targets('watering'), land, grid, sites, existing, watered
+
+    def apply_water_plan(self, items: list) -> tuple:
+        """Build (guid, gx, gy, rot) items as one undo step, buildings before pieces,
+        through the normal placement checks.  Returns (placed, refused)."""
+        self._push_undo()
+        placed = refused = 0
+        for guid, gx, gy, rot in items:
+            bd = self.dm.get_building(guid)
+            if bd is None or self._check_collision(bd, gx, gy, rot):
+                refused += 1
+                continue
+            self.placed_buildings.append(PlacedBuilding(guid, gx, gy, rot))
+            self._rebuild_collision()
+            placed += 1
+        self._plan_preview = None
+        self._notify_layout_change()
+        if hasattr(self.app, 'mark_dirty'):
+            self.app.mark_dirty()
+        self._redraw()
+        return placed, refused
+
     def start_villa_pick(self, callback, on_cancel=None):
         """Let the user position the Villa with the normal ghost; the next valid click,
         or a click on a placed Villa, calls callback(gx, gy, rotation) instead of
@@ -6126,7 +6828,19 @@ class CanvasCore:
         c = self.canvas
         ts = self.tile_size
         light = self.light_mode.get()
+        # Public building planner: housing reached / not reached, then the helper streets.
+        for key, color, stipple in (('uncovered', '#c62828' if light else '#ef5350', 'gray12'),
+                                    ('covered', '#2e7d32' if light else '#66bb6a', 'gray25'),
+                                    ('streets', '#5d4037' if light else '#bcaaa4', 'gray50')):
+            for poly in preview.get(key, ()):       # outlines in grid units [x, y, …]
+                pts = []
+                for k in range(0, len(poly), 2):
+                    pts.extend(self.grid_to_canvas(poly[k], poly[k + 1]))
+                c.create_polygon(*pts, outline='', fill=color, stipple=stipple, tags=('plan_preview',))
         items = [(guids[1], pos, OFFICIUM_RADIUS, '#0d47a1' if light else '#4fc3f7') for pos in preview.get('officia', [])]
+        items += [(preview['public_guid'], pos, 0, '#0d47a1' if light else '#4fc3f7') for pos in preview.get('public', [])]
+        items += [(guid, (gx, gy, rot), 0, '#0d47a1' if light else '#4fc3f7') for guid, gx, gy, rot in preview.get('pieces', [])]
+        items += [(guid, (gx, gy, rot), 0, '#b8860b' if light else FG_GOLD) for guid, gx, gy, rot in preview.get('buildings', [])]
         items += [(self.depot_guid(), pos, 0, '#0d47a1' if light else '#4fc3f7') for pos in preview.get('depots', [])]
         items += [(self.pier_guid(), pos, 0, '#b8860b' if light else FG_GOLD) for pos in preview.get('piers', [])]
         if preview.get('villa'):
@@ -7133,6 +7847,7 @@ class CanvasWidget(CanvasCore, tk.Frame):
         self._make_hotbar_checkbox(self._overlay_frame, "Villa/Offic. Radius", self.show_villa_radius).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
         self._make_hotbar_checkbox(self._overlay_frame, "In-Range Highlight", self.show_villa_in_range).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
         self._make_hotbar_checkbox(self._overlay_frame, "Building Slots", self.show_slots).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
+        self._make_hotbar_checkbox(self._overlay_frame, "Watered/Drained Area", self.show_water_area).pack(side=tk.TOP, anchor='w', padx=6, pady=2)
         self._make_hotbar_checkbox(self._overlay_frame, "Ceres: +50% Farm Fields", self.ceres_modules).pack(side=tk.TOP, anchor='w', padx=6, pady=(2, 4))
         self.ceres_modules.trace_add('write', lambda *_a: self._notify_selection())
 

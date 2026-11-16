@@ -603,6 +603,7 @@ class QtCanvasWidget(CanvasCore, QWidget):
                           ("Road Line Tool", self.line_mode), ("Villa/Offic. Radius", self.show_villa_radius),
                           ("In-Range Highlight", self.show_villa_in_range),
                           ("Building Slots", self.show_slots),
+                          ("Watered/Drained Area", self.show_water_area),
                           ("Ceres: +50% Farm Fields", self.ceres_modules)]:
             ol.addWidget(_OverlayToggle(text, var, self._overlay_frame))
             var.trace_add('write', lambda *_a: self._redraw())
