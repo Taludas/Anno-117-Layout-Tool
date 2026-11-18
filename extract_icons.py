@@ -139,24 +139,32 @@ def main() -> None:
     ap.add_argument("--rda-console", default=None, help="Path to RdaConsole.exe")
     ap.add_argument("--size", type=int, default=128, help="Output icon size (default 128)")
     ap.add_argument("--keep-tmp", action="store_true", help="Keep the extracted DDS files")
+    ap.add_argument("--source-dir", default=None,
+                    help="Use game files already extracted to this folder (e.g. the Asset "
+                         "Extractor's .cache, which holds data/ui/...) instead of extracting")
     args = ap.parse_args()
 
-    game_dir = Path(args.game_dir)
-    rdas = rda_order(game_dir)
-    if not rdas:
-        sys.exit(f"No .rda archives found in {game_dir / 'maindata'}")
-    rda_console = find_rda_console(args.rda_console)
-    if not rda_console.exists():
-        sys.exit(f"RdaConsole not found: {rda_console}")
-
     needed, patterns = needed_icons()
-    print(f"{len(needed)} icons needed (+{len(patterns)} name patterns); "
-          f"{len(rdas)} archives in {game_dir}")
-
-    tmp = Path(tempfile.mkdtemp(prefix="anno117_icons_"))
+    if args.source_dir:
+        tmp = Path(args.source_dir)
+        if not (tmp / "data" / "ui").is_dir():
+            sys.exit(f"No data/ui folder in {tmp}")
+        print(f"{len(needed)} icons needed (+{len(patterns)} name patterns); textures from {tmp}")
+    else:
+        game_dir = Path(args.game_dir)
+        rdas = rda_order(game_dir)
+        if not rdas:
+            sys.exit(f"No .rda archives found in {game_dir / 'maindata'}")
+        rda_console = find_rda_console(args.rda_console)
+        if not rda_console.exists():
+            sys.exit(f"RdaConsole not found: {rda_console}")
+        print(f"{len(needed)} icons needed (+{len(patterns)} name patterns); "
+              f"{len(rdas)} archives in {game_dir}")
+        tmp = Path(tempfile.mkdtemp(prefix="anno117_icons_"))
     try:
-        extract(rda_console, rdas, tmp)
-        available = {p.relative_to(tmp).as_posix().lower(): p for p in tmp.rglob("*")
+        if not args.source_dir:
+            extract(rda_console, rdas, tmp)
+        available = {p.relative_to(tmp).as_posix().lower(): p for p in (tmp / "data" / "ui").rglob("*")
                      if p.suffix.lower() == ".dds"}
         print(f"{len(available)} icon textures extracted")
 
@@ -186,7 +194,9 @@ def main() -> None:
             exists = "kept existing file" if (APP_DIR / m).exists() else "MISSING in app"
             print(f"  - {m}  ({exists})")
     finally:
-        if args.keep_tmp:
+        if args.source_dir:
+            pass                    # not ours: never delete it
+        elif args.keep_tmp:
             print(f"Kept extracted textures in {tmp}")
         else:
             shutil.rmtree(tmp, ignore_errors=True)

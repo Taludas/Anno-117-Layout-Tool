@@ -2,7 +2,7 @@
 tool_manager.py – Locate or download the two external CLI tools required for
 savegame importing:
 
-  • RdaConsole.exe   (from RDAExplorer) – extracts files from .a8s RDA archives
+  • RdaConsole.exe   (anno-mods/RdaConsole) – extracts files from .a8s RDA archives
   • FileDBReader.exe (from anno-mods)   – converts FileDB binary blobs to XML
 
 Both are small framework-dependent .NET executables (~300 KB–1 MB download).
@@ -39,10 +39,10 @@ _TOOL_INFO = {
     'RdaConsole': {
         'label':   'RdaConsole (RDA Archive Extractor)',
         'setting': 'rda_console_path',
-        'api':     'https://api.github.com/repos/lysanntranvouez/RDAExplorer/releases/latest',
-        'asset':   None,          # None → use the first .zip asset in the release
+        'api':     'https://api.github.com/repos/anno-mods/RdaConsole/releases/latest',
+        'asset':   'RdaConsole.zip',   # contains build/RdaConsole.exe
         'exes':    ['RdaConsole.exe', 'RDAConsole.exe'],
-        'subdir':  'RDAExplorer',
+        'subdir':  'RdaConsole',
     },
     'FileDBReader': {
         'label':   'FileDBReader (FileDB Binary Decoder)',
@@ -58,6 +58,8 @@ _TOOL_INFO = {
 _EXTRA_SEARCH_DIRS = [
     Path('C:/tools'),
     Path('C:/tools/RDAExplorer'),
+    Path('C:/tools/RdaConsole'),
+    TOOL_DIR / 'RDAExplorer',          # where older versions put their download
     Path('C:/tools/FileDBReader'),
     Path(os.environ.get('PROGRAMFILES', 'C:/Program Files')) / 'RDAExplorer',
     Path(os.environ.get('PROGRAMFILES(X86)', 'C:/Program Files (x86)')) / 'RDAExplorer',
@@ -68,6 +70,7 @@ _EXTRA_SEARCH_DIRS = [
 def _find_exe(exe_names: list[str]) -> Optional[Path]:
     """Search TOOL_DIR, extra dirs, and PATH for any of the given exe names."""
     search_dirs = [TOOL_DIR / _TOOL_INFO['RdaConsole']['subdir'],
+                   TOOL_DIR / _TOOL_INFO['RdaConsole']['subdir'] / 'build',
                    TOOL_DIR / _TOOL_INFO['FileDBReader']['subdir'],
                    TOOL_DIR,
                    *_EXTRA_SEARCH_DIRS]

@@ -22,8 +22,9 @@ python main.py
 ```
 
 **Spieldaten nach einem Spiel-Update aktualisieren** (beim Start aus dem Quellcode):
+- `python update_game_data.py --game-version <Version>` - erledigt alles Folgende in einem Durchgang, direkt aus dem installierten Spiel: extrahiert die geänderten Archive mit dem [Asset Extractor](https://github.com/anno-mods/asset-extractor) (erwartet neben diesem Ordner, mit uv eingerichtet), lässt dessen Layout-Tool-Konverter nach `data/` schreiben (Gebäude und ihre Größen, Baumenü, Waren, Effekte, Items, Bedürfnisse), kopiert geänderte oder neue Inseldateien nach `island_files/` und extrahiert nur diese Inseln neu, aktualisiert die Icons und prüft die Spielwerte, die die Planer verwenden (Wassermengen, Kapazitäten, Radien, Küstengebäude, Bauplatz-Assets), gegen die neue `assets.xml`. Extrahiert werden nur Archive, die sich seit dem letzten Lauf geändert haben (`--full` für alle); `--steps` führt einzelne Schritte aus, `--build` baut die exe neu. Alte Datendateien landen in `update_backups/`, ein Bericht der Änderungen in `update_reports/`.
 - `python extract_icons.py` - extrahiert alle von der App genutzten Icons neu aus dem installierten Spiel (DDS → PNG, 128×128). Benötigt RdaConsole; der Spielordner mit `--game-dir` geändert werden.
-- `python extract_islands.py --info-dir <Ordner mit .a7minfo-Dateien>` - erzeugt `data/island_data.json` neu aus den Inseldateien in `island_files/`.
+- `python extract_islands.py --info-dir <Ordner mit .a7minfo-Dateien>` - erzeugt `data/island_data.json` neu aus den Inseldateien in `island_files/` (`--only <Insel> …` extrahiert nur diese Inseln neu).
 
 ---
 
@@ -169,7 +170,42 @@ Sobald eine Villa oder ein Offizium auf einer Insel steht, zeigt der Abschnitt *
 
 #### Depot-Planer
 
-**Island ▸ Depot Planner…** (Latium und Albion) bringt so viele Depots wie möglich in jedem Hafenbereich der Insel unter oder legt zuerst eine Reihe Handelsstege an der Seeseite an, mit den Depots dahinter. Gebäude auf der Karte bleiben stehen, Kais dürfen darunter liegen. Das Ergebnis bleibt eine Vorschau, bis du es übernimmst; jedes Depot braucht im Spiel eine Depot-Genehmigung, und der Planer warnt, wenn ein Plan ein Hafengebäude vom offenen Meer abschneidet.
+**Island ▸ Depot Planner…** (Latium und Albion) bringt so viele Depots wie möglich in jedem Hafenbereich der Insel unter oder legt zuerst eine Reihe Handelsstege an der Seeseite an, mit den Depots dahinter. Gebäude auf der Karte bleiben stehen, Kais dürfen darunter liegen. Das Ergebnis bleibt eine Vorschau, bis du es übernimmst; jedes Depot braucht im Spiel eine Depot-Genehmigung, und der Planer warnt, wenn ein Plan ein Hafengebäude vom offenen Meer abschneidet. Hake ein Hafengebiet in der Liste ab, um es aus der Vorschau und aus **Ins Layout übernehmen** herauszulassen.
+
+---
+
+#### Planer für öffentliche Gebäude
+
+**Island ▸ Public Building Planner…** platziert öffentliche Gebäude und Schreine (Markt, Forum, Thermen, Stadtwache, Zisterne, Schreine, …; nicht Amphitheater und Hippodrom, die ohnehin die ganze Insel erreichen) so, dass sie mit möglichst wenigen Gebäuden möglichst viel Wohnfläche der Insel erreichen. Ihre Reichweite läuft entlang der Straßen, nicht im Kreis, deshalb legt der Planer zuerst ein **Hilfsstraßenraster** um leere Häuserblöcke auf das freie Land:
+
+1. **House blocks** legt die Blockgröße fest (Breite × Länge in Kacheln, Wohnhäuser sind 3×3; Standard 6 × 9), **Offset** die Verschiebung; **Auto Align** verschiebt das Raster so, dass die meisten vollständigen Blöcke passen. Wähle **Dirt** oder **Paved** (gepflasterte Straßen reichen 1,5-mal so weit). Straßen auf der Karte gehören zum Netz. **45° grid** plant Straßen, Blöcke und Gebäude stattdessen im 45°-Raster (dort gehören nur 45°-Straßen auf der Karte zum Netz).
+2. Wähle das Gebäude (die Liste ist nach Straßenreichweite sortiert, die längste zuerst) und klicke auf **Calculate**. **Street range** lässt sich für Reichweiten-Upgrades und Items erhöhen; **Each building must add at least** verlangt von jedem Gebäude einen Anteil (Standard 25 %) dessen, was ein Gebäude auf freier Fläche erreicht, damit der Plan schwer erreichbare Ecken nicht mit Gebäuden füllt, die kaum etwas erreichen: ein höherer Anteil heißt weniger Gebäude, ein niedrigerer erreicht mehr der letzten Kacheln. Die Vorschau zeigt die Hilfsstraßen (braun), erreichte (grün) und nicht erreichte Wohnfläche (rot); **Calculate Again** verbessert das Ergebnis weiter.
+3. **Apply to Layout** platziert nur die Gebäude (ein Rückgängig-Schritt), nicht die Hilfsstraßen. Danach springt die Liste zum nächsten Gebäude: plane die mit der größten Reichweite zuerst, denn jedes übernommene Gebäude blockiert den nächsten Plan. Die Rastereinstellungen bleiben für die Insel erhalten, und Gebäude derselben Art auf der Karte zählen mit ihrer Reichweite mit.
+
+Gebäude dürfen über Hilfsstraßen stehen (die Straßen im Spiel führen dann um sie herum); ihre Reichweite wird ohne diese Straßen gemessen. Auf dem Flussufer stehen keine Wohnhäuser, deshalb bleiben öffentliche Gebäude, Wohnfläche und Hilfsstraßen davon fern, und Reichweite dort zählt nicht (selbst gebaute Straßen dort gehören weiter zum Netz). Marsch zählt wie anderes Land, da sie trockengelegt und bebaut wird. Gebäude, die nur auf einem Bauplatz stehen, wie das Felsgrab auf einem Bergbauplatz, werden angeboten, wenn die Insel freie Bauplätze ihrer Art hat: Der Planer ermittelt, welche Bauplätze die meiste Wohnfläche erreichen, jeweils über eine kurze Zufahrtsstraße zum Hilfsstraßennetz. Auf einer aus den Spieldateien geladenen Insel nutzt er zuerst die immer vorhandenen Bauplätze und einen zufälligen Bauplatz nur für Wohnfläche, die jene nicht erreichen (die Ergebnisliste kennzeichnet ihn, da der Kartengenerator ihn weglassen kann); auf einer Spielstand-Insel nur die freien Bauplätze, die dieser Spielstand wirklich hat.
+
+#### Aquädukt-Planer (Latium, Albion)
+
+**Insel ▸ Aquädukt-Planer…** öffnet den Planer für öffentliche Gebäude mit der **Zisterne**, die Wasser braucht. Der Plan hat zwei Stufen: Zuerst werden die Zisternen für die beste Straßenabdeckung gesetzt, wie bei jedem öffentlichen Gebäude; dann verbinden Aquädukte sie zu gemeinsamen Netzen und führen zu **Quellreservoirs** auf freien Minen-Bauplätzen. Ein Quellreservoir liefert 100 Wasser, eine Zisterne braucht 10, also versorgt ein Reservoir zehn Zisternen; Netze, die sich berühren, addieren ihre Quellen. Die Aquädukte laufen, wo möglich, über die Hilfsstraßen (Aquädukte überspannen Straßen), damit die Häuserblöcke frei bleiben, und schließen in der Mitte einer Seite an Zisterne oder Reservoir an. **Max. neue Quellreservoirs** begrenzt die Reservoirs (standardmäßig ohne Grenze); Zisternen, die kein Wasser erreicht, werden weggelassen, und die Abdeckung wird ohne sie gezählt. In Albion bleiben die Zisternen vom Sumpf fern, außer **Zisternen dürfen im Sumpf stehen** ist angehakt; dann dürfen auch die Aquädukte den Sumpf queren (er wird trockengelegt). **Ins Layout übernehmen** baut Zisternen, Reservoirs und Aquädukte in einem Rückgängig-Schritt.
+
+---
+
+#### Bewässerte und entwässerte Fläche
+
+Die Überlagerung **Watered/Drained Area** (standardmäßig an) zeigt zusätzlich zum üblichen Radius bzw. zur Straßenreichweite, was die Wassergebäude auf der Karte erreichen: auf Aegyptus das von Wasserkanälen (8 Kacheln um jedes Kanalstück) und Ägyptischen Zisternen (15 Kacheln um die Zisterne) bewässerte Trockenland, auf Albion die von Entwässerungskanälen (8 Kacheln) trockengelegte Marsch. Das sind die Ausbreitungswerte des Spiels (Bewässerungskonfiguration in assets.xml).
+
+#### Marsch-Entwässerungsplaner (Albion)
+
+**Island ▸ Marsh Drainage Planner…** setzt auf jeden Marsch-Slot der Insel ein Schleusentor und legt von dort Entwässerungskanäle, um so viel Marsch wie möglich trockenzulegen. Jedes Tor füllt bis zu seinem Kanallimit (75 Stück, plus die Technologie **Raising Sluices** +80 und weitere Boni unter **Other**); ein Kanal verlässt das Tor am mittleren Feld einer Seite, und Netze, die sich berühren, addieren ihre Limits, sodass ein Tor mit wenig Marsch seine Kanalstücke einem Nachbarn leihen kann. Jedes Kanalstück muss eine einstellbare Zahl neuer Kacheln hinzufügen (Standard 6), damit der Plan mit möglichst wenigen Stücken möglichst viel Marsch abdeckt, statt Kanäle nebeneinander zu legen. Funktioniert im 90°- oder im **45°-Raster**. Das Ergebnis bleibt eine Vorschau; **Apply to Layout** baut Tore und Kanäle in einem Rückgängig-Schritt.
+
+#### Bewässerungsplaner (Aegyptus)
+
+**Island ▸ Watering Planner…** bewässert so viel Trockenland wie möglich (fruchtbarer Boden und Flussufer brauchen es nicht), im 90°- oder im **45°-Raster**, mit einer von zwei Methoden:
+
+- **Wasserkanäle aus Wasserbecken:** Wasserbecken stehen an der Küste und füllen jeweils bis zu ihrem Kanallimit (75, plus die Technologie **Waterway Wisdom** +5 je Erforschung (sie ist wiederholbar: gib an, wie oft du sie erforscht hast), Sobeks **Life-Giving Waters** +20, der Spezialist **Thutmoses, Watcher of Waterways** +50 / +100 verstärkt, und **Other**). Der Kanal verlässt das Becken am mittleren Feld einer kurzen Seite; sich berührende Netze addieren ihre Limits, sodass mehrere Becken ein Netz weit ins Landesinnere tragen. Becken auf der Karte werden zuerst genutzt; ein neues kommt hinzu, solange es mindestens den eingestellten Anteil (Standard 25 %) dessen bewässert, was das beste schafft.
+- **Ägyptische Zisternen aus Norias:** Zisternen kommen dorthin, wo sie am meisten neues Trockenland bewässern (jede muss den eingestellten Anteil der Fläche einer vollen Zisterne erreichen, Standard 50 %, damit sie nicht zu dicht stehen), dann werden sie auf kürzestem Weg zu gemeinsamen Aquäduktnetzen verbunden, und jedes Netz bekommt so viele Norias an der Küste, wie seine Zisternen brauchen (eine Noria liefert 100 Wasser, eine Zisterne braucht 20, also fünf Zisternen pro Noria). Aquädukte schließen an Zisternen und Norias in der Mitte einer Seite an; sie werden zuerst als gerade Linien gelegt, dann rückt jede Zisterne neben ihre Linie, sodass die Linie an einer Seite entlang am Anschlusspunkt vorbeiläuft, statt um die Zisterne herumzuführen. Im 45°-Raster stehen die Zisternen ebenfalls in 45°. Aquädukte, die sich treffen, verbinden ihre Netze. Aquädukthöhen werden nicht geprüft.
+
+**At most this many new Water Basins / Norias** begrenzt die Gebäude an der Küste (standardmäßig ohne Grenze); der Plan bewässert dann mit ihnen das lohnendste Land. Bereits von Kanälen und Zisternen auf der Karte bewässertes Land zählt als abgedeckt, die beiden Methoden lassen sich also kombinieren. Wasserbecken und Schleusentore auf der Karte führen ihre vorhandenen Kanäle weiter; Trockenland und Marsch zählen auch dort, wo Gebäude oder Felder stehen, und Kanäle und Aquädukte dürfen über das Flussufer führen.
 
 ---
 
@@ -325,7 +361,7 @@ Das Tool erzwingt diese Grenzen: Gebäude, die außerhalb von bebaubareren Kache
 
 **Voraussetzungen:** Für den Import werden zwei kleine Programme der Anno Community benötigt, die die App beim ersten Aufruf automatisch zum Download anbietet:
 
-- **RdaConsole** - entpackt Dateien aus dem `.a8s`-Archiv
+- **RdaConsole** ([anno-mods/RdaConsole](https://github.com/anno-mods/RdaConsole)) - entpackt Dateien aus dem `.a8s`-Archiv
 - **FileDBReader** - dekodiert die binären Inseldaten
 
 Auf dem Rechner muss **.NET 6 oder neuer** installiert sein. Werden die Tools beim ersten Start nicht gefunden, öffnet sich ein Einrichtungsdialog; ein Klick auf **Download** lädt sie automatisch von GitHub herunter und installiert sie.
@@ -350,6 +386,7 @@ Alle drei Regionen werden unterstützt, auch **Aegyptus**: Seine Inseln sind Tei
 
 - **12 Sprachen**: English, Deutsch, Français, Español, Italiano, Polski, Русский, Português (BR), 日本語, 한국어, 简体中文, 繁體中文
 - Sprachauswahl beim ersten Start; Änderung jederzeit über Einstellungen → *Sprache ändern…*
+- Auch die eigenen Texte des Tools (Menüs, Dialoge, Planer und Meldungen) gibt es in allen 12 Sprachen; Gebäude-, Item- und Effektnamen stammen aus dem Spiel. Nach einem Sprachwechsel wechseln die Menüs sofort; für alle übrigen Texte das Tool neu starten.
 - Individuelle Farbanpassungen pro Gebäude und Kategorie; Zurücksetzen über Einstellungen → *Gebäudefarben zurücksetzen…*
 - Alle Einstellungen werden in `%APPDATA%\Anno 117 Layout Tool\settings.json` gespeichert
 

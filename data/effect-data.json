@@ -13858,18 +13858,18 @@
       "guid": 153822,
       "icon": "data/ui/fhd/dlc03/icon_content/infrastructure/icon_3d_dovecote_infrastructure.png",
       "infoDescription": {
-        "brazilian": "Pombais são módulos opcionais que aumentam a produção da sua construção de fazenda, após receber mercadorias adicionais.",
+        "brazilian": "Pombais são módulos opcionais que aumentam a produção das fazendas no Aegyptus, após receberem mercadorias adicionais.",
         "english": "Dovecotes are optional modules that increase the output of farms in Aegyptus once supplied with additional input goods.",
-        "french": "Les colombiers sont des modules facultatifs qui augmentent la production de leur bâtiment agricole lorsqu'ils sont alimentés en marchandises supplémentaires.",
-        "german": "Taubenschläge sind optionale Module, die den Ertrag des zugehörigen Hofgebäudes erhöhen, sobald sie mit zusätzlichen Eingangswaren versorgt werden.",
-        "italian": "I colombai sono moduli opzionali che aumentano la produzione delle fattorie non appena vengono riforniti di ulteriori merci.",
-        "japanese": "​鳩​小屋​は、​追加​の​品物​を​投入​する​こと​で、​その​農業​施設​の​生産​量​を​増やす​こと​が​できる​オプション​の​モジュール​だ。",
-        "korean": "​비둘기장은 ​추가 ​자원을 ​공급받으면 ​농장 ​건물의 ​생산량을 ​늘려주는 ​선택적 ​모듈입니다.",
-        "polish": "Gołębniki to opcjonalne moduły, które zwiększają wydajność gospodarstw rolnych, o ile zostaną wyposażone w dodatkowe towary.",
-        "russian": "Голубятни – необязательные модули, которые при поставке дополнительного сырья повышают производительность хозяйственной постройки.",
-        "simplified_chinese": "​鸽​舍​是​可​选​的​模​块，​一旦​为​其​供应​了​额外​的​投入​物资，​就​能​提高​其​对应​农场​建筑​的​产量。",
-        "spanish": "Los palomares son módulos opcionales que aumentan la expedición de la granja si se le proporcionan productos de recepción adicionales.",
-        "traditional_chinese": "​鴿​舍​是​可​選​的​建築​模組，​只要​供應​額外​的​原​物料，​即可​提高​所屬​農場​的​產量。"
+        "french": "Les colombiers sont des modules facultatifs qui augmentent la production des fermes d'Égypte lorsqu'ils sont alimentés en marchandises supplémentaires.",
+        "german": "Taubenschläge sind optionale Module, die den Ertrag der Farmen und Höfe in Aegyptus erhöhen, sobald sie mit zusätzlichen Eingangswaren versorgt werden.",
+        "italian": "Le colombaie sono moduli opzionali che aumentano la produzione delle fattorie nell'Aegyptus non appena vengono rifornite di ulteriori merci.",
+        "japanese": "​鳩​小屋​は、​追加​の​品物​を​投入​する​こと​で、​アイギュプト​に​ある​農場​の​生産​量​を​増やす​こと​が​できる​オプション​の​モジュール​だ。",
+        "korean": "​비둘기장은 ​추가 ​자원을 ​공급받으면 ​아이깁투스 ​농장의 ​생산량을 ​늘려주는 ​선택적 ​모듈입니다.",
+        "polish": "Gołębniki to opcjonalne moduły, które zwiększają wydajność gospodarstw rolnych w Egipcie, o ile zostaną wyposażone w dodatkowe towary.",
+        "russian": "Голубятни – необязательные модули, которые при поставке дополнительного сырья повышают производительность хозяйств в Эгипте.",
+        "simplified_chinese": "​鸽​舍​是​可​选​的​模​块，​一旦​为​其​供应​了​额外​的​投入​物资，​就​能​提高​埃​古​普​托​斯​农场​的​产量。",
+        "spanish": "Los palomares son módulos opcionales que aumentan la expedición de las granjas en Egipto si se les proporcionan productos de recepción adicionales.",
+        "traditional_chinese": "​鴿​舍​是非​強制​的​建築​模組，​只要​供應​額外​的​原​物料，​即可​提升​埃及​農場​的​產量。"
       },
       "name": {
         "brazilian": "Pombal funcional",
@@ -19547,6 +19547,11 @@
       },
       "properties": {
         "Buff": {
+          "BlocksOtherBuffs": [
+            {
+              "BlockedBuff": 158335
+            }
+          ],
           "SourceCategory": "Adjacency"
         },
         "FactoryUpgrade": {
@@ -19579,6 +19584,14 @@
       },
       "properties": {
         "Buff": {
+          "BlocksOtherBuffs": [
+            {
+              "BlockedBuff": 158335
+            },
+            {
+              "BlockedBuff": 158338
+            }
+          ],
           "SourceCategory": "Adjacency"
         },
         "FactoryUpgrade": {
@@ -19634,18 +19647,18 @@
       "icon": "data/ui/fhd/dlc03/icon_content/tech_tree/icon_3d_techtree_subsurface_jars.png",
       "infoDescription": null,
       "name": {
-        "brazilian": "Pitos subterrâneos",
-        "english": "Underground Pithoi",
-        "french": "Pithoi souterrains",
-        "german": "Unterirdische Pithoi",
-        "italian": "Pithoi sotterranei",
-        "japanese": "​地下​の​ピトス",
-        "korean": "​지하 ​피토이",
-        "polish": "Podziemne pitosy",
-        "russian": "Подземные пифосы",
-        "simplified_chinese": "​地下​的​陶​罐",
-        "spanish": "Tinaja enterrada",
-        "traditional_chinese": "​地下​雙​耳​陶​甕"
+        "brazilian": "Medidas de economia de água",
+        "english": "Water-Saving Measures",
+        "french": "Mesures d'économie d'eau",
+        "german": "Wassersparende Maßnahmen",
+        "italian": "Misure di risparmio idrico",
+        "japanese": "​節水​施策",
+        "korean": "​절수 ​조치",
+        "polish": "Oszczędzanie wody",
+        "russian": "Меры экономии воды",
+        "simplified_chinese": "​省​水​措施",
+        "spanish": "Medidas de ahorro de agua",
+        "traditional_chinese": "​省​水​措施"
       },
       "properties": {
         "AqueductUpgrade": {
@@ -21858,6 +21871,35 @@
               "AmountOrPercent": 1.0
             }
           }
+        }
+      },
+      "sourceCategory": "Adjacency",
+      "template": "BuildingBuff"
+    },
+    "166526": {
+      "guid": 166526,
+      "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_01.png",
+      "infoDescription": null,
+      "name": {
+        "brazilian": "Scorpio Africanus Minor, General Legalmente Distinto",
+        "english": "Scorpio Africanus Minor, Legally Distinct General",
+        "french": "Scorpio Africanus Minor, général juridiquement distinct",
+        "german": "Scorpio Africanus Minor, unabhängiger General ",
+        "italian": "Scorpio Africanus Minor, generale giuridicamente distinto",
+        "japanese": "​小​スコルピオ・​アフリカヌス、​法​的​に​別人​の​将軍",
+        "korean": "​스코르피오 ​아프리카누스 ​마이너, ​법적으로 ​구별되는 ​장군",
+        "polish": "Scorpio Africanus Mniejszy, oficjalnie wyróżniony",
+        "russian": "Скорпион Африкан Младший, легально независимый генерал",
+        "simplified_chinese": "​非洲​征服者​小西​庇​奥，​此​将军​并非​彼​将军",
+        "spanish": "Scorpio Africanus Minor, general de jurisdicción propia",
+        "traditional_chinese": "​「依法​有​別​的​將領」​小​亞​非​利加​努​斯​天蠍"
+      },
+      "properties": {
+        "Buff": {
+          "SourceCategory": "Adjacency"
+        },
+        "RecruitmentUpgrade": {
+          "RecruitmentSpeedInPercent": 75
         }
       },
       "sourceCategory": "Adjacency",
@@ -26336,6 +26378,11 @@
       },
       "properties": {
         "Buff": {
+          "BlocksOtherBuffs": [
+            {
+              "BlockedBuff": 184288
+            }
+          ],
           "SourceCategory": "Adjacency"
         },
         "BuildingUpgrade": {
@@ -26369,6 +26416,14 @@
       },
       "properties": {
         "Buff": {
+          "BlocksOtherBuffs": [
+            {
+              "BlockedBuff": 184288
+            },
+            {
+              "BlockedBuff": 184289
+            }
+          ],
           "SourceCategory": "Adjacency"
         },
         "BuildingUpgrade": {
@@ -27573,6 +27628,48 @@
       },
       "sourceCategory": "Tech",
       "template": "BuildingBuff"
+    },
+    "187859": {
+      "guid": 187859,
+      "icon": "data/ui/fhd/dlc03/icon_content/portraits/portrait_dlc03_rival_decimus.png",
+      "infoDescription": null,
+      "name": {
+        "brazilian": "Mão de Ferro",
+        "english": "Iron Fist",
+        "french": "Main de fer",
+        "german": "Eisenfaust",
+        "italian": "Pugno di ferro",
+        "japanese": "​鉄拳",
+        "korean": "​철권",
+        "polish": "Żelazna Ręka",
+        "russian": "Железный Кулак",
+        "simplified_chinese": "​铁拳",
+        "spanish": "Puño de hierro",
+        "traditional_chinese": "​鐵腕"
+      },
+      "properties": {
+        "Buff": {
+          "SourceCategory": "Diplomacy"
+        },
+        "MaintenanceUpgrade": {
+          "MaintenanceFactorUpgrade": {
+            "percental": true,
+            "value": -5.0
+          },
+          "WorkforceMaintenanceFactorUpgrade": {
+            "percental": true,
+            "value": -10.0
+          }
+        },
+        "UnitUpgrade": {
+          "DefenseUpgrade": {
+            "percental": false,
+            "value": 1.0
+          }
+        }
+      },
+      "sourceCategory": "Diplomacy",
+      "template": "TroopBuff"
     },
     "25025": {
       "guid": 25025,
@@ -60497,18 +60594,18 @@
       "guid": 153821,
       "icon": "data/ui/fhd/dlc03/icon_content/infrastructure/icon_3d_dovecote_infrastructure.png",
       "infoDescription": {
-        "brazilian": "Pombais são módulos opcionais que aumentam a produção da sua construção de fazenda, após receber mercadorias adicionais.",
+        "brazilian": "Pombais são módulos opcionais que aumentam a produção das fazendas no Aegyptus, após receberem mercadorias adicionais.",
         "english": "Dovecotes are optional modules that increase the output of farms in Aegyptus once supplied with additional input goods.",
-        "french": "Les colombiers sont des modules facultatifs qui augmentent la production de leur bâtiment agricole lorsqu'ils sont alimentés en marchandises supplémentaires.",
-        "german": "Taubenschläge sind optionale Module, die den Ertrag des zugehörigen Hofgebäudes erhöhen, sobald sie mit zusätzlichen Eingangswaren versorgt werden.",
-        "italian": "I colombai sono moduli opzionali che aumentano la produzione delle fattorie non appena vengono riforniti di ulteriori merci.",
-        "japanese": "​鳩​小屋​は、​追加​の​品物​を​投入​する​こと​で、​その​農業​施設​の​生産​量​を​増やす​こと​が​できる​オプション​の​モジュール​だ。",
-        "korean": "​비둘기장은 ​추가 ​자원을 ​공급받으면 ​농장 ​건물의 ​생산량을 ​늘려주는 ​선택적 ​모듈입니다.",
-        "polish": "Gołębniki to opcjonalne moduły, które zwiększają wydajność gospodarstw rolnych, o ile zostaną wyposażone w dodatkowe towary.",
-        "russian": "Голубятни – необязательные модули, которые при поставке дополнительного сырья повышают производительность хозяйственной постройки.",
-        "simplified_chinese": "​鸽​舍​是​可​选​的​模​块，​一旦​为​其​供应​了​额外​的​投入​物资，​就​能​提高​其​对应​农场​建筑​的​产量。",
-        "spanish": "Los palomares son módulos opcionales que aumentan la expedición de la granja si se le proporcionan productos de recepción adicionales.",
-        "traditional_chinese": "​鴿​舍​是​可​選​的​建築​模組，​只要​供應​額外​的​原​物料，​即可​提高​所屬​農場​的​產量。"
+        "french": "Les colombiers sont des modules facultatifs qui augmentent la production des fermes d'Égypte lorsqu'ils sont alimentés en marchandises supplémentaires.",
+        "german": "Taubenschläge sind optionale Module, die den Ertrag der Farmen und Höfe in Aegyptus erhöhen, sobald sie mit zusätzlichen Eingangswaren versorgt werden.",
+        "italian": "Le colombaie sono moduli opzionali che aumentano la produzione delle fattorie nell'Aegyptus non appena vengono rifornite di ulteriori merci.",
+        "japanese": "​鳩​小屋​は、​追加​の​品物​を​投入​する​こと​で、​アイギュプト​に​ある​農場​の​生産​量​を​増やす​こと​が​できる​オプション​の​モジュール​だ。",
+        "korean": "​비둘기장은 ​추가 ​자원을 ​공급받으면 ​아이깁투스 ​농장의 ​생산량을 ​늘려주는 ​선택적 ​모듈입니다.",
+        "polish": "Gołębniki to opcjonalne moduły, które zwiększają wydajność gospodarstw rolnych w Egipcie, o ile zostaną wyposażone w dodatkowe towary.",
+        "russian": "Голубятни – необязательные модули, которые при поставке дополнительного сырья повышают производительность хозяйств в Эгипте.",
+        "simplified_chinese": "​鸽​舍​是​可​选​的​模​块，​一旦​为​其​供应​了​额外​的​投入​物资，​就​能​提高​埃​古​普​托​斯​农场​的​产量。",
+        "spanish": "Los palomares son módulos opcionales que aumentan la expedición de las granjas en Egipto si se les proporcionan productos de recepción adicionales.",
+        "traditional_chinese": "​鴿​舍​是非​強制​的​建築​模組，​只要​供應​額外​的​原​物料，​即可​提升​埃及​農場​的​產量。"
       },
       "name": {
         "brazilian": "Pombal funcional",
@@ -66723,18 +66820,18 @@
         "traditional_chinese": "​使用​水​的​建築​所需​的​水量​減少，​且​生產​效率​提升。"
       },
       "name": {
-        "brazilian": "Pitos subterrâneos",
-        "english": "Underground Pithoi",
-        "french": "Pithoi souterrains",
-        "german": "Unterirdische Pithoi",
-        "italian": "Pithoi sotterranei",
-        "japanese": "​地下​の​ピトス",
-        "korean": "​지하 ​피토이",
-        "polish": "Podziemne pitosy",
-        "russian": "Подземные пифосы",
-        "simplified_chinese": "​地下​的​陶​罐",
-        "spanish": "Tinaja enterrada",
-        "traditional_chinese": "​地下​雙​耳​陶​甕"
+        "brazilian": "Medidas de economia de água",
+        "english": "Water-Saving Measures",
+        "french": "Mesures d'économie d'eau",
+        "german": "Wassersparende Maßnahmen",
+        "italian": "Misure di risparmio idrico",
+        "japanese": "​節水​施策",
+        "korean": "​절수 ​조치",
+        "polish": "Oszczędzanie wody",
+        "russian": "Меры экономии воды",
+        "simplified_chinese": "​省​水​措施",
+        "spanish": "Medidas de ahorro de agua",
+        "traditional_chinese": "​省​水​措施"
       },
       "sourceCategory": "Tech",
       "targets": [
@@ -67320,7 +67417,7 @@
         "brazilian": "Seu argumento firme provocou discussões na cidade, melhorando o Conhecimento.",
         "english": "Your steely argument has provoked discussion in the city, improving Knowledge.",
         "french": "Votre argumentation implacable a suscité le débat dans la cité, améliorant la Connaissance.",
-        "german": "Deine schlagkräftige Argumentation hat in der Stadt eine Diskussion entfacht, wodurch das Wissen erhöht wurde.",
+        "german": "Deine schlagkräftigen Argumente haben in der Stadt eine Diskussion entfacht, wodurch das Wissen erhöht wurde.",
         "italian": "La tua argomentazione ferrea ha suscitato discussioni in città, migliorando la Conoscenza.",
         "japanese": "​あなた​の​鋼​の​ごと​く​断固たる​主張​は​都市​で​議論​を​巻き​起​こ​し、​知識​を​増加​さ​せ​た。",
         "korean": "​당신의 ​단호한 ​주장이 ​도시에서 ​토론을 ​불러일으켜 ​지식이 ​증가했습니다.",
@@ -68223,7 +68320,7 @@
       },
       "sourceCategory": "Item",
       "targets": [
-        2698
+        180729
       ]
     },
     "166449": {
@@ -69268,7 +69365,7 @@
     },
     "166525": {
       "buffs": [
-        155781
+        166526
       ],
       "effectScope": "Radius",
       "guid": 166525,
@@ -69290,7 +69387,7 @@
       },
       "sourceCategory": "Adjacency",
       "targets": [
-        53358
+        43097
       ]
     },
     "166532": {
@@ -69317,7 +69414,7 @@
       },
       "sourceCategory": "Adjacency",
       "targets": [
-        53358
+        43097
       ]
     },
     "166571": {
@@ -74794,6 +74891,46 @@
       "targets": [
         152714,
         3621
+      ]
+    },
+    "187858": {
+      "buffs": [
+        187859
+      ],
+      "effectScope": "ObjectsInMeta",
+      "guid": 187858,
+      "icon": "data/ui/fhd/dlc03/icon_content/portraits/portrait_dlc03_rival_decimus.png",
+      "infoDescription": {
+        "brazilian": "Decimus vê você como seu herdeiro legítimo, seu meio de moldar o futuro após a morte. O terror e a lealdade que ele inspira em suas legiões agora elevam as suas.",
+        "english": "Decimus sees you as his rightful heir, his means of shaping the future beyond death. The terror and loyalty he inspires in his legions now drives yours.",
+        "french": "Decimus voit en vous son héritier légitime, celui qui lui permettra de façonner l'avenir par-delà la mort. La terreur et la loyauté qu'il inspirait à ses légions servent désormais votre cause.",
+        "german": "Decimus betrachtet dich als seinen rechtmäßigen Erben und sein Werkzeug, um die Zukunft jenseits des Todes zu gestalten. Der Schrecken und die Loyalität, die er in seinen Legionen erweckt, treiben nun die deinen an.",
+        "italian": "Decimus ritiene che tu possa governare al suo posto dopo di lui. Sei il suo mezzo con cui lui plasmerà il futuro dopo la sua morte. Il terrore e la lealtà che incute nelle sue legioni ora guidano le tue.",
+        "japanese": "​デキムス​は​あなた​を​正当​な​後継​者​と​見​なし、​己​の​死後​も​未来​を​形作る​手段​と​考え​て​いる。​彼​が​軍団​に​植え付け​た​恐怖​と​忠誠​心​は、​今や​あなた​の​軍団​を​動​かし​て​いる。",
+        "korean": "​데키무스는 ​당신을 ​자신의 ​정당한 ​후계자, ​죽음을 ​넘어 ​미래를 ​만들어 ​갈 ​수단으로 ​여깁니다. ​그가 ​자신의 ​군단에 ​심어온 ​공포와 ​충성심은 ​이제 ​당신의 ​군단을 ​이끌고 ​있습니다.",
+        "polish": "Decimus postrzega cię jako swego prawowitego spadkobiercę i kogoś, kto wedle jego zamysłu będzie kształtował przyszłość po jego śmierci. Strach i lojalność, jakie budzi on w swoich legionach, wiodą teraz również ciebie.",
+        "russian": "Децим видит в вас свое наследие — орудие, которое позволит ему подчинить себе будущее даже после смерти. Страх и преданность, которые он внушил своим легионам, теперь властвуют и над вашими.",
+        "simplified_chinese": "​德​西​穆​斯​将​你​视为​他的​正统​继承​人，​是​让​自己​的​意志​在​死​后​得以​延续​的​方式。​他​令​麾下​军团​畏惧​并​忠诚​于​自己，​这种​手腕​如今​也​主宰​着​你的​军团。",
+        "spanish": "Decimus te contempla como su legado en el mundo, su impronta más allá de la muerte. El terror y la lealtad que inspira en sus legiones son ahora los que impulsan a las tuyas.",
+        "traditional_chinese": "​德​西​穆​斯​視​你​為​他的​合法​繼承人，​是​他​塑造​死後​未來​的​執行​者。​他​令​軍團​強大​的​威懾​力​和​忠誠，​如今​也​驅使​著​你。"
+      },
+      "name": {
+        "brazilian": "Mão de Ferro",
+        "english": "Iron Fist",
+        "french": "Main de fer",
+        "german": "Eisenfaust",
+        "italian": "Pugno di ferro",
+        "japanese": "​鉄拳",
+        "korean": "​철권",
+        "polish": "Żelazna Ręka",
+        "russian": "Железный Кулак",
+        "simplified_chinese": "​铁拳",
+        "spanish": "Puño de hierro",
+        "traditional_chinese": "​鐵腕"
+      },
+      "sourceCategory": "Diplomacy",
+      "targets": [
+        187900
       ]
     },
     "27778": {

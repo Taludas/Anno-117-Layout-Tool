@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (QApplication, QCheckBox, QFrame, QGraphicsEllipse
 
 from canvas_widget import CanvasCore
 from config import BG_MAIN, BG_SECTION, BG_HOVER, BORDER_COLOR, BORDER_GOLD, FG_DIM, FG_GOLD, FG_MAIN
+from i18n import tr
 
 # Tk stipple patterns are used as see-through fills; Qt has real alpha.
 _STIPPLE_ALPHA = {'gray75': 192, 'gray50': 128, 'gray25': 64, 'gray12': 32}
@@ -598,13 +599,13 @@ class QtCanvasWidget(CanvasCore, QWidget):
         ol = QVBoxLayout(self._overlay_frame)
         ol.setContentsMargins(4, 4, 4, 4)
         ol.setSpacing(2)
-        for text, var in [("45° Grid", self.show_45_grid), ("Module Icons", self.module_show_icon),
-                          ("Road Icons", self.road_show_icon), ("Module Box Fill", self.module_rect_mode),
-                          ("Road Line Tool", self.line_mode), ("Villa/Offic. Radius", self.show_villa_radius),
-                          ("In-Range Highlight", self.show_villa_in_range),
-                          ("Building Slots", self.show_slots),
-                          ("Watered/Drained Area", self.show_water_area),
-                          ("Ceres: +50% Farm Fields", self.ceres_modules)]:
+        for text, var in [(tr("45° Grid"), self.show_45_grid), (tr("Module Icons"), self.module_show_icon),
+                          (tr("Road Icons"), self.road_show_icon), (tr("Module Box Fill"), self.module_rect_mode),
+                          (tr("Road Line Tool"), self.line_mode), (tr("Villa/Offic. Radius"), self.show_villa_radius),
+                          (tr("In-Range Highlight"), self.show_villa_in_range),
+                          (tr("Building Slots"), self.show_slots),
+                          (tr("Watered/Drained Area"), self.show_water_area),
+                          (tr("Ceres: +50% Farm Fields"), self.ceres_modules)]:
             ol.addWidget(_OverlayToggle(text, var, self._overlay_frame))
             var.trace_add('write', lambda *_a: self._redraw())
         self.ceres_modules.trace_add('write', lambda *_a: self._notify_selection())
@@ -653,7 +654,7 @@ class QtCanvasWidget(CanvasCore, QWidget):
         lay = QVBoxLayout(popup)
         lay.setContentsMargins(1, 1, 1, 4)
         lay.setSpacing(1)
-        lay.addWidget(QLabel("Swap ALL roads to:"))
+        lay.addWidget(QLabel(tr("Swap ALL roads to:")))
         for guid, name in options:
             btn = QPushButton(name)
             btn.setCursor(Qt.PointingHandCursor)

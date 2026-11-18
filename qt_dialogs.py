@@ -16,8 +16,9 @@ from PySide6.QtWidgets import (QApplication, QButtonGroup, QComboBox, QDialog, Q
 from config import (BG_MAIN, BG_SECTION, FG_MAIN, FG_DIM, FG_GOLD, FG_SEPARATOR, BORDER_COLOR, BORDER_GOLD,
                     FONT_TITLE, FONT_BOLD_SMALL, FONT_SMALL, FONT_XSMALL, SUPPORTED_LANGUAGES)
 from qt_widgets import label, hline, qfont
+from i18n import tr
 
-LAYOUT_FILTER = "Anno 117 Layout (*.a117l);;JSON (*.json);;All files (*.*)"
+LAYOUT_FILTER = tr("Anno 117 Layout (*.a117l);;JSON (*.json);;All files (*.*)")
 
 
 def _gold_bar(height: int = 3) -> QFrame:
@@ -40,7 +41,7 @@ class LanguageDialog(QDialog):
 
     def __init__(self, parent, initial_lang='english'):
         super().__init__(parent)
-        self.setWindowTitle("Anno 117 Layout Tool – Language")
+        self.setWindowTitle(tr("Anno 117 Layout Tool – Language"))
         self.setModal(True)
         self._result = None
         v = QVBoxLayout(self)
@@ -51,7 +52,7 @@ class LanguageDialog(QDialog):
         t.setAlignment(Qt.AlignCenter)
         t.setContentsMargins(0, 10, 0, 4)
         v.addWidget(t)
-        s = label("Select your in-game language:", FG_MAIN, FONT_SMALL)
+        s = label(tr("Select your in-game language:"), FG_MAIN, FONT_SMALL)
         s.setAlignment(Qt.AlignCenter)
         s.setContentsMargins(0, 0, 0, 4)
         v.addWidget(s)
@@ -75,7 +76,7 @@ class LanguageDialog(QDialog):
         wrap.setContentsMargins(24, 12, 24, 12)
         wrap.addWidget(box)
         v.addLayout(wrap)
-        ok = QPushButton("Confirm")
+        ok = QPushButton(tr("Confirm"))
         ok.clicked.connect(self._on_ok)
         bw = QHBoxLayout()
         bw.setContentsMargins(0, 0, 0, 16)
@@ -106,7 +107,7 @@ class IslandPickerDialog(QDialog):
 
     def __init__(self, parent, island_names: list):
         super().__init__(parent)
-        self.setWindowTitle("Load Island")
+        self.setWindowTitle(tr("Load Island"))
         self.setModal(True)
         self._names = island_names
         self._result = None
@@ -114,14 +115,14 @@ class IslandPickerDialog(QDialog):
         v.setContentsMargins(0, 0, 0, 0)
         v.setSpacing(0)
         v.addWidget(_gold_bar())
-        t = label("Select Island", FG_GOLD, FONT_TITLE)
+        t = label(tr("Select Island"), FG_GOLD, FONT_TITLE)
         t.setAlignment(Qt.AlignCenter)
         t.setContentsMargins(0, 8, 0, 8)
         v.addWidget(t)
         body = QVBoxLayout()
         body.setContentsMargins(16, 4, 16, 6)
         row = QHBoxLayout()
-        row.addWidget(label("Filter:", FG_DIM, FONT_SMALL))
+        row.addWidget(label(tr("Filter:"), FG_DIM, FONT_SMALL))
         self._search = QLineEdit()
         self._search.textChanged.connect(self._refresh_list)
         row.addWidget(self._search, 1)
@@ -134,9 +135,9 @@ class IslandPickerDialog(QDialog):
         br = QHBoxLayout()
         br.setContentsMargins(0, 6, 0, 14)
         br.addStretch(1)
-        load = QPushButton("Load")
+        load = QPushButton(tr("Load"))
         load.clicked.connect(self._on_ok)
-        cancel = QPushButton("Cancel")
+        cancel = QPushButton(tr("Cancel"))
         cancel.setStyleSheet(f"color: {FG_DIM};")
         cancel.clicked.connect(self.reject)
         br.addWidget(load)
@@ -233,26 +234,26 @@ class ToolSetupDialog(QDialog):
         self._paths = dict(initial_paths)
         self._cancel = threading.Event()
         self._bridge = _Bridge()
-        self.setWindowTitle("External Tools" if from_settings else "Anno Tools Setup")
+        self.setWindowTitle(tr("External Tools") if from_settings else tr("Anno Tools Setup"))
         self.setModal(True)
         v = QVBoxLayout(self)
         v.setContentsMargins(14, 14, 14, 14)
         if from_settings:
-            v.addWidget(label("External Tools", FG_GOLD, ('Segoe UI', 11, 'bold')))
-            v.addWidget(label("Savegame import and stamps use these two command-line tools.\n"
-                              "Use 'Locate…' to choose another copy.", FG_MAIN, ('Segoe UI', 10)))
+            v.addWidget(label(tr("External Tools"), FG_GOLD, ('Segoe UI', 11, 'bold')))
+            v.addWidget(label(tr("Savegame import and stamps use these two command-line tools.\n"
+                              "Use 'Locate…' to choose another copy."), FG_MAIN, ('Segoe UI', 10)))
         else:
-            v.addWidget(label("External Tools Required", FG_GOLD, ('Segoe UI', 11, 'bold')))
-            v.addWidget(label("Savegame importing uses two small command-line tools.\n"
-                              "They will be downloaded and stored automatically.", FG_MAIN, ('Segoe UI', 10)))
+            v.addWidget(label(tr("External Tools Required"), FG_GOLD, ('Segoe UI', 11, 'bold')))
+            v.addWidget(label(tr("Savegame importing uses two small command-line tools.\n"
+                              "They will be downloaded and stored automatically."), FG_MAIN, ('Segoe UI', 10)))
         if not tm._check_dotnet():
             warn = QFrame()
             warn.setStyleSheet("background: #3a1a00;")
             wl = QHBoxLayout(warn)
-            wl.addWidget(label("⚠  .NET 6+ runtime not detected.\n"
-                               "   The tools require it to run.  Download it once from Microsoft.",
+            wl.addWidget(label(tr("⚠  .NET 6+ runtime not detected.\n"
+                               "   The tools require it to run.  Download it once from Microsoft."),
                                '#ffcc66', ('Segoe UI', 9)), 1)
-            get = QPushButton("Get .NET 8")
+            get = QPushButton(tr("Get .NET 8"))
             get.clicked.connect(lambda: __import__('webbrowser').open(tm.DOTNET_URL))
             wl.addWidget(get)
             v.addWidget(warn)
@@ -264,7 +265,7 @@ class ToolSetupDialog(QDialog):
             st = label('', FG_MAIN, ('Segoe UI', 10))
             st.setFixedWidth(16)
             path_lbl = label('', '#8899aa', ('Segoe UI', 8))
-            locate = QPushButton('Locate…')
+            locate = QPushButton(tr('Locate…'))
             locate.clicked.connect(lambda _=False, k=key: self._locate_tool(k))
             grid.addWidget(st, i, 0)
             grid.addWidget(label(info['label'], FG_MAIN, ('Segoe UI', 10)), i, 1)
@@ -279,12 +280,12 @@ class ToolSetupDialog(QDialog):
         self._prog_label = label('', '#8899aa', ('Segoe UI', 9))
         v.addWidget(self._prog_label)
         br = QHBoxLayout()
-        self._dl_btn = QPushButton('Download Both Automatically')
+        self._dl_btn = QPushButton(tr('Download Both Automatically'))
         self._dl_btn.clicked.connect(self._start_download)
-        self._cancel_btn = QPushButton('Cancel Download')
+        self._cancel_btn = QPushButton(tr('Cancel Download'))
         self._cancel_btn.setEnabled(False)
         self._cancel_btn.clicked.connect(self._cancel_download)
-        self._ok_btn = QPushButton('Close' if from_settings else 'Continue')
+        self._ok_btn = QPushButton(tr('Close') if from_settings else tr('Continue'))
         self._ok_btn.clicked.connect(self.accept)
         br.addWidget(self._dl_btn)
         br.addWidget(self._cancel_btn)
@@ -302,7 +303,7 @@ class ToolSetupDialog(QDialog):
             p = self._paths.get(key)
             st.setText('✓' if p else '✗')
             st.setStyleSheet(f"color: {'#44cc66' if p else '#cc4444'}; background: transparent;")
-            path_lbl.setText(str(p) if p else 'not found')
+            path_lbl.setText(str(p) if p else tr('not found'))
         all_found = all(self._paths.values())
         self._ok_btn.setEnabled(all_found or self._from_settings)
         self._dl_btn.setEnabled(not all_found)
@@ -325,7 +326,7 @@ class ToolSetupDialog(QDialog):
     def _cancel_download(self):
         self._cancel.set()
         self._cancel_btn.setEnabled(False)
-        self._prog_label.setText('Download cancelled.')
+        self._prog_label.setText(tr('Download cancelled.'))
 
     def _set_label(self, text: str):
         self._ui(lambda: self._prog_label.setText(text))
@@ -338,19 +339,19 @@ class ToolSetupDialog(QDialog):
             if self._cancel.is_set():
                 break
             info = tm._TOOL_INFO[key]
-            self._set_label(f'[{i+1}/{n}]  Fetching release info for {info["exes"][0]}…')
+            self._set_label(tr(f'[{i+1}/{n}]  Fetching release info for {info["exes"][0]}…'))
             try:
                 url = tm._fetch_download_url(info['api'], info.get('asset'))
                 if not url:
-                    self._set_label(f'Error: no release asset found for {key}.')
+                    self._set_label(tr(f'Error: no release asset found for {key}.'))
                     continue
                 dest = tm.TOOL_DIR / info['subdir']
-                self._set_label(f'[{i+1}/{n}]  Downloading {info["exes"][0]}…')
+                self._set_label(tr(f'[{i+1}/{n}]  Downloading {info["exes"][0]}…'))
 
                 def _prog(dl, tot, _i=i):
                     if tot > 0:
                         self._ui(lambda p=int(dl / tot * 100): self._progress.setValue(p))
-                    self._ui(lambda k=dl // 1024: self._prog_label.setText(f'[{_i+1}/{n}]  Downloading… {k} KB'))
+                    self._ui(lambda k=dl // 1024: self._prog_label.setText(tr(f'[{_i+1}/{n}]  Downloading… {k} KB')))
                 tm._download_and_extract(url, dest, progress_cb=_prog)
                 found = tm._find_exe_in_dir(dest, info['exes'])
                 if found:
@@ -358,14 +359,14 @@ class ToolSetupDialog(QDialog):
                     self._settings[info['setting']] = str(found)
                     self._ui(self._refresh_ui)
                 else:
-                    self._set_label(f'Warning: {info["exes"][0]} not found after extraction.\n'
-                                    f'Please use "Locate…" to point to it manually.')
+                    self._set_label(tr(f'Warning: {info["exes"][0]} not found after extraction.\n'
+                                    f'Please use "Locate…" to point to it manually.'))
             except Exception as exc:
-                self._set_label(f'Error downloading {key}: {exc}')
+                self._set_label(tr(f'Error downloading {key}: {exc}'))
         if not self._cancel.is_set():
             self._ui(lambda: self._progress.setValue(100))
             ok = all(self._paths.values())
-            self._set_label('Done!' if ok else 'Download complete. Some tools still missing.')
+            self._set_label(tr('Done!') if ok else tr('Download complete. Some tools still missing.'))
         self._ui(lambda: self._cancel_btn.setEnabled(False))
 
 
@@ -391,7 +392,7 @@ def _fit_rows(lst: QListWidget, n: int, max_rows: int = 12):
 
 def _island_label(isl) -> str:
     bp = sum(1 for b in isl.buildings if b.is_blueprint)
-    return f"{isl.island_key}  –  {len(isl.buildings)} buildings" + (f"  ({bp} bp)" if bp else "")
+    return tr(f"{isl.island_key}  –  {len(isl.buildings)} buildings") + (tr(f"  ({bp} bp)") if bp else "")
 
 
 class _IslandListDialog(QDialog):
@@ -408,7 +409,7 @@ class _IslandListDialog(QDialog):
         br = QHBoxLayout()
         self._load_btn = QPushButton(load_text)
         self._load_btn.clicked.connect(on_load)
-        self._close_btn = QPushButton('Close')
+        self._close_btn = QPushButton(tr('Close'))
         self._close_btn.clicked.connect(self.reject)
         br.addWidget(self._load_btn)
         br.addStretch(1)
@@ -422,7 +423,7 @@ class IslandSwitcherDialog(_IslandListDialog):
     def __init__(self, parent, islands: list, a8s_path: str, on_import=None):
         super().__init__(parent)
         self._islands, self._on_import = islands, on_import
-        v = self._base("Switch Savegame Island", os.path.basename(a8s_path))
+        v = self._base(tr("Switch Savegame Island"), os.path.basename(a8s_path))
         self._list = QListWidget()
         self._list.addItems([_island_label(i) for i in islands])
         self._list.setCurrentRow(0)
@@ -430,7 +431,7 @@ class IslandSwitcherDialog(_IslandListDialog):
         _fit_rows(self._list, len(islands))
         self._list.itemDoubleClicked.connect(lambda _i: self._do_load())
         v.addWidget(self._list)
-        self._buttons(v, 'Load to Canvas', self._do_load)
+        self._buttons(v, tr('Load to Canvas'), self._do_load)
         _centre_on(self, parent)
 
     def _do_load(self):
@@ -450,8 +451,8 @@ class SavegameImportDialog(_IslandListDialog):
         self._on_import, self._on_parsed = on_import, on_parsed
         self._islands: list = []
         self._bridge = _Bridge()
-        v = self._base("Import Savegame", os.path.basename(a8s_path))
-        self._status = label("Starting…", FG_MAIN, ('Segoe UI', 10))
+        v = self._base(tr("Import Savegame"), os.path.basename(a8s_path))
+        self._status = label(tr("Starting…"), FG_MAIN, ('Segoe UI', 10))
         self._status.setWordWrap(True)
         self._status.setMinimumWidth(440)
         v.addWidget(self._status)
@@ -462,7 +463,7 @@ class SavegameImportDialog(_IslandListDialog):
         self._list.itemDoubleClicked.connect(lambda _i: self._do_import())
         self._list.hide()
         v.addWidget(self._list)
-        self._buttons(v, 'Import to Canvas', self._do_import)
+        self._buttons(v, tr('Import to Canvas'), self._do_import)
         self._load_btn.setEnabled(False)
         self._close_btn.setEnabled(False)
         _centre_on(self, parent)
@@ -489,9 +490,9 @@ class SavegameImportDialog(_IslandListDialog):
         if self._on_parsed:
             self._on_parsed(islands)
         if not islands:
-            self._status.setText("No player-owned islands found in this savegame.")
+            self._status.setText(tr("No player-owned islands found in this savegame."))
         else:
-            self._status.setText(f"Found {len(islands)} island(s). Select one and click 'Import to Canvas'.")
+            self._status.setText(tr(f"Found {len(islands)} island(s). Select one and click 'Import to Canvas'."))
             self._list.addItems([_island_label(i) for i in islands])
             self._list.setCurrentRow(0)
             _fit_rows(self._list, len(islands))
@@ -503,7 +504,7 @@ class SavegameImportDialog(_IslandListDialog):
     def _on_error(self, msg: str):
         self._bar.setRange(0, 100)
         self._bar.setValue(0)
-        self._status.setText(f"Error: {msg[:300]}")
+        self._status.setText(tr(f"Error: {msg[:300]}"))
         self._close_btn.setEnabled(True)
 
     def _do_import(self):
@@ -523,12 +524,12 @@ class LoadingDialog(QDialog):
 
     def __init__(self, parent):
         super().__init__(parent, Qt.Dialog | Qt.CustomizeWindowHint | Qt.WindowTitleHint)
-        self.setWindowTitle("Loading Island")
+        self.setWindowTitle(tr("Loading Island"))
         self.setModal(True)
         v = QVBoxLayout(self)
         v.setContentsMargins(24, 16, 24, 16)
-        v.addWidget(label("Loading island to canvas…", FG_GOLD, ('Segoe UI', 12, 'bold')))
-        self._phase = label("Preparing…", FG_MAIN, ('Segoe UI', 9))
+        v.addWidget(label(tr("Loading island to canvas…"), FG_GOLD, ('Segoe UI', 12, 'bold')))
+        self._phase = label(tr("Preparing…"), FG_MAIN, ('Segoe UI', 9))
         self._phase.setMinimumWidth(320)
         v.addWidget(self._phase)
         bar = QProgressBar()
@@ -543,7 +544,7 @@ class LoadingDialog(QDialog):
         QApplication.processEvents()
 
     def progress(self, i: int, total: int):
-        self.phase(f"Placing buildings… {i} / {total}")
+        self.phase(tr(f"Placing buildings… {i} / {total}"))
 
     def reject(self):
         pass                                # not closeable
@@ -554,40 +555,40 @@ class LoadingDialog(QDialog):
 class StampExportDialog(QDialog):
     """Name a selection and write it into the game's stamp folder."""
 
-    _NO_FOLDER = "(no folder – top level)"
-    _NEW_FOLDER = "New folder…"
+    _NO_FOLDER = tr("(no folder – top level)")
+    _NEW_FOLDER = tr("New folder…")
 
     def __init__(self, app, pbs: list):
         import stamps
         super().__init__(app)
         self._app, self._pbs = app, pbs
-        self.setWindowTitle("Save Selection as Stamp")
+        self.setWindowTitle(tr("Save Selection as Stamp"))
         self.setModal(True)
         dm = app.canvas_widget.dm
         g = QGridLayout(self)
         g.setContentsMargins(16, 12, 16, 12)
         g.setVerticalSpacing(6)
-        g.addWidget(label("Save Selection as Stamp", FG_GOLD, ('Segoe UI', 12, 'bold')), 0, 0, 1, 2)
+        g.addWidget(label(tr("Save Selection as Stamp"), FG_GOLD, ('Segoe UI', 12, 'bold')), 0, 0, 1, 2)
         lbl = lambda t: label(t, FG_MAIN, ('Segoe UI', 9))
-        g.addWidget(lbl("Name"), 1, 0)
+        g.addWidget(lbl(tr("Name")), 1, 0)
         self._name = QLineEdit()
         self._name.setMinimumWidth(280)
         g.addWidget(self._name, 1, 1)
-        g.addWidget(lbl("Region"), 2, 0)
+        g.addWidget(lbl(tr("Region")), 2, 0)
         regions = list(stamps.REGION_FOLDERS)
         self._region = QComboBox()
         self._region.addItems(regions)
         cur = app.build_menu._current_region
         self._region.setCurrentText(cur if cur in regions else regions[0])
         g.addWidget(self._region, 2, 1)
-        g.addWidget(lbl("Folder"), 3, 0)
+        g.addWidget(lbl(tr("Folder")), 3, 0)
         self._folder = QComboBox()
         g.addWidget(self._folder, 3, 1)
-        self._new_lbl = lbl("New folder name")
+        self._new_lbl = lbl(tr("New folder name"))
         self._new_folder = QLineEdit()
         g.addWidget(self._new_lbl, 4, 0)
         g.addWidget(self._new_folder, 4, 1)
-        g.addWidget(lbl("Icon"), 5, 0)
+        g.addWidget(lbl(tr("Icon")), 5, 0)
         counts: dict = {}
         for pb in pbs:
             bd = dm.get_building(pb.guid)
@@ -599,14 +600,14 @@ class StampExportDialog(QDialog):
         self._icon = QComboBox()
         self._icon.addItems(list(self._icons))
         g.addWidget(self._icon, 5, 1)
-        note = label("Anno 117 rewrites its stamp folder while it runs: close the game\n"
-                     "before saving. New stamps show up in game after the next start.", FG_DIM, ('Segoe UI', 8))
+        note = label(tr("Anno 117 rewrites its stamp folder while it runs: close the game\n"
+                     "before saving. New stamps show up in game after the next start."), FG_DIM, ('Segoe UI', 8))
         g.addWidget(note, 6, 0, 1, 2)
         br = QHBoxLayout()
         br.addStretch(1)
-        save = QPushButton("Save Stamp")
+        save = QPushButton(tr("Save Stamp"))
         save.clicked.connect(self._save)
-        cancel = QPushButton("Cancel")
+        cancel = QPushButton(tr("Cancel"))
         cancel.clicked.connect(self.reject)
         br.addWidget(save)
         br.addWidget(cancel)
@@ -641,13 +642,13 @@ class StampExportDialog(QDialog):
         import stamps
         name = self._name.text().strip()
         if not name:
-            QMessageBox.warning(self, "Save as Stamp", "Please enter a name.")
+            QMessageBox.warning(self, tr("Save as Stamp"), tr("Please enter a name."))
             return
         folder = self._folder.currentText()
         if folder == self._NEW_FOLDER:
             folder = self._new_folder.text().strip()
             if not folder:
-                QMessageBox.warning(self, "Save as Stamp", "Please enter a folder name.")
+                QMessageBox.warning(self, tr("Save as Stamp"), tr("Please enter a folder name."))
                 return
         elif folder == self._NO_FOLDER:
             folder = ''
@@ -663,7 +664,7 @@ class StampExportDialog(QDialog):
                 if area > limit + 1e-9:
                     over.append(f"{fbd.get_name(self._app.language)}: {area:g} / {limit}")
                 if cut > 1e-9:
-                    over.append(f"{fbd.get_name(self._app.language)}: {cut:g} tiles only touch the field at a corner")
+                    over.append(tr(f"{fbd.get_name(self._app.language)}: {cut:g} tiles only touch the field at a corner"))
         if over and QMessageBox.question(
                 self, "Save as Stamp",
                 "The game will drop field tiles of these farms when the stamp is placed "
@@ -679,10 +680,10 @@ class StampExportDialog(QDialog):
             path = stamps.save_stamp(self._region.currentText(), name, folder, pipette, icon,
                                      library=self._app.get_stamp_library())
         except Exception as exc:
-            QMessageBox.critical(self, "Save as Stamp", f"Could not save the stamp:\n{exc}")
+            QMessageBox.critical(self, tr("Save as Stamp"), tr(f"Could not save the stamp:\n{exc}"))
             return
         self._app.get_stamp_library(reload=True)
         self._app.build_menu.refresh_stamps()
         self.accept()
-        QMessageBox.information(self._app, "Save as Stamp", f"Stamp '{name}' saved to\n{path}\n\n"
-                                "It appears in game after the next start.")
+        QMessageBox.information(self._app, tr("Save as Stamp"), tr(f"Stamp '{name}' saved to\n{path}\n\n"
+                                "It appears in game after the next start."))

@@ -27,6 +27,7 @@ from data_manager import (BuildingData, get_data_manager, _get_45_grid_counts, _
                           SLOT_REFERENCE_BUILDING, SLUICE_GATE, COASTAL_BUILDINGS, COAST_OR_LAND_BUILDINGS,
                           DEPOTS, WATER_TOWERS, QUAYS)
 from ui_common import save_settings
+from i18n import tr
 
 try:
     from PIL import Image, ImageTk, ImageDraw
@@ -255,6 +256,8 @@ WATER_CHANNEL = 153008        # Aegyptus: waters dry land
 WATER_BASIN = 153010          # Aegyptus: channel source on the coast ("Egypt Canal Water Source")
 NORIA = 149791                # Aegyptus: aqueduct water source on the coast
 AEG_CISTERN = 149794          # Aegyptus: Greco-Roman cistern, waters by its footprint
+# Latium / Albion: Aqueduct Cistern -> (Aqueduct Source on a mine slot, aqueduct piece)
+ROMAN_AQUEDUCT_SETS = {19753: (19691, 19723), 29526: (29524, 29525)}
 AEG_AQUEDUCT = 149792
 CHANNEL_CAPACITY_BASE = 75    # PipeFillCapacity of the Sluice Gate and the Water Basin
 _REGION_DEPOT = {'roman': 4115, 'celtic': 29663, 'egypt': 159123}
@@ -5500,7 +5503,7 @@ class CanvasCore:
         phase(msg) and progress(i, total) report to a loading dialog."""
         phase = phase or (lambda msg: None)
         # Phase 1: terrain
-        phase("Loading island terrain…")
+        phase(tr("Loading island terrain…"))
         if island.island_key in self.dm.get_island_names():
             self.load_island(island.island_key)
             self.set_island_source(source)
@@ -5519,7 +5522,7 @@ class CanvasCore:
         nibble_blds = [b for b in all_buildings if b.nibble]
 
         total = len(all_buildings)
-        phase(f"Placing {total} buildings…")
+        phase(tr(f"Placing {total} buildings…"))
 
         # Pass 1: regular buildings — track farm positions for parent linking.
         # pos_to_farm: rounded (col, row) → PlacedBuilding for farm-type buildings.
@@ -5543,7 +5546,7 @@ class CanvasCore:
         # farms get two separate nibble tiles with different parent_ids so each
         # portion is coloured in its farm's colour independently.
         if nibble_blds:
-            phase(f"Placing {len(nibble_blds)} farm field tiles…")
+            phase(tr(f"Placing {len(nibble_blds)} farm field tiles…"))
         for b in nibble_blds:
             parent_id = None
             if b.parent_col is not None:
@@ -5561,12 +5564,12 @@ class CanvasCore:
             self._keep_savegame_slots(island.slots)
 
         # Phase 3: collision map (fast — nibble tiles are skipped)
-        phase("Rebuilding collision map…")
+        phase(tr("Rebuilding collision map…"))
         self._rebuild_collision()
         self._notify_layout_change()
 
         # Phase 4: render
-        phase("Rendering canvas…")
+        phase(tr("Rendering canvas…"))
         self._redraw()
 
     def set_island_source(self, source: Optional[str]):
@@ -5578,7 +5581,7 @@ class CanvasCore:
         if not self._island_name:
             self._show_island_label(None)
             return
-        text = f"Island: {self._island_name}"
+        text = tr(f"Island: {self._island_name}")
         if self._island_source:
             text += f"\n{self._island_source}"
         self._show_island_label(text)
@@ -6144,8 +6147,12 @@ class CanvasCore:
         for guid in menu:
             bd = self.dm.get_building(guid)
             r = bd.radius if bd is not None else None
+            # Slot buildings (the Rock Tomb stands on a mountain slot): only where the
+            # island has slots of their kind; the planner picks among them.
+            kind = _slot_kind(bd) if bd is not None else None
             if (not isinstance(r, dict) or r.get('type') != 'StreetDistance' or bd.guid in _VILLA_GUIDS
-                    or r.get('value', 0) >= _PUBLIC_PLANNER_MAX_RANGE):
+                    or r.get('value', 0) >= _PUBLIC_PLANNER_MAX_RANGE
+                    or (kind and not any(slot['kind'] == kind for slot in self._island_slots))):
                 continue
             out.append((bd.guid, r.get('value', 0)))
         out.sort(key=lambda g: (-g[1], self.dm.get_building_name(g[0])))
@@ -6178,10 +6185,12 @@ class CanvasCore:
         j0 = int(round(cx - cy - nh / 2)) - d0
         return [(i0 + di, j0 + dj) for dj in range(nh) for di in range(nw)]
 
-    def build_street_model(self, guid: int, street_range: float, diagonal: bool = False):
+    def build_street_model(self, guid: int, street_range: float, diagonal: bool = False,
+                           pb_on_marsh: bool = True):
         """Free land, streets on the map and the same buildings already placed, for
         pb_optimizer, on the 90° tiles or the 45° cells.  Every other building blocks.
-        On the 45° grid only 45° streets join the network; 90° ones block like buildings."""
+        On the 45° grid only 45° streets join the network; 90° ones block like buildings.
+        pb_on_marsh=False keeps the new buildings off marsh (it still counts as housing)."""
         import numpy as np
         from pb_optimizer import DIRT_COST, PAVED_COST, StreetModel
         iw, ih = self._island_w, self._island_h
@@ -6241,15 +6250,51 @@ class CanvasCore:
                 street_cost[len(street_cost)] = cost
             if pb.guid == guid and cells:
                 sources.append(cells)
+        # No residences stand on riverbank (Aegyptus): reach there doesn't count, and no
+        # helper streets or public buildings go there either (streets on the map still join
+        # the network).  Marsh (Albion) stays: it is drained and built over later.
+        house_t = free_t & ~terrain.riverbank
         if diagonal:
             clear = ~to_cells(occupied_t, both=False) & ~blocked
-            housing = to_cells(free_t & ~terrain.riverbank & ~terrain.marsh) & clear
-            road_ok = to_cells(free_t & ~terrain.marsh) & clear
+            housing = to_cells(house_t) & clear
+            road_ok = housing.copy()
         else:
-            free = free_t & ~blocked
-            housing = free & ~terrain.riverbank & ~terrain.marsh
-            road_ok = free & ~terrain.marsh
+            housing = house_t & ~blocked
+            road_ok = housing.copy()
         bd = self.dm.get_building(guid)
+        slots = None
+        kind = _slot_kind(bd)
+        if kind:
+            # A slot building stands only on the free slots of its kind: the planner
+            # chooses among those (pb_optimizer.plan_slots).
+            from pb_optimizer import SlotSite
+            slots = []
+            for k, slot in enumerate(self._island_slots):
+                if slot['kind'] != kind:
+                    continue
+                gx, gy, rot = self._slot_placement(bd, k)
+                if self._check_collision(bd, gx, gy, rot):
+                    continue
+                if diagonal and rot % 90:
+                    cells = self._cells_of_45(bd, SimpleNamespace(grid_x=gx, grid_y=gy, rotation=rot, nibble=False), s0, d0)
+                else:
+                    tiles = [(tx, ty) for tx, ty in _get_occupied_tiles(bd, gx, gy, rot) if 0 <= tx < iw and 0 <= ty < ih]
+                    if diagonal:
+                        occ = np.zeros((ih, iw), dtype=bool)
+                        for tx, ty in tiles:
+                            occ[ty, tx] = True
+                        jj, ii = np.nonzero(to_cells(occ, both=False))
+                        cells = list(zip(ii.tolist(), jj.tolist()))
+                    else:
+                        cells = tiles
+                cells = [(i, j) for i, j in cells if 0 <= i < w and 0 <= j < h]
+                if not cells:
+                    continue
+                for i, j in cells:
+                    housing[j, i] = road_ok[j, i] = False
+                xs, ys = [c[0] for c in cells], [c[1] for c in cells]
+                key = (rot, min(xs), min(ys), max(xs) - min(xs) + 1, max(ys) - min(ys) + 1)
+                slots.append(SlotSite(key=key, anchor=(gx, gy), cells=cells, fixed=bool(slot.get('fixed', True))))
         shapes = []
         for rot in ((45, 135) if diagonal else (0, 90)):
             if diagonal:
@@ -6260,9 +6305,12 @@ class CanvasCore:
                 fh = max(t[1] for t in tiles) + 1
             if all((sh[1], sh[2]) != (fw, fh) for sh in shapes):
                 shapes.append((rot, fw, fh))
-        return StreetModel(pb_ok=housing, road_ok=road_ok, house_ok=housing, streets=streets,
+        pb_ok = housing
+        if not pb_on_marsh and terrain.marsh.any():
+            pb_ok = housing & ~(to_cells(terrain.marsh, both=False) if diagonal else terrain.marsh)
+        return StreetModel(pb_ok=pb_ok, road_ok=road_ok, house_ok=housing, streets=streets,
                            street_cost=street_cost, shapes=shapes, street_range=street_range,
-                           sources=sources, diagonal=diagonal, s0=s0, d0=d0)
+                           sources=sources, diagonal=diagonal, s0=s0, d0=d0, slots=slots)
 
     def apply_public_plan(self, guid: int, model, buildings: list) -> tuple:
         """Build the planned public buildings (not the helper streets) as one undo step,
@@ -6455,10 +6503,11 @@ class CanvasCore:
             return np.array(sorted(out), dtype=np.int64)
         return self._unit_ids_of_tiles(space, sorted(out))
 
-    def _water_occupancy(self, space, exact: list = ()):
+    def _water_occupancy(self, space, exact: list = (), crossing=None):
         """(units taken, tiles taken): placed buildings, slot buildings and the extra
         buildings in exact [(bd, gx, gy, rot)] (the planned sources).  Marsh slots count only
-        through the Sluice Gate standing or planned on them."""
+        through the Sluice Gate standing or planned on them.  crossing: a piece building
+        (aqueduct) whose crossable neighbours (streets, fields) don't count."""
         import numpy as np
         iw, ih = self._island_w, self._island_h
         units = np.zeros(space.shape, dtype=bool)
@@ -6467,6 +6516,8 @@ class CanvasCore:
         todo = [(self.dm.get_building(p.guid), p.grid_x, p.grid_y, p.rotation, p.nibble) for p in self.placed_buildings]
         todo += [(bd, gx, gy, rot, 0) for bd, gx, gy, rot in exact]
         for bd, gx, gy, rot, nibble in todo:
+            if crossing is not None and bd is not None and _can_coexist(crossing, bd):
+                continue
             if nibble or bd is None:
                 tx, ty = int(gx), int(gy)
                 if 0 <= tx < iw and 0 <= ty < ih:
@@ -6784,6 +6835,52 @@ class CanvasCore:
         watered, _drained = self.water_area()
         return self._water_targets('watering'), land, grid, sites, existing, watered
 
+    def aqueduct_problem(self, cistern_guid: int, cisterns: list, diagonal: bool,
+                         streets=None, housing=None, marsh_ok: bool = False):
+        """Latium / Albion: aqueducts from Aqueduct Sources on mine slots to planned Aqueduct
+        Cisterns [(gx, gy, rot)].  Returns (grid, the cisterns' exit pieces, free source
+        sites [(gx, gy, rot)], their exit pieces, the exit pieces of the sources on the map,
+        piece costs).  Streets and fields don't block (aqueducts cross them); with the
+        planner's unit masks streets / housing, pieces on house blocks cost 3, others 1.
+        marsh_ok: the aqueducts may cross marsh too (it gets drained, for cisterns there)."""
+        import numpy as np
+        source_guid, piece_guid = ROMAN_AQUEDUCT_SETS[cistern_guid]
+        space = self.water_space(diagonal)
+        cbd, sbd = self.dm.get_building(cistern_guid), self.dm.get_building(source_guid)
+        planned = [(cbd, gx, gy, rot) for gx, gy, rot in cisterns]
+        occ_units, _occ_tiles = self._water_occupancy(space, planned, crossing=self.dm.get_building(piece_guid))
+        allowed = self._dry_allowed()
+        if marsh_ok:
+            allowed = allowed | self._planner_terrain().marsh
+        grid = self.water_node_grid(space, allowed, occ_units)
+        exits = [src.exits for src in self._exit_sources(space, grid, [(gx, gy, rot, True) for gx, gy, rot in cisterns],
+                                                         0, cistern_guid)]
+        sites = []
+        for i, slot in enumerate(self._island_slots):
+            if slot['kind'] != 'M':
+                continue
+            gx, gy, rot = self._slot_placement(sbd, i)
+            if not self._check_collision(sbd, gx, gy, rot):
+                sites.append((gx, gy, rot))
+        site_exits = [src.exits for src in self._exit_sources(space, grid, [(gx, gy, rot, True) for gx, gy, rot in sites],
+                                                              0, source_guid)]
+        placed = [(p.grid_x, p.grid_y, p.rotation, False) for p in self.placed_buildings if p.guid == source_guid]
+        existing = [src.exits for src in self._exit_sources(space, grid, placed, 0, source_guid)]
+        cost = None
+        if housing is not None:
+            blocks = housing & ~streets if streets is not None else housing
+            cost = np.where(grid.touching(blocks), 3, 1).astype(np.int32)
+        return grid, exits, sites, site_exits, existing, cost
+
+    def cistern_footprint_ids(self, gx: float, gy: float, rot: int = 45):
+        """Flat ids of the map tiles an Aegyptian Cistern at this anchor stands on (for
+        water_optimizer.plan_cisterns on the 45° grid: the tiles the overlay waters from)."""
+        import numpy as np
+        bd = self.dm.get_building(AEG_CISTERN)
+        iw, ih = self._island_w, self._island_h
+        return np.array([ty * iw + tx for tx, ty in _get_occupied_tiles(bd, gx, gy, rot)
+                         if 0 <= tx < iw and 0 <= ty < ih], dtype=np.int64)
+
     def apply_water_plan(self, items: list) -> tuple:
         """Build (guid, gx, gy, rot) items as one undo step, buildings before pieces,
         through the normal placement checks.  Returns (placed, refused)."""
@@ -6925,7 +7022,7 @@ class CanvasCore:
         """Load island outline from data_manager and apply it to the canvas."""
         data = self.dm.get_island(name)
         if not data:
-            self._message('error', "Island", f"Island '{name}' not found in data.")
+            self._message('error', tr("Island"), tr(f"Island '{name}' not found in data."))
             return
 
         self._island_name = name
@@ -7410,9 +7507,9 @@ class CanvasCore:
             return
         if (self._island_tiles is not None
                 and self._embankment_variant_for(new_guid, pb.grid_x, pb.grid_y, pb.rotation) != new_guid):
-            self._message('info', "Variant",
-                          "The riverbank version needs all its tiles on riverbank, "
-                          "the normal version none.")
+            self._message('info', tr("Variant"),
+                          tr("The riverbank version needs all its tiles on riverbank, "
+                          "the normal version none."))
             return
         self._push_undo()
         pb.guid = new_guid
@@ -7497,16 +7594,16 @@ class CanvasCore:
                    include_info_stats: Optional[dict] = None):
         """Export current layout to PNG with icons and optional info side-panel."""
         if not PIL_AVAILABLE:
-            self._message('error', "Export Error",
-                                 "Pillow is not installed. Cannot export PNG.\n"
-                                 "Run: pip install Pillow")
+            self._message('error', tr("Export Error"),
+                                 tr("Pillow is not installed. Cannot export PNG.\n"
+                                 "Run: pip install Pillow"))
             return
 
         has_island  = self._island_tiles is not None
         has_buildings = bool(self.placed_buildings)
 
         if not has_buildings and not has_island:
-            self._message('info', "Export", "No buildings placed.")
+            self._message('info', tr("Export"), tr("No buildings placed."))
             return
 
         dm = self.dm
@@ -7687,7 +7784,7 @@ class CanvasCore:
             img.paste(info_img, (canvas_w, 0))
 
         img.save(path)
-        self._message('info', "Export", f"Exported to:\n{path}")
+        self._message('info', tr("Export"), tr(f"Exported to:\n{path}"))
 
     def _load_icon_pil(self, bd: 'BuildingData', size: int) -> Optional['Image.Image']:
         """Return a PIL Image for a building icon (no tkinter cache)."""
@@ -7755,17 +7852,17 @@ class CanvasCore:
             draw.line([(8, y + 2), (width - 8, y + 2)], fill=(60, 90, 120))
             y += 8
 
-        line("Layout Info", color=fg_gold, font=font_h)
+        line(tr("Layout Info"), color=fg_gold, font=font_h)
         sep()
 
-        line(f"Bounding Box:  {stats['bbox_w']} × {stats['bbox_h']}", color=fg_main)
-        line(f"Area:          {stats['bbox_area']} tiles", color=fg_dim)
-        line(f"Minimum Area:     {stats['compact_area']} tiles", color=fg_main)
-        line(f"Efficiency:    {stats['efficiency']:.1f}%",
+        line(tr(f"Bounding Box:  {stats['bbox_w']} × {stats['bbox_h']}"), color=fg_main)
+        line(tr(f"Area:          {stats['bbox_area']} tiles"), color=fg_dim)
+        line(tr(f"Minimum Area:     {stats['compact_area']} tiles"), color=fg_main)
+        line(tr(f"Efficiency:    {stats['efficiency']:.1f}%"),
              color=fg_gold if stats['efficiency'] >= 70 else fg_dim)
         sep()
 
-        line("Buildings:", color=fg_gold, font=font_h)
+        line(tr("Buildings:"), color=fg_gold, font=font_h)
         guids = stats.get('building_guids', {})
         for name, cnt in sorted(stats['building_counts'].items()):
             if y > height - 60:
@@ -7777,7 +7874,7 @@ class CanvasCore:
         sep()
 
         if stats.get('total_construction'):
-            line("Construction Cost:", color=fg_gold, font=font_h)
+            line(tr("Construction Cost:"), color=fg_gold, font=font_h)
             for pid, amt in sorted(stats['total_construction'].items()):
                 if y > height - 40:
                     break
@@ -7787,7 +7884,7 @@ class CanvasCore:
             sep()
 
         if stats.get('total_maintenance'):
-            line("Maintenance:", color=fg_gold, font=font_h)
+            line(tr("Maintenance:"), color=fg_gold, font=font_h)
             for pid, amt in sorted(stats['total_maintenance'].items()):
                 if y > height - 20:
                     break

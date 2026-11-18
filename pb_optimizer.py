@@ -27,6 +27,7 @@ Toolkit-neutral; arrays are (h, w) = (rows j / y, columns i / x).
 """
 import heapq
 import math
+from collections import deque
 import random
 import time
 from dataclasses import dataclass, field
@@ -39,6 +40,17 @@ PAVED_COST = 2           # a paved/marble one 2/3 of it (1.5x the reach)
 UNITS_PER_PIECE = 3
 DEFAULT_MIN_SHARE = 25   # % of a full building's reach a further building must add
 FULL_PERCENTILE = 90     # "a full building" reaches what 90% of the open positions don't exceed
+ACCESS_MAX = 12          # cells an access street may run from a slot building to the street network
+
+
+@dataclass
+class SlotSite:
+    """A position a slot building (Rock Tomb on a mountain slot) can take: fixed by the
+    island, so the planner only chooses which slots to use."""
+    key: tuple               # (rotation, i, j, fw, fh): its bounding cells, as in PublicPlan.buildings
+    anchor: tuple            # canvas (grid_x, grid_y)
+    cells: list              # the cells it stands on
+    fixed: bool = True       # an always-spawning slot (False: the map generator may leave it out)
 
 
 @dataclass
@@ -54,6 +66,7 @@ class StreetModel:
     diagonal: bool = False   # cells are 45° diamonds (see the module doc)
     s0: int = 0              # 45°: s and d of cell (0, 0)
     d0: int = 0
+    slots: Optional[list] = None   # SlotSite list: the building stands only on these (slot buildings)
 
     @property
     def h(self) -> int:
@@ -113,6 +126,9 @@ def cell_polygon(model: StreetModel, i0, j0, i1, j1) -> list:
 
 def building_anchor(model: StreetModel, i, j, fw, fh) -> tuple:
     """Canvas anchor (grid_x, grid_y) of a building occupying cells [i, i+fw) × [j, j+fh)."""
+    for site in getattr(model, 'slots', None) or ():
+        if site.key[1:] == (i, j, fw, fh):
+            return site.anchor
     if not model.diagonal:
         return i, j
     cs = model.s0 + i + fw / 2
@@ -201,6 +217,7 @@ class Network:
 
     def __init__(self, model: StreetModel, helper: np.ndarray, helper_cost: int):
         self.model = model
+        self.helper_cost = helper_cost
         n_helper = int(helper.max()) + 1 if helper.size and helper.max() >= 0 else 0
         raw = np.where(model.streets >= 0, model.streets.astype(np.int64) + n_helper, helper)
         road = raw >= 0
@@ -260,8 +277,9 @@ class Network:
         self.access = np.array(access, dtype=np.int32)    # access[k, t]: a nearest street of t (n = none)
         self.total = len(ty)
 
-    def reach(self, starts, blocked: frozenset = frozenset()) -> np.ndarray:
-        """Streets within street range of the start streets (bool, length n + 1)."""
+    def reach(self, starts, blocked: frozenset = frozenset(), extra: Optional[dict] = None) -> np.ndarray:
+        """Streets within street range of the start streets (bool, length n + 1).  extra:
+        range units already used before a start street (a slot building's access street)."""
         budget = int(round(self.model.street_range * UNITS_PER_PIECE))
         cost, adj = self.cost, self.adj
         dist = {}
@@ -269,7 +287,7 @@ class Network:
         for s in starts:
             if s in blocked:
                 continue
-            c = cost[s]
+            c = cost[s] + (extra or {}).get(s, 0)
             if c <= budget and c < dist.get(s, budget + 1):
                 dist[s] = c
                 heap.append((c, s))
@@ -311,6 +329,69 @@ class Network:
     def housing_under(self, x, y, fw, fh) -> np.ndarray:
         part = self.target_index[y:y + fh, x:x + fw]
         return part[part >= 0]
+
+    def _at(self, grid, cells) -> np.ndarray:
+        h, w = grid.shape
+        pts = [(x, y) for x, y in cells if 0 <= x < w and 0 <= y < h]
+        if not pts:
+            return np.zeros(0, dtype=np.int32)
+        xs, ys = np.array(pts).T
+        part = grid[ys, xs]
+        return np.unique(part[part >= 0])
+
+    def under_cells(self, cells) -> list:
+        return self._at(self.ids, cells).tolist()
+
+    def housing_under_cells(self, cells) -> np.ndarray:
+        return self._at(self.target_index, cells)
+
+    def slot_access(self, cells, blocked: frozenset = frozenset()) -> tuple:
+        """A slot building on the mountain needs a street to its edge: the nearest streets
+        it reaches over free land, with the range units the access street uses
+        ({street id: units}), and the access street's cells.  Empty if none is in reach."""
+        model = self.model
+        cellset = set(cells)
+        h, w = self.ids.shape
+        width = model.street_width
+        steps, parent = {}, {}
+        hits = {}                   # street id -> (free cells crossed, last free cell or None)
+        queue = deque()
+
+        def visit(x, y, k, prev):
+            if (x, y) in cellset or not (0 <= x < w and 0 <= y < h):
+                return
+            sid = int(self.ids[y, x])
+            if sid >= 0:
+                if sid not in blocked and sid not in hits:
+                    hits[sid] = (k, prev)
+            elif model.road_ok[y, x] and (x, y) not in steps and k < ACCESS_MAX:
+                steps[(x, y)] = k + 1
+                parent[(x, y)] = prev
+                queue.append((x, y))
+
+        for x, y in cells:
+            for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                visit(nx, ny, 0, None)
+        while queue:
+            x, y = queue.popleft()
+            if hits and steps[(x, y)] > min(k for k, _p in hits.values()):
+                break
+            for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                visit(nx, ny, steps[(x, y)], (x, y))
+        if not hits:
+            return {}, []
+        kmin = min(k for k, _p in hits.values())
+        found = {sid: int(math.ceil(k / width)) * self.helper_cost for sid, (k, _p) in hits.items() if k == kmin}
+        end = next(p for k, p in hits.values() if k == kmin)
+        path = []
+        while end is not None:
+            path.append(end)
+            end = parent.get(end)
+        if path and width > 1:      # a 45° street is two cells wide
+            path = sorted({(x + dx, y + dy) for x, y in path for dx in (0, 1) for dy in (0, 1)
+                           if (x + dx, y + dy) not in cellset and 0 <= x + dx < w and 0 <= y + dy < h
+                           and model.road_ok[y + dy, x + dx]})
+        return found, path
 
 
 def _rect_cells(x, y, fw, fh) -> list:
@@ -405,6 +486,8 @@ def plan_public(model: StreetModel, spec: GridSpec, budget: float = 6.0, min_sha
     """Reach as much housing as possible with as few buildings as possible: every
     building must add at least min_share % of what a building reaches on open ground.
     start (a previous plan's buildings) continues improving it."""
+    if getattr(model, 'slots', None) is not None:
+        return plan_slots(model, spec, min_share, stop, progress)
     rng = random.Random(seed)
     t0 = time.monotonic()
     deadline = t0 + budget
@@ -559,6 +642,61 @@ def plan_public(model: StreetModel, spec: GridSpec, budget: float = 6.0, min_sha
     return plan
 
 
+def _slot_site(model: StreetModel, b) -> Optional[SlotSite]:
+    for site in getattr(model, 'slots', None) or ():
+        if site.key[1:] == tuple(b[1:]):
+            return site
+    return None
+
+
+def plan_slots(model: StreetModel, spec: GridSpec, min_share: float = DEFAULT_MIN_SHARE,
+               stop: Callable[[], bool] = lambda: False,
+               progress: Callable[[str, float], None] = lambda msg, frac: None) -> PublicPlan:
+    """Slot buildings: which of the island's free slots to use so that they reach the most
+    housing, each over a short access street to the helper grid.  A slot must add at
+    least min_share % of what the best-placed slots reach.  Always-spawning (fixed) slots
+    are used first; random slots only add what those can't reach (on a savegame island
+    only its real slots are left, all fixed)."""
+    net = make_network(model, spec)
+    existing = np.zeros(net.total, dtype=bool)
+    for cells in model.sources:
+        starts = net.streets_around(cells)
+        if starts:
+            existing[net.covered_by(net.reach(starts))] = True
+    pool = []
+    for k, site in enumerate(model.slots):
+        if stop():
+            break
+        progress(f"Measuring the street range of {len(model.slots)} positions…", 0.9 * k / max(1, len(model.slots)))
+        blocked = frozenset(net.under_cells(site.cells))
+        found, _path = net.slot_access(site.cells, blocked)
+        if found:
+            cover = np.setdiff1d(net.covered_by(net.reach(list(found), blocked, found)),
+                                 net.housing_under_cells(site.cells), assume_unique=True)
+            if len(cover):
+                pool.append((site, cover))
+    full = int(np.percentile([len(c) for _s, c in pool], FULL_PERCENTILE)) if pool else 0
+    min_new = max(1, int(math.ceil(full * min_share / 100)))
+    reached = existing.copy()
+    chosen = []
+    for fixed in (True, False):
+        group = [(s, c) for s, c in pool if s.fixed == fixed]
+        while group and not stop():
+            gains = [int(np.count_nonzero(~reached[c])) for _s, c in group]
+            best = int(np.argmax(gains))
+            if gains[best] < min_new:
+                break
+            site, cover = group.pop(best)
+            chosen.append(site)
+            reached[cover] = True
+    plan = evaluate(model, spec, [site.key for site in chosen], net)
+    while plan.buildings and min(plan.gains) < min_new:
+        weakest = plan.gains.index(min(plan.gains))
+        plan = evaluate(model, spec, plan.buildings[:weakest] + plan.buildings[weakest + 1:], net)
+    plan.full = full
+    return plan
+
+
 def evaluate(model: StreetModel, spec: GridSpec, buildings: list, net: Optional[Network] = None) -> PublicPlan:
     """Exact result of a plan: all new buildings take their cells out of the streets and
     the housing together, then each one's street range is measured."""
@@ -566,20 +704,32 @@ def evaluate(model: StreetModel, spec: GridSpec, buildings: list, net: Optional[
         net = make_network(model, spec)
     blocked = set()
     under = np.zeros(net.total, dtype=bool)
-    for _rot, x, y, fw, fh in buildings:
-        blocked.update(net.under(x, y, fw, fh))
-        under[net.housing_under(x, y, fw, fh)] = True
+    sites = [_slot_site(model, b) for b in buildings]
+    for (_rot, x, y, fw, fh), site in zip(buildings, sites):
+        if site is not None:
+            blocked.update(net.under_cells(site.cells))
+            under[net.housing_under_cells(site.cells)] = True
+        else:
+            blocked.update(net.under(x, y, fw, fh))
+            under[net.housing_under(x, y, fw, fh)] = True
     blocked = frozenset(blocked)
+    paths = []
     existing = np.zeros(net.total, dtype=bool)
     for cells in model.sources:
         starts = net.streets_around(cells)
         if starts:
             existing[net.covered_by(net.reach(starts, blocked))] = True
     per = []
-    for _rot, x, y, fw, fh in buildings:
-        starts = net.streets_around(_rect_cells(x, y, fw, fh))
+    for (_rot, x, y, fw, fh), site in zip(buildings, sites):
         cov = np.zeros(net.total, dtype=bool)
-        cov[net.covered_by(net.reach(starts, blocked))] = True
+        if site is not None:
+            found, path = net.slot_access(site.cells, blocked)
+            paths.append(path)
+            if found:
+                cov[net.covered_by(net.reach(list(found), blocked, found))] = True
+        else:
+            starts = net.streets_around(_rect_cells(x, y, fw, fh))
+            cov[net.covered_by(net.reach(starts, blocked))] = True
         per.append(cov & ~under)
     existing &= ~under
     covered = existing.copy()
@@ -598,8 +748,12 @@ def evaluate(model: StreetModel, spec: GridSpec, buildings: list, net: Optional[
     housing_mask[net.tiles_y, net.tiles_x] = ~under
     covered_mask[net.tiles_y, net.tiles_x] = covered
     streets = helper_streets(model, spec) >= 0
-    for _rot, x, y, fw, fh in buildings:
-        streets[y:y + fh, x:x + fw] = False
+    for (_rot, x, y, fw, fh), site in zip(buildings, sites):
+        if site is None:
+            streets[y:y + fh, x:x + fw] = False
+    for path in paths:          # the slot buildings' access streets
+        for x, y in path:
+            streets[y, x] = True
     return PublicPlan(buildings=list(buildings), covered=int(covered.sum()), existing=int(existing.sum()),
                       total=int((~under).sum()), gains=gains, covered_mask=covered_mask,
                       housing_mask=housing_mask, streets=streets)

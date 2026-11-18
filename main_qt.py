@@ -24,6 +24,7 @@ from qt_panels import LayoutInfoPanel, BuildingInfoPanel
 from qt_dialogs import (LanguageDialog, IslandPickerDialog, IslandSwitcherDialog, LoadingDialog,
                         SavegameImportDialog, StampExportDialog, ask_export_png, ask_load_layout,
                         ask_save_layout, ensure_tools)
+from i18n import set_language, tr
 
 APP_TITLE = "Anno 117 Layout Tool" + f' v{_version.__VERSION__}'
 WINDOW_MIN_W = 1440
@@ -46,6 +47,7 @@ class QtApp(QMainWindow):
         # Load / init settings
         self.settings = load_settings()
         self.language: str = self.settings.get('language', 'english')
+        set_language(self.language)
         self.export_include_info = BoolVar(self.settings.get('export_include_info', False))
 
         # Pre-load data
@@ -58,6 +60,7 @@ class QtApp(QMainWindow):
         if self.settings.get('first_run', True):
             lang = LanguageDialog.ask(self, self.language)
             self.language = lang
+            set_language(lang)
             self.settings['language'] = lang
             self.settings['first_run'] = False
             save_settings(self.settings)
@@ -158,65 +161,66 @@ class QtApp(QMainWindow):
         cw = self.canvas_widget
         mb = self.menuBar()
 
-        m = mb.addMenu("File")
-        self._action(m, "New Layout", self._new_layout, "Ctrl+N")
-        self._action(m, "Open Layout…", self._open_layout, "Ctrl+O")
-        self._action(m, "Save Layout", self._save_layout, "Ctrl+S")
-        self._action(m, "Save Layout As…", self._save_layout_as)
+        m = mb.addMenu(tr("File"))
+        self._action(m, tr("New Layout"), self._new_layout, "Ctrl+N")
+        self._action(m, tr("Open Layout…"), self._open_layout, "Ctrl+O")
+        self._action(m, tr("Save Layout"), self._save_layout, "Ctrl+S")
+        self._action(m, tr("Save Layout As…"), self._save_layout_as)
         m.addSeparator()
-        self._action(m, "Import Savegame…", self._import_savegame, "Ctrl+G")
-        self._switch_action = self._action(m, "Switch Savegame Island…", self._switch_savegame_island,
+        self._action(m, tr("Import Savegame…"), self._import_savegame, "Ctrl+G")
+        self._switch_action = self._action(m, tr("Switch Savegame Island…"), self._switch_savegame_island,
                                            enabled=False)
         m.addSeparator()
-        self._action(m, "Load Island…", self._load_island, "Ctrl+I")
-        self._action(m, "Clear Island", self._clear_island)
+        self._action(m, tr("Load Island…"), self._load_island, "Ctrl+I")
+        self._action(m, tr("Clear Island"), self._clear_island)
         m.addSeparator()
-        self._action(m, "Export as PNG…", self._export_png)
-        self._action(m, "Save Selection as Stamp…", lambda: self.stamp_action('export'))
+        self._action(m, tr("Export as PNG…"), self._export_png)
+        self._action(m, tr("Save Selection as Stamp…"), lambda: self.stamp_action('export'))
         m.addSeparator()
-        self._action(m, "Exit", self.close)
+        self._action(m, tr("Exit"), self.close)
 
-        m = mb.addMenu("Edit")
-        self._action(m, "Undo", cw.undo, "Ctrl+Z")
-        self._action(m, "Redo", cw.redo, "Ctrl+Y")
+        m = mb.addMenu(tr("Edit"))
+        self._action(m, tr("Undo"), cw.undo, "Ctrl+Z")
+        self._action(m, tr("Redo"), cw.redo, "Ctrl+Y")
         m.addSeparator()
-        self._action(m, "Select All", lambda: cw._on_select_all(None), "Ctrl+A")
-        self._action(m, "Delete Selected", cw.delete_selected, "Delete")
-        self._action(m, "Clear All", cw.clear_all)
+        self._action(m, tr("Select All"), lambda: cw._on_select_all(None), "Ctrl+A")
+        self._action(m, tr("Delete Selected"), cw.delete_selected, "Delete")
+        self._action(m, tr("Clear All"), cw.clear_all)
         m.addSeparator()
-        self._action(m, "Rotate Layout 90° CW", lambda: cw.rotate_layout(90), "PgDn")
-        self._action(m, "Rotate Layout 90° CCW", lambda: cw.rotate_layout(-90), "PgUp")
+        self._action(m, tr("Rotate Layout 90° CW"), lambda: cw.rotate_layout(90), "PgDn")
+        self._action(m, tr("Rotate Layout 90° CCW"), lambda: cw.rotate_layout(-90), "PgUp")
 
-        m = mb.addMenu("View")
-        self._action(m, "Fit Layout to View", cw.fit_view, "Home")
+        m = mb.addMenu(tr("View"))
+        self._action(m, tr("Fit Layout to View"), cw.fit_view, "Home")
         m.addSeparator()
-        self._check(m, "Light Mode", cw.light_mode, cw._redraw)
-        self._check(m, "Show 45° Grid", cw.show_45_grid, cw._redraw)
-        self._check(m, "Show Building Slots", cw.show_slots, cw._redraw)
-        self._check(m, "Show Watered/Drained Area", cw.show_water_area, cw._redraw)
+        self._check(m, tr("Light Mode"), cw.light_mode, cw._redraw)
+        self._check(m, tr("Show 45° Grid"), cw.show_45_grid, cw._redraw)
+        self._check(m, tr("Show Building Slots"), cw.show_slots, cw._redraw)
+        self._check(m, tr("Show Watered/Drained Area"), cw.show_water_area, cw._redraw)
         m.addSeparator()
-        self._check(m, "Roads/Channels: Show Outline", cw.road_show_outline, cw._redraw)
-        self._check(m, "Roads/Channels: Show Icons", cw.road_show_icon, cw._redraw)
-        self._check(m, "Modules: Show Icons", cw.module_show_icon, cw._redraw)
+        self._check(m, tr("Roads/Channels: Show Outline"), cw.road_show_outline, cw._redraw)
+        self._check(m, tr("Roads/Channels: Show Icons"), cw.road_show_icon, cw._redraw)
+        self._check(m, tr("Modules: Show Icons"), cw.module_show_icon, cw._redraw)
         m.addSeparator()
-        self._check(m, "Roads/Channels: Straight Line Tool", cw.line_mode)
-        self._check(m, "Modules/Fields: Rectangle Fill Tool", cw.module_rect_mode)
+        self._check(m, tr("Roads/Channels: Straight Line Tool"), cw.line_mode)
+        self._check(m, tr("Modules/Fields: Rectangle Fill Tool"), cw.module_rect_mode)
         m.addSeparator()
-        self._check(m, "PNG Export: Include Info Panel", self.export_include_info,
+        self._check(m, tr("PNG Export: Include Info Panel"), self.export_include_info,
                     self._save_export_info_setting)
 
-        m = mb.addMenu("Island")
-        self._action(m, "Villa && Officia Planner…", self._villa_planner)
-        self._action(m, "Depot Planner…", self._depot_planner)
-        self._action(m, "Public Building Planner…", self._public_planner)
-        self._action(m, "Marsh Drainage Planner…", lambda: self._water_planner('drainage'))
-        self._action(m, "Watering Planner…", lambda: self._water_planner('watering'))
+        m = mb.addMenu(tr("Island"))
+        self._action(m, tr("Villa && Officia Planner…"), self._villa_planner)
+        self._action(m, tr("Depot Planner…"), self._depot_planner)
+        self._action(m, tr("Public Building Planner…"), self._public_planner)
+        self._action(m, tr("Aqueduct Planner…"), self._aqueduct_planner)
+        self._action(m, tr("Marsh Drainage Planner…"), lambda: self._water_planner('drainage'))
+        self._action(m, tr("Watering Planner…"), lambda: self._water_planner('watering'))
 
-        m = mb.addMenu("Settings")
-        self._action(m, "Change Language…", self._change_language)
-        self._action(m, "External Tools…", self._external_tools)
+        m = mb.addMenu(tr("Settings"))
+        self._action(m, tr("Change Language…"), self._change_language)
+        self._action(m, tr("External Tools…"), self._external_tools)
         m.addSeparator()
-        self._action(m, "Reset Building Colours…", self._reset_building_colors)
+        self._action(m, tr("Reset Building Colours…"), self._reset_building_colors)
 
     def _setup_bindings(self):
         cw = self.canvas_widget
@@ -255,7 +259,7 @@ class QtApp(QMainWindow):
             self.dirty = False
             self.setWindowTitle(f"{APP_TITLE} – {os.path.basename(path)}")
         except Exception as e:
-            QMessageBox.critical(self, "Load Error", f"Failed to load layout:\n{e}")
+            QMessageBox.critical(self, tr("Load Error"), tr(f"Failed to load layout:\n{e}"))
 
     def _save_layout(self):
         if not self._current_path:
@@ -276,7 +280,7 @@ class QtApp(QMainWindow):
                 json.dump(self.canvas_widget.get_layout_dict(), f, indent=2)
             self.dirty = False
         except Exception as e:
-            QMessageBox.critical(self, "Save Error", f"Failed to save layout:\n{e}")
+            QMessageBox.critical(self, tr("Save Error"), tr(f"Failed to save layout:\n{e}"))
 
     def _save_export_info_setting(self):
         self.settings['export_include_info'] = self.export_include_info.get()
@@ -286,8 +290,8 @@ class QtApp(QMainWindow):
         from qt_planner import VillaPlannerDialog
         cw = self.canvas_widget
         if not cw.planner_guids():
-            QMessageBox.information(self, "Villa & Officia Planner",
-                                    "Load an island first (File ▸ Load Island or Import Savegame).")
+            QMessageBox.information(self, tr("Villa & Officia Planner"),
+                                    tr("Load an island first (File ▸ Load Island or Import Savegame)."))
             return
         if cw._pick_callback is not None:
             cw.cancel_build_mode()      # the planner hidden for a pick comes back
@@ -300,11 +304,11 @@ class QtApp(QMainWindow):
         from qt_planner import DepotPlannerDialog
         cw = self.canvas_widget
         if not cw.depot_guid():
-            QMessageBox.information(self, "Depot Planner",
-                                    "Load an island first (File ▸ Load Island or Import Savegame).")
+            QMessageBox.information(self, tr("Depot Planner"),
+                                    tr("Load an island first (File ▸ Load Island or Import Savegame)."))
             return
         if not cw.depot_planner_available():
-            QMessageBox.information(self, "Depot Planner", "The Depot Planner isn't available on Aegyptus islands.")
+            QMessageBox.information(self, tr("Depot Planner"), tr("The Depot Planner isn't available on Aegyptus islands."))
             return
         if self._depot_dialog is None or not self._depot_dialog.isVisible():
             self._depot_dialog = DepotPlannerDialog(self, cw)
@@ -315,24 +319,47 @@ class QtApp(QMainWindow):
         from qt_planner import PublicPlannerDialog
         cw = self.canvas_widget
         if not cw.planner_guids():
-            QMessageBox.information(self, "Public Building Planner",
-                                    "Load an island first (File ▸ Load Island or Import Savegame).")
+            QMessageBox.information(self, tr("Public Building Planner"),
+                                    tr("Load an island first (File ▸ Load Island or Import Savegame)."))
             return
         if self._public_dialog is None or not self._public_dialog.isVisible():
             self._public_dialog = PublicPlannerDialog(self, cw)
         self._public_dialog.show()
         self._public_dialog.raise_()
 
+    def _aqueduct_planner(self):
+        """Latium / Albion: the Public Building Planner on the Aqueduct Cistern, which adds
+        the aqueducts and Aqueduct Sources on mine slots to its plan."""
+        from canvas_widget import ROMAN_AQUEDUCT_SETS
+        from qt_planner import PublicPlannerDialog
+        cw = self.canvas_widget
+        if not cw.planner_guids():
+            QMessageBox.information(self, tr("Aqueduct Planner"),
+                                    tr("Load an island first (File ▸ Load Island or Import Savegame)."))
+            return
+        offered = {g for g, _r in cw.public_planner_buildings()}
+        guid = next((g for g in ROMAN_AQUEDUCT_SETS if g in offered), None)
+        if guid is None:
+            QMessageBox.information(self, tr("Aqueduct Planner"),
+                                    tr("The Aqueduct Planner works on Latium and Albion islands "
+                                    "(on Aegyptus, use the Watering Planner)."))
+            return
+        if self._public_dialog is not None and self._public_dialog.isVisible():
+            self._public_dialog.close()
+        self._public_dialog = PublicPlannerDialog(self, cw, building=guid)
+        self._public_dialog.show()
+        self._public_dialog.raise_()
+
     def _water_planner(self, kind: str):
         from qt_planner import WaterPlannerDialog
         cw = self.canvas_widget
-        title = "Marsh Drainage Planner" if kind == 'drainage' else "Watering Planner"
+        title = tr("Marsh Drainage Planner") if kind == 'drainage' else tr("Watering Planner")
         if cw.water_planner_kind() is None:
-            QMessageBox.information(self, title, "Load an island first (File ▸ Load Island or Import Savegame).")
+            QMessageBox.information(self, title, tr("Load an island first (File ▸ Load Island or Import Savegame)."))
             return
         if cw.water_planner_kind() != kind:
-            QMessageBox.information(self, title, "The Marsh Drainage Planner works on Albion islands, "
-                                                 "the Watering Planner on Aegyptus islands.")
+            QMessageBox.information(self, title, tr("The Marsh Drainage Planner works on Albion islands, "
+                                                 "the Watering Planner on Aegyptus islands."))
             return
         if self._water_dialog is None or not self._water_dialog.isVisible() or self._water_dialog.kind != kind:
             if self._water_dialog is not None:
@@ -350,7 +377,7 @@ class QtApp(QMainWindow):
     def _load_island(self):
         names = self.dm.get_settable_island_names()
         if not names:
-            QMessageBox.information(self, "Load Island", "No island data found.\nRun extract_islands.py first.")
+            QMessageBox.information(self, tr("Load Island"), tr("No island data found.\nRun extract_islands.py first."))
             return
         name = IslandPickerDialog.ask(self, names)
         if name:
@@ -391,12 +418,12 @@ class QtApp(QMainWindow):
             imports = stamps.stamp_to_imports(data, self.dm)
         except Exception as exc:
             QApplication.restoreOverrideCursor()
-            QMessageBox.critical(self, "Stamp", f"Could not read stamp '{entry.name}':\n{exc}")
+            QMessageBox.critical(self, tr("Stamp"), tr(f"Could not read stamp '{entry.name}':\n{exc}"))
             return
         QApplication.restoreOverrideCursor()
         self.build_menu._close_all_popups()
         if not self.canvas_widget.start_stamp_placement(imports):
-            QMessageBox.information(self, "Stamp", f"Stamp '{entry.name}' contains nothing the layout tool knows.")
+            QMessageBox.information(self, tr("Stamp"), tr(f"Stamp '{entry.name}' contains nothing the layout tool knows."))
 
     def stamp_action(self, action: str) -> None:
         if action == 'reload':
@@ -406,7 +433,7 @@ class QtApp(QMainWindow):
         elif action == 'export':
             pbs = self.canvas_widget.get_selected_buildings()
             if not pbs:
-                QMessageBox.information(self, "Save as Stamp", "Select the buildings to store in the stamp first.")
+                QMessageBox.information(self, tr("Save as Stamp"), tr("Select the buildings to store in the stamp first."))
                 return
             self.build_menu._close_all_popups()
             StampExportDialog(self, pbs).exec()
@@ -451,7 +478,7 @@ class QtApp(QMainWindow):
         try:
             savegame = os.path.basename(getattr(self, '_savegame_file', '') or '')
             self.canvas_widget.import_savegame_island(
-                island, f"from savegame: {savegame}" if savegame else "from savegame",
+                island, tr(f"from savegame: {savegame}") if savegame else tr("from savegame"),
                 phase=dlg.phase, progress=dlg.progress)
             self.dirty = True
         finally:
@@ -463,10 +490,16 @@ class QtApp(QMainWindow):
         lang = LanguageDialog.ask(self, self.language)
         if lang != self.language:
             self.language = lang
+            set_language(lang)
             self.settings['language'] = lang
             save_settings(self.settings)
             self.build_menu.update_language()
             self.canvas_widget._notify_selection()
+            self.menuBar().clear()
+            self._build_menu_bar()
+            QMessageBox.information(self, tr("Change Language…").rstrip("…"),
+                                    tr("Building names and the menus use the new language now. "
+                                       "Restart the tool to show all its texts in it."))
 
     def _external_tools(self):
         """Show where RdaConsole / FileDBReader are taken from; locate or download them."""
@@ -477,7 +510,7 @@ class QtApp(QMainWindow):
 
     def _reset_building_colors(self):
         if not (self.dm.building_color_overrides or self.dm.category_color_overrides):
-            QMessageBox.information(self, "Reset Building Colours", "No custom building colours are set.")
+            QMessageBox.information(self, tr("Reset Building Colours"), tr("No custom building colours are set."))
             return
         if QMessageBox.question(self, "Reset Building Colours",
                                 "Reset all custom building colours to their defaults?") != QMessageBox.Yes:

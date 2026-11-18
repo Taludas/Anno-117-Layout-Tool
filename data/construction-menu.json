@@ -7132,6 +7132,24 @@
                     "simplified_chinese": "​奇异​之​门",
                     "traditional_chinese": "​奇異​大門"
                   }
+                },
+                {
+                  "type": "building",
+                  "guid": 149831,
+                  "name": {
+                    "english": "Sylvan Mausoleum",
+                    "german": "Naturverbundenes Mausoleum",
+                    "spanish": "Mausoleo silvano",
+                    "french": "Mausolée sylvestre",
+                    "italian": "Mausoleo Silvano",
+                    "japanese": "​シルヴァン​の​霊廟",
+                    "korean": "​숲속 ​묘",
+                    "polish": "Mauzoleum Sylwiuszów",
+                    "brazilian": "Mausoléu Silvestre",
+                    "russian": "Лесной мавзолей",
+                    "simplified_chinese": "​森林​陵​寝",
+                    "traditional_chinese": "​林間​陵墓"
+                  }
                 }
               ]
             },
@@ -10350,6 +10368,24 @@
                     "russian": "Обелиск строителя",
                     "simplified_chinese": "​建造​者​方尖碑",
                     "traditional_chinese": "​建築​工人​方尖碑"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 149831,
+                  "name": {
+                    "english": "Sylvan Mausoleum",
+                    "german": "Naturverbundenes Mausoleum",
+                    "spanish": "Mausoleo silvano",
+                    "french": "Mausolée sylvestre",
+                    "italian": "Mausoleo Silvano",
+                    "japanese": "​シルヴァン​の​霊廟",
+                    "korean": "​숲속 ​묘",
+                    "polish": "Mauzoleum Sylwiuszów",
+                    "brazilian": "Mausoléu Silvestre",
+                    "russian": "Лесной мавзолей",
+                    "simplified_chinese": "​森林​陵​寝",
+                    "traditional_chinese": "​林間​陵墓"
                   }
                 }
               ]
@@ -17755,6 +17791,24 @@
                     "simplified_chinese": "​奇异​之​门",
                     "traditional_chinese": "​奇異​大門"
                   }
+                },
+                {
+                  "type": "building",
+                  "guid": 149831,
+                  "name": {
+                    "english": "Sylvan Mausoleum",
+                    "german": "Naturverbundenes Mausoleum",
+                    "spanish": "Mausoleo silvano",
+                    "french": "Mausolée sylvestre",
+                    "italian": "Mausoleo Silvano",
+                    "japanese": "​シルヴァン​の​霊廟",
+                    "korean": "​숲속 ​묘",
+                    "polish": "Mauzoleum Sylwiuszów",
+                    "brazilian": "Mausoléu Silvestre",
+                    "russian": "Лесной мавзолей",
+                    "simplified_chinese": "​森林​陵​寝",
+                    "traditional_chinese": "​林間​陵墓"
+                  }
                 }
               ]
             },
@@ -20974,6 +21028,24 @@
                     "simplified_chinese": "​建造​者​方尖碑",
                     "traditional_chinese": "​建築​工人​方尖碑"
                   }
+                },
+                {
+                  "type": "building",
+                  "guid": 149831,
+                  "name": {
+                    "english": "Sylvan Mausoleum",
+                    "german": "Naturverbundenes Mausoleum",
+                    "spanish": "Mausoleo silvano",
+                    "french": "Mausolée sylvestre",
+                    "italian": "Mausoleo Silvano",
+                    "japanese": "​シルヴァン​の​霊廟",
+                    "korean": "​숲속 ​묘",
+                    "polish": "Mauzoleum Sylwiuszów",
+                    "brazilian": "Mausoléu Silvestre",
+                    "russian": "Лесной мавзолей",
+                    "simplified_chinese": "​森林​陵​寝",
+                    "traditional_chinese": "​林間​陵墓"
+                  }
                 }
               ]
             }
@@ -21305,7 +21377,7 @@
                 "guid": 152390,
                 "name": {
                   "english": "Farcer",
-                  "german": "Gänsebräter",
+                  "german": "Garküche",
                   "spanish": "Obrador de farsa",
                   "french": "Charcutier",
                   "italian": "Farcitore",
@@ -28797,6 +28869,24 @@
                     "simplified_chinese": "​奇异​之​门",
                     "traditional_chinese": "​奇異​大門"
                   }
+                },
+                {
+                  "type": "building",
+                  "guid": 149831,
+                  "name": {
+                    "english": "Sylvan Mausoleum",
+                    "german": "Naturverbundenes Mausoleum",
+                    "spanish": "Mausoleo silvano",
+                    "french": "Mausolée sylvestre",
+                    "italian": "Mausoleo Silvano",
+                    "japanese": "​シルヴァン​の​霊廟",
+                    "korean": "​숲속 ​묘",
+                    "polish": "Mauzoleum Sylwiuszów",
+                    "brazilian": "Mausoléu Silvestre",
+                    "russian": "Лесной мавзолей",
+                    "simplified_chinese": "​森林​陵​寝",
+                    "traditional_chinese": "​林間​陵墓"
+                  }
                 }
               ]
             },
@@ -32015,6 +32105,24 @@
                     "russian": "Обелиск строителя",
                     "simplified_chinese": "​建造​者​方尖碑",
                     "traditional_chinese": "​建築​工人​方尖碑"
+                  }
+                },
+                {
+                  "type": "building",
+                  "guid": 149831,
+                  "name": {
+                    "english": "Sylvan Mausoleum",
+                    "german": "Naturverbundenes Mausoleum",
+                    "spanish": "Mausoleo silvano",
+                    "french": "Mausolée sylvestre",
+                    "italian": "Mausoleo Silvano",
+                    "japanese": "​シルヴァン​の​霊廟",
+                    "korean": "​숲속 ​묘",
+                    "polish": "Mauzoleum Sylwiuszów",
+                    "brazilian": "Mausoléu Silvestre",
+                    "russian": "Лесной мавзолей",
+                    "simplified_chinese": "​森林​陵​寝",
+                    "traditional_chinese": "​林間​陵墓"
                   }
                 }
               ]

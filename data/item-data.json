@@ -5464,11 +5464,16 @@
         },
         "BuildingUpgrade": {
           "AdditionalAttributes": {
+            "Money": {
+              "AmountOrPercent": 15.0
+            },
             "Population": {
               "AmountOrPercent": 10.0
+            },
+            "Prestige": {
+              "AmountOrPercent": 20.0
             }
-          },
-          "AdditionalFunctionalEffect": 156182
+          }
         }
       },
       "sourceCategory": "Item",
@@ -5498,11 +5503,16 @@
         },
         "BuildingUpgrade": {
           "AdditionalAttributes": {
+            "Money": {
+              "AmountOrPercent": 20.0
+            },
             "Population": {
               "AmountOrPercent": 15.0
+            },
+            "Prestige": {
+              "AmountOrPercent": 20.0
             }
-          },
-          "AdditionalFunctionalEffect": 156184
+          }
         }
       },
       "sourceCategory": "Item",
@@ -10028,18 +10038,18 @@
       "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_48.png",
       "infoDescription": null,
       "name": {
-        "brazilian": "Hana Lector, promulgadora de perspectivas",
-        "english": "Hana Lector, Promulgator of Perspectives",
-        "french": "Hana Lector, propagatrice de perspectives",
-        "german": "Hana Lector, Verkünderin von Perspektiven",
-        "italian": "Hana Lector, promulgatrice di prospettive",
-        "japanese": "​ハナ・​レ​ク​ター、​視点​の​提唱​者",
-        "korean": "​하나 ​렉터, ​관점의 ​전파자",
-        "polish": "Hana Lector, Głosicielka Poglądów",
-        "russian": "Гана Лектор, Глас Объективности",
-        "simplified_chinese": "​朗读​者​哈​娜，​观点​传播​者",
-        "spanish": "Hana Lector, promulgadora de perspectivas",
-        "traditional_chinese": "​「觀點​宣揚​者」​哈​娜．​萊​克​特"
+        "brazilian": "Hanus Lector, promulgador de perspectivas",
+        "english": "Hanus Lector, Promulgator of Perspectives",
+        "french": "Hanibus Lector, propagateur de perspectives",
+        "german": "Hanus Lector, Verkünder von Perspektiven",
+        "italian": "Hanus Lector, promulgatore di prospettive",
+        "japanese": "​ハヌス・​レ​ク​ター、​視点​の​提唱​者",
+        "korean": "​하누스 ​렉터, ​관점의 ​전파자",
+        "polish": "Hanus Lector, Głosiciel Poglądów",
+        "russian": "Ган Лектор, Глас Объективности",
+        "simplified_chinese": "​朗读​者​哈​努​斯，​观点​传播​者",
+        "spanish": "Hanus Lector, promulgador de perspectivas",
+        "traditional_chinese": "​「觀點​宣揚​者」​哈​努​斯．​萊​克​特"
       },
       "properties": {
         "Buff": {
@@ -10109,18 +10119,18 @@
       "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_48.png",
       "infoDescription": null,
       "name": {
-        "brazilian": "Hana Lector, promulgadora de perspectivas",
-        "english": "Hana Lector, Promulgator of Perspectives",
-        "french": "Hana Lector, propagatrice de perspectives",
-        "german": "Hana Lector, Verkünderin von Perspektiven",
-        "italian": "Hana Lector, promulgatrice di prospettive",
-        "japanese": "​ハナ・​レ​ク​ター、​視点​の​提唱​者",
-        "korean": "​하나 ​렉터, ​관점의 ​전파자",
-        "polish": "Hana Lector, Głosicielka Poglądów",
-        "russian": "Гана Лектор, Глас Объективности",
-        "simplified_chinese": "​朗读​者​哈​娜，​观点​传播​者",
-        "spanish": "Hana Lector, promulgadora de perspectivas",
-        "traditional_chinese": "​「觀點​宣揚​者」​哈​娜．​萊​克​特"
+        "brazilian": "Hanus Lector, promulgador de perspectivas",
+        "english": "Hanus Lector, Promulgator of Perspectives",
+        "french": "Hanibus Lector, propagateur de perspectives",
+        "german": "Hanus Lector, Verkünder von Perspektiven",
+        "italian": "Hanus Lector, promulgatore di prospettive",
+        "japanese": "​ハヌス・​レ​ク​ター、​視点​の​提唱​者",
+        "korean": "​하누스 ​렉터, ​관점의 ​전파자",
+        "polish": "Hanus Lector, Głosiciel Poglądów",
+        "russian": "Ган Лектор, Глас Объективности",
+        "simplified_chinese": "​朗读​者​哈​努​斯，​观点​传播​者",
+        "spanish": "Hanus Lector, promulgador de perspectivas",
+        "traditional_chinese": "​「觀點​宣揚​者」​哈​努​斯．​萊​克​特"
       },
       "properties": {
         "Buff": {
@@ -11029,7 +11039,7 @@
         }
       },
       "sourceCategory": "Item",
-      "template": "BuildingBuff"
+      "template": "TroopBuff"
     },
     "183252": {
       "guid": 183252,
@@ -11061,7 +11071,7 @@
         }
       },
       "sourceCategory": "Item",
-      "template": "BuildingBuff"
+      "template": "TroopBuff"
     },
     "183254": {
       "guid": 183254,
@@ -11841,6 +11851,44 @@
           "MaintenanceFactorUpgrade": {
             "percental": true,
             "value": -35.0
+          }
+        }
+      },
+      "sourceCategory": "Item",
+      "template": "BuildingBuff"
+    },
+    "185163": {
+      "guid": 185163,
+      "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_58.png",
+      "infoDescription": null,
+      "name": {
+        "brazilian": "Consentia Stolata, Cobiçosa por Roupas Finas",
+        "english": "Consentia Stolata, Coveter of Fine Apparel",
+        "french": "Consentia Stolata, amatrice de beaux atours",
+        "german": "Consentia Stolata, Gewandt und Gut Gewandet",
+        "italian": "Consentia Stolata, avida di abiti eleganti",
+        "japanese": "​コンセンティア・​スト​ラ​ータ、​上​等​な​衣服​を​渇望​する​者",
+        "korean": "​콘센티아 ​스톨라타, ​고급 ​의복의 ​탐욕자",
+        "polish": "Consentia Stolata, Pożądająca Wykwintnych Strojów",
+        "russian": "Консенция Столата, жаждущая изысканных одеяний",
+        "simplified_chinese": "​康​森​提​亚​·​斯托​拉​塔，​华​服​痴迷​者",
+        "spanish": "Consentia Stolata, amante del buen vestir",
+        "traditional_chinese": "​「貪求​華​服​者」​康​森​提​亞．​斯托​拉​塔"
+      },
+      "properties": {
+        "Buff": {
+          "SourceCategory": "Item"
+        },
+        "FactoryUpgrade": {
+          "ProductivityUpgrade": {
+            "percental": false,
+            "value": 50.0
+          }
+        },
+        "MaintenanceUpgrade": {
+          "WorkforceMaintenanceFactorUpgrade": {
+            "percental": true,
+            "value": 50.0
           }
         }
       },
@@ -32148,7 +32196,7 @@
       "buffs": [
         179667
       ],
-      "effectScope": "Local",
+      "effectScope": "Radius",
       "guid": 159507,
       "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_51.png",
       "infoDescription": {
@@ -33427,7 +33475,7 @@
       },
       "rarity": "Legendary",
       "targets": [
-        43099
+        50226
       ],
       "tradePrice": 600000.0
     },
@@ -35176,7 +35224,7 @@
         "brazilian": "Um especialista que entrou ao seu serviço quando você decidiu publicar ou não a verdade sobre a morte de Ninfeu.",
         "english": "A specialist who came into your service when you decided whether or not to publish the truth about Nymphaeus's death.",
         "french": "Une Spécialiste entrée à votre service après que vous avez décidé de révéler ou non la vérité sur la mort de Nymphée.",
-        "german": "Diese Spezialistin trat in deinen Dienst, als du entschieden hattest, ob du die Wahrheit über Nymphaeus‘ Tod veröffentlichst.",
+        "german": "Dieser Spezialist trat in deinen Dienst, als du dich entscheiden musstest, ob du die Wahrheit über Nymphaeus‘ Tod veröffentlichst.",
         "italian": "Uno specialista entrato al tuo servizio dopo che hai deciso se rivelare o meno la verità sulla morte di Ninfeo.",
         "japanese": "​あなた​が​ニュンパイオス​の​死​の​真相​を​公表​する​か​どうか​を​決め​た​後、​あなた​に​仕える​こと​と​な​っ​た​専門​家。",
         "korean": "​당신이 ​님피우스의 ​죽음에 ​대한 ​진실 ​공개 ​여부를 ​결정한 ​후 ​수하로 ​들어온 ​전문가입니다.",
@@ -35187,18 +35235,18 @@
         "traditional_chinese": "​在​你​決定​是否​公開​寧​芙​厄​斯​死亡​真相​時，​加入​你​麾下​的​一名​專家。"
       },
       "name": {
-        "brazilian": "Hana Lector, promulgadora de perspectivas",
-        "english": "Hana Lector, Promulgator of Perspectives",
-        "french": "Hana Lector, propagatrice de perspectives",
-        "german": "Hana Lector, Verkünderin von Perspektiven",
-        "italian": "Hana Lector, promulgatrice di prospettive",
-        "japanese": "​ハナ・​レ​ク​ター、​視点​の​提唱​者",
-        "korean": "​하나 ​렉터, ​관점의 ​전파자",
-        "polish": "Hana Lector, Głosicielka Poglądów",
-        "russian": "Гана Лектор, Глас Объективности",
-        "simplified_chinese": "​朗读​者​哈​娜，​观点​传播​者",
-        "spanish": "Hana Lector, promulgadora de perspectivas",
-        "traditional_chinese": "​「觀點​宣揚​者」​哈​娜．​萊​克​特"
+        "brazilian": "Hanus Lector, promulgador de perspectivas",
+        "english": "Hanus Lector, Promulgator of Perspectives",
+        "french": "Hanibus Lector, propagateur de perspectives",
+        "german": "Hanus Lector, Verkünder von Perspektiven",
+        "italian": "Hanus Lector, promulgatore di prospettive",
+        "japanese": "​ハヌス・​レ​ク​ター、​視点​の​提唱​者",
+        "korean": "​하누스 ​렉터, ​관점의 ​전파자",
+        "polish": "Hanus Lector, Głosiciel Poglądów",
+        "russian": "Ган Лектор, Глас Объективности",
+        "simplified_chinese": "​朗读​者​哈​努​斯，​观点​传播​者",
+        "spanish": "Hanus Lector, promulgador de perspectivas",
+        "traditional_chinese": "​「觀點​宣揚​者」​哈​努​斯．​萊​克​特"
       },
       "rarity": "Legendary",
       "targets": [
@@ -35243,7 +35291,7 @@
       },
       "rarity": "Epic",
       "targets": [
-        152866
+        179648
       ],
       "tradePrice": 18000.0
     },
@@ -36144,7 +36192,7 @@
       },
       "rarity": "Legendary",
       "targets": [
-        71161
+        38994
       ],
       "tradePrice": 600000.0
     },
@@ -36979,24 +37027,24 @@
         "traditional_chinese": "​對​她的​作物​極為​虔誠"
       },
       "buffs": [
-        185130
+        185163
       ],
       "effectScope": "Radius",
       "guid": 185162,
       "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_58.png",
       "infoDescription": {
-        "brazilian": "\"Toda a humanidade salva pelas tâmaras dela e por aquela cerveja de hematita: pois a alta sacerdotisa de Hator estava de mau humor, muito, muito mau humor.\" - Uma corista",
-        "english": "\"All humanity saved by her dates, and that hematite beer: for the high priestess of Hathor was in a very, very foul mood.\" - A Chorus girl",
-        "french": "« L'humanité tout entière fut sauvée par ses dattes et cette bière à l'hématite, car la grande prêtresse d'Hathor était d'une humeur massacrante. » - Une choriste",
-        "german": "„Die gesamte Menschheit verdankt ihr Überleben Huys Datteln und ihrem roten Bier, denn die Hohepriesterin der Hathor hatte vor dem Umtrunk wirklich sehr, sehr schlechte Laune.“ – Ein Mädchen aus dem Chor",
-        "italian": "\"Tutta l'umanità è stata salvata dai suoi datteri e dalla sua birra. La somma sacerdotessa di Hathor era di pessimo umore.\" - Corista",
-        "japanese": "​「彼女​の​デーツ​と​ヘマタイト​の​ビール​の​おかげ​で、​全​人類​は​救​われ​ま​した。​ハトホル​の​女​司祭​は​と​てつ​も​なく​機嫌​が​悪​か​っ​た​ので」 ​- ​合唱​団​の​女性",
-        "korean": "​\"그녀의 ​대추야자와 ​다크 ​맥주가 ​인류를 ​구했습니다. ​하토르의 ​대제사장이 ​매우, ​매우 ​불쾌한 ​기분이었거든요.\" ​- ​코러스 ​여성 ​단원",
-        "polish": "„Całą ludzkość ocaliły jej daktyle i tamto piwo z hematytem, bo arcykapłanka Hathor była w naprawdę, naprawdę paskudnym nastroju.” - Chórzystka",
-        "russian": "«Ее финики и пиво цвета кровавика спасли все человечество, ведь у верховной жрицы Хатхор было очень, очень скверное настроение» (певчая).",
-        "simplified_chinese": "​“幸亏​有了​她的​椰​枣​和​赤​铁​色​的​啤酒，​全​人类​才能​得救：​毕竟​哈​索尔​的​大祭司​那天​脾气​简直​糟糕​透​顶。”​—— ​合唱​团​女孩",
-        "spanish": "«Toda la humanidad se salvó gracias a sus dátiles y a aquella cerveza de hematita: la suma sacerdotisa de Hathor estaba de un humor de lo más avieso». - Una chica del coro",
-        "traditional_chinese": "​「她的​椰棗​拯救​了​全​人類，​還有​那​款​赤鐵礦​啤酒​也是，​因為​哈​索爾​的​大祭司​當時​心情​可說是​非常、​非常​糟糕。」​——​某位​合唱團​女孩"
+        "brazilian": "Ela é conhecida por investir em vestimentas. Na verdade, alguns suspeitam que é o dinheiro dela que mantém todos os alfaiates trabalhadores do império vestidos.",
+        "english": "She is known to invest in vestments: in fact, some suspect that it is her income that keeps all of the empire's hardworking tailors clothed.",
+        "french": "Elle est connue pour investir dans ses atours. Certains soupçonnent même que ses dépenses suffisent à faire vivre tous les vaillants tailleurs de l'empire.",
+        "german": "Sie ist dafür bekannt, ihr Geld genauso gut anzulegen wie ihre maßgeschneiderten Gewänder. Die Höhe ihrer Ausgaben sorgt jedenfalls bei allen Schneidern des Reiches für ausreichend Gesprächsstoff.",
+        "italian": "È nota per investire in paramenti sacri: alcuni sospettano che sia grazie ai suoi guadagni che tutti gli instancabili sarti dell'impero possono coprirsi.",
+        "japanese": "​彼女​は​衣装​に​投資​する​こと​で​知​ら​れ​て​いる。​実際、​帝国​の​勤勉​な​仕立て屋​の​衣服​を​支え​て​いる​の​は​彼女​の​収入​だ​と​噂​さ​れ​て​いる。",
+        "korean": "​의복에 ​투자하는 ​것으로 ​유명한 ​여인입니다. ​실제로 ​몇 ​사람은 ​그녀의 ​수입으로 ​제국의 ​부지런한 ​재단사들을 ​먹여 ​살리고 ​있다고 ​의심합니다.",
+        "polish": "Słynie z zamiłowania do szat. Niektórzy podejrzewają wręcz, że to jej dochody pozwalają chodzić w ubraniach wszystkim ciężko pracującym krawcom cesarstwa.",
+        "russian": "У нее вся надежда на одежду – только туда и вкладывается. Кое-кто подозревает, что с ее доходов обуваются и одеваются все работящие портные империи.",
+        "simplified_chinese": "​她​出了​名​地​喜欢​在​华​服​上​花钱：​甚至​有人​觉得，​正是​她的​消费​养活​了​全​帝国​辛勤​工作​的​裁缝。",
+        "spanish": "Se la conoce por el dinero que invierte en ir bien vestida. Es más, se sospecha que gracias a ella tienen trabajo los sastres de todo el Imperio.",
+        "traditional_chinese": "​她​以​投資​華​服​聞​名。​事實上，​有些人​懷疑，​正是​她的​收入​讓​整個​帝國​勤奮​工作​的​裁縫​們​都有​衣​可穿。"
       },
       "name": {
         "brazilian": "Consentia Stolata, Cobiçosa por Roupas Finas",

@@ -51,6 +51,25 @@ RDA_CONSOLE   = r"C:\tools\RdaConsole.exe"
 FILEDB_READER = r"C:\tools\FileDBReader.exe"
 INTERPRETER   = r"C:\tools\FileFormats\Island_Gamedata.xml"
 
+
+def _use_installed_tools() -> None:
+    """Prefer the RdaConsole / FileDBReader the app's tool setup knows (Settings >
+    External Tools); the C:/tools defaults stay as the fallback."""
+    global RDA_CONSOLE, FILEDB_READER, INTERPRETER
+    try:
+        from ui_common import load_settings
+        from tool_manager import get_tool_paths
+        found = get_tool_paths(load_settings())
+    except Exception:
+        return
+    if found.get('RdaConsole'):
+        RDA_CONSOLE = str(found['RdaConsole'])
+    if found.get('FileDBReader'):
+        FILEDB_READER = str(found['FileDBReader'])
+        fmt = Path(FILEDB_READER).parent / 'FileFormats' / 'Island_Gamedata.xml'
+        if fmt.exists():
+            INTERPRETER = str(fmt)
+
 # ── Tile categories ───────────────────────────────────────────────────────────
 TILE_SEA       = 0   # open sea / off-map
 TILE_LAND      = 1   # non-buildable terrain (cliffs, mountains)
@@ -871,9 +890,14 @@ def main() -> None:
         '--info-only', action='store_true',
         help='Only (re)read the .a7minfo territories and slots into the existing output JSON')
     parser.add_argument(
+        '--only', nargs='+', metavar='ISLAND', default=None,
+        help='Re-extract only these islands (file names without .a7m) and update them in '
+             'the existing output JSON; the other islands stay as they are')
+    parser.add_argument(
         '--keep-tmp', action='store_true',
         help='Keep the temporary extraction directory for debugging')
     args = parser.parse_args()
+    _use_installed_tools()
 
     island_dir  = Path(args.island_dir)
     output_path = Path(args.output)
@@ -918,6 +942,17 @@ def main() -> None:
         return
 
     a7m_files = sorted(island_dir.glob('*.a7m'))
+    islands: dict = {}
+    if args.only:
+        wanted = set(args.only)
+        missing = wanted - {p.stem for p in a7m_files}
+        if missing:
+            print(f"Not in {island_dir}: {', '.join(sorted(missing))}")
+            sys.exit(1)
+        a7m_files = [p for p in a7m_files if p.stem in wanted]
+        if output_path.exists():
+            with open(output_path, encoding='utf-8') as f:
+                islands = json.load(f).get('islands', {})
     if not a7m_files:
         print(f"No .a7m files found in {island_dir}")
         sys.exit(1)
@@ -926,7 +961,6 @@ def main() -> None:
     work_dir = Path(tempfile.mkdtemp(prefix='island_extract_'))
     print(f"Working directory: {work_dir}\n")
 
-    islands: dict = {}
     ok = 0
 
     try:
@@ -939,6 +973,8 @@ def main() -> None:
                 ok += 1
             else:
                 print(f"    SKIPPED")
+                if args.only and a7m.stem in islands:
+                    print(f"    (keeping the previous data of {a7m.stem})")
 
         output_path.parent.mkdir(parents=True, exist_ok=True)
         payload = {'version': 3, 'islands': islands}

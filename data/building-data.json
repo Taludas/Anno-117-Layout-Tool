@@ -3689,6 +3689,71 @@
     "waterBuilding": null,
     "width": 1
   },
+  "149831": {
+    "additionalModuleGUID": null,
+    "associatedRegions": [
+      "Roman",
+      "Celtic",
+      "Egyptian"
+    ],
+    "buildBlocker": {
+      "x": 7.0,
+      "x0": 3.5,
+      "z": 8.0,
+      "z0": 4.0
+    },
+    "buildingCategory": {
+      "brazilian": "Ornamento",
+      "english": "Ornament",
+      "french": "Embellissement",
+      "german": "Ornament",
+      "italian": "Ornamento",
+      "japanese": "​装飾​品",
+      "korean": "​장식품",
+      "polish": "Ozdoba",
+      "russian": "Декор",
+      "simplified_chinese": "​装饰",
+      "spanish": "Adorno",
+      "traditional_chinese": "​裝飾"
+    },
+    "constructionCosts": [
+      {
+        "amount": 1000,
+        "product": 1010017
+      }
+    ],
+    "freeAreaProductivity": null,
+    "functionalEffects": null,
+    "guid": 149831,
+    "height": 8,
+    "iconPath": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/icon_3d_mausoleum.png",
+    "maintenanceCosts": [],
+    "moduleBuildRadius": null,
+    "moduleGUID": null,
+    "moduleLimit": null,
+    "mountainBuilding": null,
+    "name": {
+      "brazilian": "Mausoléu Silvestre",
+      "english": "Sylvan Mausoleum",
+      "french": "Mausolée sylvestre",
+      "german": "Naturverbundenes Mausoleum",
+      "italian": "Mausoleo Silvano",
+      "japanese": "​シルヴァン​の​霊廟",
+      "korean": "​숲속 ​묘",
+      "polish": "Mauzoleum Sylwiuszów",
+      "russian": "Лесной мавзолей",
+      "simplified_chinese": "​森林​陵​寝",
+      "spanish": "Mausoleo silvano",
+      "traditional_chinese": "​林間​陵墓"
+    },
+    "publicServiceEffect": null,
+    "radius": null,
+    "riverBuilding": null,
+    "upgradeCosts": null,
+    "upgradeGUID": null,
+    "waterBuilding": null,
+    "width": 7
+  },
   "149836": {
     "additionalModuleGUID": null,
     "associatedRegions": [
@@ -12768,7 +12833,7 @@
       "brazilian": "Recheador",
       "english": "Farcer",
       "french": "Charcutier",
-      "german": "Gänsebräter",
+      "german": "Garküche",
       "italian": "Farcitore",
       "japanese": "​詰め​物​肉​工房",
       "korean": "​거위 ​요리점",
@@ -18689,18 +18754,18 @@
     "moduleLimit": null,
     "mountainBuilding": null,
     "name": {
-      "brazilian": "Rastrear",
+      "brazilian": "Pista",
       "english": "Track",
-      "french": "Suivre",
-      "german": "Quest verfolgen",
-      "italian": "Traccia",
-      "japanese": "​追跡​する",
+      "french": "Piste",
+      "german": "Rennbahn",
+      "italian": "Tracciato",
+      "japanese": "​トラック",
       "korean": "​트랙",
-      "polish": "Śledź",
-      "russian": "Отслеживать",
-      "simplified_chinese": "​追踪",
-      "spanish": "Rastrear",
-      "traditional_chinese": "​追蹤"
+      "polish": "Tor wyścigowy",
+      "russian": "Дорожки",
+      "simplified_chinese": "​赛​道",
+      "spanish": "Pista",
+      "traditional_chinese": "​賽​道"
     },
     "publicServiceEffect": null,
     "radius": null,
@@ -19486,7 +19551,7 @@
       "brazilian": "Fortaleza de Tumba Improvisada",
       "english": "Improvised Tomb Fortress",
       "french": "Forteresse funéraire improvisée",
-      "german": "Behelfsmäßige Grabfestung",
+      "german": "Räuberlager in der Grabkammer",
       "italian": "Fortezza-tomba improvvisata",
       "japanese": "​墳墓​を​改造​した​要塞",
       "korean": "​급조 ​무덤 ​요새",
@@ -19566,7 +19631,7 @@
       "brazilian": "Fortaleza de Tumba Improvisada",
       "english": "Improvised Tomb Fortress",
       "french": "Forteresse funéraire improvisée",
-      "german": "Behelfsmäßige Grabfestung",
+      "german": "Räuberlager in der Grabkammer",
       "italian": "Fortezza-tomba improvvisata",
       "japanese": "​墳墓​を​改造​した​要塞",
       "korean": "​급조 ​무덤 ​요새",
@@ -19646,7 +19711,7 @@
       "brazilian": "Fortaleza de Tumba Improvisada",
       "english": "Improvised Tomb Fortress",
       "french": "Forteresse funéraire improvisée",
-      "german": "Behelfsmäßige Grabfestung",
+      "german": "Räuberlager in der Grabkammer",
       "italian": "Fortezza-tomba improvvisata",
       "japanese": "​墳墓​を​改造​した​要塞",
       "korean": "​급조 ​무덤 ​요새",
@@ -19726,7 +19791,7 @@
       "brazilian": "Fortaleza de Tumba Improvisada",
       "english": "Improvised Tomb Fortress",
       "french": "Forteresse funéraire improvisée",
-      "german": "Behelfsmäßige Grabfestung",
+      "german": "Räuberlager in der Grabkammer",
       "italian": "Fortezza-tomba improvvisata",
       "japanese": "​墳墓​を​改造​した​要塞",
       "korean": "​급조 ​무덤 ​요새",
@@ -22681,9 +22746,9 @@
     ],
     "buildBlocker": {
       "x": 1.0,
-      "x0": 0.5,
+      "x0": 1.0,
       "z": 1.0,
-      "z0": 0.5
+      "z0": 1.0
     },
     "buildingCategory": {
       "brazilian": "Ornamento",

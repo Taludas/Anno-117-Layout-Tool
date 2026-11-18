@@ -38,6 +38,7 @@ DEFAULT_MIN_SHARE = 25      # % of the best Water Basin's area each further one 
 TURN_COST = 1.5             # a bend counts like this much extra channel when comparing extensions
 NEAR_SEARCH = 24            # pieces a channel step looks ahead before searching its whole reach
 OTHER_CLASS_GAP = 3         # 45°: cells kept free beside a channel for pieces of other classes
+SAVED_PIECE_TILES = 4       # cisterns: an aqueduct piece saved by moving a cistern is worth this many watered tiles
 DEFAULT_MIN_PER_PIECE = 6   # new tiles each channel piece must add on average (no redundant parallels)
 
 
@@ -798,7 +799,7 @@ def plan_basin_channels(grid: NodeGrid, candidates: list, fixed: list, targets: 
 
 @dataclass
 class CisternPlan:
-    cisterns: list           # (x, y): top left tile of each 3×3 cistern
+    cisterns: list           # (gx, gy, rot) of each cistern: at 0° on the 90° grid, at 45° beside the 45° lines
     norias: list             # (gx, gy, rot) of each new Noria
     nodes: list              # flat aqueduct piece ids
     covered: int
@@ -857,37 +858,40 @@ def _exit_pieces(grid: NodeGrid, tile_ids) -> list:
     return grid.access_ids(grid.units_of_tiles(tile_ids), grid.units_of_tiles(at))
 
 
-def _wave(grid: NodeGrid, seeds: dict, target: np.ndarray, passable: np.ndarray):
-    """Breadth-first wave over the pieces from seeds {level: [(piece, origin)]} until a
-    target piece is reached; free pieces and `passable` ones (aqueducts already built)
-    can be crossed.  Returns (found piece, parent moves, origins) or None."""
+def _wave(grid: NodeGrid, seeds: dict, target: np.ndarray, passable: np.ndarray, cost: np.ndarray = None):
+    """Wave over the pieces from seeds {level: [(piece, origin)]} until a target piece is
+    reached; free pieces and `passable` ones (aqueducts already built) can be crossed.
+    Entering a piece costs cost[piece] (default 1: a breadth-first wave).  Returns (found
+    piece, parent moves, origins) of the cheapest target, or None."""
     layers = grid.ny // grid.layer_ny if grid.layer_ny else 1
     lny = grid.layer_ny or grid.ny
     shape3 = (layers, lny, grid.nx)
     walk = (grid.ok.ravel() | passable).reshape(shape3)
-    dist = np.full(shape3, -1, dtype=np.int32)
+    big = np.iinfo(np.int32).max
+    dist = np.full(shape3, big, dtype=np.int32)
     par = np.full(shape3, -1, dtype=np.int16)
     org = np.zeros(shape3, dtype=np.int32)
-    dflat, oflat = dist.ravel(), org.ravel()
+    dflat, oflat, pflat = dist.ravel(), org.ravel(), par.ravel()
     target3 = target.reshape(shape3)
+    cost3 = None if cost is None else np.asarray(cost, dtype=np.int32).reshape(shape3)
     level = 0
     last_seed = max(seeds) if seeds else 0
+    table = grid.move_table()
     while True:
         for n, o in seeds.get(level, ()):
-            if dflat[n] < 0:
+            if dflat[n] > level:
                 dflat[n] = level
                 oflat[n] = o
+                pflat[n] = -1
         front = dist == level
         if not front.any():
-            if level >= last_seed:
+            if level >= last_seed and (cost3 is None or not ((dist > level) & (dist < big)).any()):
                 return None
             level += 1
             continue
         hit = front & target3
         if hit.any():
-            return int(np.flatnonzero(hit.ravel())[0]), par.ravel(), oflat
-        nxt = level + 1
-        table = grid.move_table()
+            return int(np.flatnonzero(hit.ravel())[0]), pflat, oflat
         for src_layer, moves in enumerate(table):
             if not front[src_layer].any():
                 continue
@@ -900,11 +904,12 @@ def _wave(grid: NodeGrid, seeds: dict, target: np.ndarray, passable: np.ndarray)
                 xd = slice(max(0, -da), grid.nx + min(0, -da))
                 dst[ys, xs] = front[src_layer, yd, xd]          # moving by (db, da) into layer lay
                 o_dst[ys, xs] = org[src_layer, yd, xd]
-                new = dst & walk[lay] & (dist[lay] < 0)
-                dist[lay][new] = nxt
+                nd = level + 1 if cost3 is None else level + cost3[lay]
+                new = dst & walk[lay] & (nd < dist[lay])
+                dist[lay][new] = nd if cost3 is None else nd[new]
                 par[lay][new] = src_layer * len(moves) + m
                 org[lay][new] = o_dst[new]
-        level = nxt
+        level += 1
 
 
 def _trace(grid: NodeGrid, found: int, pflat: np.ndarray) -> list:
@@ -928,9 +933,11 @@ def plan_cisterns(targets: np.ndarray, cistern_ok: np.ndarray, grid: NodeGrid, n
                   existing_norias: list = (), covered: np.ndarray = None, min_share: float = 50,
                   budget: float = 10.0, stop: Callable[[], bool] = lambda: False,
                   progress: Callable[[str, float], None] = lambda m, f: None,
-                  max_norias: int = 0) -> CisternPlan:
+                  max_norias: int = 0, footprint45: Callable = None) -> CisternPlan:
     """max_norias: at most this many new Norias (0 = no limit); then only the cisterns
     they can feed are placed, where they water most.
+    footprint45(gx, gy): the map tiles of a cistern at 45° with that anchor (45° grid; as
+    the canvas counts them, so the watered area matches its overlay).
     Cisterns where they water most new target tiles (each must add min_share % of a
     full cistern's area; moved apart afterwards where that adds more), then one shared
     aqueduct network per area: the cisterns are joined to each other by the shortest
@@ -1019,18 +1026,18 @@ def plan_cisterns(targets: np.ndarray, cistern_ok: np.ndarray, grid: NodeGrid, n
     chosen = [c for c in chosen if c is not None]
     progress(f"{len(chosen)} cisterns; laying the aqueducts…", 0.3)
 
-    # 2. Aqueduct networks.
+    # 2. Aqueduct networks.  The lines join the cisterns' centres (the cisterns aren't in
+    # the way yet), so they run straight; afterwards each cistern moves beside its line,
+    # the line passing the middle of one of its sides (step 3; user, 2026-11-18: the
+    # aqueduct shouldn't bend around the cisterns).
     grid = grid.copy()
     n_pieces = grid.ny * grid.nx
-    cistern_tiles = []
-    for x, y in chosen:
-        ids = np.array([(y + dy) * w + x + dx for dy in range(3) for dx in range(3)], dtype=np.int64)
-        cistern_tiles.append(ids)
-        grid.block(_ids_mask((h, w), ids))
-    exits = [_exit_pieces(grid, ids) for ids in cistern_tiles]
     taken = np.zeros(h * w, dtype=bool)          # tiles of cisterns, Norias and aqueducts
-    for ids in cistern_tiles:
-        taken[ids] = True
+    centres = []
+    for x, y in chosen:
+        taken[[(y + dy) * w + x + dx for dy in range(3) for dx in range(3)]] = True
+        on = grid.pieces_on(grid.units_of_tiles([(y + 1) * w + x + 1]))
+        centres.append([int(q) for q in on if grid.ok.flat[q]])
     site_free = [not taken[c[3]].any() for c in norias]
     site_exits = {}
     built = np.zeros(n_pieces, dtype=bool)
@@ -1069,11 +1076,11 @@ def plan_cisterns(targets: np.ndarray, cistern_ok: np.ndarray, grid: NodeGrid, n
             site_exits[k] = _exit_pieces(grid, norias[k][3])
         return site_exits[k]
 
-    unconnected = [ci for ci in range(len(chosen)) if exits[ci]]
+    unconnected = [ci for ci in range(len(chosen)) if centres[ci]]
     while unconnected and not stop():
         ci0 = unconnected.pop(0)
         ni = len(nets)
-        nets.append({'pieces': set(), 'cisterns': [ci0], 'norias': [], 'start': list(exits[ci0]), 'alive': True})
+        nets.append({'pieces': set(), 'cisterns': [ci0], 'norias': [], 'start': list(centres[ci0]), 'alive': True})
         while unconnected and not stop():
             net = nets[ni]
             seeds = {0: [(p, ni) for p in net['pieces']]}
@@ -1082,7 +1089,7 @@ def plan_cisterns(targets: np.ndarray, cistern_ok: np.ndarray, grid: NodeGrid, n
             target = np.zeros(n_pieces, dtype=bool)
             owner_of = {}
             for ci in unconnected:
-                for p in exits[ci]:
+                for p in centres[ci]:
                     if grid.ok.flat[p] or built[p]:
                         target[p] = True
                         owner_of.setdefault(p, ci)
@@ -1153,11 +1160,249 @@ def plan_cisterns(targets: np.ndarray, cistern_ok: np.ndarray, grid: NodeGrid, n
             build(path, ni)
             progress(f"Norias: {len(new_norias)}…", min(0.99, 0.7 + 0.29 * (time.monotonic() - t0) / budget))
 
+    # 3. Each cistern moves beside its own network's line: the line passes the middle of
+    # one of its sides, preferably running along that side, where it waters most.  The
+    # dead end leading to where the cistern stood (its spur) may be built over, so the
+    # cistern sits beside the line instead of at the end of a bend.
+    net_of = {ci: ni for ni, net in enumerate(nets) if net['alive'] for ci in net['cisterns']}
+    noria_anchor = set()
+    for j, ex in enumerate(existing_exits):
+        if not existing_free[j]:
+            noria_anchor.update(int(q) for q in ex if built[q])
+    for k in range(len(norias)):
+        if noria_tiles[norias[k][3]].all():
+            noria_anchor.update(int(q) for q in exits_of_site(k) if built[q])
+    tile_pieces = {}
+
+    def pieces_at(t):
+        if t not in tile_pieces:
+            tile_pieces[t] = [int(q) for q in grid.pieces_on(grid.units_of_tiles([t]))]
+        return tile_pieces[t]
+
+    def spur(ci, protected):
+        """The cistern's dead end, centre first: the pieces from its centre back to where
+        the line goes on (a junction, or a piece another building needs)."""
+        out = []
+        start = [q for q in centres[ci] if built[q]]
+        if len(start) != 1:
+            return out
+        q, prev = start[0], None
+        while q not in protected:
+            nbrs = [r for r in grid.neighbours(q) if built[r] and r != prev]
+            if len(nbrs) > 1 or (prev is None and len(nbrs) != 1):
+                break
+            out.append(q)
+            if not nbrs:
+                break
+            prev, q = q, nbrs[0]
+        return out
+
+    aq_tiles = grid.node_tiles_mask(np.flatnonzero(built).tolist()).ravel()
+    def square(x, y):
+        return np.array([(y + dy) * w + x + dx for dy in range(3) for dx in range(3)], dtype=np.int64)
+
+    disc = np.array(disc_offsets(CISTERN_SPREAD), dtype=np.int64)
+    cover_cache = {}
+
+    def cover_tiles(gx, gy, ids):
+        """Free target tiles a cistern on these tiles waters."""
+        if (gx, gy) not in cover_cache:
+            ys, xs = np.divmod(np.asarray(ids, dtype=np.int64), w)
+            X = (xs[:, None] + disc[None, :, 0]).ravel()
+            Y = (ys[:, None] + disc[None, :, 1]).ravel()
+            ok = (X >= 0) & (X < w) & (Y >= 0) & (Y < h)
+            t = np.unique(Y[ok] * w + X[ok])
+            cover_cache[(gx, gy)] = t[free_target.ravel()[t]]
+        return cover_cache[(gx, gy)]
+
+    placed_at = [(x, y, 0, square(x, y)) for x, y in chosen]     # (gx, gy, rot, tile ids)
+    exits = [[] for _ in chosen]
+    done = set()
+    if grid.diagonal:
+        from types import SimpleNamespace
+        from pb_optimizer import building_anchor
+        s0, d0 = grid.frame
+        hc, wc = grid.unit_shape
+        lny, gnx = grid.layer_ny, grid.nx
+        frame = SimpleNamespace(diagonal=True, s0=s0, d0=d0)
+        okt = np.concatenate([cistern_ok.ravel() & ~noria_tiles, [False]])
+        cell_ok = okt[grid.unit_tiles].all(axis=-1)              # both tiles of the cell
+        unit_rows = grid.units.reshape(-1, grid.units.shape[-1])
+        cist_units = [grid.units_of_tiles(ids) for _x, _y, _r, ids in placed_at]
+        four = np.arange(4)
+
+        def footprint(gx, gy, i0, j0):
+            if footprint45 is not None:
+                return np.asarray(footprint45(gx, gy), dtype=np.int64)
+            cells = ((j0 + four)[:, None] * wc + (i0 + four)[None, :]).ravel()
+            t = grid.unit_tiles[cells].ravel()
+            return np.unique(t[t >= 0])
+
+        def piece_id(layer, a_, b_):
+            if 0 <= a_ < gnx and 0 <= b_ < lny:
+                return (layer * lny + b_) * gnx + a_
+            return None
+
+    for ci in sorted(net_of):
+        if stop():
+            break
+        x, y = chosen[ci]
+        ni = net_of[ci]
+        counts[cover(x, y)] -= 1
+        protected = set(noria_anchor)
+        for cj in net_of:
+            if cj != ci:
+                protected.update(exits[cj] if cj in done else centres[cj])
+        chain = spur(ci, protected)
+        rank = {q: k for k, q in enumerate(chain)}            # 0 = the centre piece
+        rest = built.copy()
+        if chain:
+            rest[chain] = False
+
+        def alive(q, cut):
+            """Piece q belongs to network ni and stays joined to the rest of it."""
+            return q is not None and built[q] and piece_net.get(q) == ni and rank.get(q, cut + 1) > cut
+
+        best = None
+        if not grid.diagonal:
+            line_tiles = grid.node_tiles_mask(np.flatnonzero(rest).tolist()).ravel() if chain else aq_tiles
+            chain_rank = np.full(h * w, -1, dtype=np.int32)
+            for q in chain:
+                t = np.flatnonzero(grid.node_tiles_mask([q]).ravel())
+                chain_rank[t] = np.maximum(chain_rank[t], rank[q])
+            chain_rank = chain_rank.reshape(h, w)
+            occupied = ~cistern_ok | (line_tiles | noria_tiles).reshape(h, w)
+            occ_flat = occupied.ravel()
+            for cj, pos in enumerate(placed_at):
+                if cj != ci and pos is not None:
+                    occ_flat[pos[3]] = True
+
+            def live(t, cut):
+                """Tile t carries a piece of network ni that stays joined to the rest."""
+                return bool(aq_tiles[t]) and any(alive(q, cut) for q in pieces_at(t))
+
+            def link(xx, yy, cut):
+                """(tiles of the side the line runs along, middle tile, spur pieces no
+                longer needed) of the best side of a cistern at (xx, yy) that the line
+                passes, or None."""
+                found = None
+                for (mx, my), outer in (((xx + 1, yy - 1), [(xx + d, yy - 1) for d in range(3)]),
+                                        ((xx + 1, yy + 3), [(xx + d, yy + 3) for d in range(3)]),
+                                        ((xx - 1, yy + 1), [(xx - 1, yy + d) for d in range(3)]),
+                                        ((xx + 3, yy + 1), [(xx + 3, yy + d) for d in range(3)])):
+                    if not (0 <= mx < w and 0 <= my < h) or not live(my * w + mx, cut):
+                        continue
+                    along = sum(1 for tx, ty in outer if 0 <= tx < w and 0 <= ty < h and live(ty * w + tx, cut))
+                    saved = max(rank.get(q, len(chain)) for q in pieces_at(my * w + mx) if alive(q, cut))
+                    if found is None or (along, saved) > found[:1] + found[2:]:
+                        found = (along, pieces_at(my * w + mx), saved)
+                return found
+
+            for reach in (4, 8):
+                for yy in range(max(0, y - reach), min(h - 3, y + reach) + 1):
+                    for xx in range(max(0, x - reach), min(w - 3, x + reach) + 1):
+                        if occupied[yy:yy + 3, xx:xx + 3].any():
+                            continue
+                        cut = int(chain_rank[yy:yy + 3, xx:xx + 3].max())
+                        lk = link(xx, yy, cut)
+                        if lk is None:
+                            continue
+                        ids = square(xx, yy)
+                        gain = int((counts[cover(xx, yy)] == 0).sum())
+                        key = (min(lk[0], 2), gain + SAVED_PIECE_TILES * lk[2], -abs(xx - x) - abs(yy - y))
+                        if best is None or key > best[0]:
+                            best = (key, (xx, yy, 0, ids), cover(xx, yy), lk[1], cut, None)
+                if best is not None:
+                    break
+        else:
+            # 45°: the cistern turns to 45° too and takes a 2 × 2 block of pieces of the
+            # line's class, so the line runs straight along one of its sides.
+            blocked_u = ~cell_ok | grid.node_units_mask(np.flatnonzero(rest).tolist()).ravel()
+            for cj in range(len(placed_at)):
+                if cj != ci and placed_at[cj] is not None:
+                    blocked_u[cist_units[cj]] = True
+            chain_rank = np.full(hc * wc, -1, dtype=np.int32)
+            for q in chain:
+                u = unit_rows[q]
+                u = u[u >= 0]
+                chain_rank[u] = np.maximum(chain_rank[u], rank[q])
+            ox, oy = x + 1.5, y + 1.5
+            near = []
+            for q in nets[ni]['pieces']:
+                if not built[q]:
+                    continue
+                layer, rest_q = divmod(q, lny * gnx)
+                qb, qa = divmod(rest_q, gnx)
+                pi, pj = LAYER_CLASSES[layer]
+                cs, cd = s0 + 2 * qa + pi + 1, d0 + 2 * qb + pj + 1
+                near.append((abs((cs + cd) / 2 - ox) + abs((cs - cd) / 2 - oy), layer, qa, qb))
+            for reach in (6, 12):
+                cands = set()
+                for dist, layer, qa, qb in near:
+                    if dist <= reach + 4:
+                        for ca, cb in ((qa + 1, qb - 1), (qa + 1, qb), (qa - 2, qb - 1), (qa - 2, qb),
+                                       (qa - 1, qb + 1), (qa, qb + 1), (qa - 1, qb - 2), (qa, qb - 2)):
+                            cands.add((layer, ca, cb))
+                for layer, ca, cb in cands:
+                    pi, pj = LAYER_CLASSES[layer]
+                    i0, j0 = 2 * ca + pi, 2 * cb + pj
+                    if not (0 <= i0 and i0 + 4 <= wc and 0 <= j0 and j0 + 4 <= hc):
+                        continue
+                    cs, cd = s0 + i0 + 2, d0 + j0 + 2
+                    dist = abs((cs + cd) / 2 - ox) + abs((cs - cd) / 2 - oy)
+                    if dist > reach:
+                        continue
+                    cells = ((j0 + four)[:, None] * wc + (i0 + four)[None, :]).ravel()
+                    if blocked_u[cells].any():
+                        continue
+                    cut = int(chain_rank[cells].max())
+                    found = None
+                    for side in (((ca - 1, cb), (ca - 1, cb + 1)), ((ca + 2, cb), (ca + 2, cb + 1)),
+                                 ((ca, cb - 1), (ca + 1, cb - 1)), ((ca, cb + 2), (ca + 1, cb + 2))):
+                        qs = [piece_id(layer, sa, sb) for sa, sb in side]
+                        on = [q for q in qs if alive(q, cut)]
+                        if not on:
+                            continue
+                        saved = max(rank.get(q, len(chain)) for q in on)
+                        if found is None or (len(on), saved) > (found[0], found[2]):
+                            found = (len(on), on, saved)
+                    if found is None:
+                        continue
+                    gx, gy = building_anchor(frame, i0, j0, 4, 4)
+                    ids = footprint(gx, gy, i0, j0)
+                    if not len(ids) or not okt[ids].all():
+                        continue
+                    cov = cover_tiles(gx, gy, ids)
+                    gain = int((counts[cov] == 0).sum())
+                    key = (found[0], gain + SAVED_PIECE_TILES * found[2], -dist)
+                    if best is None or key > best[0]:
+                        best = (key, (gx, gy, 45, ids), cov, found[1], cut, cells)
+                if best is not None:
+                    break
+        done.add(ci)
+        if best is None:
+            placed_at[ci] = None
+            continue
+        _key, pos, cov, link_pieces, cut, cells = best
+        placed_at[ci] = pos
+        if grid.diagonal:
+            cist_units[ci] = cells
+        counts[cov] += 1
+        gone = [q for q in chain if rank[q] <= cut]
+        if gone:
+            built[gone] = False
+            for q in gone:
+                piece_net.pop(q, None)
+                nets[ni]['pieces'].discard(q)
+            aq_tiles = grid.node_tiles_mask(np.flatnonzero(built).tolist()).ravel()
+        exits[ci] = [q for q in link_pieces if alive(q, cut)]
+
     # Cisterns a network has no water for drop out, then aqueduct branches leading nowhere.
     kept = set()
     for net in nets:
         if net['alive']:
-            kept.update(net['cisterns'][:CISTERNS_PER_NORIA * len(net['norias'])])
+            placed = [ci for ci in net['cisterns'] if placed_at[ci] is not None and exits[ci]]
+            kept.update(placed[:CISTERNS_PER_NORIA * len(net['norias'])])
     anchors = set()
     for ci in kept:
         anchors.update(p for p in exits[ci] if built[p])
@@ -1177,11 +1422,11 @@ def plan_cisterns(targets: np.ndarray, cistern_ok: np.ndarray, grid: NodeGrid, n
             if sum(1 for q in grid.neighbours(p) if q in pieces) <= 1:
                 pieces.discard(p)
                 changed = True
-    kept_list = [chosen[ci] for ci in sorted(kept)]
+    kept_list = [placed_at[ci][:3] for ci in sorted(kept)]
     nodes = sorted(pieces)
     seeds_mask = np.zeros((h, w), dtype=bool)
-    for x, y in kept_list:
-        seeds_mask[y:y + 3, x:x + 3] = True
+    for ci in kept:
+        seeds_mask.ravel()[placed_at[ci][3]] = True
     watered = spread_from((h, w), seeds_mask, radius=CISTERN_SPREAD)
     if covered is not None:
         watered |= covered
@@ -1191,3 +1436,166 @@ def plan_cisterns(targets: np.ndarray, cistern_ok: np.ndarray, grid: NodeGrid, n
     return CisternPlan(cisterns=kept_list, norias=new_norias, nodes=nodes, covered=int(covered_mask.sum()),
                        total=int(target_left.sum()), full=full, dropped=len(chosen) - len(kept),
                        covered_mask=covered_mask, target_mask=target_left)
+
+
+# ── Aqueducts to given cisterns (Latium, Albion) ─────────────────────────────
+
+ROMAN_SOURCE_WATER = 100        # Aqueduct Source (19691 / 29524) WaterVolumeSupply
+ROMAN_CISTERN_WATER = 10        # Aqueduct Cistern (AqueductDistributor template) WaterConsumption
+CISTERNS_PER_SOURCE = ROMAN_SOURCE_WATER // ROMAN_CISTERN_WATER
+SOURCE_COST = 12                # a new Aqueduct Source weighs like this many (cost 1) pieces
+
+
+@dataclass
+class AqueductPlan:
+    nodes: list              # flat aqueduct piece ids
+    sources: list            # indices of the source sites built
+    kept: list               # indices of the cisterns that get water
+    dropped: int = 0         # cisterns left without water (no way to them, or no source left)
+
+
+def connect_aqueducts(grid: NodeGrid, cistern_exits: list, sites: list, existing: list = (),
+                      cost: np.ndarray = None, per_source: int = CISTERNS_PER_SOURCE, max_sources: int = 0,
+                      stop: Callable[[], bool] = lambda: False,
+                      progress: Callable[[str, float], None] = lambda m, f: None) -> AqueductPlan:
+    """Join given cisterns by aqueducts into shared networks (cheapest connections first),
+    then give each network as many sources as its cisterns need (per_source cisterns
+    each): the sources already on the map (existing: their exit pieces) first, then new
+    ones on free sites [(exit pieces)] (max_sources: at most this many new ones, 0 = no
+    limit).  Cisterns no water reaches are left out, then branches leading nowhere.
+    cost[piece]: what entering a piece costs (helper streets cheap, house blocks dear)."""
+    t0 = time.monotonic()
+    grid = grid.copy()
+    n_pieces = grid.ny * grid.nx
+    cost = np.ones(n_pieces, dtype=np.int32) if cost is None else np.asarray(cost, dtype=np.int32).ravel()
+    built = np.zeros(n_pieces, dtype=bool)
+    piece_net = {}
+    nets = []
+
+    def build(path, ni):
+        new = [q for q in path if not built[q]]
+        for q in new:
+            built[q] = True
+            piece_net[q] = ni
+            nets[ni]['pieces'].add(q)
+        if new:
+            grid.block_units(grid.node_units_mask(new))
+
+    def merge_along(path, ni):
+        for q in path:
+            other = piece_net.get(q)
+            if other is not None and other != ni and nets[other]['alive']:
+                o = nets[other]
+                nets[ni]['pieces'] |= o['pieces']
+                nets[ni]['cisterns'] += o['cisterns']
+                nets[ni]['sources'] += o['sources']
+                for r in o['pieces']:
+                    piece_net[r] = ni
+                o['alive'] = False
+
+    def entry_seeds(pieces, origin):
+        out = {}
+        for q in pieces:
+            if grid.ok.flat[q]:
+                out.setdefault(int(cost[q]), []).append((q, origin))
+        return out
+
+    exits = [list(e) for e in cistern_exits]
+    unconnected = [ci for ci in range(len(exits)) if exits[ci]]
+    total = max(1, len(unconnected))
+    while unconnected and not stop():
+        ci0 = unconnected.pop(0)
+        ni = len(nets)
+        nets.append({'pieces': set(), 'cisterns': [ci0], 'sources': [], 'start': exits[ci0], 'alive': True})
+        while unconnected and not stop():
+            net = nets[ni]
+            seeds = {0: [(q, ni) for q in net['pieces']]} if net['pieces'] else entry_seeds(net['start'], ni)
+            target = np.zeros(n_pieces, dtype=bool)
+            owner_of = {}
+            for ci in unconnected:
+                for q in exits[ci]:
+                    if grid.ok.flat[q] or built[q]:
+                        target[q] = True
+                        owner_of.setdefault(q, ci)
+            if not owner_of or not any(seeds.values()):
+                break
+            res = _wave(grid, seeds, target, built, cost)
+            if res is None:
+                break
+            found, pflat, _org = res
+            path = _trace(grid, found, pflat)
+            merge_along(path, ni)
+            build(path, ni)
+            ci = owner_of[found]
+            unconnected.remove(ci)
+            net['cisterns'].append(ci)
+            progress(f"Joining cisterns: {total - len(unconnected)} of {total}…",
+                     0.6 * (total - len(unconnected)) / total)
+
+    # Sources: as many per network as its cisterns need.
+    existing_free = [True] * len(existing)
+    site_free = [True] * len(sites)
+    new_sources = []
+    for ni in sorted(range(len(nets)), key=lambda k: -len(nets[k]['cisterns'])):
+        net = nets[ni]
+        while net['alive'] and len(net['cisterns']) > per_source * len(net['sources']) and not stop():
+            limit = bool(max_sources) and len(new_sources) >= max_sources
+            if limit and not any(existing_free):
+                break
+            target = np.zeros(n_pieces, dtype=bool)
+            if net['pieces']:
+                target[list(net['pieces'])] = True
+            else:
+                for q in net['start']:
+                    if grid.ok.flat[q]:
+                        target[q] = True
+            seeds = {}
+            for j, ex in enumerate(existing):
+                if existing_free[j]:
+                    for lv, items in entry_seeds(ex, -1000000 - j).items():
+                        seeds.setdefault(lv, []).extend(items)
+            if not limit:
+                for k, ex in enumerate(sites):
+                    if site_free[k]:
+                        for lv, items in entry_seeds(ex, -1 - k).items():
+                            seeds.setdefault(lv + SOURCE_COST, []).extend(items)
+            res = _wave(grid, seeds, target, built, cost) if seeds else None
+            if res is None:
+                break
+            found, pflat, oflat = res
+            path = _trace(grid, found, pflat)
+            origin = int(oflat[path[-1]])
+            merge_along(path, ni)
+            if origin <= -1000000:
+                existing_free[-1000000 - origin] = False
+                net['sources'].append(origin)
+            else:
+                k = -1 - origin
+                site_free[k] = False
+                new_sources.append(k)
+                net['sources'].append(k)
+            build(path, ni)
+            progress(f"Aqueduct Sources: {len(new_sources)}…", min(0.99, 0.6 + 0.39 * (time.monotonic() - t0) / 30))
+
+    kept = []
+    for net in nets:
+        if net['alive']:
+            kept += net['cisterns'][:per_source * len(net['sources'])]
+    anchors = set()
+    for ci in kept:
+        anchors.update(q for q in exits[ci] if built[q])
+    for j, ex in enumerate(existing):
+        if not existing_free[j]:
+            anchors.update(q for q in ex if built[q])
+    for k in new_sources:
+        anchors.update(q for q in sites[k] if built[q])
+    pieces = set(np.flatnonzero(built).tolist())
+    changed = True
+    while changed:
+        changed = False
+        for q in list(pieces):
+            if q not in anchors and sum(1 for r in grid.neighbours(q) if r in pieces) <= 1:
+                pieces.discard(q)
+                changed = True
+    return AqueductPlan(nodes=sorted(pieces), sources=sorted(new_sources), kept=sorted(kept),
+                        dropped=len(exits) - len(kept))

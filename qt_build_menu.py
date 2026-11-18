@@ -18,6 +18,7 @@ from ui_common import (QUICK_ACCESS, MATERIALS_ICON, INFRA_ICON, ORNAMENTS_ICON,
                        parse_chain_tree, leaf_count, assign_rows)
 from qt_widgets import (IconButton, MenuButton, qfont, icon_from_path, building_icon,
                         foreign_building_icon, stamp_icon, first_icon_in_items, vline, hline)
+from i18n import tr
 
 # ── Layout constants (same as the Tk build menu) ──────────────────────────────
 ICON_STRIP_SIZE       = 40    # icon size in the base icon strip
@@ -253,7 +254,7 @@ class DetailPopup(QFrame):
         if home:
             return IconButton(parent, size=DETAIL_ICON_SIZE,
                               icon=foreign_building_icon(bd, DETAIL_ICON_SIZE, home),
-                              tooltip=f"{name} — build in {REGION_DISPLAY.get(home, home)}",
+                              tooltip=tr(f"{name} — build in {REGION_DISPLAY.get(home, home)}"),
                               color=BG_MAIN, command=None)
         cmd = (lambda g=bd.guid: self.on_select_building(g)) if bd.is_placeable() else (lambda: None)
         return IconButton(parent, size=DETAIL_ICON_SIZE, icon=building_icon(bd, DETAIL_ICON_SIZE),
@@ -350,16 +351,16 @@ class BuildMenu(QWidget):
         h.addLayout(self._quick)
 
         self._materials_btn = IconButton(size=QUICK_BTN_SIZE, icon=icon_from_path(MATERIALS_ICON, QUICK_BTN_SIZE),
-                                         tooltip="Materials", command=self._show_materials)
+                                         tooltip=tr("Materials"), command=self._show_materials)
         h.addWidget(self._materials_btn)
         h.addSpacing(2)
         h.addWidget(vline())
         self._infra_btn = IconButton(size=FIXED_BTN_SIZE, icon=icon_from_path(INFRA_ICON, FIXED_BTN_SIZE),
-                                     tooltip="Infrastructure", command=self._show_infrastructure)
+                                     tooltip=tr("Infrastructure"), command=self._show_infrastructure)
         self._ornaments_btn = IconButton(size=FIXED_BTN_SIZE, icon=icon_from_path(ORNAMENTS_ICON, FIXED_BTN_SIZE),
-                                         tooltip="Ornaments", command=self._show_ornaments)
+                                         tooltip=tr("Ornaments"), command=self._show_ornaments)
         self._stamps_btn = IconButton(size=FIXED_BTN_SIZE, icon=icon_from_path(STAMP_ICON, FIXED_BTN_SIZE),
-                                      tooltip="Stamps", command=self._show_stamps)
+                                      tooltip=tr("Stamps"), command=self._show_stamps)
         for b in (self._infra_btn, self._ornaments_btn, self._stamps_btn):
             h.addWidget(b)
         h.addWidget(vline())
@@ -510,11 +511,9 @@ class BuildMenu(QWidget):
             else:
                 items.append({'type': 'stamp', 'stamp': it})
         items.append({'type': 'stamp_action', 'action': 'export', 'icon': STAMP_ADD_ICON,
-                      'name': {'english': 'Save selection as stamp…',
-                               'german': 'Auswahl als Stempel speichern…'}})
+                      'name': {'english': tr('Save selection as stamp…')}})
         items.append({'type': 'stamp_action', 'action': 'reload', 'icon': STAMP_FOLDER_ICON,
-                      'name': {'english': 'Reload stamps from the game folder',
-                               'german': 'Stempel aus dem Spielordner neu laden'}})
+                      'name': {'english': tr('Reload stamps from the game folder')}})
         return {'type': 'category', 'guid': entry['guid'], 'icon': STAMP_ICON,
                 'name': entry.get('name', 'Stamps'), 'items': items}
 
@@ -542,7 +541,7 @@ class BuildMenu(QWidget):
             return
         section = self.dm.get_menu_section(region, 'infrastructure')
         entry = next((it for it in section.get('items', []) if it.get('guid') == guid),
-                     {'guid': guid, 'name': {'english': 'Stamps', 'german': 'Stempel'}})
+                     {'guid': guid, 'name': {'english': tr('Stamps'), 'german': 'Stempel'}})
         self._fill_strip(self._stamps_category(entry)['items'])
 
     def _activate_fixed(self, active):

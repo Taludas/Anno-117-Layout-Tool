@@ -24,8 +24,9 @@ python main.py
 ```
 
 **Refreshing game data after a game update** (when running from source):
+- `python update_game_data.py --game-version <version>` - does everything below in one go, straight from the installed game: extracts the changed archives with the [Asset Extractor](https://github.com/anno-mods/asset-extractor) (expected next to this folder, set up with uv), runs its layout-tool converters into `data/` (buildings and their sizes, construction menu, products, effects, items, needs), copies changed or new island files into `island_files/` and re-extracts only those islands, refreshes the icons, and checks the game values the planners use (water amounts, capacities, radii, coastal buildings, slot assets) against the new `assets.xml`. Only archives that changed since the last run are extracted (`--full` for all); `--steps` runs single steps, `--build` rebuilds the exe. Old data files go to `update_backups/`, a report of what changed to `update_reports/`.
 - `python extract_icons.py` - re-extracts every icon the app uses from the installed game (DDS → PNG, 128×128). Needs RdaConsole; the game folder needs to be set with `--game-dir`.
-- `python extract_islands.py --info-dir <folder with .a7minfo files>` - rebuilds `data/island_data.json` from the island files in `island_files/`.
+- `python extract_islands.py --info-dir <folder with .a7minfo files>` - rebuilds `data/island_data.json` from the island files in `island_files/` (`--only <island> …` re-extracts just those islands).
 
 ---
 
@@ -175,7 +176,42 @@ Once a Villa or Officium stands on an island, the **Item Coverage** section of t
 
 #### Depot Planner
 
-**Island ▸ Depot Planner…** (Latium and Albion) fits as many Depots as possible into each harbour area of the island, or first lays a line of Trading Piers along the sea side with the Depots behind them. Buildings on the map stay and Quays may lie under them. The result is a preview until you apply it; each Depot needs a Depot Permit in the game, and the planner warns if a plan would cut a harbour building off from the open sea.
+**Island ▸ Depot Planner…** (Latium and Albion) fits as many Depots as possible into each harbour area of the island, or first lays a line of Trading Piers along the sea side with the Depots behind them. Buildings on the map stay and Quays may lie under them. The result is a preview until you apply it; each Depot needs a Depot Permit in the game, and the planner warns if a plan would cut a harbour building off from the open sea. Untick a harbour area in the list to leave it out of the preview and of **Apply to Layout**.
+
+---
+
+#### Public Building Planner
+
+**Island ▸ Public Building Planner…** places public buildings and shrines (Market, Forum, Baths, City Watch, Cistern, Shrines, …; not the Amphitheatre and Hippodrome, which reach the whole island anyway) so that they reach as much of the island's housing as possible with as few buildings as possible. Their range runs along the streets, not in a circle, so the planner first lays a **helper street grid** around empty house blocks on the free land:
+
+1. Set the **house block** size (width × length in tiles, residences are 3×3; default 6 × 9) and the **offset**; **Auto Align** moves the grid to fit the most complete blocks. Choose **Dirt** or **Paved** streets (paved streets reach 1.5× further). Streets already on the map are part of the network. **45° grid** plans streets, blocks and buildings on the 45° grid instead (there only 45° streets on the map join the network).
+2. Choose the building (the list is sorted by street range, longest first) and click **Calculate**. The **Street range** can be raised for range upgrades and items; **Each building must add at least** a share (default 25%) of what one building reaches on open ground, so the plan doesn't fill hard-to-reach corners with buildings that reach little: a higher share means fewer buildings, a lower share reaches more of the last tiles. The preview shows the helper streets (brown), housing reached (green) and not reached (red); **Calculate Again** keeps improving the result.
+3. **Apply to Layout** places only the buildings (one undo step), not the helper streets. The list then moves on to the next building: plan the ones with the longest range first, since every applied building blocks the next plan. The grid settings stay the same for the island, and buildings of the same kind already on the map count as reaching their part.
+
+Buildings may stand across helper streets (the game's streets would run around them); their reach is measured with those streets taken out. No residences stand on riverbank, so public buildings, housing and helper streets stay off it and reach there doesn't count (streets you built there still join the network). Marsh counts like other land, since it is drained and built over. Buildings that only stand on a slot, like the Rock Tomb on a mountain slot, are offered when the island has free slots of their kind: the planner works out which slots reach the most housing, each over a short access street to the helper grid. On an island loaded from the game files it uses the always-spawning slots first and a random slot only for housing those can't reach (the result list marks it, since the map generator may leave it out); on a savegame island only the free slots that game really has are used.
+
+#### Aqueduct Planner (Latium, Albion)
+
+**Island ▸ Aqueduct Planner…** opens the Public Building Planner on the **Aqueduct Cistern**, which needs water to work. The plan has two stages: first the cisterns are placed for the best street coverage, as for any public building; then aqueducts join them into shared networks and run to **Aqueduct Sources** on free mine slots. A source supplies 100 water and a cistern uses 10, so one source feeds ten cisterns; networks that touch add up their sources. The aqueducts run over the helper streets where they can (aqueducts cross streets), so the house blocks stay free, and connect to a cistern or source at the middle of a side. **Max. new Aqueduct Sources** limits the sources (no limit by default); cisterns no water reaches are left out, and the coverage is counted without them. On Albion the cisterns stay off the marsh unless **Cisterns may stand on marsh** is ticked; then the aqueducts may cross the marsh too (it gets drained). **Apply to Layout** builds the cisterns, sources and aqueducts as one undo step.
+
+---
+
+#### Watered and drained area
+
+The **Watered/Drained Area** overlay (on by default) shades what the water buildings on the map reach, on top of their usual radius or street range: on Aegyptus the dry land watered by Water Channels (8 tiles around every channel piece) and Aegyptian Cisterns (15 tiles around the cistern), on Albion the marsh drained by Drainage Channels (8 tiles). These are the game's own spread values (assets.xml irrigation configuration).
+
+#### Marsh Drainage Planner (Albion)
+
+**Island ▸ Marsh Drainage Planner…** puts a Sluice Gate on every marsh slot of the island and lays Drainage Channels from them to drain as much marsh as possible. Each gate fills up to its channel limit (75 pieces, plus the **Raising Sluices** tech +80 and any further bonus under **Other**); a channel leaves a gate at the middle tile of one of its sides, and networks that touch add up their limits, so a gate with little marsh around it can lend its pieces to a neighbour. Each channel piece must add a set number of new tiles (default 6), so the plan covers the most marsh with the fewest pieces instead of running channels side by side. Works on the 90° or the **45° grid**. The result is a preview; **Apply to Layout** builds the gates and channels as one undo step.
+
+#### Watering Planner (Aegyptus)
+
+**Island ▸ Watering Planner…** waters as much dry land as possible (fertile ground and riverbank don't need it), on the 90° or the **45° grid**, with one of two methods:
+
+- **Water Channels from Water Basins:** Water Basins go on the coast, each filling up to its channel limit (75, plus the **Waterway Wisdom** tech +5 per research (it is repeatable: set how often you researched it), Sobek's **Life-Giving Waters** +20, the specialist **Thutmoses, Watcher of Waterways** +50 / +100 boosted, and **Other**). The channel leaves a basin at the middle tile of a short side; touching networks add up their limits, so several basins can carry one network far inland. Basins already on the map are used first; a new one is added while it waters at least the set share (default 25%) of what the best one did.
+- **Aegyptian Cisterns from Norias:** cisterns go where they water most new dry land (each must reach the set share of a full cistern's area, default 50%, so they don't crowd each other), then they are joined into shared aqueduct networks by the shortest connections, and each network gets as many Norias on the coast as its cisterns need (one Noria supplies 100 water, a cistern needs 20, so five cisterns per Noria). Aqueducts connect to a cistern or Noria at the middle of a side; the aqueducts are laid as straight lines first, and each cistern then moves beside its line so that the line runs along one of its sides past the connection point, instead of bending around the cistern. On the 45° grid the cisterns turn to 45° as well. Aqueducts that meet join their networks. Aqueduct heights are not checked.
+
+**At most this many new Water Basins / Norias** limits the buildings on the coast (no limit by default); the plan then waters the most valuable land with them. Land already watered by the channels and cisterns on the map counts as covered, so the two methods can be combined. Water Basins and Sluice Gates already on the map continue the channels they have; dry land and marsh count also where buildings or fields stand on them, and channels and aqueducts may cross riverbank.
 
 ---
 
@@ -332,7 +368,7 @@ The tool enforces these boundaries: buildings placed outside buildable tiles are
 
 **Prerequisites:** the import requires two free tools from the Anno Modding Community that the app will offer to download automatically on first use:
 
-- **RdaConsole** - extracts files from the `.a8s` archive
+- **RdaConsole** ([anno-mods/RdaConsole](https://github.com/anno-mods/RdaConsole)) - extracts files from the `.a8s` archive
 - **FileDBReader** - decodes the binary island data
 
 .NET 6 or newer must be installed on your machine. If the tools are not found on first launch, a setup dialog opens; click **Download** to fetch them automatically from GitHub.
@@ -357,6 +393,7 @@ All three regions are supported, including **Aegyptus**: its islands are pieces 
 
 - **12 languages**: English, Deutsch, Français, Español, Italiano, Polski, Русский, Português (BR), 日本語, 한국어, 简体中文, 繁體中文
 - Language chosen on first run; change at any time via Settings → *Change Language…*
+- The tool's own texts (menus, dialogs, planners and messages) are translated into all 12 languages; building, item and effect names come from the game. After changing the language, the menus switch at once; restart the tool to switch all other texts.
 - Per-building and per-category colour overrides; reset to default via Settings → *Reset Building Colours…*
 - All preferences saved to `%APPDATA%\Anno 117 Layout Tool\settings.json`
 

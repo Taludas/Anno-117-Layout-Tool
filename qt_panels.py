@@ -18,12 +18,13 @@ from ui_common import save_settings
 from villa_optimizer import COVERAGE_ROWS
 from qt_canvas import BoolVar
 from qt_widgets import (MenuButton, GoldCheckBox, qfont, char_width, icon_from_path, label, hline)
+from i18n import tr
 
 PANEL_WIDTH = 220
 _BTN_TEXT_W = 160     # widest button text in the building info panel before it wraps
-_INFO_KEYS = ("GUID:", "Region:", "Category:", "Size (90°):", "Size (45°):", "Module:", "Mod. Limit:",
-              "Cut off:", "Mod. Radius:", "Add. Module:", "Add. Limit:", "Radius:", "Street Dist.:",
-              "Affected:", "Free Tiles:", "Needed:")
+_INFO_KEYS = ("GUID:", tr("Region:"), tr("Category:"), tr("Size (90°):"), tr("Size (45°):"), tr("Module:"), tr("Mod. Limit:"),
+              tr("Cut off:"), tr("Mod. Radius:"), tr("Add. Module:"), tr("Add. Limit:"), tr("Radius:"), tr("Street Dist.:"),
+              tr("Affected:"), tr("Free Tiles:"), tr("Needed:"))
 
 
 def _key_width() -> int:
@@ -81,7 +82,7 @@ class LayoutInfoPanel(QFrame):
         v = QVBoxLayout(self)
         v.setContentsMargins(0, 0, 0, 0)
         v.setSpacing(0)
-        hdr = label("Layout Info", FG_GOLD, FONT_HEADER)
+        hdr = label(tr("Layout Info"), FG_GOLD, FONT_HEADER)
         hdr.setContentsMargins(8, 8, 8, 4)
         v.addWidget(hdr)
         v.addWidget(hline(BORDER_GOLD))
@@ -96,9 +97,9 @@ class LayoutInfoPanel(QFrame):
         btn_row = QHBoxLayout()
         btn_row.setContentsMargins(8, 6, 8, 6)
         btn_row.setSpacing(4)
-        self._del_btn = MenuButton(text="Delete", command=self._toggle_delete)
+        self._del_btn = MenuButton(text=tr("Delete"), command=self._toggle_delete)
         btn_row.addWidget(self._del_btn)
-        btn_row.addWidget(MenuButton(text="Clear All", command=self._clear_all))
+        btn_row.addWidget(MenuButton(text=tr("Clear All"), command=self._clear_all))
         btn_row.addStretch(1)
         v.addLayout(btn_row)
         self._render_empty()
@@ -128,7 +129,7 @@ class LayoutInfoPanel(QFrame):
 
     def _render_empty(self):
         lay = self._new_content()
-        lay.addWidget(label("No buildings placed.", FG_DIM, FONT_SMALL))
+        lay.addWidget(label(tr("No buildings placed."), FG_DIM, FONT_SMALL))
         lay.addStretch(1)
 
     def update_stats(self, stats: dict):
@@ -146,14 +147,14 @@ class LayoutInfoPanel(QFrame):
             lay.addWidget(hline(FG_SEPARATOR))
             lay.addSpacing(8)
 
-        head("Bounding Box")
-        lay.addWidget(label(f"  {stats['bbox_w']} × {stats['bbox_h']} tiles", FG_MAIN, FONT_SMALL))
-        lay.addWidget(label(f"  Area: {stats['bbox_area']} tiles", FG_DIM, FONT_XSMALL))
+        head(tr("Bounding Box"))
+        lay.addWidget(label(tr(f"  {stats['bbox_w']} × {stats['bbox_h']} tiles"), FG_MAIN, FONT_SMALL))
+        lay.addWidget(label(tr(f"  Area: {stats['bbox_area']} tiles"), FG_DIM, FONT_XSMALL))
         sep()
 
-        head("Footprint")
+        head(tr("Footprint"))
         lay.addWidget(label(f"  {stats['compact_area']} tiles", FG_MAIN, FONT_SMALL))
-        lay.addWidget(label(f"  Efficiency: {stats['efficiency']:.1f}%",
+        lay.addWidget(label(tr(f"  Efficiency: {stats['efficiency']:.1f}%"),
                             FG_GOLD if stats['efficiency'] >= 70 else FG_DIM, FONT_SMALL))
         bar = QFrame()
         bar.setFixedHeight(8)
@@ -173,7 +174,7 @@ class LayoutInfoPanel(QFrame):
             self._governor_rows(lay, head, gov)
             sep()
 
-        head("Buildings")
+        head(tr("Buildings"))
         counts = stats['building_counts']
         guids = stats.get('building_guids', {})
         if counts:
@@ -203,14 +204,14 @@ class LayoutInfoPanel(QFrame):
                                           label(f"{amt}", FG_MAIN, FONT_XSMALL),
                                           label(pname, FG_DIM, FONT_XSMALL)))
 
-        product_rows("Construction Cost", stats['total_construction'])
+        product_rows(tr("Construction Cost"), stats['total_construction'])
         sep()
-        product_rows("Maintenance", stats['total_maintenance'])
+        product_rows(tr("Maintenance"), stats['total_maintenance'])
 
         bonuses = stats.get('effect_bonuses', [])
         if bonuses:
             sep()
-            head("Effect Bonuses")
+            head(tr("Effect Bonuses"))
             for b in bonuses:
                 total = b['total']
                 lay.addWidget(_row_widget(_icon_label(b['icon'], 14),
@@ -221,9 +222,9 @@ class LayoutInfoPanel(QFrame):
     @staticmethod
     def _governor_rows(lay, head, gov: dict):
         """What the placed Villa and officia cover, with the Villa alone in brackets."""
-        head("Item Coverage")
-        lay.addWidget(label(f"  {gov['villas']} {'Villa' if gov['villas'] == 1 else 'Villas'}, "
-                            f"{gov['officia']} {'Officium' if gov['officia'] == 1 else 'Officia'}",
+        head(tr("Item Coverage"))
+        lay.addWidget(label(f"  {gov['villas']} {tr('Villa') if gov['villas'] == 1 else tr('Villas')}, "
+                            f"{gov['officia']} {tr('Officium') if gov['officia'] == 1 else tr('Officia')}",
                             FG_DIM, FONT_XSMALL))
         whole, villa, totals = gov['whole'], gov['villa'], gov['totals']
         for title, key in COVERAGE_ROWS.get(gov['region'], COVERAGE_ROWS['roman']):
@@ -236,10 +237,10 @@ class LayoutInfoPanel(QFrame):
             value.setFixedWidth(80)
             lay.addWidget(_row_widget(name, value, spacing=0))
         if totals['land']:
-            lay.addWidget(label(f"  {100 * whole['land'] / totals['land']:.0f}% of {totals['land']} land tiles",
+            lay.addWidget(label(tr(f"  {100 * whole['land'] / totals['land']:.0f}% of {totals['land']} land tiles"),
                                 FG_DIM, FONT_XSMALL))
         if villa:
-            lay.addWidget(label("  Villa alone in brackets", FG_DIM, FONT_XSMALL))
+            lay.addWidget(label(tr("  Villa alone in brackets"), FG_DIM, FONT_XSMALL))
 
 
 # --------------------------------------------------------------------------- #
@@ -285,7 +286,7 @@ class _EffectsWindow(QDialog):
         else:
             v.addWidget(body)
         v.addWidget(hline(BORDER_GOLD))
-        close = QPushButton("Close")
+        close = QPushButton(tr("Close"))
         close.clicked.connect(self.accept)
         v.addWidget(close, 0, Qt.AlignHCenter)
         self._panel = parent_panel
@@ -315,7 +316,7 @@ class _EffectsWindow(QDialog):
 
 def _open_tech_popup(parent_panel, app, tech_effects, placed_building):
     lang = getattr(app, 'language', 'english')
-    win = _EffectsWindow(parent_panel, app, "Tech Effects", "Available Tech Effects", scroll=False)
+    win = _EffectsWindow(parent_panel, app, tr("Tech Effects"), tr("Available Tech Effects"), scroll=False)
     cw = app.canvas_widget
     active = cw._active_tech_effects.setdefault(placed_building.instance_id, set())
 
@@ -340,7 +341,7 @@ def _open_item_popup(parent_panel, app, items, placed_building):
     lang = getattr(app, 'language', 'english')
     dm = get_data_manager()
     cw = app.canvas_widget
-    win = _EffectsWindow(parent_panel, app, "Item Effects", "Available Items", scroll=True)
+    win = _EffectsWindow(parent_panel, app, tr("Item Effects"), tr("Available Items"), scroll=True)
     pid = placed_building.instance_id
     active = cw._active_item_effects.setdefault(pid, set())
     active_boosts = cw._active_item_boosts.setdefault(pid, set())
@@ -391,7 +392,7 @@ def _open_item_popup(parent_panel, app, items, placed_building):
             if hl is not None:
                 hl.setWordWrap(True)
                 hl.setFixedWidth(260)
-            win.body.addWidget(_row_widget(GoldCheckBox("Boosted", bvar, font=FONT_XSMALL), hl, indent=18))
+            win.body.addWidget(_row_widget(GoldCheckBox(tr("Boosted"), bvar, font=FONT_XSMALL), hl, indent=18))
             for bonus in boost_bonuses:
                 win.body.addWidget(bonus_row(bonus, 34))
             bvar.trace_add('write', lambda *_, g=guid, v=bvar: toggle_boost(g, v))
@@ -473,7 +474,7 @@ class BuildingInfoPanel(QFrame):
 
     def _render_placeholder(self):
         lay = self._new_frame()
-        lay.addWidget(label("Select a building", FG_DIM, FONT_SMALL))
+        lay.addWidget(label(tr("Select a building"), FG_DIM, FONT_SMALL))
         QTimer.singleShot(1, self._fit_height)
 
     def clear(self):
@@ -484,7 +485,7 @@ class BuildingInfoPanel(QFrame):
         bd = self.dm.get_building(guid)
         if not bd:
             return
-        col = QColorDialog.getColor(QColor(self.dm.get_building_color(bd)), self.app, "Building Colour")
+        col = QColorDialog.getColor(QColor(self.dm.get_building_color(bd)), self.app, tr("Building Colour"))
         if not col.isValid():
             return
         self.dm.set_building_color(guid, col.name(), apply_to_category=self._apply_to_category_var.get())
@@ -560,28 +561,28 @@ class BuildingInfoPanel(QFrame):
         swatch.setCursor(Qt.PointingHandCursor)
         swatch.setStyleSheet(f"background: {self.dm.get_building_color(bd)}; border: 1px solid {BORDER_COLOR};")
         swatch.mousePressEvent = lambda _e, g=bd.guid: self._pick_color(g)
-        f.addWidget(_row_widget(pick, swatch, GoldCheckBox("Apply to category", self._apply_to_category_var,
+        f.addWidget(_row_widget(pick, swatch, GoldCheckBox(tr("Apply to category"), self._apply_to_category_var,
                                                            font=FONT_XSMALL)))
         f.addSpacing(2)
         f.addWidget(hline(BORDER_GOLD))
         f.addSpacing(2)
 
         row("GUID:", str(bd.guid))
-        row("Region:", ", ".join(bd.associated_regions))
-        row("Category:", bd.get_category(lang))
+        row(tr("Region:"), ", ".join(bd.associated_regions))
+        row(tr("Category:"), bd.get_category(lang))
         rot = rotation % 360
         if rot in (0, 90, 180, 270):
-            row("Size (90°):", f"{bd.width} × {bd.height}" if rot in (0, 180) else f"{bd.height} × {bd.width}")
+            row(tr("Size (90°):"), f"{bd.width} × {bd.height}" if rot in (0, 180) else f"{bd.height} × {bd.width}")
         else:
             nw45, nh45 = _get_45_grid_counts(bd, rotation)
-            row("Size (45°):", f"{nw45} × {nh45}")
+            row(tr("Size (45°):"), f"{nw45} × {nh45}")
 
         # Module info + quick-build buttons
         if bd.module_guid:
             parent_iid = placed_building.instance_id if placed_building else None
             mod_bd = self.dm.get_building(bd.module_guid)
             mod_name = mod_bd.get_name(lang) if mod_bd else self.dm.get_building_name(bd.module_guid, lang)
-            row("Module:", mod_name)
+            row(tr("Module:"), mod_name)
             if bd.module_limit:
                 limit = cw.effective_module_limit(bd) if cw else bd.module_limit
                 if cw and placed_building:
@@ -590,38 +591,38 @@ class BuildingInfoPanel(QFrame):
                     placed = cw.module_area(placed_building.instance_id, bd)
                     done = placed >= limit - 1e-9
                     over = placed > limit + 1e-9
-                    shown = f'{placed:g}' + (f' (game: {int(placed)})' if placed % 1 else '')
-                    row("Mod. Limit:", f"{'✓ ' if done and not over else ''}{shown}/{limit}",
+                    shown = f'{placed:g}' + (tr(f' (game: {int(placed)})') if placed % 1 else '')
+                    row(tr("Mod. Limit:"), f"{'✓ ' if done and not over else ''}{shown}/{limit}",
                         val_fg='#e05050' if over else (FG_GOLD if done else FG_MAIN))
                     cut = cw.field_cut_off(placed_building)
                     if cut > 1e-9:
-                        row("Cut off:", f"{cut:g} (not edge-connected)", val_fg='#e05050')
+                        row(tr("Cut off:"), tr(f"{cut:g} (not edge-connected)"), val_fg='#e05050')
                 else:
-                    row("Mod. Limit:", str(limit))
+                    row(tr("Mod. Limit:"), str(limit))
             if bd.module_build_radius:
-                row("Mod. Radius:", str(bd.module_build_radius))
+                row(tr("Mod. Radius:"), str(bd.module_build_radius))
 
             add_mod_bd = None
             add_placed = 0
             if bd.additional_module_guid:
                 add_mod_bd = self.dm.get_building(bd.additional_module_guid)
                 add_mod_name = add_mod_bd.get_name(lang) if add_mod_bd else f'#{bd.additional_module_guid}'
-                row("Add. Module:", add_mod_name)
+                row(tr("Add. Module:"), add_mod_name)
                 if cw and placed_building:
                     add_placed = sum(1 for pm in cw.placed_buildings
                                      if pm.guid == bd.additional_module_guid
                                      and pm.parent_id == placed_building.instance_id)
-                    row("Add. Limit:", f"{'✓ ' if add_placed >= 1 else ''}{add_placed}/1",
+                    row(tr("Add. Limit:"), f"{'✓ ' if add_placed >= 1 else ''}{add_placed}/1",
                         val_fg=FG_GOLD if add_placed >= 1 else FG_MAIN)
                 else:
-                    row("Add. Limit:", "1")
+                    row(tr("Add. Limit:"), "1")
 
             def _build_module(g=bd.module_guid, piid=parent_iid, mbd=mod_bd):
                 if cw:
                     cw.set_build_mode(g, module_parent_id=piid)
                     if mbd:
                         self.show_building(mbd, 0)
-            button(f"Modul: {mod_name}", _build_module)
+            button(tr(f"Module: {mod_name}"), _build_module)
             if bd.additional_module_guid:
                 def _build_add(g=bd.additional_module_guid, piid=parent_iid, abd=add_mod_bd):
                     if cw:
@@ -629,12 +630,12 @@ class BuildingInfoPanel(QFrame):
                         if abd:
                             self.show_building(abd, 0)
                 # hard limit of 1 for the additional module
-                button(f"Modul: {add_mod_name}", _build_add,
+                button(tr(f"Module: {add_mod_name}"), _build_add,
                        disabled=bool(cw and placed_building and add_placed >= 1))
 
         if bd.radius and isinstance(bd.radius, dict):
             r_type = bd.radius.get('type', 'Radius')
-            row("Street Dist.:" if r_type == 'StreetDistance' else "Radius:", str(bd.radius.get('value', '')))
+            row(tr("Street Dist.:") if r_type == 'StreetDistance' else tr("Radius:"), str(bd.radius.get('value', '')))
             if cw:
                 count = None
                 in_range_guids = None
@@ -654,7 +655,7 @@ class BuildingInfoPanel(QFrame):
                     gx, gy = cw._ghost_grid_pos
                     count = cw.get_in_range_count(bd, gx, gy, cw.build_rotation)
                 if count is not None:
-                    row("Affected:", str(count), val_fg=FG_GOLD)
+                    row(tr("Affected:"), str(count), val_fg=FG_GOLD)
                 if in_range_guids is not None:
                     by_scope = cw.get_in_range_guids_by_scope(
                         bd, placed_building.grid_x, placed_building.grid_y, placed_building.rotation,
@@ -668,7 +669,7 @@ class BuildingInfoPanel(QFrame):
                 if placed_building is not None:
                     tech_effects = self.dm.get_available_tech_effects(bd.guid)
                     if tech_effects:
-                        button("Tech Effects",
+                        button(tr("Tech Effects"),
                                lambda te=tech_effects, pb=placed_building: _open_tech_popup(self, self.app, te, pb))
 
         # Item effects button + active item bonuses
@@ -676,7 +677,7 @@ class BuildingInfoPanel(QFrame):
             items_avail = self.dm.get_available_items(bd.guid)
             if items_avail:
                 active_items = cw._active_item_effects.get(placed_building.instance_id, set()) if cw else set()
-                button("Item Effects",
+                button(tr("Item Effects"),
                        lambda it=items_avail, pb=placed_building: _open_item_popup(self, self.app, it, pb))
                 if active_items:
                     active_boosts = cw._active_item_boosts.get(placed_building.instance_id, set()) if cw else set()
@@ -689,23 +690,23 @@ class BuildingInfoPanel(QFrame):
         if bd.free_area_productivity and isinstance(bd.free_area_productivity, dict):
             inf_r = bd.free_area_productivity.get('influenceRadius', '')
             needed = bd.free_area_productivity.get('neededArea', 0)
-            section("Free Area (riverbank tiles only)" if bd.guid in EMBANKMENT_FREE_AREA else "Free Area")
-            row("Radius:", str(inf_r))
+            section(tr("Free Area (riverbank tiles only)") if bd.guid in EMBANKMENT_FREE_AREA else tr("Free Area"))
+            row(tr("Radius:"), str(inf_r))
             if free_tiles is not None:
                 if free_tiles >= needed:
-                    row("Free Tiles:", f"✓  ({free_tiles}/{needed})", val_fg=FG_GOLD)
+                    row(tr("Free Tiles:"), f"✓  ({free_tiles}/{needed})", val_fg=FG_GOLD)
                 else:
-                    row("Free Tiles:", f"✗  {free_tiles}/{needed}", val_fg=ACCENT_RED)
+                    row(tr("Free Tiles:"), f"✗  {free_tiles}/{needed}", val_fg=ACCENT_RED)
             else:
-                row("Needed:", str(needed))
+                row(tr("Needed:"), str(needed))
 
         if bd.construction_costs:
-            section("Construction")
+            section(tr("Construction"))
             for cc in bd.construction_costs:
                 cost_row(cc['product'], cc['amount'])
 
         if bd.maintenance_costs:
-            section("Maintenance")
+            section(tr("Maintenance"))
             maint_pct = workforce_pct = 0.0
             if placed_building and cw:
                 ai = cw._active_item_effects.get(placed_building.instance_id, set())
@@ -725,7 +726,7 @@ class BuildingInfoPanel(QFrame):
         if bd.upgrade_guid and placed_building:
             upgrade_bd = self.dm.get_building(bd.upgrade_guid)
             upgrade_name = upgrade_bd.get_name(lang) if upgrade_bd else f'#{bd.upgrade_guid}'
-            section("Upgrade", BORDER_GOLD)
+            section(tr("Upgrade"), BORDER_GOLD)
             button(f"→ {upgrade_name}",
                    lambda piid=placed_building.instance_id, g=bd.upgrade_guid: cw and cw.upgrade_building(piid, g))
 
@@ -733,8 +734,8 @@ class BuildingInfoPanel(QFrame):
         other_guid = EMBANKMENT_VARIANTS.get(bd.guid) or EMBANKMENT_NORMAL_OF.get(bd.guid)
         if other_guid and placed_building:
             to_bank = bd.guid in EMBANKMENT_VARIANTS
-            section("Variant", BORDER_GOLD)
-            button("→ Riverbank version" if to_bank else "→ Normal land version",
+            section(tr("Variant"), BORDER_GOLD)
+            button(tr("→ Riverbank version") if to_bank else tr("→ Normal land version"),
                    lambda piid=placed_building.instance_id: cw and cw.swap_embankment_variant(piid))
 
         f.addStretch(1)
