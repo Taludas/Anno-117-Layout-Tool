@@ -11247,15 +11247,15 @@
       "name": {
         "brazilian": "Pi-Ramessés, Que Anda Como Um Aegypcio",
         "english": "Ramesses Piramesses, Who Walks Like An Aegyptian",
-        "french": "Ramsès Piramès, celui qui marche comme un Égyptien",
+        "french": "Ramsès Piramès, celui qui marche comme un Aegyptien",
         "german": "Ramses Piramses, der wie ein Aegypter geht",
         "italian": "Ramesses Piramesses, che cammina come un uomo dell'Aegyptus",
         "japanese": "​ラムセス・​ピラムセス、​アイギュプト​人​ら​しく​歩く​者",
         "korean": "​아이깁투스인처럼 ​걷는 ​자, ​라메세스 ​피라메세스",
-        "polish": "Ramzes Piramezes, który chodzi jak Egipcjanin",
+        "polish": "Ramzes Piramezes, który chodzi jak Aegypcjanin",
         "russian": "Рамсес Пиррамсес, Ступающий Как Эгиптянин",
         "simplified_chinese": "​拉​美​西斯​·​皮​拉​美​西斯，​如​埃及​人​般​行走",
-        "spanish": "Ramsés Piramidés, el que anda como un egipciano",
+        "spanish": "Ramsés Piramidés, el que anda como un aegypciano",
         "traditional_chinese": "​「行走​於​埃及​之道​的​人」​拉​美​西斯．​皮​拉​美​西斯"
       },
       "properties": {
@@ -11290,15 +11290,15 @@
       "name": {
         "brazilian": "Pi-Ramessés, Que Anda Como Um Aegypcio",
         "english": "Ramesses Piramesses, Who Walks Like An Aegyptian",
-        "french": "Ramsès Piramès, celui qui marche comme un Égyptien",
+        "french": "Ramsès Piramès, celui qui marche comme un Aegyptien",
         "german": "Ramses Piramses, der wie ein Aegypter geht",
         "italian": "Ramesses Piramesses, che cammina come un uomo dell'Aegyptus",
         "japanese": "​ラムセス・​ピラムセス、​アイギュプト​人​ら​しく​歩く​者",
         "korean": "​아이깁투스인처럼 ​걷는 ​자, ​라메세스 ​피라메세스",
-        "polish": "Ramzes Piramezes, który chodzi jak Egipcjanin",
+        "polish": "Ramzes Piramezes, który chodzi jak Aegypcjanin",
         "russian": "Рамсес Пиррамсес, Ступающий Как Эгиптянин",
         "simplified_chinese": "​拉​美​西斯​·​皮​拉​美​西斯，​如​埃及​人​般​行走",
-        "spanish": "Ramsés Piramidés, el que anda como un egipciano",
+        "spanish": "Ramsés Piramidés, el que anda como un aegypciano",
         "traditional_chinese": "​「行走​於​埃及​之道​的​人」​拉​美​西斯．​皮​拉​美​西斯"
       },
       "properties": {
@@ -11787,6 +11787,39 @@
       "sourceCategory": "Item",
       "template": "BuildingBuff"
     },
+    "185138": {
+      "guid": 185138,
+      "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_60.png",
+      "infoDescription": null,
+      "name": {
+        "brazilian": "Sobekhotep, Que Enterra os Corpos",
+        "english": "Sobekhotep, He Who Buries the Bodies",
+        "french": "Sobekhotep, l'inhumateur",
+        "german": "Sobekhotep, der die Toten wegbringt",
+        "italian": "Sobekhotep, Colui che seppellisce i morti",
+        "japanese": "​死体​を​埋葬​する​者​セベクホテプ",
+        "korean": "​시신을 ​묻는 ​자, ​소베크호테프",
+        "polish": "Sobekhotep, Ten, Który Chowa Ciała",
+        "russian": "Себекхотеп, погребающий",
+        "simplified_chinese": "​索​贝克​霍​特​普，​安葬​遗体​之​人",
+        "spanish": "Sobekhotep, quien entierra los cuerpos",
+        "traditional_chinese": "​「埋葬​遺體​之​人」​索​貝克​霍​特​普"
+      },
+      "properties": {
+        "Buff": {
+          "SourceCategory": "Item"
+        },
+        "BuildingUpgrade": {
+          "AdditionalFunctionalEffect": 185792
+        },
+        "RecruitmentUpgrade": {
+          "ConstructionCostInPercent": -60.0,
+          "ConstructionSpeedInPercent": 100
+        }
+      },
+      "sourceCategory": "Item",
+      "template": "BuildingBuff"
+    },
     "185143": {
       "guid": 185143,
       "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_57.png",
@@ -11883,6 +11916,51 @@
           "ProductivityUpgrade": {
             "percental": false,
             "value": 50.0
+          }
+        },
+        "MaintenanceUpgrade": {
+          "WorkforceMaintenanceFactorUpgrade": {
+            "percental": true,
+            "value": 50.0
+          }
+        }
+      },
+      "sourceCategory": "Item",
+      "template": "BuildingBuff"
+    },
+    "185164": {
+      "guid": 185164,
+      "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_58.png",
+      "infoDescription": null,
+      "name": {
+        "brazilian": "Consentia Stolata, Cobiçosa por Roupas Finas",
+        "english": "Consentia Stolata, Coveter of Fine Apparel",
+        "french": "Consentia Stolata, amatrice de beaux atours",
+        "german": "Consentia Stolata, Gewandt und Gut Gewandet",
+        "italian": "Consentia Stolata, avida di abiti eleganti",
+        "japanese": "​コンセンティア・​スト​ラ​ータ、​上​等​な​衣服​を​渇望​する​者",
+        "korean": "​콘센티아 ​스톨라타, ​고급 ​의복의 ​탐욕자",
+        "polish": "Consentia Stolata, Pożądająca Wykwintnych Strojów",
+        "russian": "Консенция Столата, жаждущая изысканных одеяний",
+        "simplified_chinese": "​康​森​提​亚​·​斯托​拉​塔，​华​服​痴迷​者",
+        "spanish": "Consentia Stolata, amante del buen vestir",
+        "traditional_chinese": "​「貪求​華​服​者」​康​森​提​亞．​斯托​拉​塔"
+      },
+      "properties": {
+        "Buff": {
+          "SourceCategory": "Item"
+        },
+        "FactoryUpgrade": {
+          "AdditionalOutput": [
+            {
+              "AdditionalOutputCycle": 6,
+              "Amount": 1,
+              "Product": 2156
+            }
+          ],
+          "ProductivityUpgrade": {
+            "percental": false,
+            "value": 75.0
           }
         },
         "MaintenanceUpgrade": {
@@ -28810,7 +28888,7 @@
       },
       "rarity": "Rare",
       "targets": [
-        50280
+        68109
       ],
       "tradePrice": 12600.0
     },
@@ -28879,7 +28957,7 @@
       },
       "rarity": "Legendary",
       "targets": [
-        50280
+        68109
       ],
       "tradePrice": 33600.0
     },
@@ -30145,15 +30223,15 @@
       "infoDescription": {
         "brazilian": "Gosta de rabiscar a imagem gêmea do governador nas paredes aegypcias.",
         "english": "Likes to scratch the governor's twin likeness into Aegyptian walls.",
-        "french": "Aime graver le double portrait du gouverneur sur les murs d'Égypte.",
+        "french": "Aime graver le double portrait du gouverneur sur les murs d'Aegyptus.",
         "german": "Ritzt gerne das Ebenbild des Praetors in aegyptische Mauern.",
         "italian": "Gli piace incidere il volto del governatore su muri dell'Aegyptus.",
         "japanese": "​アイギュプト​の​あちこち​の​壁​に、​総督​と​瓜​二つ​の​肖像​を​刻みつける​こと​を​好む。",
         "korean": "​아이깁투스 ​벽면에 ​총독의 ​쌍둥이 ​초상을 ​새기기를 ​즐깁니다.",
-        "polish": "Lubi wydrapywać podobiznę bliźniaka namiestnika na egipskich murach.",
+        "polish": "Lubi wydrapywać podobiznę bliźniaka namiestnika na aegypskich murach.",
         "russian": "Любит выцарапывать портрет наместника на эгиптских стенах.",
         "simplified_chinese": "​喜欢​在​埃及​的​墙​上​涂抹​总督​的​双生​像。",
-        "spanish": "Disfruta grabando la efigie gemela de la eminencia de estas tierras en las paredes egipcianas.",
+        "spanish": "Disfruta grabando la efigie gemela de la eminencia de estas tierras en las paredes aegypcianas.",
         "traditional_chinese": "​喜歡​在​埃及​牆壁上​雕刻​總督​雙生​像​的​塗鴉。"
       },
       "name": {
@@ -35806,7 +35884,7 @@
       "buffs": [
         181027
       ],
-      "effectScope": "Local",
+      "effectScope": "Radius",
       "guid": 181026,
       "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_24.png",
       "infoDescription": {
@@ -36421,15 +36499,15 @@
       "name": {
         "brazilian": "Pi-Ramessés, Que Anda Como Um Aegypcio",
         "english": "Ramesses Piramesses, Who Walks Like An Aegyptian",
-        "french": "Ramsès Piramès, celui qui marche comme un Égyptien",
+        "french": "Ramsès Piramès, celui qui marche comme un Aegyptien",
         "german": "Ramses Piramses, der wie ein Aegypter geht",
         "italian": "Ramesses Piramesses, che cammina come un uomo dell'Aegyptus",
         "japanese": "​ラムセス・​ピラムセス、​アイギュプト​人​ら​しく​歩く​者",
         "korean": "​아이깁투스인처럼 ​걷는 ​자, ​라메세스 ​피라메세스",
-        "polish": "Ramzes Piramezes, który chodzi jak Egipcjanin",
+        "polish": "Ramzes Piramezes, który chodzi jak Aegypcjanin",
         "russian": "Рамсес Пиррамсес, Ступающий Как Эгиптянин",
         "simplified_chinese": "​拉​美​西斯​·​皮​拉​美​西斯，​如​埃及​人​般​行走",
-        "spanish": "Ramsés Piramidés, el que anda como un egipciano",
+        "spanish": "Ramsés Piramidés, el que anda como un aegypciano",
         "traditional_chinese": "​「行走​於​埃及​之道​的​人」​拉​美​西斯．​皮​拉​美​西斯"
       },
       "rarity": "Legendary",
@@ -36838,7 +36916,7 @@
     },
     "185136": {
       "boostBuffs": [
-        160086
+        185138
       ],
       "boostCondition": {
         "PreConditionList": {
@@ -36987,7 +37065,7 @@
     },
     "185162": {
       "boostBuffs": [
-        185131
+        185164
       ],
       "boostCondition": {
         "PreConditionList": {
@@ -37013,18 +37091,18 @@
         }
       },
       "boostHint": {
-        "brazilian": "Extremamente devota às suas colheitas",
-        "english": "Extremely devout when it comes to her crops",
-        "french": "Fait preuve d'une dévotion sans bornes envers ses cultures.",
-        "german": "Besonders fromm, wenn es um ihre Ernte geht.",
-        "italian": "Estremamente devota alle sue colture",
-        "japanese": "​作物​の​ことに​なる​と​非常​に​熱心​に​取り組む",
-        "korean": "​자신의 ​농작물에 ​관해서는 ​극도로 ​독실한 ​인물입니다.",
-        "polish": "Niezwykle pobożna, gdy chodzi o jej uprawy",
-        "russian": "С благоговением относится к своему урожаю",
-        "simplified_chinese": "​对待​自家​的​庄稼​极其​虔诚",
-        "spanish": "Extremadamente devota en todo lo que concierne a sus cosechas",
-        "traditional_chinese": "​對​她的​作物​極為​虔誠"
+        "brazilian": "Prefere domínios civilizados",
+        "english": "Prefers civilised domains",
+        "french": "Préfère les domaines civilisés.",
+        "german": "Bevorzugt zivilisierten Umgang",
+        "italian": "Preferisce i domini civilizzati",
+        "japanese": "​文明​化​さ​れ​た​領域​を​好む",
+        "korean": "​문명화된 ​영역을 ​선호합니다.",
+        "polish": "Woli cywilizowane krainy",
+        "russian": "Предпочитает цивилизованность",
+        "simplified_chinese": "​偏好​文明​开化​的​领​地",
+        "spanish": "Prefiere los territorios civilizados",
+        "traditional_chinese": "​偏好​文明​領地"
       },
       "buffs": [
         185163

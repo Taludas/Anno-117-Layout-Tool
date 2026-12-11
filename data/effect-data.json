@@ -13860,15 +13860,15 @@
       "infoDescription": {
         "brazilian": "Pombais são módulos opcionais que aumentam a produção das fazendas no Aegyptus, após receberem mercadorias adicionais.",
         "english": "Dovecotes are optional modules that increase the output of farms in Aegyptus once supplied with additional input goods.",
-        "french": "Les colombiers sont des modules facultatifs qui augmentent la production des fermes d'Égypte lorsqu'ils sont alimentés en marchandises supplémentaires.",
+        "french": "Les colombiers sont des modules facultatifs qui augmentent la production des fermes d'Aegyptus lorsqu'ils sont alimentés en marchandises supplémentaires.",
         "german": "Taubenschläge sind optionale Module, die den Ertrag der Farmen und Höfe in Aegyptus erhöhen, sobald sie mit zusätzlichen Eingangswaren versorgt werden.",
         "italian": "Le colombaie sono moduli opzionali che aumentano la produzione delle fattorie nell'Aegyptus non appena vengono rifornite di ulteriori merci.",
         "japanese": "​鳩​小屋​は、​追加​の​品物​を​投入​する​こと​で、​アイギュプト​に​ある​農場​の​生産​量​を​増やす​こと​が​できる​オプション​の​モジュール​だ。",
         "korean": "​비둘기장은 ​추가 ​자원을 ​공급받으면 ​아이깁투스 ​농장의 ​생산량을 ​늘려주는 ​선택적 ​모듈입니다.",
-        "polish": "Gołębniki to opcjonalne moduły, które zwiększają wydajność gospodarstw rolnych w Egipcie, o ile zostaną wyposażone w dodatkowe towary.",
+        "polish": "Gołębniki to opcjonalne moduły, które zwiększają wydajność gospodarstw rolnych w Aegyptusie, o ile zostaną wyposażone w dodatkowe towary.",
         "russian": "Голубятни – необязательные модули, которые при поставке дополнительного сырья повышают производительность хозяйств в Эгипте.",
         "simplified_chinese": "​鸽​舍​是​可​选​的​模​块，​一旦​为​其​供应​了​额外​的​投入​物资，​就​能​提高​埃​古​普​托​斯​农场​的​产量。",
-        "spanish": "Los palomares son módulos opcionales que aumentan la expedición de las granjas en Egipto si se les proporcionan productos de recepción adicionales.",
+        "spanish": "Los palomares son módulos opcionales que aumentan la expedición de las granjas en Aegyptus si se les proporcionan productos de recepción adicionales.",
         "traditional_chinese": "​鴿​舍​是非​強制​的​建築​模組，​只要​供應​額外​的​原​物料，​即可​提升​埃及​農場​的​產量。"
       },
       "name": {
@@ -24190,15 +24190,15 @@
       "infoDescription": {
         "brazilian": "Dignitários visitantes aumentam o Prestígio dos locais de culto aegypcios, ao custo da Felicidade dos sacerdotes.",
         "english": "Visiting dignitaries increase the Prestige of Aegyptian places of worship, at the cost of the Happiness of the priests.",
-        "french": "Les dignitaires en visite augmentent le Prestige des lieux de culte d'Égypte, au détriment du Bonheur des prêtres.",
+        "french": "Les dignitaires en visite augmentent le Prestige des lieux de culte d'Aegyptus, au détriment du Bonheur des prêtres.",
         "german": "Der Besuch von Würdenträgern erhöht das Ansehen aegyptischer Kultstätten auf Kosten der Zufriedenheit der Priester.",
         "italian": "I dignitari in visita aumentano il Prestigio dei luoghi di culto dell'Aegyptus, a scapito della Felicità dei sacerdoti.",
         "japanese": "​要​人​たち​が​アイギュプト​の​礼拝​所​を​訪問​し​て、​礼拝​所​の​名声​を​高める​が、​祭司​たち​の​幸福​度​は​低下​する。",
         "korean": "​방문하는 ​귀빈들로 ​아이깁투스 ​예배 ​장소의 ​명성이 ​증가하지만, ​사제들의 ​행복도가 ​감소합니다.",
-        "polish": "Dygnitarze odwiedzający egipskie miejsca kultu zwiększają ich Prestiż kosztem Zadowolenia kapłanek.",
+        "polish": "Dygnitarze odwiedzający aegypskie miejsca kultu zwiększają ich Prestiż kosztem Zadowolenia kapłanek.",
         "russian": "Приезд послов в эгиптские места поклонения повысит престиж, но жрецы будут недовольны – их уровень счастья снизится.",
         "simplified_chinese": "​来访​的​显​贵​提升​了​埃及​礼拜​场​的​声望，​代价​是​祭司​们​的​幸福​度。",
-        "spanish": "La visita de los dignatarios aumenta el prestigio de los lugares de culto de Egipto, a costa de la felicidad de los sacerdotes.",
+        "spanish": "La visita de los dignatarios aumenta el prestigio de los lugares de culto de Aegyptus, a costa de la felicidad de los sacerdotes.",
         "traditional_chinese": "​達​官​顯貴​的​造訪​提升​了​埃及​祭祀​場所​的​名望，​但​代價​是​降低​了​祭司​們​的​幸福​度。"
       },
       "name": {
@@ -26974,6 +26974,78 @@
       "sourceCategory": "Item",
       "template": "AreaBuff"
     },
+    "185145": {
+      "guid": 185145,
+      "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_57.png",
+      "infoDescription": null,
+      "name": {
+        "brazilian": "Plautus Hippius Pedica, Guarda Pretoriana",
+        "english": "Plautus Hippius Pedica, Praetorian Guard",
+        "french": "Plautus Hippius Pedica, garde prétorien",
+        "german": "Plautus Hippius Pedica, Praetorianer",
+        "italian": "Plautus Hippius Pedica, guardia pretoriana",
+        "japanese": "​近​衛兵​プラウトゥス・​ヒッピウス・​ペディカ",
+        "korean": "​플라우투스 ​히피우스 ​페디카, ​근위대",
+        "polish": "Plautus Hippius Pedica, gwardzista pretoriański",
+        "russian": "Плавт Гиппий Импедика, преторианец",
+        "simplified_chinese": "​普​劳​图​斯​·​希​皮​乌​斯​·​佩​迪​卡，​禁卫军​卫士",
+        "spanish": "Plautus Hippius Pedica, guarda pretoriano",
+        "traditional_chinese": "​「禁衛軍」​普​勞​圖​斯．​希​皮​烏​斯．​佩​迪​卡"
+      },
+      "properties": {
+        "Buff": {
+          "SourceCategory": "Adjacency"
+        },
+        "BuildingUpgrade": {
+          "AdditionalAttributes": {
+            "Knowledge": {
+              "AmountOrPercent": 1.0
+            },
+            "Prestige": {
+              "AmountOrPercent": 1.0
+            }
+          }
+        }
+      },
+      "sourceCategory": "Adjacency",
+      "template": "BuildingBuff"
+    },
+    "185148": {
+      "guid": 185148,
+      "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_57.png",
+      "infoDescription": null,
+      "name": {
+        "brazilian": "Plautus Hippius Pedica, Guarda Pretoriana",
+        "english": "Plautus Hippius Pedica, Praetorian Guard",
+        "french": "Plautus Hippius Pedica, garde prétorien",
+        "german": "Plautus Hippius Pedica, Praetorianer",
+        "italian": "Plautus Hippius Pedica, guardia pretoriana",
+        "japanese": "​近​衛兵​プラウトゥス・​ヒッピウス・​ペディカ",
+        "korean": "​플라우투스 ​히피우스 ​페디카, ​근위대",
+        "polish": "Plautus Hippius Pedica, gwardzista pretoriański",
+        "russian": "Плавт Гиппий Импедика, преторианец",
+        "simplified_chinese": "​普​劳​图​斯​·​希​皮​乌​斯​·​佩​迪​卡，​禁卫军​卫士",
+        "spanish": "Plautus Hippius Pedica, guarda pretoriano",
+        "traditional_chinese": "​「禁衛軍」​普​勞​圖​斯．​希​皮​烏​斯．​佩​迪​卡"
+      },
+      "properties": {
+        "Buff": {
+          "SourceCategory": "Adjacency"
+        },
+        "BuildingUpgrade": {
+          "AdditionalAttributes": {
+            "Knowledge": {
+              "AmountOrPercent": 2.0
+            },
+            "Prestige": {
+              "AmountOrPercent": 1.0
+            }
+          }
+        }
+      },
+      "sourceCategory": "Adjacency",
+      "template": "BuildingBuff"
+    },
     "185150": {
       "guid": 185150,
       "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_57.png",
@@ -27670,6 +27742,105 @@
       },
       "sourceCategory": "Diplomacy",
       "template": "TroopBuff"
+    },
+    "189166": {
+      "guid": 189166,
+      "icon": "data/ui/fhd/dlc03/icon_content/sector_project/icon_3d_sector_project.png",
+      "infoDescription": null,
+      "name": {
+        "brazilian": "Pirâmide restaurada",
+        "english": "Restored Pyramid",
+        "french": "Pyramide restaurée",
+        "german": "Restaurierte Pyramide",
+        "italian": "Piramide restaurata",
+        "japanese": "​修復​さ​れ​た​ピラミッド",
+        "korean": "​복원된 ​피라미드",
+        "polish": "Odnowiona piramida",
+        "russian": "Восстановленная пирамида",
+        "simplified_chinese": "​翻修​过的​金字塔",
+        "spanish": "Pirámide restaurada",
+        "traditional_chinese": "​修復​後​的​金字塔"
+      },
+      "properties": {
+        "AreaNeedAttributeBuff": {
+          "BonusAttributes": {
+            "Belief": {
+              "ValueOrPercent": 1500.0
+            }
+          }
+        },
+        "Buff": {
+          "SourceCategory": "Wonder"
+        }
+      },
+      "sourceCategory": "Wonder",
+      "template": "AreaBuff"
+    },
+    "189168": {
+      "guid": 189168,
+      "icon": "data/ui/fhd/dlc03/icon_content/sector_project/icon_3d_sector_project.png",
+      "infoDescription": null,
+      "name": {
+        "brazilian": "Pirâmide restaurada",
+        "english": "Restored Pyramid",
+        "french": "Pyramide restaurée",
+        "german": "Restaurierte Pyramide",
+        "italian": "Piramide restaurata",
+        "japanese": "​修復​さ​れ​た​ピラミッド",
+        "korean": "​복원된 ​피라미드",
+        "polish": "Odnowiona piramida",
+        "russian": "Восстановленная пирамида",
+        "simplified_chinese": "​翻修​过的​金字塔",
+        "spanish": "Pirámide restaurada",
+        "traditional_chinese": "​修復​後​的​金字塔"
+      },
+      "properties": {
+        "AreaNeedAttributeBuff": {
+          "BonusAttributes": {
+            "Belief": {
+              "ValueOrPercent": 800.0
+            }
+          }
+        },
+        "Buff": {
+          "SourceCategory": "Wonder"
+        }
+      },
+      "sourceCategory": "Wonder",
+      "template": "AreaBuff"
+    },
+    "189170": {
+      "guid": 189170,
+      "icon": "data/ui/fhd/dlc03/icon_content/sector_project/icon_3d_sector_project.png",
+      "infoDescription": null,
+      "name": {
+        "brazilian": "Pirâmide restaurada",
+        "english": "Restored Pyramid",
+        "french": "Pyramide restaurée",
+        "german": "Restaurierte Pyramide",
+        "italian": "Piramide restaurata",
+        "japanese": "​修復​さ​れ​た​ピラミッド",
+        "korean": "​복원된 ​피라미드",
+        "polish": "Odnowiona piramida",
+        "russian": "Восстановленная пирамида",
+        "simplified_chinese": "​翻修​过的​金字塔",
+        "spanish": "Pirámide restaurada",
+        "traditional_chinese": "​修復​後​的​金字塔"
+      },
+      "properties": {
+        "AreaNeedAttributeBuff": {
+          "BonusAttributes": {
+            "Belief": {
+              "ValueOrPercent": 500.0
+            }
+          }
+        },
+        "Buff": {
+          "SourceCategory": "Wonder"
+        }
+      },
+      "sourceCategory": "Wonder",
+      "template": "AreaBuff"
     },
     "25025": {
       "guid": 25025,
@@ -60596,15 +60767,15 @@
       "infoDescription": {
         "brazilian": "Pombais são módulos opcionais que aumentam a produção das fazendas no Aegyptus, após receberem mercadorias adicionais.",
         "english": "Dovecotes are optional modules that increase the output of farms in Aegyptus once supplied with additional input goods.",
-        "french": "Les colombiers sont des modules facultatifs qui augmentent la production des fermes d'Égypte lorsqu'ils sont alimentés en marchandises supplémentaires.",
+        "french": "Les colombiers sont des modules facultatifs qui augmentent la production des fermes d'Aegyptus lorsqu'ils sont alimentés en marchandises supplémentaires.",
         "german": "Taubenschläge sind optionale Module, die den Ertrag der Farmen und Höfe in Aegyptus erhöhen, sobald sie mit zusätzlichen Eingangswaren versorgt werden.",
         "italian": "Le colombaie sono moduli opzionali che aumentano la produzione delle fattorie nell'Aegyptus non appena vengono rifornite di ulteriori merci.",
         "japanese": "​鳩​小屋​は、​追加​の​品物​を​投入​する​こと​で、​アイギュプト​に​ある​農場​の​生産​量​を​増やす​こと​が​できる​オプション​の​モジュール​だ。",
         "korean": "​비둘기장은 ​추가 ​자원을 ​공급받으면 ​아이깁투스 ​농장의 ​생산량을 ​늘려주는 ​선택적 ​모듈입니다.",
-        "polish": "Gołębniki to opcjonalne moduły, które zwiększają wydajność gospodarstw rolnych w Egipcie, o ile zostaną wyposażone w dodatkowe towary.",
+        "polish": "Gołębniki to opcjonalne moduły, które zwiększają wydajność gospodarstw rolnych w Aegyptusie, o ile zostaną wyposażone w dodatkowe towary.",
         "russian": "Голубятни – необязательные модули, которые при поставке дополнительного сырья повышают производительность хозяйств в Эгипте.",
         "simplified_chinese": "​鸽​舍​是​可​选​的​模​块，​一旦​为​其​供应​了​额外​的​投入​物资，​就​能​提高​埃​古​普​托​斯​农场​的​产量。",
-        "spanish": "Los palomares son módulos opcionales que aumentan la expedición de las granjas en Egipto si se les proporcionan productos de recepción adicionales.",
+        "spanish": "Los palomares son módulos opcionales que aumentan la expedición de las granjas en Aegyptus si se les proporcionan productos de recepción adicionales.",
         "traditional_chinese": "​鴿​舍​是非​強制​的​建築​模組，​只要​供應​額外​的​原​物料，​即可​提升​埃及​農場​的​產量。"
       },
       "name": {
@@ -63059,15 +63230,15 @@
       "infoDescription": {
         "brazilian": "Reduz a manutenção de todas as Fazendas Kumati (cultura aegypcia) no Aegyptus.",
         "english": "Reduces maintenance for all Kumatic (Aegyptian Culture) Farms in Aegyptus.",
-        "french": "Réduit les coûts d'entretien de toutes les exploitations kumatiques (culture égyptienne) en Égypte.",
+        "french": "Réduit les coûts d'entretien de toutes les exploitations kumatiques (culture aegyptienne) en Aegyptus.",
         "german": "Reduziert die Unterhaltskosten für alle kumatischen Farmen (aegyptische Kultur) in Aegyptus.",
         "italian": "Riduce la manutenzione di tutte le fattorie kumatiche (cultura dell'Aegyptus) nell'Aegyptus.",
         "japanese": "​アイギュプト​における​ク​マト​（アイギュプト​文化）​の​農場​の​維持​費​が​減少​する。",
         "korean": "​아이깁투스 ​내 ​모든 ​쿠마트​(아이깁투스 ​문화)​식 ​농장의 ​유지비가 ​감소합니다.",
-        "polish": "Zmniejsza koszty utrzymania wszystkich kumackich (kultura egipska) upraw i hodowli w Egipcie.",
+        "polish": "Zmniejsza koszty utrzymania wszystkich kumackich (kultura aegypska) upraw i hodowli w Aegyptusie.",
         "russian": "Снижает стоимость содержания всех куматских хозяйств (с эгиптскими культурами) в Эгипте.",
         "simplified_chinese": "​降低​埃​古​普​托​斯​内​所有​库​马​特​（埃​古​普​托​斯​文化）​农场​的​维护​费。",
-        "spanish": "Reduce el mantenimiento de todas las granjas kumáticas (cultura egipciana) en Egipto.",
+        "spanish": "Reduce el mantenimiento de todas las granjas kumáticas (cultura aegypciana) en Aegyptus.",
         "traditional_chinese": "​降低​埃及​所有​庫​馬​特​農場​（埃及​文化）​的​維護​費用。"
       },
       "name": {
@@ -63099,15 +63270,15 @@
       "infoDescription": {
         "brazilian": "Aumenta a capacidade dos canais no Aegyptus.",
         "english": "Increases the capacity of water channels in Aegyptus.",
-        "french": "Augmente la capacité des canaux d'irrigation en Égypte.",
+        "french": "Augmente la capacité des canaux d'irrigation en Aegyptus.",
         "german": "Erhöht die Kapazität von Bewässerungsgräben in Aegyptus.",
         "italian": "Aumenta la capacità dei canali d'acqua nell'Aegyptus.",
         "japanese": "​アイギュプト​の​水路​の​容量​を​増加​させる。",
         "korean": "​아이깁투스의 ​수로 ​용량을 ​늘립니다.",
-        "polish": "Zwiększa pojemność kanałów wodnych w Egipcie.",
+        "polish": "Zwiększa pojemność kanałów wodnych w Aegyptusie.",
         "russian": "Увеличивает вместимость эгиптских водных каналов.",
         "simplified_chinese": "​提升​埃​古​普​托​斯​引​水渠​的​容量。",
-        "spanish": "Aumenta la capacidad de los canales de agua en Egipto.",
+        "spanish": "Aumenta la capacidad de los canales de agua en Aegyptus.",
         "traditional_chinese": "​增加​埃及​地區​水渠​的​容量。"
       },
       "name": {
@@ -64624,7 +64795,8 @@
     },
     "155860": {
       "buffs": [
-        155857
+        155857,
+        189166
       ],
       "effectScope": "AreasInSession",
       "guid": 155860,
@@ -66516,15 +66688,15 @@
       "infoDescription": {
         "brazilian": "Aumenta a Produtividade de todas as Fazendas no Aegyptus.",
         "english": "Increases Productivity for all Farms in Aegyptus.",
-        "french": "Augmente la productivité de toutes les exploitations agricoles d'Égypte.",
+        "french": "Augmente la productivité de toutes les exploitations agricoles d'Aegyptus.",
         "german": "Erhöht die Produktivität aller Farmen in Aegyptus.",
         "italian": "Aumenta la produttività di tutte le fattorie dell'Aegyptus.",
         "japanese": "​アイギュプト​の​すべて​の​農場​の​生産​性​を​向上​させる。",
         "korean": "​아이깁투스의 ​모든 ​농장 ​생산성을 ​높여줍니다.",
-        "polish": "Zwiększa wydajność wszystkich gospodarstw rolnych w Egipcie.",
+        "polish": "Zwiększa wydajność wszystkich gospodarstw rolnych w Aegyptusie.",
         "russian": "Повышает продуктивность всех хозяйств в Эгипте.",
         "simplified_chinese": "​提升​埃​古​普​托​斯​所有​农场​的​生产​效率。",
-        "spanish": "Aumenta la productividad de todas las granjas en Egipto.",
+        "spanish": "Aumenta la productividad de todas las granjas en Aegyptus.",
         "traditional_chinese": "​提升​埃及​所有​農場​的​生產​效率。"
       },
       "name": {
@@ -71322,15 +71494,15 @@
       "infoDescription": {
         "brazilian": "Dignitários visitantes aumentam o Prestígio dos locais de culto aegypcios, ao custo da Felicidade dos sacerdotes.",
         "english": "Visiting dignitaries increase the Prestige of Aegyptian places of worship, at the cost of the Happiness of the priests.",
-        "french": "Les dignitaires en visite augmentent le Prestige des lieux de culte d'Égypte, au détriment du Bonheur des prêtres.",
+        "french": "Les dignitaires en visite augmentent le Prestige des lieux de culte d'Aegyptus, au détriment du Bonheur des prêtres.",
         "german": "Der Besuch von Würdenträgern erhöht das Ansehen aegyptischer Kultstätten auf Kosten der Zufriedenheit der Priester.",
         "italian": "I dignitari in visita aumentano il Prestigio dei luoghi di culto dell'Aegyptus, a scapito della Felicità dei sacerdoti.",
         "japanese": "​要​人​たち​が​アイギュプト​の​礼拝​所​を​訪問​し​て、​礼拝​所​の​名声​を​高める​が、​祭司​たち​の​幸福​度​は​低下​する。",
         "korean": "​방문하는 ​귀빈들로 ​아이깁투스 ​예배 ​장소의 ​명성이 ​증가하지만, ​사제들의 ​행복도가 ​감소합니다.",
-        "polish": "Dygnitarze odwiedzający egipskie miejsca kultu zwiększają ich Prestiż kosztem Zadowolenia kapłanek.",
+        "polish": "Dygnitarze odwiedzający aegypskie miejsca kultu zwiększają ich Prestiż kosztem Zadowolenia kapłanek.",
         "russian": "Приезд послов в эгиптские места поклонения повысит престиж, но жрецы будут недовольны – их уровень счастья снизится.",
         "simplified_chinese": "​来访​的​显​贵​提升​了​埃及​礼拜​场​的​声望，​代价​是​祭司​们​的​幸福​度。",
-        "spanish": "La visita de los dignatarios aumenta el prestigio de los lugares de culto de Egipto, a costa de la felicidad de los sacerdotes.",
+        "spanish": "La visita de los dignatarios aumenta el prestigio de los lugares de culto de Aegyptus, a costa de la felicidad de los sacerdotes.",
         "traditional_chinese": "​達​官​顯貴​的​造訪​提升​了​埃及​祭祀​場所​的​名望，​但​代價​是​降低​了​祭司​們​的​幸福​度。"
       },
       "name": {
@@ -71661,15 +71833,15 @@
       "infoDescription": {
         "brazilian": "A Villa do governador fornece a mão de obra e os benefícios acima no Aegyptus.",
         "english": "The Governor Villa provides the above Workforce and benefits in Aegyptus.",
-        "french": "La villa de gouverneur fournit la main-d'œuvre et les avantages ci-dessus en Égypte.",
+        "french": "La villa de gouverneur fournit la main-d'œuvre et les avantages ci-dessus en Aegyptus.",
         "german": "Die Villa des Praetors stellt die oben genannten Arbeitskräfte und Vorteile in Aegyptus zur Verfügung.",
         "italian": "La Villa del governatore fornisce la Manodopera e i benefici sopra indicati in Aegyptus.",
         "japanese": "​アイギュプト​で​総督​の​ヴィラ​から​得​られる​労働​力​と​恩恵​が​増加​する。",
         "korean": "​총독의 ​빌라는 ​아이깁투스에서 ​위의 ​노동력과 ​혜택을 ​제공합니다.",
-        "polish": "Willa namiestnika zapewnia powyższą siłę roboczą i korzyści w Egipcie.",
+        "polish": "Willa namiestnika zapewnia powyższą siłę roboczą i korzyści w Aegyptusie.",
         "russian": "Вилла наместника дает вышеуказанное количество рабочей силы и прибыли в Эгипте.",
         "simplified_chinese": "​总督​别墅​会​为​埃​古​普​托​斯​提供​以上​劳动​力​与​增益。",
-        "spanish": "La villa de gobernador proporciona la mano de obra y los beneficios indicados en Egipto.",
+        "spanish": "La villa de gobernador proporciona la mano de obra y los beneficios indicados en Aegyptus.",
         "traditional_chinese": "​總督​別墅​會在​埃及​提供​上述​勞動力​與​效益。"
       },
       "name": {
@@ -74076,7 +74248,7 @@
     },
     "185144": {
       "buffs": [
-        166582
+        185145
       ],
       "effectScope": "Radius",
       "guid": 185144,
@@ -74103,7 +74275,7 @@
     },
     "185147": {
       "buffs": [
-        166584
+        185148
       ],
       "effectScope": "Radius",
       "guid": 185147,
@@ -74311,15 +74483,15 @@
       "infoDescription": {
         "brazilian": "A Villa do governador fornece a mão de obra acima no Aegyptus.",
         "english": "The Governor Villa provides the above Workforce in Aegyptus.",
-        "french": "La villa du gouverneur fournit la main-d'œuvre ci-dessus en Égypte.",
+        "french": "La villa du gouverneur fournit la main-d'œuvre ci-dessus en Aegyptus.",
         "german": "Die Villa des Praetors stellt die oben genannten Arbeitskräfte in Aegyptus zur Verfügung.",
         "italian": "La villa del governatore fornisce manodopera superiore in Aegyptus.",
         "japanese": "​アイギュプト​で​総督​の​ヴィラ​から​得​られる​労働​力​が​増加​する。",
         "korean": "​총독의 ​빌라는 ​아이깁투스에서 ​위의 ​노동력을 ​제공합니다.",
-        "polish": "Willa namiestnika zapewnia nadmiar siły roboczej w Egipcie.",
+        "polish": "Willa namiestnika zapewnia nadmiar siły roboczej w Aegyptusie.",
         "russian": "Вилла наместника дает вышеуказанное количество рабочей силы в Эгипте.",
         "simplified_chinese": "​埃​古​普​托​斯​的​总督​别墅​会​为​所在​城市​提供​以上​劳动​力。",
-        "spanish": "La villa de gobernador proporciona la mano de obra indicada en Egipto.",
+        "spanish": "La villa de gobernador proporciona la mano de obra indicada en Aegyptus.",
         "traditional_chinese": "​總督​別墅​在​埃及​提供​上述​勞動力。"
       },
       "name": {
@@ -74351,15 +74523,15 @@
       "infoDescription": {
         "brazilian": "A Villa do governador fornece a mão de obra acima no Aegyptus.",
         "english": "The Governor Villa provides the above Workforce in Aegyptus.",
-        "french": "La villa du gouverneur fournit la main-d'œuvre ci-dessus en Égypte.",
+        "french": "La villa du gouverneur fournit la main-d'œuvre ci-dessus en Aegyptus.",
         "german": "Die Villa des Praetors stellt die oben genannten Arbeitskräfte in Aegyptus zur Verfügung.",
         "italian": "La villa del governatore fornisce manodopera superiore in Aegyptus.",
         "japanese": "​アイギュプト​で​総督​の​ヴィラ​から​得​られる​労働​力​が​増加​する。",
         "korean": "​총독의 ​빌라는 ​아이깁투스에서 ​위의 ​노동력을 ​제공합니다.",
-        "polish": "Willa namiestnika zapewnia nadmiar siły roboczej w Egipcie.",
+        "polish": "Willa namiestnika zapewnia nadmiar siły roboczej w Aegyptusie.",
         "russian": "Вилла наместника дает вышеуказанное количество рабочей силы в Эгипте.",
         "simplified_chinese": "​埃​古​普​托​斯​的​总督​别墅​会​为​所在​城市​提供​以上​劳动​力。",
-        "spanish": "La villa de gobernador proporciona la mano de obra indicada en Egipto.",
+        "spanish": "La villa de gobernador proporciona la mano de obra indicada en Aegyptus.",
         "traditional_chinese": "​總督​別墅​在​埃及​提供​上述​勞動力。"
       },
       "name": {
@@ -74391,15 +74563,15 @@
       "infoDescription": {
         "brazilian": "Permite que minas de ouro e garimpeiros do Aegyptus produzam sem depósitos de ouro, embora com produtividade reduzida.",
         "english": "Allows Aegyptian Gold Mines and Gold Washers to produce without Gold Deposits, albeit with reduced productivity.",
-        "french": "Permet aux mines d'or et aux laveurs d'or égyptiens de produire en l'absence de gisements d'or, mais avec une productivité réduite.",
+        "french": "Permet aux mines d'or et aux laveurs d'or aegyptiens de produire en l'absence de gisements d'or, mais avec une productivité réduite.",
         "german": "Aegyptische Goldminen und Goldwäscher produzieren ohne Goldvorkommen, wenn auch mit verringerter Produktivität.",
         "italian": "Consente alle Miniere d'oro dell'Aegyptus e ai lavatori di produrre anche senza giacimenti d'oro, ma con una produttività minore.",
         "japanese": "​金​鉱床​が​なく​て​も​アイギュプト​の​金鉱​と​砂金​採り​の​生産​力​が​追加​さ​れ​ます。​しかし、​生産​性​は​低い​です。",
         "korean": "​금 ​매장지가 ​없어도 ​아이깁투스의 ​금광과 ​사금 ​채취장에서 ​생산할 ​수 ​있으나, ​생산성은 ​감소합니다.",
-        "polish": "Pozwala egipskim kopalniom oraz poszukiwaczom złota wydobywać urobek bez dostępu do złóż złota, ale z ograniczoną wydajnością.",
+        "polish": "Pozwala aegypskim kopalniom oraz poszukiwaczom złota wydobywać urobek bez dostępu do złóż złota, ale z ograniczoną wydajnością.",
         "russian": "Эгиптские золотые рудники и промывальщики золота дают продукцию при отсутствии месторождений золотой руды, но со сниженной продуктивностью.",
         "simplified_chinese": "​即使​埃​古​普​托​斯​没有​金​矿床，​金​矿​与​淘金​设施​也能​生产​黄金，​但​生产​效率​会​有所​下降。",
-        "spanish": "Permite que las minas de oro y las lavanderías de oro egipcianas produzcan incluso sin yacimientos de oro, aunque con productividad reducida.",
+        "spanish": "Permite que las minas de oro y las lavanderías de oro aegypcianas produzcan incluso sin yacimientos de oro, aunque con productividad reducida.",
         "traditional_chinese": "​讓​埃及​的​金礦​與​淘金​坊​即使​沒有​金​礦床​也能​生產，​但​生產​效率​較低。"
       },
       "name": {
@@ -74932,6 +75104,81 @@
       "targets": [
         187900
       ]
+    },
+    "189165": {
+      "buffs": [
+        189166
+      ],
+      "effectScope": "AreasInSession",
+      "guid": 189165,
+      "icon": "data/ui/fhd/dlc03/icon_content/sector_project/icon_3d_sector_project.png",
+      "infoDescription": null,
+      "name": {
+        "brazilian": "Pirâmide restaurada",
+        "english": "Restored Pyramid",
+        "french": "Pyramide restaurée",
+        "german": "Restaurierte Pyramide",
+        "italian": "Piramide restaurata",
+        "japanese": "​修復​さ​れ​た​ピラミッド",
+        "korean": "​복원된 ​피라미드",
+        "polish": "Odnowiona piramida",
+        "russian": "Восстановленная пирамида",
+        "simplified_chinese": "​翻修​过的​金字塔",
+        "spanish": "Pirámide restaurada",
+        "traditional_chinese": "​修復​後​的​金字塔"
+      },
+      "sourceCategory": "Wonder",
+      "targets": []
+    },
+    "189167": {
+      "buffs": [
+        189168
+      ],
+      "effectScope": "AreasInSession",
+      "guid": 189167,
+      "icon": "data/ui/fhd/dlc03/icon_content/sector_project/icon_3d_sector_project.png",
+      "infoDescription": null,
+      "name": {
+        "brazilian": "Pirâmide restaurada",
+        "english": "Restored Pyramid",
+        "french": "Pyramide restaurée",
+        "german": "Restaurierte Pyramide",
+        "italian": "Piramide restaurata",
+        "japanese": "​修復​さ​れ​た​ピラミッド",
+        "korean": "​복원된 ​피라미드",
+        "polish": "Odnowiona piramida",
+        "russian": "Восстановленная пирамида",
+        "simplified_chinese": "​翻修​过的​金字塔",
+        "spanish": "Pirámide restaurada",
+        "traditional_chinese": "​修復​後​的​金字塔"
+      },
+      "sourceCategory": "Wonder",
+      "targets": []
+    },
+    "189169": {
+      "buffs": [
+        189170
+      ],
+      "effectScope": "AreasInSession",
+      "guid": 189169,
+      "icon": "data/ui/fhd/dlc03/icon_content/sector_project/icon_3d_sector_project.png",
+      "infoDescription": null,
+      "name": {
+        "brazilian": "Pirâmide restaurada",
+        "english": "Restored Pyramid",
+        "french": "Pyramide restaurée",
+        "german": "Restaurierte Pyramide",
+        "italian": "Piramide restaurata",
+        "japanese": "​修復​さ​れ​た​ピラミッド",
+        "korean": "​복원된 ​피라미드",
+        "polish": "Odnowiona piramida",
+        "russian": "Восстановленная пирамида",
+        "simplified_chinese": "​翻修​过的​金字塔",
+        "spanish": "Pirámide restaurada",
+        "traditional_chinese": "​修復​後​的​金字塔"
+      },
+      "sourceCategory": "Wonder",
+      "targets": []
     },
     "27778": {
       "buffs": [

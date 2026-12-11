@@ -265,7 +265,6 @@
  "Filter:": "필터:",
  "External Tools": "외부 도구",
  "Anno Tools Setup": "Anno 도구 설정",
- "Get .NET 8": ".NET 8 받기",
  "Locate…": "위치 지정…",
  "Continue": "계속",
  "[{0}/{1}]  Fetching release info for {2}…": "[{0}/{1}]  {2}의 릴리스 정보를 가져오는 중…",
@@ -386,5 +385,6 @@
  "Off: the cisterns stay on dry land. The marsh still counts as housing area, since it is drained and built over.": "끄면: 저수조는 마른 땅에만 둡니다. 습지는 배수 후 건물을 짓기 때문에 계속 주거 구역으로 셉니다.",
  "Untick a harbour area to leave it out of the preview and the layout.": "항구 구역의 체크를 해제하면 미리보기와 레이아웃에서 제외됩니다.",
  " (always-spawning slot)": " (항상 생성되는 슬롯)",
- " (random slot: may be missing on your map)": " (무작위 슬롯: 내 지도에는 없을 수 있음)"
+ " (random slot: may be missing on your map)": " (무작위 슬롯: 내 지도에는 없을 수 있음)",
+ "Download .NET Runtime": ".NET 런타임 다운로드"
 }

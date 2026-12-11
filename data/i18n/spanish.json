@@ -265,7 +265,6 @@
  "Filter:": "Filtro:",
  "External Tools": "Herramientas externas",
  "Anno Tools Setup": "Configuración de herramientas de Anno",
- "Get .NET 8": "Obtener .NET 8",
  "Locate…": "Buscar…",
  "Continue": "Continuar",
  "[{0}/{1}]  Fetching release info for {2}…": "[{0}/{1}]  Obteniendo información de la versión de {2}…",
@@ -386,5 +385,6 @@
  "Off: the cisterns stay on dry land. The marsh still counts as housing area, since it is drained and built over.": "Desactivado: las cisternas quedan en tierra firme. El pantano sigue contando como zona de viviendas, ya que se drena y se edifica.",
  "Untick a harbour area to leave it out of the preview and the layout.": "Desmarca una zona portuaria para dejarla fuera de la vista previa y del diseño.",
  " (always-spawning slot)": " (ranura siempre presente)",
- " (random slot: may be missing on your map)": " (ranura aleatoria: puede faltar en tu mapa)"
+ " (random slot: may be missing on your map)": " (ranura aleatoria: puede faltar en tu mapa)",
+ "Download .NET Runtime": "Descargar .NET Runtime"
 }

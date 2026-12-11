@@ -265,7 +265,6 @@
  "Filter:": "フィルター:",
  "External Tools": "外部ツール",
  "Anno Tools Setup": "Anno ツールのセットアップ",
- "Get .NET 8": ".NET 8 を入手",
  "Locate…": "場所を指定…",
  "Continue": "続行",
  "[{0}/{1}]  Fetching release info for {2}…": "[{0}/{1}]  {2} のリリース情報を取得中…",
@@ -386,5 +385,6 @@
  "Off: the cisterns stay on dry land. The marsh still counts as housing area, since it is drained and built over.": "オフ：貯水池は乾いた土地に置きます。湿地は排水して建物を建てるので、引き続き住宅エリアとして数えます。",
  "Untick a harbour area to leave it out of the preview and the layout.": "港エリアのチェックを外すと、プレビューとレイアウトから除外されます。",
  " (always-spawning slot)": "（常に出現するスロット）",
- " (random slot: may be missing on your map)": "（ランダムなスロット：あなたのマップにはないかもしれません）"
+ " (random slot: may be missing on your map)": "（ランダムなスロット：あなたのマップにはないかもしれません）",
+ "Download .NET Runtime": ".NET ランタイムをダウンロード"
 }

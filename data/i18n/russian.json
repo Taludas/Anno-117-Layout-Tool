@@ -265,7 +265,6 @@
  "Filter:": "Фильтр:",
  "External Tools": "Внешние инструменты",
  "Anno Tools Setup": "Настройка инструментов Anno",
- "Get .NET 8": "Скачать .NET 8",
  "Locate…": "Указать…",
  "Continue": "Продолжить",
  "[{0}/{1}]  Fetching release info for {2}…": "[{0}/{1}]  Получение сведений о выпуске {2}…",
@@ -386,5 +385,6 @@
  "Off: the cisterns stay on dry land. The marsh still counts as housing area, since it is drained and built over.": "Выкл.: цистерны стоят на сухой земле. Болото по-прежнему считается жилой зоной, так как его осушают и застраивают.",
  "Untick a harbour area to leave it out of the preview and the layout.": "Снимите отметку с портовой зоны, чтобы исключить её из предпросмотра и планировки.",
  " (always-spawning slot)": " (место есть всегда)",
- " (random slot: may be missing on your map)": " (случайное место: на вашей карте его может не быть)"
+ " (random slot: may be missing on your map)": " (случайное место: на вашей карте его может не быть)",
+ "Download .NET Runtime": "Скачать .NET Runtime"
 }

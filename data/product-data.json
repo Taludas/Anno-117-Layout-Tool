@@ -824,15 +824,15 @@
     "name": {
       "brazilian": "Azul aegypcio",
       "english": "Aegyptian Blue",
-      "french": "Bleu égyptien",
+      "french": "Bleu aegyptien",
       "german": "Aegyptisch Blau",
       "italian": "Blu d'Aegyptus",
       "japanese": "​アイギュプト​の​青",
       "korean": "​아이깁투스 ​블루",
-      "polish": "Błękit egipski",
+      "polish": "Błękit Aegypski",
       "russian": "Эгиптская синь",
       "simplified_chinese": "​埃及​蓝",
-      "spanish": "Azul egipciano",
+      "spanish": "Azul aegypciano",
       "traditional_chinese": "​埃及​藍"
     },
     "productCategory": {
@@ -2476,17 +2476,17 @@
     "isAbstract": false,
     "isWorkforce": false,
     "name": {
-      "brazilian": "Favos de mel",
-      "english": "Honeycombs",
+      "brazilian": "Favo de mel",
+      "english": "Honeycomb",
       "french": "Rayons de miel",
-      "german": "Honigwaben",
-      "italian": "Favi",
+      "german": "Honigwabe",
+      "italian": "Favo",
       "japanese": "​蜂の巣",
       "korean": "​벌집",
       "polish": "Plastry miodu",
       "russian": "Соты",
       "simplified_chinese": "​蜂​窝",
-      "spanish": "Panales",
+      "spanish": "Panal",
       "traditional_chinese": "​蜂窩"
     },
     "productCategory": {

@@ -3275,15 +3275,15 @@
     "buildingCategory": {
       "brazilian": "Residência de aegypcio",
       "english": "Aegyptian Residence",
-      "french": "Résidence égyptienne",
+      "french": "Résidence aegyptienne",
       "german": "Aegyptisches Wohnhaus",
       "italian": "Residenza degli abitanti dell'Aegyptus",
       "japanese": "​アイギュプト​の​住居",
       "korean": "​아이깁투스식 ​주거지",
-      "polish": "Egipskie domostwo",
+      "polish": "Aegypskie domostwo",
       "russian": "Эгиптский жилой дом",
       "simplified_chinese": "​埃及​人​住所",
-      "spanish": "Residencia egipciana",
+      "spanish": "Residencia aegypciana",
       "traditional_chinese": "​埃及​人​住所"
     },
     "constructionCosts": [
@@ -3542,15 +3542,15 @@
     "name": {
       "brazilian": "Cisterna Aegypcia",
       "english": "Aegyptian Cistern",
-      "french": "Citerne égyptienne",
+      "french": "Citerne aegyptienne",
       "german": "Aegyptische Zisterne",
       "italian": "Cisterna dell'Aegyptus",
       "japanese": "​アイギュプト​の​貯水池",
       "korean": "​아이깁투스 ​수조",
-      "polish": "Egipski zbiornik",
+      "polish": "Aegypski zbiornik",
       "russian": "Эгиптская цистерна",
       "simplified_chinese": "​埃及​蓄水池",
-      "spanish": "Cisterna egipciana",
+      "spanish": "Cisterna aegypciana",
       "traditional_chinese": "​埃及​蓄水池"
     },
     "publicServiceEffect": 152165,
@@ -4832,15 +4832,15 @@
     "buildingCategory": {
       "brazilian": "Residência de aegypcio",
       "english": "Aegyptian Residence",
-      "french": "Résidence égyptienne",
+      "french": "Résidence aegyptienne",
       "german": "Aegyptisches Wohnhaus",
       "italian": "Residenza degli abitanti dell'Aegyptus",
       "japanese": "​アイギュプト​の​住居",
       "korean": "​아이깁투스식 ​주거지",
-      "polish": "Egipskie domostwo",
+      "polish": "Aegypskie domostwo",
       "russian": "Эгиптский жилой дом",
       "simplified_chinese": "​埃及​人​住所",
-      "spanish": "Residencia egipciana",
+      "spanish": "Residencia aegypciana",
       "traditional_chinese": "​埃及​人​住所"
     },
     "constructionCosts": [
@@ -4900,15 +4900,15 @@
     "buildingCategory": {
       "brazilian": "Residência de aegypcio",
       "english": "Aegyptian Residence",
-      "french": "Résidence égyptienne",
+      "french": "Résidence aegyptienne",
       "german": "Aegyptisches Wohnhaus",
       "italian": "Residenza degli abitanti dell'Aegyptus",
       "japanese": "​アイギュプト​の​住居",
       "korean": "​아이깁투스식 ​주거지",
-      "polish": "Egipskie domostwo",
+      "polish": "Aegypskie domostwo",
       "russian": "Эгиптский жилой дом",
       "simplified_chinese": "​埃及​人​住所",
-      "spanish": "Residencia egipciana",
+      "spanish": "Residencia aegypciana",
       "traditional_chinese": "​埃及​人​住所"
     },
     "constructionCosts": [
@@ -20503,9 +20503,7 @@
   "160617": {
     "additionalModuleGUID": null,
     "associatedRegions": [
-      "Roman",
-      "Celtic",
-      "Egyptian"
+      "Roman"
     ],
     "buildBlocker": {
       "x": 8.0,
@@ -20893,9 +20891,7 @@
   "174706": {
     "additionalModuleGUID": null,
     "associatedRegions": [
-      "Roman",
-      "Celtic",
-      "Egyptian"
+      "Roman"
     ],
     "buildBlocker": {
       "x": 8.0,
@@ -22226,9 +22222,7 @@
   "180455": {
     "additionalModuleGUID": null,
     "associatedRegions": [
-      "Roman",
-      "Celtic",
-      "Egyptian"
+      "Celtic"
     ],
     "buildBlocker": {
       "x": 8.0,
@@ -22291,8 +22285,6 @@
   "180457": {
     "additionalModuleGUID": null,
     "associatedRegions": [
-      "Roman",
-      "Celtic",
       "Egyptian"
     ],
     "buildBlocker": {
@@ -22356,9 +22348,7 @@
   "180459": {
     "additionalModuleGUID": null,
     "associatedRegions": [
-      "Roman",
-      "Celtic",
-      "Egyptian"
+      "Celtic"
     ],
     "buildBlocker": {
       "x": 8.0,
@@ -22421,8 +22411,6 @@
   "180461": {
     "additionalModuleGUID": null,
     "associatedRegions": [
-      "Roman",
-      "Celtic",
       "Egyptian"
     ],
     "buildBlocker": {
@@ -35801,9 +35789,7 @@
   "36908": {
     "additionalModuleGUID": null,
     "associatedRegions": [
-      "Roman",
-      "Celtic",
-      "Egyptian"
+      "Roman"
     ],
     "buildBlocker": {
       "x": 30.0,
@@ -35879,9 +35865,7 @@
   "36911": {
     "additionalModuleGUID": null,
     "associatedRegions": [
-      "Roman",
-      "Celtic",
-      "Egyptian"
+      "Roman"
     ],
     "buildBlocker": {
       "x": 30.0,
@@ -35969,9 +35953,7 @@
   "36912": {
     "additionalModuleGUID": null,
     "associatedRegions": [
-      "Roman",
-      "Celtic",
-      "Egyptian"
+      "Roman"
     ],
     "buildBlocker": {
       "x": 30.0,

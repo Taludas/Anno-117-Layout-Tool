@@ -1,3 +1,3 @@
 
 # version number
-__VERSION__ = '3.0.0.2'
+__VERSION__ = '3.0.2.4'

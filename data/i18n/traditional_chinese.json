@@ -265,7 +265,6 @@
  "Filter:": "篩選：",
  "External Tools": "外部工具",
  "Anno Tools Setup": "Anno 工具設定",
- "Get .NET 8": "取得 .NET 8",
  "Locate…": "指定位置…",
  "Continue": "繼續",
  "[{0}/{1}]  Fetching release info for {2}…": "[{0}/{1}]  正在取得 {2} 的發行資訊…",
@@ -386,5 +385,6 @@
  "Off: the cisterns stay on dry land. The marsh still counts as housing area, since it is drained and built over.": "關閉：蓄水池只建在乾地上。沼澤仍計為住宅區域，因為它會被排乾並建上建築。",
  "Untick a harbour area to leave it out of the preview and the layout.": "取消勾選某個港口區域，即可將其排除在預覽和佈局之外。",
  " (always-spawning slot)": "（必定出現的槽位）",
- " (random slot: may be missing on your map)": "（隨機槽位：你的地圖上可能沒有）"
+ " (random slot: may be missing on your map)": "（隨機槽位：你的地圖上可能沒有）",
+ "Download .NET Runtime": "下載 .NET 執行階段"
 }

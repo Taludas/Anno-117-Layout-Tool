@@ -265,7 +265,6 @@
  "Filter:": "Filtro:",
  "External Tools": "Strumenti esterni",
  "Anno Tools Setup": "Configurazione strumenti Anno",
- "Get .NET 8": "Scarica .NET 8",
  "Locate…": "Individua…",
  "Continue": "Continua",
  "[{0}/{1}]  Fetching release info for {2}…": "[{0}/{1}]  Recupero informazioni di rilascio per {2}…",
@@ -386,5 +385,6 @@
  "Off: the cisterns stay on dry land. The marsh still counts as housing area, since it is drained and built over.": "Disattivato: le cisterne restano sulla terraferma. La palude conta comunque come area abitativa, perché viene drenata e poi edificata.",
  "Untick a harbour area to leave it out of the preview and the layout.": "Togli la spunta a un'area portuale per escluderla dall'anteprima e dal layout.",
  " (always-spawning slot)": " (slot sempre presente)",
- " (random slot: may be missing on your map)": " (slot casuale: potrebbe mancare sulla tua mappa)"
+ " (random slot: may be missing on your map)": " (slot casuale: potrebbe mancare sulla tua mappa)",
+ "Download .NET Runtime": "Scarica .NET Runtime"
 }

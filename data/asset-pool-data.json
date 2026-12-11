@@ -3671,15 +3671,15 @@
     "name": {
       "brazilian": "Residências aegypcias",
       "english": "Aegyptian Residences",
-      "french": "Résidences d'Égypte",
+      "french": "Résidences d'Aegyptus",
       "german": "Aegyptische Wohnhäuser",
       "italian": "Residenze dell'Aegyptus",
       "japanese": "​アイギュプト​の​住居",
       "korean": "​아이깁투스식 ​주거지",
-      "polish": "Egipskie domostwa",
+      "polish": "Aegypskie domostwa",
       "russian": "Эгиптские жилые дома",
       "simplified_chinese": "​埃及​人​住所",
-      "spanish": "Residencias egipcianas",
+      "spanish": "Residencias aegypcianas",
       "traditional_chinese": "​埃及​人​住所"
     },
     "template": "AssetPool"
@@ -4062,15 +4062,15 @@
     "name": {
       "brazilian": "Todas as residências da província Aegyptus",
       "english": "All Aegyptus Province Residences",
-      "french": "Toutes les résidences de la province d'Égypte",
+      "french": "Toutes les résidences de la province d'Aegyptus",
       "german": "Alle Provinzwohnhäuser in Aegyptus",
       "italian": "Tutte le residenze provinciali dell'Aegyptus",
       "japanese": "​すべて​の​アイギュプト​属​州​の​住居",
       "korean": "​모든 ​아이깁투스 ​속주 ​주거지",
-      "polish": "Wszystkie domostwa w prowincji Egipt",
+      "polish": "Wszystkie domostwa w prowincji Aegyptus",
       "russian": "Все жилые дома провинции Эгипт",
       "simplified_chinese": "​所有​埃​古​普​托​斯​行​省​住所",
-      "spanish": "Todas las residencias de la provincia de Egipto",
+      "spanish": "Todas las residencias de la provincia de Aegyptus",
       "traditional_chinese": "​所有​埃及​省​分​住所"
     },
     "template": "AssetPool"
@@ -5355,15 +5355,15 @@
     "name": {
       "brazilian": "Pastagens Aegypcias",
       "english": "Aegyptian Pastures",
-      "french": "Pâturages égyptiens",
+      "french": "Pâturages aegyptiens",
       "german": "Aegyptische Weiden",
       "italian": "Prati dell'Aegyptus",
       "japanese": "​アイギュプト​の​牧草地",
       "korean": "​아이깁투스 ​목초지",
-      "polish": "Egipskie pastwiska",
+      "polish": "Aegypskie pastwiska",
       "russian": "Эгиптские пастбища",
       "simplified_chinese": "​埃及​牧场",
-      "spanish": "Pastos egipcianos",
+      "spanish": "Pastos aegypcianos",
       "traditional_chinese": "​埃及​牧場"
     },
     "template": "AssetPool"
@@ -5381,15 +5381,15 @@
     "name": {
       "brazilian": "Fazendas Aegypcias",
       "english": "Aegyptian Farms",
-      "french": "Exploitations égyptiennes",
+      "french": "Exploitations aegyptiennes",
       "german": "Aegyptische Höfe und Farmen",
       "italian": "Fattorie dell'Aegyptus",
       "japanese": "​アイギュプト​の​農場",
       "korean": "​아이깁투스 ​농장",
-      "polish": "Egipskie uprawy",
+      "polish": "Aegypskie uprawy",
       "russian": "Эгиптские хозяйства",
       "simplified_chinese": "​埃及​农场",
-      "spanish": "Granjas egipcianas",
+      "spanish": "Granjas aegypcianas",
       "traditional_chinese": "​埃及​農場"
     },
     "template": "AssetPool"
@@ -5643,15 +5643,15 @@
     "name": {
       "brazilian": "Todas as construções de produção do Aegyptus",
       "english": "All Aegyptus Production Buildings",
-      "french": "Tous les bâtiments de production d'Égypte",
+      "french": "Tous les bâtiments de production d'Aegyptus",
       "german": "Alle Produktionsgebäude in Aegyptus",
       "italian": "Tutti gli edifici produttivi dell'Aegyptus",
       "japanese": "​すべて​の​アイギュプト​の​生産​施設",
       "korean": "​모든 ​아이깁투스 ​생산 ​건물",
-      "polish": "Wszystkie egipskie budynki produkcyjne",
+      "polish": "Wszystkie aegypskie budynki produkcyjne",
       "russian": "Все эгиптские производственные постройки",
       "simplified_chinese": "​所有​埃​古​普​托​斯​生产​建筑",
-      "spanish": "Todos los edificios de producción de Egipto",
+      "spanish": "Todos los edificios de producción de Aegyptus",
       "traditional_chinese": "​所有​埃及​生產​建築"
     },
     "template": "AssetPool"
@@ -6159,15 +6159,15 @@
     "name": {
       "brazilian": "Produção de Sabão no Aegyptus",
       "english": "Soap production in Aegyptus",
-      "french": "Production de savon en Égypte",
+      "french": "Production de savon en Aegyptus",
       "german": "Seifenproduktion in Aegyptus",
       "italian": "Produzione di sapone in Aegyptus.",
       "japanese": "​アイギュプト​で​の​石鹸​生産",
       "korean": "​아이깁투스의 ​비누 ​생산",
-      "polish": "Produkcja mydła w Egipcie",
+      "polish": "Produkcja mydła w Aegyptusie",
       "russian": "Производство мыла в Эгипте.",
       "simplified_chinese": "​埃​古​普​托​斯​的​肥皂​生产",
-      "spanish": "Producción de jabón en Egipto",
+      "spanish": "Producción de jabón en Aegyptus",
       "traditional_chinese": "​埃及​肥皂​生產"
     },
     "template": "AssetPool"
@@ -6186,15 +6186,15 @@
     "name": {
       "brazilian": "Produção de Vinho no Aegyptus.",
       "english": "Wine production in Aegyptus.",
-      "french": "Production de vin en Égypte.",
+      "french": "Production de vin en Aegyptus.",
       "german": "Weinproduktion in Aegyptus",
       "italian": "Produzione di vino in Aegyptus.",
       "japanese": "​アイギュプト​で​の​ワイン​生産。",
       "korean": "​아이깁투스의 ​포도주 ​생산",
-      "polish": "Produkcja wina w Egipcie.",
+      "polish": "Produkcja wina w Aegyptusie.",
       "russian": "Производство вина в Эгипте.",
       "simplified_chinese": "​埃​古​普​托​斯​的​葡萄酒​生产。",
-      "spanish": "Producción de vino en Egipto",
+      "spanish": "Producción de vino en Aegyptus",
       "traditional_chinese": "​埃及​葡萄酒​生產。"
     },
     "template": "AssetPool"
@@ -6755,15 +6755,15 @@
     "name": {
       "brazilian": "Fazendas do Aegyptus",
       "english": "Aegyptus Farms",
-      "french": "Fermes d'Égypte",
+      "french": "Fermes d'Aegyptus",
       "german": "Farmen und Höfe in Aegyptus",
       "italian": "Fattorie dell'Aegyptus",
       "japanese": "​アイギュプト​の​農場",
       "korean": "​아이깁투스 ​농장",
-      "polish": "Egipskie uprawy",
+      "polish": "Aegypskie uprawy",
       "russian": "Хозяйства в Эгипте",
       "simplified_chinese": "​埃​古​普​托​斯​农场",
-      "spanish": "Granjas egipcianas",
+      "spanish": "Granjas aegypcianas",
       "traditional_chinese": "​埃及​農場"
     },
     "template": "AssetPool"
@@ -6910,15 +6910,15 @@
     "name": {
       "brazilian": "Exporte mercadorias kumati (aegypcias) para Albion.",
       "english": "Export Kumatic (Aegyptian) goods to Albion.",
-      "french": "Exporter des marchandises kumatiques (égyptiennes) vers Albion.",
+      "french": "Exporter des marchandises kumatiques (aegyptiennes) vers Albion.",
       "german": "Kumatische (aegyptische) Waren nach Albion exportieren.",
       "italian": "Esporta merci cumane (Aegyptus) ad Albion.",
       "japanese": "​ク​マト​（アイギュプト）​の​品物​を​アルビオン​に​輸出​する。",
       "korean": "​알비온에 ​쿠마트​(아이깁투스) ​상품을 ​수출합니다.",
-      "polish": "Eksportuj towary kumackie (egipskie) do Albionu.",
+      "polish": "Eksportuj towary kumackie (aegypskie) do Albionu.",
       "russian": "Экспорт куматских (эгиптских) товаров в Альбион.",
       "simplified_chinese": "​向​阿​尔​比​恩​出口​库​马​特​（埃​古​普​托​斯）​商品。",
-      "spanish": "Exporta productos kumáticos (egipcianos) a Albion.",
+      "spanish": "Exporta productos kumáticos (aegypcianos) a Albion.",
       "traditional_chinese": "​將​庫​馬​特​（埃及）​的​貨物​出口​到​阿​爾​比​恩。"
     },
     "template": "AssetPool"
@@ -7651,9 +7651,11 @@
       152734,
       152000,
       152358,
-      50280,
       31755,
-      152204
+      50280,
+      152249,
+      152204,
+      31753
     ],
     "guid": 175172,
     "name": {
@@ -7692,15 +7694,15 @@
     "name": {
       "brazilian": "Todas as fazendas do Aegyptus",
       "english": "All Aegyptus Farms",
-      "french": "Toutes les fermes d'Égypte",
+      "french": "Toutes les fermes d'Aegyptus",
       "german": "Alle Farmen und Höfe in Aegyptus",
       "italian": "Tutte le fattorie dell'Aegyptus",
       "japanese": "​すべて​の​アイギュプト​の​農場",
       "korean": "​모든 ​아이깁투스 ​농장",
-      "polish": "Wszystkie uprawy w Egipcie",
+      "polish": "Wszystkie uprawy w Aegyptusie",
       "russian": "Все хозяйства в Эгипте",
       "simplified_chinese": "​所有​埃​古​普​托​斯​农场",
-      "spanish": "Todas las granjas egipcianas",
+      "spanish": "Todas las granjas aegypcianas",
       "traditional_chinese": "​所有​埃及​農場"
     },
     "template": "AssetPool"
@@ -10474,15 +10476,15 @@
     "name": {
       "brazilian": "Todas as Fontes de Ouro Aegypcias",
       "english": "All Aegyptian Gold Sources",
-      "french": "Toutes les sources d'or égyptiennes",
+      "french": "Toutes les sources d'or aegyptiennes",
       "german": "Alle aegyptischen Goldquellen",
       "italian": "Tutte le fonti d'oro dell'Aegyptus",
       "japanese": "​すべて​の​アイギュプト​の​金​源",
       "korean": "​모든 ​아이깁투스 ​금 ​자원",
-      "polish": "Wszystkie egipskie źródła złota",
+      "polish": "Wszystkie aegypskie źródła złota",
       "russian": "Все источники золота в Эгипте",
       "simplified_chinese": "​所有​埃及​黄金​来源",
-      "spanish": "Todas las fuentes de oro egipcianas",
+      "spanish": "Todas las fuentes de oro aegypcianas",
       "traditional_chinese": "​所有​埃及​黃金​來源"
     },
     "template": "AssetPool"
@@ -14560,7 +14562,10 @@
       8579,
       50280,
       31753,
+      152204,
+      152249,
       31755,
+      152358,
       5973
     ],
     "guid": 50580,
@@ -19161,7 +19166,8 @@
       13808,
       2793,
       2994,
-      2957
+      2957,
+      2878
     ],
     "guid": 81423,
     "name": {
